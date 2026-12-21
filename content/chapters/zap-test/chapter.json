@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "id": "zap-test",
+  "title": "ZAP – Zwei-Raum-Schematest",
+  "revision": 1,
+  "startScene": "kantine",
+  "finishFlag": "fertig",
+  "flags": [
+    "fertig"
+  ],
+  "units": [
+    "unit-1"
+  ],
+  "scenes": [
+    {
+      "id": "kantine",
+      "background": "assets/kantine.svg",
+      "points": [
+        {
+          "id": "stand",
+          "at": [
+            500,
+            800
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "target": "nach-parkplatz",
+          "to": "parkplatz",
+          "entry": "stand"
+        }
+      ],
+      "targets": [
+        {
+          "id": "zettel",
+          "name": "Abholzettel",
+          "waypoint": "stand",
+          "anchor": [
+            350,
+            520
+          ],
+          "polygon": [
+            [
+              300,
+              530
+            ],
+            [
+              400,
+              530
+            ],
+            [
+              400,
+              630
+            ],
+            [
+              300,
+              630
+            ]
+          ]
+        },
+        {
+          "id": "nach-parkplatz",
+          "name": "parkplatz",
+          "waypoint": "stand",
+          "anchor": [
+            900,
+            520
+          ],
+          "polygon": [
+            [
+              850,
+              530
+            ],
+            [
+              950,
+              530
+            ],
+            [
+              950,
+              630
+            ],
+            [
+              850,
+              630
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parkplatz",
+      "background": "assets/parkplatz.svg",
+      "points": [
+        {
+          "id": "stand",
+          "at": [
+            500,
+            800
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "target": "nach-kantine",
+          "to": "kantine",
+          "entry": "stand"
+        }
+      ],
+      "targets": [
+        {
+          "id": "leser",
+          "name": "Leser",
+          "waypoint": "stand",
+          "anchor": [
+            600,
+            520
+          ],
+          "polygon": [
+            [
+              550,
+              530
+            ],
+            [
+              650,
+              530
+            ],
+            [
+              650,
+              630
+            ],
+            [
+              550,
+              630
+            ]
+          ]
+        },
+        {
+          "id": "nach-kantine",
+          "name": "kantine",
+          "waypoint": "stand",
+          "anchor": [
+            900,
+            520
+          ],
+          "polygon": [
+            [
+              850,
+              530
+            ],
+            [
+              950,
+              530
+            ],
+            [
+              950,
+              630
+            ],
+            [
+              850,
+              630
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "zettel",
+      "image": "assets/zettel.svg",
+      "location": "kantine"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "hinweis",
+      "text": "Den Zettel am Parkplatz vorzeigen."
+    }
+  ],
+  "rules": [
+    {
+      "verb": "nehmen",
+      "target": "zettel",
+      "effects": [
+        {
+          "type": "move",
+          "item": "zettel",
+          "location": "inventory"
+        }
+      ]
+    },
+    {
+      "verb": "ansehen",
+      "target": "zettel",
+      "effects": [
+        {
+          "type": "say",
+          "dialogue": "hinweis"
+        }
+      ]
+    },
+    {
+      "verb": "benutzen",
+      "target": "zettel",
+      "with": "leser",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "fertig"
+        },
+        {
+          "type": "practice",
+          "unit": "unit-1"
+        }
+      ]
+    }
+  ]
+}
