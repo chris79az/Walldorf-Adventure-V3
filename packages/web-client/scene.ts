@@ -7,7 +7,7 @@ export function node(tag:string,attrs:Record<string,string|number>={},...childre
  for(const c of children)n.appendChild(c)
  return n
 }
-const SPEED=200 // cm je Sekunde
+const SPEED=135 // cm je Sekunde
 const STRIDE=15.2 // cm je Bogenmaß der Schrittbewegung
 
 // Zeichnet eine beliebige Szene ausschließlich aus Geometrie und Figurendaten.
@@ -16,6 +16,10 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,background:strin
  const [w,h]=geo.size,body=player.body!
  const ground={walkable:geo.walkable,obstacles:geo.obstacles},route=planner(ground)
  const image=()=>node('image',{href:background,width:w,height:h,preserveAspectRatio:'none'})
+ const goal=node('g',{'pointer-events':'none',visibility:'hidden'},
+  node('ellipse',{rx:17,ry:8,fill:'none',stroke:'#080d15','stroke-width':7}),
+  node('ellipse',{rx:17,ry:8,fill:'none',stroke:'#ffd327','stroke-width':3}),
+  node('ellipse',{rx:5,ry:2.6,fill:'#ffd327'}))
  const depth=node('g'),zones=node('g',{id:'zones'}),defs=node('defs')
  const limbs=body.parts.map(p=>node('g',{},node('image',
   {href:playerImage(p.image),x:p.box[0],y:p.box[1],width:p.box[2],height:p.box[3]})))
@@ -30,11 +34,12 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,background:strin
  }).sort((a,b)=>a.base-b.base)
  svg.setAttribute('viewBox','0 0 '+w+' '+h)
  while(svg.lastChild&&(svg.lastChild as Element).id!=='symbols')svg.lastChild.remove()
- for(const n of [defs,image(),depth,zones])svg.appendChild(n)
+ for(const n of [defs,image(),goal,depth,zones])svg.appendChild(n)
  depth.appendChild(actor)
  for(const l of layers)depth.appendChild(l.el)
 
- let x=0,y=0,left=false,ticket=0,before=-1
+ let x=0,y=0,left=false,ticket=0,before=-1,fade=0
+ const hide=()=>{clearTimeout(fade);goal.setAttribute('visibility','hidden')}
  function draw(step=0){
   const s=scaleAt(geo,y)*player.heightCm/body.height
   actor.setAttribute('transform',`translate(${x} ${y}) scale(${left?-s:s} ${s})`)
@@ -45,11 +50,22 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,background:strin
  }
  return {
   zones,
-  place(p:Point){++ticket;[x,y]=p;draw()},
-  stop(){++ticket;draw()},
+  place(p:Point){++ticket;hide();[x,y]=p;draw()},
+  stop(){++ticket;hide();draw()},
+  // Freies Laufen zeigt den tatsächlichen Zielpunkt, auch wenn neben den Boden getippt wurde.
+  async roam(to:Point,jump=false){
+   const spot=nearest(to,ground)
+   if(!spot)return
+   const s=scaleAt(geo,spot[1])/scaleAt(geo,h)
+   const walking=this.walk(spot,jump)
+   goal.setAttribute('transform',`translate(${spot[0]} ${spot[1]}) scale(${s})`)
+   goal.setAttribute('visibility','visible')
+   if(await walking)fade=window.setTimeout(hide,350)
+  },
   position:():Point=>[x,y],
   // true: angekommen, false: durch ein neues Ziel ersetzt, null: kein Weg
   walk(to:Point,jump=false):Promise<boolean|null>{
+   hide()
    const mine=++ticket,path=route([x,y],nearest(to,ground)??to)
    if(!path)return Promise.resolve(null)
    if(jump){[x,y]=path.at(-1)!;draw();return Promise.resolve(true)}

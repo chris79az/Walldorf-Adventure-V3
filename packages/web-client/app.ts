@@ -24,6 +24,13 @@ function button(parent:HTMLElement,label:string,icon:string,click:()=>void){
  b.append(i,document.createTextNode(label));b.onclick=click;parent.append(b)
  return b
 }
+// Weitere Texte warten, bis der aktuelle geschlossen wird.
+let waiting:(()=>void)[]=[]
+function dismiss(){
+ const next=waiting.shift()
+ if(next)next()
+ else el('#line').style.visibility='hidden'
+}
 function say(text:string,speaker=player.id){
  const who=characters[speaker]!,url=who.portrait&&characterImage(speaker,who.portrait)
  el('#line').style.visibility='visible'
@@ -52,6 +59,7 @@ async function run(action:Action){
  intention(target?.name)
  const result=resolveCommand(state,chapter,action,attempt++)
  const place=geo.placements.find(p=>p.object===action.target)
+ waiting=[];dismiss()
  if(place&&await scene.walk(place.stand,reduced)===false||mine!==job)return
  choose('ansehen')
  if(!result.ok)return say(result.reason)
@@ -74,7 +82,7 @@ function paint(){
 }
 stage.addEventListener('click',e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse())
- ++job;void scene.walk([p.x,p.y],reduced)
+ ++job;dismiss();void scene.roam([p.x,p.y],reduced)
 })
 let timer=0
 el('#show').onclick=()=>{
@@ -83,13 +91,21 @@ el('#show').onclick=()=>{
 }
 el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'?'visible':'hidden'}
 for(const v of Object.keys(icons) as Button[])button(el('#actions'),cap(v),icons[v],()=>choose(v)).dataset.verb=v
-const later=()=>say('Das kommt im nächsten Schritt.')
+const later=()=>{waiting=[];say('Das kommt im nächsten Schritt.')}
+el('#line').onclick=dismiss
+document.querySelectorAll<HTMLElement>('header button').forEach(b=>{b.onclick=later})
 for(const [t,i] of Object.entries({Inventar:'inventory',Karte:'map',Vokabeln:'vocab'}))button(el('#tabs'),t,i,later)
 for(const [t,i] of Object.entries({Spielstand:'save',Hinweise:'hint',Multiplayer:'team',Einstellungen:'settings'}))button(el('footer'),t,i,later)
 el('#title').textContent=logic.title
 el('#place').textContent=logic.scenes.find(s=>s.id===state.room)!.name
 document.title='Walldorf Adventure · '+logic.title
 scene.place(spot(state.point));choose('ansehen');paint()
-if(logic.intro)speak(logic.intro)
+// Die Bedienung wird nur beim allerersten Start erklärt, danach beginnt gleich die Geschichte.
+const known='walldorf.v3.bedienung'
+let first=true
+try{first=!localStorage.getItem(known);localStorage.setItem(known,'1')}catch{/* ohne Speicher jedes Mal erklären */}
+if(logic.intro)waiting.push(()=>speak(logic.intro!))
+if(first)say('Tippe auf den Boden, dann laufe ich los. Goldene Zeichen zeigen, wo etwas zu tun ist.')
+else dismiss()
 document.documentElement.dataset.ready='1'
 el('#boot').remove()

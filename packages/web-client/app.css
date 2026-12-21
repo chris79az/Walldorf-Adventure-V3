@@ -79,3 +79,8 @@ header button i,footer button i,#score i{width:21px;height:21px}
 }
 #boot{margin:2rem 1rem;font:17px/1.4 system-ui;user-select:text;-webkit-user-select:text}
 #portrait{object-fit:cover}
+/* Feste Höhe, damit die Knöpfe beim Schließen und bei langen Texten nicht springen */
+.speech{background:linear-gradient(#0c1f30,#06121e)}
+#line{height:13.6cqw;min-height:0;max-height:none;cursor:pointer}
+#line div{max-height:100%}
+#line span{text-wrap:wrap}

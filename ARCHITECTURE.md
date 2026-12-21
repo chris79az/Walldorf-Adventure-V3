@@ -129,6 +129,8 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Geometrie.** Koordinaten sind Bildpunkte des Hintergrunds gemäß `size`. `perspective` nennt für zwei Höhen die Bildpunkte je Zentimeter, dazwischen wird linear gerechnet. `foreground` beschreibt Teile des Hintergrunds, hinter denen eine Figur verschwindet, sobald ihr Fußpunkt über `base` liegt. `stand` ist der feste Standpunkt je Objekt. Freies Laufen ändert den Spielstand nicht.
 
+**Texte und Laufziel.** Antippen des Textfelds oder Loslaufen schließt den aktuellen Text, danach folgt ein wartender. Das Textfeld hat eine feste Höhe. Die Bedienung erklärt der Client nur beim allerersten Start, der Merker liegt im Browser unter `walldorf.v3.bedienung`. Bei freiem Laufen zeigt ein goldener Punkt das tatsächliche Ziel.
+
 **Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
 
 **Noch offen in 03A.** Parkplatz, Gegenstände, Inventar, Karte, Hinweise, Fortschritt, Objektzustände, Dialogauswahl, Speichern und die übrigen Leistungen des Pflichtenhefts. Vorlage für die Umstellung ist `content/chapters/zap-koffer/chapter.v1.json`. Die ID-Prüfung erfasst bisher nur `packages`, das Testkapitel `zap-test` liegt noch in Schema 1 vor.
