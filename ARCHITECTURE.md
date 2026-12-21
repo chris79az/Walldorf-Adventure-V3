@@ -96,3 +96,21 @@ save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Rau
 Der Solver ruft resolveCommand für alle Regelbefehle, Laufziele, Antworten und Abbrüche auf. Abgelehnte Aktionen verändern nichts. Er fasst Zustände mit identischen spielrelevanten Daten zusammen. Nur die Zugnummer entfällt, weil keine Regel davon abhängt. Bei einer künftigen zeit- oder zugabhängigen Regel muss der Suchschlüssel entsprechend erweitert werden.
 
 Breitensuche liefert einen kürzesten Weg. Rückwärtssuche ab sämtlichen Abschlüssen bestimmt alle Zustände mit mindestens einem Weg zum Ziel. deadEnds zählt jeden erreichbaren Zustand ohne solchen Weg, auch in Kreisläufen. example zeigt einen Weg in die Sackgasse. Bei 10.000 Zuständen und weiteren unbekannten Folgezuständen meldet der Solver complete=false und deadEnds=null. In diesem Fall, bei Unlösbarkeit oder bei Sackgassen scheitert die Prüfung. Die Aussage gilt für die geprüfte Kapitelfassung und ihre Adventure-Logik. Gerätebedienung und spätere Lernintegration sind eigene Prüfungen.
+
+## Paket 03 · Interne Zwei-Raum-Oberfläche
+
+Der Webclient in `packages/web-client` verwendet den unveränderten Kern aus Paket 02. `content/chapters/zap-test/playable.json` enthält die spielbare Variante des Abholzettel-Rätsels mit zwei Orten, Trefferflächen, Iconpositionen und Wegpunkten. Die kleine Testdatei `chapter.json` bleibt für bestehende Kerntests erhalten. Der Szenenadapter `scenes.ts` ordnet die Originalbilder zu, zeichnet Fundfach und Automat und liefert kapitelbezogene Hinweise. Es ist noch kein allgemeiner Renderer für beliebige neue Kapitel. Das SVG nutzt die Koordinaten 0 bis 1000. Treffen sich Ziele, erhält die kleinere Fläche Vorrang. Die Lupe und Leertaste zeigen zusätzlich die Namen an.
+
+**Lokaler Aufbau** mit Node 24, aus dem V3-Stammverzeichnis. Ein autorisierter Checkout des ersten Repositorys `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` ist für die Originalgrafiken erforderlich.
+
+```sh
+npm ci
+npm run ui:import -- /pfad/zum/ersten-repo
+npm run ui:dev
+```
+
+Der Import liest ausschließlich die GUI-Stile, Grafiken und Figurenmasken. Er führt keine alte Spiellogik aus. Das erzeugte Verzeichnis `packages/web-client/public` und der Build bleiben privat und sind von Git ausgeschlossen. Für den kurzen WebKit-Check einmalig `npx playwright install --with-deps webkit`, danach `npm run ui:build` und `npm run ui:smoke`. Der Check verwendet den lokalen Produktionsbuild auf Port 4367. Ein echtes iPhone bleibt für die Freigabe erforderlich.
+
+**Hotspots** mit `tools/hotspot-editor.html` lokal zeichnen. Quadratisches Bild auswählen, Umriss, Icon und Standpunkt setzen und die beiden JSON-Einträge unter `targets` und `points` ergänzen. Das Bild bleibt auf dem Gerät.
+
+**Speichergrenze** in 03 ist ein eigener lokaler Browserstand mit Versionskennung. Bei nicht lesbarem Stand bleibt die Speicherung gesperrt. Es werden keine alten Spielstände oder Konten geändert. Wortliste und Soloansicht gehören zur Oberfläche. Bewertung, Pflichtübung, Mehrspieler und Übernahme alter Stände gehören zu 04. Keine öffentliche Bereitstellung.

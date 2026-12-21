@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--cream);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button{cursor:pointer;touch-action:manipulation;font:inherit;color:inherit;display:flex;align-items:center;justify-content:center;gap:4px}
+button:focus-visible{outline:2px solid gold}
+.topbar{display:flex;align-items:center;margin:auto}
+.progress>div{height:100%}
+#stage{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage [role=button]{cursor:pointer;outline:none}
+.shape{stroke:transparent;fill:transparent;stroke-width:4}
+.target{fill:#151c27;stroke:#ffda4c;stroke-width:4;filter:drop-shadow(0 2px 3px #000)}
+#stage .lit .shape,#stage [role=button]:is(:focus-visible,:active) .shape{stroke:#ffd850;fill:#ffd85026}
+@media(hover:hover){#stage [role=button]:hover .shape{stroke:gold;fill:#ffd85024}}
+#stage text{font:700 33px AdventureUI,sans-serif;text-anchor:middle;fill:#fff6d8;pointer-events:none}
+#stage .tag{display:none;pointer-events:none}
+#stage .lit .tag{display:inline}
+.scene-frame .dialog{display:flex;align-items:flex-start;cursor:pointer}
+#portrait{border:1px solid #ffc943;flex-shrink:0;border-radius:50%;overflow:hidden}
+#portrait svg{display:block;width:100%}
+#command{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.classic-layout .inventory{height:100%;grid-template-rows:minmax(0,1fr)}
+.classic-layout #inventory{height:100%;min-height:0}
+.item img{height:clamp(35px,6.6vh,66px);max-width:90%;object-fit:contain}
+.classic-layout .tab-content .item{flex:0 0 31%;width:31%;min-width:0;height:100%;padding:4px;gap:3px}
+#inventory .empty{color:var(--muted);margin:auto;text-align:center}
+.classic-layout .tab-content{height:100%}
+.words{font:16px/1.45 system-ui;color:var(--cream);display:flex;flex-wrap:wrap;gap:8px;padding:4px}
+.words span{border:1px solid #476479;border-radius:5px;padding:4px 8px}
+dialog{background:linear-gradient(#1b334b,#07101c);border:1px solid var(--amber);border-radius:14px;color:var(--cream);width:min(420px,94%);padding:18px;font:16px/1.35 system-ui}
+dialog::backdrop{background:#010a18b5}
+dialog h2{color:var(--amber);margin:0 0 8px;font:700 24px AdventureUI}
+dialog button{background:linear-gradient(#27435d,#0b1722);border:1px solid #728898;min-height:44px;width:100%;border-radius:7px;padding:7px;margin-top:8px}
+dialog img{width:100%;max-height:34dvh;object-fit:cover}
+@media(min-width:701px){.classic-layout.playing{--scene-side:clamp(380px,min(45vw,calc(100dvh - 178px)),680px)}}
+@media(min-width:701px) and (max-width:900px){.classic-layout.playing{--scene-side:43vw}.classic-layout .adventure-menu{gap:4px}.classic-layout .verbs button,.classic-layout .menu-tabs button{font-size:15px}.classic-layout .game{grid-template-rows:auto auto}.classic-layout .toolbelt{flex-basis:134px}.classic-layout .tab-content{min-height:100px}}
+@media(max-width:700px){
+ .classic-layout .game{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .classic-layout .tab-content{height:clamp(82px,10dvh,108px);overflow:auto}
+ .classic-layout .tab-content .item{min-height:0;font-size:14px}
+ .item img{height:clamp(28px,4dvh,39px)}
+ .classic-layout .toolbelt .verbs{grid-template-rows:repeat(3,clamp(44px,5.2dvh,52px))}
+ .classic-layout .verbs button{min-height:0}
+ .classic-layout .scene-footer{min-height:34px}
+}

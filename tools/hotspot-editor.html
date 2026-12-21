@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walldorf Adventure · Hotspots</title>
+<style>
+body{margin:1rem auto;max-width:780px;padding:0 12px;font:16px system-ui;color:#fff4d5;background:#0b1c2a}
+h1{color:#ffd456;font-size:23px}
+input,select,button{padding:7px;margin:4px 0;font:inherit;max-width:94%}
+svg{display:block;width:min(100%,65vh);background:#193047;cursor:crosshair;touch-action:manipulation}
+textarea{width:98%;background:#102333;color:#fff}
+</style>
+<h1>Hotspots zeichnen</h1>
+<p>Quadratisches Bild lokal öffnen. Umriss in Reihenfolge anklicken, dann Icon und Standpunkt setzen.</p>
+<input type="file" id="file" accept="image/png,image/webp,image/jpeg">
+<p><label>ID <input id="key" size="14" placeholder="fundfach"></label>
+<label>Name <input id="label" placeholder="Fundfach"></label></p>
+<select aria-label="Zeichenmodus" id="mode">
+<option value="polygon">Umriss · Gold</option>
+<option value="anchor">Icon · Weiß</option>
+<option value="foot">Standpunkt · Türkis</option>
+</select>
+<button id="undo">Zurück</button> <button id="clear">Leeren</button>
+<svg viewBox="0 0 1000 1000">
+  <image width="1000" height="1000"/>
+  <polygon stroke="#fecc44" stroke-width="4" fill="#ffcc331f"/>
+  <g></g>
+</svg>
+<p id="message" aria-live="polite"></p>
+<textarea readonly rows="5" aria-label="JSON"></textarea>
+<button id="copy" disabled>JSON kopieren</button>
+<script type="module">
+const $=q=>document.querySelector(q), svg=$('svg'), out=$('textarea')
+const history=[], status=$('#message')
+let url=''
+function reset(){history.length=0;$('#mode').value='polygon';draw()}
+$('#file').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  const image=new Image(), next=URL.createObjectURL(file)
+  image.src=next
+  try{
+    await image.decode()
+    if(image.width!==image.height)throw Error()
+  }catch{URL.revokeObjectURL(next);status.textContent='Bitte ein quadratisches Bild wählen.';return}
+  if(url)URL.revokeObjectURL(url)
+  url=next
+  $('image').setAttribute('href',url)
+  reset()
+}
+svg.onclick=e=>{
+  if(!url)return
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+  if(p.x<0||p.y<0||p.x>1000||p.y>1000)return
+  history.push({mode:$('#mode').value,at:[Math.round(p.x),Math.round(p.y)]})
+  draw()
+}
+function draw(){
+  const polygon=history.filter(h=>h.mode==='polygon').map(h=>h.at)
+  const anchor=history.findLast(h=>h.mode==='anchor')?.at
+  const at=history.findLast(h=>h.mode==='foot')?.at
+  const id=$('#key').value.trim(),name=$('#label').value.trim(),waypoint='vor-'+id
+  $('polygon').setAttribute('points',polygon.join(' '))
+  const dot=(p,color)=>p?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" stroke="#111" stroke-width="3" fill="'+color+'"/>':''
+  $('g').innerHTML=polygon.map(p=>dot(p,'gold')).join('')+dot(anchor,'white')+dot(at,'turquoise')
+  const area=polygon.reduce((a,[x,y],i)=>{const [u,v]=polygon[(i+1)%polygon.length];return a+x*v-y*u},0)
+  const ok=area&&anchor&&at&&name&&/^[a-z][a-z0-9-]*$/.test(id)
+  status.textContent=ok?'Je einen Eintrag in targets und points der Szene übernehmen.':'Erforderlich sind ID (a–z, 0–9, Bindestrich, mit Buchstabe beginnen), Name, Fläche, Icon und Standpunkt.'
+  out.value=ok?JSON.stringify({targets:[{id,name,polygon,anchor,waypoint}],points:[{id:waypoint,at}]}):''
+  $('#copy').disabled=!ok
+}
+$('#undo').onclick=()=>{history.pop();draw()}
+$('#clear').onclick=reset
+$('#key').oninput=$('#label').oninput=draw
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);status.textContent='Kopiert.'}
+  catch{out.select();status.textContent='Text markiert. Bitte manuell kopieren.'}
+}
+draw()
+</script>
+</html>

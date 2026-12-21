@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Walldorf Adventure · ZAP-Koffer</title>
+  <link rel="stylesheet" href="/original.css">
+  <link rel="stylesheet" href="./client.css">
+</head>
+<body class="classic-layout playing gui-graphics">
+<header class="topbar">
+  <div class="brand"><span class="game-logo"><img src="/ui-art/gui/logo.webp" alt="Walldorf Adventure"></span></div>
+  <div class="game-header-stats">
+    <span class="episode-title">ZAP-Koffer</span>
+    <div class="score-box"><i class="ref-icon" data-art="star"></i>0 XP<div class="progress"><div id="progressBar"></div></div><span class="score-count"></span></div>
+    <span class="team-box"><i class="ref-icon" data-art="team"></i>Solo</span>
+  </div>
+  <button id="home" aria-label="Einstellungen"><i class="ref-icon" data-art="settings"></i></button>
+</header>
+<main class="game">
+  <section class="game-main">
+    <div class="scene-frame">
+      <svg id="stage" viewBox="0 0 1000 1000" role="group" aria-label="Spielwelt"></svg>
+      <span class="eyebrow" id="placeName"></span>
+      <div class="dialog" aria-live="polite">
+        <div id="portrait"></div><div><div id="speaker" class="speaker"></div><div id="dialogText"></div></div>
+      </div>
+      <div class="scene-tools">
+        <button id="speech" aria-label="Dialog ein- oder ausblenden"><i class="ref-icon" data-art="speech"></i></button>
+        <button id="spots" aria-label="Objekte anzeigen"><i class="ref-icon" data-art="search"></i></button>
+      </div>
+    </div>
+  </section>
+  <section class="adventure-menu">
+    <div class="scene-footer"><span class="action-label"><i class="ref-icon" data-art="target"></i>Aktuelle Aktion:</span>
+      <span id="command"></span><span id="sceneNumber"></span></div>
+    <div class="toolbelt"><div class="verbs"></div></div>
+    <nav class="menu-tabs"></nav>
+    <section class="tab-content"></section>
+  </section>
+  <nav class="game-footer" aria-label="Weitere Spielaktionen"></nav>
+</main>
+<dialog id="panel"></dialog>
+<script type="module" src="client.ts"></script>
+</body></html>
