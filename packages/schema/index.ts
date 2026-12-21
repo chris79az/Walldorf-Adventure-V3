@@ -18,7 +18,8 @@ const effect = z.discriminatedUnion('type', [
   z.strictObject({type:z.literal('flag'), flag:id}),
   z.strictObject({type:z.literal('clear'), flag:id}),
   z.strictObject({type:z.literal('move'), item:id, location:id}),
-  z.strictObject({type:z.literal('say'), dialogue:id}),
+  z.strictObject({type:z.literal('say'), dialogue:id,
+    after:z.strictObject({flag:id,dialogue:id}).optional()}),
   z.strictObject({type:z.literal('practice'), unit:id})
 ])
 const guard = { requires:id.optional(), unless:id.optional(), blocked:label.optional() }
@@ -96,6 +97,8 @@ export function validate(input:unknown, exists:(path:string)=>boolean): Chapter 
   let hasFinish = false
   function effects(list:z.infer<typeof effect>[]) {
     check(list.filter(e=>e.type==='say').length<=1,'Mehrere Dialoge in einem Schritt')
+    unique(list.flatMap(e=>e.type==='move' ? [e.item] : []),'Ortswechsel')
+    unique(list.flatMap(e=>e.type==='flag' || e.type==='clear' ? [e.flag] : []),'Flag-Änderung')
     for (const e of list) {
       switch (e.type) {
         case 'flag':
@@ -113,7 +116,13 @@ export function validate(input:unknown, exists:(path:string)=>boolean): Chapter 
             check(c.scenes.some(s=>s.id===e.location && s.targets.some(t=>t.id===e.item)),
               'Ziel für Ablage fehlt: '+e.item)
           break
-        case 'say': check(dialogues.has(e.dialogue),'Dialog fehlt: '+e.dialogue); break
+        case 'say':
+          check(dialogues.has(e.dialogue),'Dialog fehlt: '+e.dialogue)
+          if (e.after) {
+            flag(e.after.flag)
+            check(dialogues.has(e.after.dialogue),'Dialog fehlt: '+e.after.dialogue)
+          }
+          break
         case 'practice': check(units.has(e.unit),'Unit fehlt: '+e.unit); break
       }
     }

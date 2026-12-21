@@ -159,3 +159,17 @@ test.each([
 ])('Snapshot / widersprüchliche Daten zurückweisen %j',patch=>{
   expect(()=>restore(JSON.stringify({...initial,...patch}),c)).toThrow()
 })
+
+test('Nach der Übergabe verlangt Chani keine zweite Marke',()=>{
+  const question = play(unlocked,talk).state
+  expect(play(question,{answer:'wo'}).events[0]).toMatchObject({dialogue:'entriegelt'})
+})
+
+test('Inventargegenstand öffnen über die gewählte Aktion, ohne erneute Bewegung',()=>{
+  const alt=reference()
+  alt.rules.push({verb:'öffnen',target:'zettel',effects:[{type:'say',dialogue:'hinweis'}]})
+  const picked=select(car,alt,{verb:'öffnen'},{pick:'zettel'})
+  const result=resolveCommand(car,alt,picked.command!)
+  expect(result.events).toEqual([{type:'say',dialogue:'hinweis',text:expect.any(String)}])
+  expect(result.state.point).toBe(car.point)
+})

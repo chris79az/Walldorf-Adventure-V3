@@ -53,8 +53,10 @@ export function resolveCommand(s:State,c:Chapter,cmd:Command):Result {
           else events.push({...effect})
           break
         case 'say': {
-          const line = c.dialogues.find(d=>d.id===effect.dialogue)!
-          events.push({...effect,text:line.text})
+          const dialogue = effect.after && next.flags.includes(effect.after.flag)
+            ? effect.after.dialogue : effect.dialogue
+          const line = c.dialogues.find(d=>d.id===dialogue)!
+          events.push({type:'say',dialogue,text:line.text})
           next.dialogue = line.choices ? line.id : null
           break
         }

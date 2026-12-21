@@ -42,3 +42,14 @@ test.each(errors)('Ablehnung / %s',(_,edit,pattern)=>{
   edit(data)
   expect(()=>validate(data,exists)).toThrow(pattern)
 })
+
+test('Ein Gegenstand darf nicht in einem Schritt an zwei Orte verschoben werden',()=>{
+  const data=load()
+  data.rules[0]!.effects.push({type:'move',item:'zettel',location:'consumed'})
+  expect(()=>validate(data,exists)).toThrow(/Ortswechsel doppelt/)
+})
+test('Auch bedingte Dialogziele müssen existieren',()=>{
+  const data=load()
+  data.rules[1]!.effects=[{type:'say',dialogue:'hinweis',after:{flag:'strom',dialogue:'fehlt'}}]
+  expect(()=>validate(data,exists)).toThrow(/Dialog fehlt/)
+})

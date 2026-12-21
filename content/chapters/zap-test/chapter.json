@@ -351,7 +351,11 @@
             },
             {
               "type": "say",
-              "dialogue": "fach-hinweis"
+              "dialogue": "fach-hinweis",
+              "after": {
+                "flag": "abgegeben",
+                "dialogue": "entriegelt"
+              }
             }
           ]
         },
@@ -394,6 +398,10 @@
     {
       "id": "bereit",
       "text": "Der Zettel passt. Jetzt die Bestätigung drücken."
+    },
+    {
+      "id": "entriegelt",
+      "text": "Das Fundfach ist entriegelt. Mit dem Zettel geht’s zum Leser am Parkplatz."
     }
   ],
   "rules": [
