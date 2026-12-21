@@ -32,7 +32,7 @@
       "character": "alex",
       "scene": "kantine",
       "answers": {
-        "ansehen": "Mama sieht aus, als hätte ihr Laptop gerade Urlaub beantragt.",
+        "ansehen": "Mama hat die Ruhe weg. Noch.",
         "benutzen": "Ich könnte sie einfach fragen."
       }
     },
@@ -109,7 +109,7 @@
       "type": "scenery",
       "scene": "parkplatz",
       "visibleIf": "offen",
-      "answers": {"ansehen": "Eine blaue Tasche. Da blitzt etwas Goldenes auf."}
+      "answers": {"ansehen": "Eine blaue Tasche. Da steckt etwas drin."}
     }
   ],
   "dialogues": [
@@ -128,9 +128,9 @@
     {
       "id": "ende",
       "speaker": "alex",
-      "text": "Gut gesehen, Carlos! Wir bringen den Koffer ins ZAP. Die Autoschlüssel habe ich."
+      "text": "Gut gesehen, Carlos! Der Koffer muss ins ZAP. Geh schon mal zum Auto, ich komme gleich nach."
     },
-    {"id": "losgehen", "speaker": "alex", "text": "Der Koffer muss ins ZAP. Komm, wir gehen zum Auto!"},
+    {"id": "losgehen", "speaker": "alex", "text": "Geh schon mal zum Auto. Ich komme gleich nach."},
     {"id": "parkplatz-da", "speaker": "carlos", "text": "Mamas EQB. Der drängelt sogar im Stehen."},
     {"id": "kantine-da", "speaker": "carlos", "text": "Zurück in der Kantine. Die Karte bringt mich zum Auto."},
     {
@@ -139,22 +139,24 @@
       "text": "Ein Espresso für mich? Mama würde bis Weihnachten kein Auge zutun."
     },
     {"id": "lesen", "speaker": "carlos", "text": "ZAP, Nummer sieben. Die Sieben kommt mir bekannt vor."},
-    {"id": "tragen", "speaker": "carlos", "text": "Ganz schön schwer für einen Koffer voller Sportklamotten!"},
-    {"id": "paar", "speaker": "carlos", "text": "Die Nummer auf dem Griff passt! Ich zeige Mama den Zettel."},
-    {"id": "aufheben", "speaker": "carlos", "text": "Zwei Kontakte. Jetzt fehlt nur noch die passende Buchse."},
-    {"id": "anzeige", "speaker": "carlos", "text": "Auf dem Display steht 8412. Die Heckklappe ist entriegelt."},
+    {"id": "nicht-mamas", "speaker": "carlos", "text": "Gelbes Klebeband. Mama gehört er also nicht."},
+    {"id": "passt-wohl", "speaker": "carlos", "text": "Eine Buchse ist leer. Der orange Adapter könnte passen."},
+    {"id": "tragen", "speaker": "carlos", "text": "Ganz schön schwer! Was da wohl drin ist?"},
+    {"id": "paar", "speaker": "carlos", "text": "Unter dem Griff steht auch eine Sieben! Das zeige ich Mama."},
+    {"id": "aufheben", "speaker": "carlos", "text": "Zwei Kontakte. Den probiere ich an der Ladesäule."},
+    {"id": "anzeige", "speaker": "carlos", "text": "Der Adapter sitzt. Die Heckklappe ist entriegelt."},
     {"id": "buchse", "speaker": "carlos", "text": "Die Buchse ist leer. Am Boden liegt etwas Oranges."},
     {"id": "anschluss", "speaker": "carlos", "text": "Ich brauche das orange Verbindungsteil."},
-    {"id": "laden", "speaker": "carlos", "text": "Der Adapter sitzt. 8412! Hinten hat gerade etwas geklickt."},
+    {"id": "laden", "speaker": "carlos", "text": "Der Adapter sitzt. Hinten am Auto hat gerade etwas geklickt!"},
     {"id": "innen", "speaker": "carlos", "text": "Da hinten steht eine blaue Tasche."},
     {"id": "frei", "speaker": "carlos", "text": "Entriegelt. Jetzt kann ich die Heckklappe benutzen."},
-    {"id": "zu", "speaker": "carlos", "text": "Verriegelt. Die Ladesäule meldet einen fehlenden Adapter."},
-    {"id": "auf", "speaker": "carlos", "text": "Sesam, öffne dich! Ist das da hinten eine Tasche?"},
+    {"id": "zu", "speaker": "carlos", "text": "Verriegelt. An der Ladesäule ist eine Buchse leer."},
+    {"id": "auf", "speaker": "carlos", "text": "Sesam, öffne dich! Da hinten steht eine blaue Tasche."},
     {"id": "schliessen", "speaker": "carlos", "text": "Klappe zu. Zum Glück waren meine Finger schneller."},
     {
       "id": "ziel",
       "speaker": "carlos",
-      "text": "Ein ZAP-Anhänger mit einer Sieben! Die Spur führt ins Fitnessstudio. Ende der Zwei-Raum-Version."
+      "text": "In der Tasche liegt ein ZAP-Anhänger mit einer Sieben! Also ab ins Fitnessstudio."
     }
   ],
   "rules": [
@@ -189,7 +191,7 @@
       "with": "alex",
       "requires": "zugeordnet",
       "inInventory": "koffer",
-      "blocked": "Den behalte ich noch. Erst die Nummern vergleichen und den Koffer mitnehmen.",
+      "blocked": "Den behalte ich, bis ich den Koffer dabeihabe und beides verglichen ist.",
       "effects": [
         {"type": "move", "item": "zettel", "location": "consumed"},
         {"type": "flag", "flag": "bereit"},
@@ -224,7 +226,10 @@
       "effects": [{"type": "move", "item": "adapter", "location": "inventory"}, {"type": "say", "dialogue": "aufheben"}]
     },
     {"verb": "ansehen", "target": "saeule", "effects": [{"type": "say", "dialogue": "anzeige"}], "requires": "strom"},
+    {"verb": "ansehen", "target": "saeule", "inInventory": "adapter", "effects": [{"type": "say", "dialogue": "passt-wohl"}]},
     {"verb": "ansehen", "target": "saeule", "effects": [{"type": "say", "dialogue": "buchse"}]},
+    {"verb": "benutzen", "target": "saeule", "inInventory": "adapter", "unless": "strom", "effects": [{"type": "say", "dialogue": "passt-wohl"}]},
+    {"verb": "ansehen", "target": "koffer", "requires": "gefragt", "blocked": "Gelbes Klebeband? Mamas Koffer sah doch anders aus.", "effects": [{"type": "say", "dialogue": "nicht-mamas"}]},
     {
       "verb": "benutzen",
       "target": "saeule",

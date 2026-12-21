@@ -97,9 +97,9 @@ Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figur
 
 Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freigabe.
 
-- [ ] Zettel an Mama geben, solange der Koffer noch im Raum steht: Carlos nennt auch das schon erledigte Vergleichen.
-- [ ] Ladesäule ansehen, nachdem der Adapter aufgehoben wurde: „Am Boden liegt etwas Oranges“ stimmt dann nicht mehr.
+- [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [ ] Zettel und Koffer kombinieren wird zu wenig angedeutet. Mama wiederholt bis dahin denselben Satz.
+- [ ] **Bilder:** Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Beides braucht ein neues Bild.
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 
 **Prüfbericht vom 21.12.2026:** grün, 0 Fehler, 0 Hinweise, 94 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.
