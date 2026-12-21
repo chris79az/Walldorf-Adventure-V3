@@ -52,3 +52,13 @@ Ein Lernanlass wird mit dem Spielzug gesichert und je berechtigtem Profil separa
 
 ### Lernpflicht und Umfang
 „Kurz üben“ erzeugt pro teilnehmendem Profil fünf feste Wort-IDs und einen gespeicherten Antwortstand. Je Position genau ein Versuch. Keine leeren Antworten oder Überspringen. Bei Fehler 0 XP und richtige Lösung anzeigen. Der auslösende Zug bleibt gespeichert. Fortsetzung nach fünf Antworten unabhängig vom Ergebnis. Teamregel bei Verbindungsabbruch vor Paket 04 klären. Fotoimport für Schulwörter liegt außerhalb von V3.
+
+## Kapitel erstellen und prüfen (Schema 1)
+Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Tests und alle Kapitel und schreibt das öffentliche Schema nach `dist/chapter.schema.json`. GitHub Actions stellt es als Artefakt kapitel-schema bereit. Bei der Integration ist die Prüfung im PR gegen staging maßgeblich.
+
+1. [Beispiel](content/chapters/zap-test/chapter.json) mit assets in eigenen Unterordner kopieren. Ordnername und id müssen gleich sein. IDs beginnen mit einem Kleinbuchstaben, danach sind auch Ziffern und Bindestriche erlaubt.
+2. Start, Räume, Standpunkte und Zielpolygone definieren. Ziele haben kapitelweit eindeutige IDs. Jeder Ausgang benennt ein lokales Ziel sowie Zielraum und dortigen Einstiegspunkt. Die SVGs sind Geometriedaten für den Test. Keine Demo.
+3. Gegenstand und zugehöriges Ziel teilen ihre ID. Startort ist Raum-ID, inventory oder consumed. Regeln wählen verb und target, optional with und requires. Pro Befehl eine Regel. effects enthält ausschließlich move, say, flag oder practice. Beispiel: nehmen + zettel verschiebt nach inventory. benutzen + zettel + leser setzt fertig und verweist auf unit-1.
+4. `npm run schema` prüft die Kapitel und exportiert das JSON-Schema. Die Strukturprüfung allein erkennt keine fehlenden Medien oder Querverweise. Dafür ist der zweite Prüfschritt im selben Befehl erforderlich. Die Lösbarkeit gehört in Paket 02.
+
+Die ausführbare Fassung 1 deckt den Zwei-Raum-Vertrag ab. Dialoge sind benannte Texte, Bedingungen positive Flags. Verzweigungen, Animationen und Spielerzustände sind keine ausführbaren Bestandteile dieser Testdaten. Die übrigen Module werden erst in ihren jeweiligen Paketen angelegt.
