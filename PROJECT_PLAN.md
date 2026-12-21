@@ -32,12 +32,23 @@ Zustand, neun Verben, Auswahl und Abbruch, Inventar, Kombinationen, Dialoge, Bed
 2. Echten Screenshot aus der programmierten Oberfläche mit dem Entwurf vergleichen und Christoph zur visuellen Abnahme vorlegen. Bis zur Freigabe keine Arbeit an weiteren Szenen.
 3. Anschließend den Parkplatz nach derselben Methode abstimmen. Den bisherigen Automaten ersetzen. Zwei Räume mit Karte, Dialogen, vollständiger Bedienleiste und lokalem Polygonhelfer abnehmen. Codex prüft Änderungen gezielt, Claude übernimmt den vollständigen Durchlauf einschließlich WebKit bei 390 × 844, Inventar, Raumwechsel und Laptop mit Maus.
 
-**Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Erst bei positivem Urteil zum Spielgefühl mit 04 fortfahren. Keine öffentliche Demo.
+**Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Zusätzlich ist die Abnahme von 03A–03C vor 04 verpflichtend. Keine öffentliche Demo.
 
-## 04 · Lernen, Speicherung und Teamspiel
-Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Gleicher Online-Speicherpfad für Einzel- und Mehrspieler. Gleichzeitige Aufnahme, Doppeltipp, Netzverlust nach dem Speichern, Wiederverbindung und Profilverwechslung testen.
+## 03A · Gemeinsamer Renderer und Objektbibliothek
+Bestehende V3-Basis weiterverwenden. Datenvertrag aus ARCHITECTURE.md umsetzen. Kantine und Parkplatz aus getrennten Logik- und Geometriedateien mit demselben Renderer laden. Szenenspezifische Regeln und Darstellung aus dem Programmcode in Inhalte überführen.
 
-**Freigabe** — Zwei Browser sehen denselben Raum und dieselben Gegenstände. Pro Kind getrennte Ergebnisse. Pflichtrunde endet nach fünf Antworten, Fehler bringen keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
+## 03B · Validator und Testspieler
+Vorhandenen Validator und Solver nach REQUIREMENTS.md erweitern. Fehler und Warnungen getrennt ausgeben. Lösungswege, Sackgassen, Zustandswechsel und Speicherstände nachvollziehbar belegen.
+
+## 03C · Geometrie-Editor
+Vorhandenen Helfer auf Geometrie beschränken. Import, Platzierung und Export ohne Änderungen an der Logik nachweisen. Keine weiteren Autorenwerkzeuge.
+
+**Abnahme vor 04.** Unabhängige dritte Szene nach REQUIREMENTS.md nur aus Dokumentation, Schema und freigegebenen Medien erstellen lassen. Alle drei Szenen in der gemeinsamen Vorschau prüfen. Erfordert die dritte Szene Programmänderungen, ist der Nachweis gescheitert. Erst nach dokumentierter Abnahme einschließlich echtem iPhone und Christophs Freigabe darf 04 starten. Das vollständige unabhängige Kapitel in 06 bleibt eigener Nachweis.
+
+## 04 · Vokabeltrainer und dauerhafte Speicherung
+Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Profilauswahl, Doppeltipp, Netzverlust und Fortsetzung im Einzelspielerbetrieb prüfen.
+
+**Freigabe** — Pro Kind getrennte Ergebnisse. Pflichtrunde endet nach fünf Antworten, Fehler bringen keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
 
 ## 05 · Vollständiges ZAP-Kapitel und Elternbereich
 Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
@@ -47,9 +58,9 @@ Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figur
 ## 06 · Unabhängiger Inhaltstest und Gesamtabnahme
 Eine externe Person erstellt ausschließlich aus dokumentiertem Format und Medien ein eigenes Kapitel. Kein Engine-Einblick, keine Mitentwicklung. Nur Inhaltsdateien hinzufügen. Unklarheiten der Dokumentation und erforderliche Kernänderungen als Abnahmefehler erfassen. Nach Korrektur den unabhängigen Nachweis wiederholen.
 
-Selbstreview des gesamten V3-Diffs gegen alle Anforderungen. Tests für Schema, Solver, Lernen, Speichern, Team und Browser vollständig ausführen. Echte Geräte erneut prüfen. Christoph spielt das Referenzkapitel und bewertet Verständlichkeit, Tempo, Humor und Rätsellogik.
+Selbstreview des gesamten V3-Diffs gegen alle Anforderungen. Tests für Schema, Solver, Lernen, Speichern und Browser vollständig ausführen. Echte Geräte erneut prüfen. Christoph spielt das Referenzkapitel und bewertet Verständlichkeit, Tempo, Humor und Rätsellogik.
 
 **Freigabe** — Alle Kriterien in Issue #1 belegt, keine offenen Funktionsfehler. Vor öffentlicher Demo separate ausdrückliche Freigabe durch Christoph einholen.
 
 ## Späterer Umfang
-Weitere Kapitel in Walldorf, St. Leon-Rot und Ecuador, zusätzliche Statistiken, erweiterte Autorenwerkzeuge, iOS-Verpackung über Capacitor und möglicher Offline-Modus sind eigene Folgeentscheidungen. Die erste Version bleibt online. Keine Termin- oder Kostenzusage ohne Daten zur tatsächlichen Umsetzung.
+Multiplayer ist auf die Zeit nach dem ersten Release verschoben. Weitere Kapitel in Walldorf, St. Leon-Rot und Ecuador, zusätzliche Statistiken, erweiterte Autorenwerkzeuge, iOS-Verpackung über Capacitor und möglicher Offline-Modus sind eigene Folgeentscheidungen. Die erste Version bleibt online. Keine Termin- oder Kostenzusage ohne Daten zur tatsächlichen Umsetzung.

@@ -30,3 +30,8 @@ Zuerst ausschließlich die SAP-Kantine in Paket 03. Keine neue Engine, keine sep
 
 ## Safari-Kompatibilität
 An append, prepend, replaceChildren, before und after nur DOM-Knoten übergeben. Für Text textContent oder document.createTextNode verwenden. Vor jeder Fertigmeldung den betroffenen Stand in Safari auf einem echten iPhone prüfen und das Ergebnis in Issue #1 dokumentieren. Browser-Simulationen ersetzen diesen Nachweis nicht. Fehlt er, bleibt die Abnahme offen.
+
+## Entwicklungsumgebung · 03A–03C
+Die bestehenden V3-Komponenten erweitern. Zod ist die einzige Schemaquelle. Inhaltsautoren und KI erhalten die freigegebene Geschichte, das abgeleitete Schema, die dokumentierten Objekt- und Grafikregeln sowie freigegebene Medien. Sie ändern ausschließlich Inhalte. Geometrie getrennt bearbeiten. Keine kapitelabhängigen Ausnahmen im Renderer, Client oder Kern. Neue Mechaniken oder Werkzeuge brauchen ausdrückliche Freigabe.
+
+Für den unabhängigen Nachweis vor 04 darf der Autor der dritten Szene keinen Engine-Code einsehen. Codex darf diese unabhängige Prüfung nicht selbst ersetzen. Ergebnisse und offene Warnungen in Issue #1 festhalten. Die Konzeptfreigabe und das ausdrückliche LOS bleiben Voraussetzung für Programmierung.

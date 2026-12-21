@@ -36,7 +36,24 @@ Zuerst isolierter Test mit synthetischen Profilen. Vor Echtdatenübernahme autor
 | packages/backend | Cloudflare Worker authentifiziert und prüft Mitgliedschaft. Ein Durable Object je Sitzung serialisiert Spielzüge und speichert den gültigen Snapshot dauerhaft. D1 ist das geplante Ziel für Familien, Profile, Wörter, Units, Versuche und Lernstatistik. |
 
 ### Inhaltsschnittstelle
-content/chapters/<id>/chapter.json und assets/ mit backgrounds, characters und objects. Gemeinsame Ressourcen in content/characters, content/assets und content/vocabulary. Schema wird in 01 implementiert.
+### Entwicklungsumgebung 03A–03C · Zielarchitektur
+Die bisherigen Kapiteldateien und der spezialisierte Webclient sind Ausgangsstand. Folgende Trennung ist vor Paket 04 umzusetzen und nachzuweisen.
+
+| Inhalt unter `content/chapters/<id>/` | Verantwortung |
+|---|---|
+| `chapter_logic.json` | Autor oder KI pflegt Szenen, Objekte, Regeln, Dialoge, Hinweise, Zustände, Alternativen, Abschluss und Vokabel-Auslöser. |
+| `scene_geometry.json` | Der Geometrie-Editor pflegt Flächen, Hindernisse, Perspektivskala, Tiefenstaffelung, Positionen, Größen, Anker, Zielpolygone und Standpunkte je Zustand. |
+| `assets/` | Hintergründe, freigestellte Figuren, Gegenstände, Nahaufnahmen und deckungsgleiche Zustandsbilder. |
+
+**Datenvertrag.** Zod in `packages/schema` ist die einzige gepflegte Definition. Daraus TypeScript-Typen und `chapter.schema.json` mit Teildefinitionen für beide Eingabedateien erzeugen. Engine, Editor, Validator und KI-Anleitung verwenden dieselbe Version. Keine manuelle Schemakopie. Die automatische Prüfung kontrolliert zusätzlich dateiübergreifende Regeln, die das exportierte Schema allein nicht ausdrückt.
+
+**Zuordnung.** Stabile `sceneId`, `objectId` und `hotspotId` verbinden die Dateien unabhängig von Namen und Reihenfolge. Beim Laden beide Dateien einzeln prüfen, dann Referenzen auflösen und ein gemeinsames Laufzeitmodell erzeugen. Fehlende, mehrdeutige oder verwaiste Zuordnungen mit Szene, ID und Feld melden. Änderungen an Dialogen schreiben keine Geometrie. Der Editor exportiert nur Geometrie und erhält unberührte Szenen.
+
+**03A · Renderer und Objektbibliothek.** Wiederverwendbare Objekttypen liefern Standardverhalten und Antworten. Instanzen beschreiben ID, Typ, Bilder, erlaubte Aktionen, Kombinationen, Voraussetzungen und Folgen. Die Geometrie ergänzt Fußpunkt, Größe, Auflagefläche und erreichbaren Interaktionspunkt. Aus demselben Spielzustand entstehen Sichtbarkeit, Bildvariante, Inventar, Karte, Fortschritt und aktive Trefferflächen. Der Renderer übernimmt Laufwege, Animation, Skalierung und Verdeckung. Keine Szenen-IDs, Dialogtexte oder Sonderfälle im allgemeinen Client oder Kern.
+
+**03B · Prüfung.** Validator und vorhandener Solver nutzen die gleichen Regeln wie das Spiel. Vom Start erreichbare Zustände und Rückwege zum Ziel auswerten. Fehler mit reproduzierbarer Aktionsfolge ausgeben. Suchlimit oder unvollständige Prüfung erlauben keine grüne Freigabe. Prüfmaßstab siehe REQUIREMENTS.md.
+
+**03C · Geometrie.** Den lokalen Hotspot-Helfer zum Laden, Bearbeiten und erneuten Exportieren der Geometrie erweitern. Hintergrund, begehbare Flächen, Hindernisse, Ablageflächen, Perspektive, Objektgrößen, Standpunkte und Trefferflächen gemeinsam anzeigen. Keine Dialog- oder Rätselbearbeitung. Die spielbare Vorschau verwendet denselben Renderer wie das Spiel.
 
 - Kopf mit schemaVersion, id, revision, title, startScene und Abschlussbedingung. Szenen definieren Bild, Ausgänge, Kartenziele, Wege, Fußpunkte, Figuren, Ziele und Sichtbedingungen.
 - Ein Ziel enthält ID, Namen, Polygon und Anker für das goldene, schwarz umrandete Fadenkreuz. Beide folgen der Transformation bewegter Figuren. SVG viewBox 0 0 1000 1000. Pointer über die inverse Bildschirmtransformation umrechnen. Sortierung nach Fußlinie mit stabiler ID bei Gleichstand.
@@ -47,14 +64,14 @@ content/chapters/<id>/chapter.json und assets/ mit backgrounds, characters und o
 ## Familiengeräte und Sitzungen
 Kinder wählen nur ihren Spielernamen, ohne Code, Link oder Freischaltung durch Eltern. Server ordnet den ausgewählten Eintrag einer stabilen Profil-ID zu und erstellt eine Sitzung. Keine dauerhafte Gerätebindung. Bei Namensgleichheit unterscheidbare Anzeigenamen verwenden. Namenswahl ist kein Identitätsnachweis. Auswahl auf den Spielkontext beschränken, keine globale Profil- oder Statistikliste. Elternfunktionen separat per PIN mit Versuchslimit schützen.
 
-Solo und Team laufen online über denselben Speicherpfad. Alle im selben Raum, Inventar gemeinsam. Der Client sendet Aktions-ID, erwartete Revision, Verb und Ziele. Server prüft Profil und Sitzung, verwirft veraltete Züge mit aktuellem Stand und beantwortet Wiederholungen ohne erneute Wirkung. Erst speichern, dann an alle verteilen. Nach Verbindungsabbruch Snapshot neu beziehen. Keine zweite maßgebliche Kopie in D1.
+Erstes Release nur Einzelspieler. Folgendes Sitzungsmodell gilt erst für die spätere Multiplayer-Erweiterung. Solo und Team laufen online über denselben Speicherpfad. Alle im selben Raum, Inventar gemeinsam. Der Client sendet Aktions-ID, erwartete Revision, Verb und Ziele. Server prüft Profil und Sitzung, verwirft veraltete Züge mit aktuellem Stand und beantwortet Wiederholungen ohne erneute Wirkung. Erst speichern, dann an alle verteilen. Nach Verbindungsabbruch Snapshot neu beziehen. Keine zweite maßgebliche Kopie in D1.
 
 Ein Lernanlass wird mit dem Spielzug gesichert und je berechtigtem Profil separat zugestellt. Versuch und XP je Sitzung, Anlass und Profil einmalig verbuchen. Bei Übertragungsfehler erneut zustellen, bereits gewertete Antworten nicht erneut zählen. Kein Zurückrollen des Spielzugs bei Lernfehlern. Elternstatistiken bleiben profilgebunden.
 
 ### Lernpflicht und Umfang
-„Kurz üben“ erzeugt pro teilnehmendem Profil fünf feste Wort-IDs und einen gespeicherten Antwortstand. Je Position genau ein Versuch. Keine leeren Antworten oder Überspringen. Bei Fehler 0 XP und richtige Lösung anzeigen. Der auslösende Zug bleibt gespeichert. Fortsetzung nach fünf Antworten unabhängig vom Ergebnis. Teamregel bei Verbindungsabbruch vor Paket 04 klären. Fotoimport für Schulwörter liegt außerhalb von V3.
+„Kurz üben“ erzeugt pro teilnehmendem Profil fünf feste Wort-IDs und einen gespeicherten Antwortstand. Je Position genau ein Versuch. Keine leeren Antworten oder Überspringen. Bei Fehler 0 XP und richtige Lösung anzeigen. Der auslösende Zug bleibt gespeichert. Fortsetzung nach fünf Antworten unabhängig vom Ergebnis. Teamregel bei Verbindungsabbruch vor der späteren Multiplayer-Erweiterung klären. Fotoimport für Schulwörter liegt außerhalb von V3.
 
-## Kapitel erstellen und prüfen (Schema 1)
+## Bestehendes Ein-Datei-Format (Schema 1) · Referenz für die Umstellung
 Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Tests und alle Kapitel und schreibt das öffentliche Schema nach `dist/chapter.schema.json`. GitHub Actions stellt es als Artefakt kapitel-schema bereit. Bei der Integration ist die Prüfung im PR gegen staging maßgeblich.
 
 1. [Beispiel](content/chapters/zap-test/chapter.json) mit assets in eigenen Unterordner kopieren. Ordnername und id müssen gleich sein. IDs beginnen mit einem Kleinbuchstaben, danach sind auch Ziffern und Bindestriche erlaubt.
@@ -114,10 +131,10 @@ Der Import liest ausschließlich die GUI-Stile, Grafiken und Figurenmasken. Er f
 
 **Hotspots** mit `tools/hotspot-editor.html` lokal zeichnen. Quadratisches Bild auswählen, Umriss, Icon und Standpunkt setzen und die beiden JSON-Einträge unter `targets` und `points` ergänzen. Das Bild bleibt auf dem Gerät.
 
-**Speichergrenze** in 03 ist ein eigener lokaler Browserstand mit Versionskennung. Bei nicht lesbarem Stand bleibt die Speicherung gesperrt. Es werden keine alten Spielstände oder Konten geändert. Wortliste und Soloansicht gehören zur Oberfläche. Bewertung, Pflichtübung, Mehrspieler und Übernahme alter Stände gehören zu 04. Keine öffentliche Bereitstellung.
+**Speichergrenze** in 03 ist ein eigener lokaler Browserstand mit Versionskennung. Bei nicht lesbarem Stand bleibt die Speicherung gesperrt. Es werden keine alten Spielstände oder Konten geändert. Wortliste und Soloansicht gehören zur Oberfläche. Bewertung, Pflichtübung und Übernahme alter Stände gehören zu 04. Keine öffentliche Bereitstellung.
 
 ## Zielbild für Paket 03
-Die vier Bedienelemente übersetzen Eingaben in die neun bestehenden Kernbefehle. Gehen, Reden und Ansehen bleiben direkt. Benutzen berücksichtigt Ziel, Zustand und deklarierte Interaktionen. Ein tragbarer Gegenstand wird aufgenommen, eine geschlossene Klappe geöffnet, eine offene geschlossen und eine Taste gedrückt. Die Kombination aus Inventarauswahl und Ziel ergibt je nach Regel Geben oder Benutzen. Geben ist gerichtet. Ein falscher Versuch erzeugt eine passende Antwort ohne automatische Rätsellösung. Die Spiellogik bleibt im Kern. Die Oberfläche zeigt den beabsichtigten Befehl.
+Die vier Bedienelemente übersetzen Eingaben in die neun bestehenden Kernbefehle. Nehmen, Ansehen und Reden sind direkte Aktionen. Gehen erfolgt automatisch oder durch Bodentipp. Benutzen berücksichtigt Ziel, Zustand und deklarierte Interaktionen. Eine geschlossene Klappe geöffnet, eine offene geschlossen und eine Taste gedrückt. Die Kombination aus Inventarauswahl und Ziel ergibt je nach Regel Geben oder Benutzen. Geben ist gerichtet. Ein falscher Versuch erzeugt eine passende Antwort ohne automatische Rätsellösung. Die Spiellogik bleibt im Kern. Die Oberfläche zeigt den beabsichtigten Befehl.
 
 ### Bildaufbau und räumliche Regeln
 1. Zuerst ein vollständiges Szenenbild mit allen Gegenständen abstimmen. Erst danach bewegliche Elemente daraus freistellen und den Hintergrund an der Entnahmestelle sauber ergänzen. Unbewegliche Motive bleiben im Hintergrund. Für Klappen und Türen deckungsgleiche Zustandsbilder mit identischer Kamera und ausreichend Öffnungsraum vorsehen.

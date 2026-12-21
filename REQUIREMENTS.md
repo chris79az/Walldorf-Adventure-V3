@@ -39,9 +39,9 @@ Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in ei
 ## Oberfläche und Verben
 Dunkelblau und Gold nach [Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png). Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
 
-**Genau vier sichtbare Aktionen** im 2×2-Raster. Oben Gehen und Ansehen, darunter Reden und Benutzen. Aktive Aktion gold umrandet. Aktionszeile, Dialog mit Porträt, Inventar, Karte mit Ortsbildern und Sperrstatus, Vokabeln und untere Leiste wie im Entwurf.
+**Genau vier sichtbare Aktionen** im 2×2-Raster. Oben Nehmen und Ansehen, darunter Reden und Benutzen. Aktive Aktion gold umrandet. Aktionszeile, Dialog mit Porträt, Inventar, Karte mit Ortsbildern und Sperrstatus, Vokabeln und untere Leiste wie im Entwurf.
 
-Benutzen wählt je nach Objekt und Zustand automatisch Nehmen, Öffnen, Schließen, Drücken oder die direkte Nutzung. Für Kombination oder Übergabe unter Benutzen den Inventargegenstand und anschließend das Ziel antippen. Bei einer Person gilt die passende Übergaberegel. Ansehen im Inventar bleibt direkt möglich. Kein zusätzliches Verbmenü.
+Gehen erfolgt automatisch oder durch Bodentipp. Benutzen wählt je nach Objekt und Zustand automatisch Öffnen, Schließen, Drücken oder die direkte Nutzung. Für Kombination oder Übergabe unter Benutzen den Inventargegenstand und anschließend das Ziel antippen. Bei einer Person gilt die passende Übergaberegel. Ansehen im Inventar bleibt direkt möglich. Kein zusätzliches Verbmenü.
 
 Kleine goldene Fadenkreuze mit schwarzer Kontur bleiben an allen aktiven Zielen sichtbar. Bei Figuren knapp über dem Kopf, bei Objekten direkt am Objekt. Kein verdecktes Gesicht, keine Rauten oder Emojis. Objekt und Fadenkreuz lösen dieselbe Aktion aus.
 
@@ -72,7 +72,7 @@ Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Ei
 ## Lernen, Familie und Eltern
 Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwörter per Foto einzulesen ist erst nach V3 vorgesehen. Vorhandene Wörter bleiben erhalten. Gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
 
-V3.0 ist auch solo online. Kinder wählen nur ihren Spielernamen. Keine Gerätefreischaltung, kein Code, kein Link. Gemeinsamer Raum, Rätsel und Inventar, persönliche Fragen und Ergebnisse. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Die Namenswahl allein weist keine Identität nach. Keine privaten Daten in der öffentlichen Auswahl.
+V3.0 ist im ersten Release ausschließlich im Einzelspielerbetrieb online. Kinder wählen nur ihren Spielernamen. Keine Gerätefreischaltung, kein Code, kein Link. Spiel- und Lernstand pro Profil. Multiplayer folgt später. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Die Namenswahl allein weist keine Identität nach. Keine privaten Daten in der öffentlichen Auswahl.
 
 ## Fünf Minuten auf Christophs echtem iPhone nach 03
 1. Minute 1 — Ohne Erklärung in der Kantine ein Ziel finden und Carlos bewegen. Sind die Icons sichtbar und unaufdringlich?
@@ -108,3 +108,10 @@ Vor der Programmierung muss für jede Szene und jedes Rätsel nachvollziehbar se
 - **Lösung und Alternativen.** Je Schritt Ausgangszustand, sichtbaren Hinweis, mögliche Eingaben, Reaktion, Inventaränderung und neuen Zustand angeben. Andere Reihenfolgen, erneutes Ansprechen, falsche Kombinationen und Rückkehr in frühere Räume berücksichtigen. Keine stummen Fehlklicks.
 - **Übergang.** Dialog, tatsächliche Voraussetzungen, Karte und sichtbarer Ausgang müssen übereinstimmen. Wenn Mama zum Auto schickt, muss der Weg erkennbar und nutzbar sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
 - **Lernen und Abschluss.** Auslöser, Rückmeldung und Rückkehr ins Abenteuer für jede Wortaufgabe beschreiben. Die Auflösung erklärt den Verbleib aller wichtigen Gegenstände. Abschlussbild, Fortschritt und Ergebnis müssen zum erreichten Ziel passen.
+
+## Abnahme der Entwicklungsumgebung vor Paket 04
+- **Rot – gesperrt.** Schema- oder Referenzfehler, fehlende Medien, falsches Bildformat oder Seitenverhältnis, unzulässige Ablageflächen, unerreichbare Standpunkte, widersprüchliche Zustände, fehlende Reaktionen, Sackgassen oder fehlerhaftes Wiederherstellen. Größen nur gegen eine definierte Perspektivskala und Toleranz prüfen.
+- **Gelb – Sichtprüfung offen.** Mögliche Überdeckungen, unklare Größenverhältnisse und uneindeutige Hotspots prüfen. Menschen beurteilen Zeichenstil, Licht, natürliche Bewegung, Verständlichkeit, Humor, Lernqualität und Spielgefühl. Ein Bildvergleich allein genügt nicht.
+- **Grün – technisch bestanden.** Alle erforderlichen Prüfungen vollständig und ohne Fehler. Offene Warnungen vor Abnahme klären. Die technische Prüfung ersetzt keine Freigabe durch Christoph.
+
+**Pflichtnachweis.** SAP-Kantine, Ladeparkplatz und eine unabhängig erstellte dritte Szene laufen mit identischem Kern und Client. Die dritte Szene muss Raumwechsel mit Rückkehr, zwei unterschiedliche erfolgreiche Lösungswege, Aufnahme und Kombination, sichtbaren Bildwechsel, verzweigte Dialoge, sinnvolle Fehlerantworten, Speichern und Wiederherstellen sowie einen Vokabel-Auslöser zeigen. Vor 04 genügt der Nachweis des ausgelösten Lernereignisses. Beide Lösungen mit ihren Aktionsfolgen belegen. Eine reine Dialogänderung muss die Geometriedatei unverändert lassen. Für die dritte Szene dürfen ausschließlich Kapiteldateien und Medien hinzukommen.
