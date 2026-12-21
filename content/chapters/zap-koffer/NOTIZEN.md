@@ -92,3 +92,14 @@ Der Adapter ist im freigegebenen Bild gut 38 cm groß.
 **Paket 05**
 
 Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
+
+## Offene Punkte aus den Tests
+
+Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freigabe.
+
+- [ ] Zettel an Mama geben, solange der Koffer noch im Raum steht: Carlos nennt auch das schon erledigte Vergleichen.
+- [ ] Ladesäule ansehen, nachdem der Adapter aufgehoben wurde: „Am Boden liegt etwas Oranges“ stimmt dann nicht mehr.
+- [ ] Zettel und Koffer kombinieren wird zu wenig angedeutet. Mama wiederholt bis dahin denselben Satz.
+- [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
+
+**Prüfbericht vom 21.12.2026:** grün, 0 Fehler, 0 Hinweise, 94 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.

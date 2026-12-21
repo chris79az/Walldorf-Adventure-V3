@@ -1,7 +1,7 @@
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
-**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A gebaut, Abnahme auf dem iPhone offen
+**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A und 03B gebaut
 **Grundlage:** Branch `feature/03-originaloberflaeche`, Commit `b362bdf`
 
 **Lastenheft (Teil A):** Was soll die Umgebung können? Das legt Christoph fest.
@@ -221,7 +221,9 @@ Reine Ausgänge brauchen keinen Text für `ansehen`. Der Bericht listet auf, wo 
 - P17 · Erreicht die Suche ihr Limit, gilt das nicht als bestanden.
 - P18 · Speichern und Laden wird in jedem erreichbaren Zustand geprüft.
 
-Die Grenzwerte für „Größe auffällig“ werden in 03B an den zwei fertigen Räumen festgelegt.
+**Grenzwerte**, festgelegt in 03B an den zwei fertigen Räumen: Gegenstände 3 bis 80 cm, Figuren 80 bis 210 cm, derselbe Gegenstand in zwei Szenen höchstens ein Viertel verschieden, Trefferflächen überlappen höchstens zu einem Viertel, Gegenstände sind höchstens zu 30 % verdeckt.
+
+Ein Hintergrund mit falschem Seitenverhältnis ist nach REQUIREMENTS.md Rot, ein Zustandsbild Gelb. Alle Einzelheiten für Autoren stehen in [KAPITEL_FORMAT.md](KAPITEL_FORMAT.md).
 
 Grün heißt nur technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
 
@@ -328,7 +330,10 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 - [ ] Pflichtenheft (Teil B) passt
 - [x] LOS für Paket 03A, Schritt 1 und 2 (Minimalgerüst und früher Safari-Test)
 - [x] Weiterbau, LOS vom 21.12.2026
-- [ ] Abnahme 03A auf dem iPhone in Safari
+- [x] 03A lädt in Safari auf dem echten iPhone, Rückmeldung „Geht“ am 21.12.2026
+- [x] LOS für Paket 03B am 21.12.2026
+- [ ] Christoph hat den Prüfbericht angesehen
+- [ ] LOS für Paket 03C
 
 ---
 

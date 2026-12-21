@@ -50,6 +50,8 @@ export const logic=z.strictObject({
   dialogues:z.array(v1.dialogues.element.extend({speaker:id})),
   rules:v1.rules,
   hints:z.array(z.strictObject({when, text})).describe('Der erste passende Hinweis erscheint'),
+  solutions:z.array(z.strictObject({name:text, when})).optional()
+    .describe('Verlangte Lösungswege. when beschreibt den Endstand, an dem man den Weg erkennt.'),
   progress:z.strictObject({total:z.int().positive(), steps:z.array(when)}),
   map:z.array(z.strictObject({name:text, image:media,
     locked:media.optional().describe('Bild, solange der Ort nicht erreichbar ist'),
@@ -166,6 +168,7 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
   dialogue(l.intro)
   for (const s of l.scenes) dialogue(s.arrival)
   l.hints.forEach((h,i)=>condition(h.when,'hints '+(i+1)))
+  l.solutions?.forEach(s=>condition(s.when,'solutions '+s.name))
   l.progress.steps.forEach((w,i)=>condition(w,'progress '+(i+1)))
   check(l.progress.steps.length<=l.progress.total,'progress hat mehr Schritte als total')
   for (const m of l.map) {

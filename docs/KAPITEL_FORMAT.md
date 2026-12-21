@@ -116,7 +116,7 @@ Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann sch
 
 ## 8. Hinweise, Fortschritt und Wörter
 
-`hints`, `progress.steps` und `states` benutzen `when`. Alles Angegebene muss zutreffen, ein leeres `{}` trifft immer zu.
+`hints`, `progress.steps`, `solutions` und `states` benutzen `when`. Alles Angegebene muss zutreffen, ein leeres `{}` trifft immer zu.
 
 | Feld in `when` | Trifft zu, wenn |
 |---|---|
@@ -126,6 +126,7 @@ Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann sch
 
 - `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
 - `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl.
+- `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach.
 - `words`: Wortliste im Reiter Vokabeln, immer Wort zu Wort.
 - `previous`: nur bei neuer Fassung eines Kapitels nötig. Erhöht sich `revision`, passen alte Spielstände sonst nicht mehr.
 
@@ -159,7 +160,35 @@ Jeder Standpunkt muss vom ersten Ankunftspunkt aus erreichbar sein, auch wenn no
 
 WebP, PNG oder SVG in `assets/`. Bilder unter `assets/privat/` liegen nicht im öffentlichen Repo und kommen erst beim Bauen dazu. Gegenstände, Icons und Figuren sind freigestellt mit durchsichtigem Hintergrund. Zustandsbilder sind deckungsgleich mit dem Hintergrund. Keine goldenen Zeichen im Bild, die setzt das Spiel.
 
-## 11. Vollständiges Beispiel
+## 11. Prüfbericht
+
+Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
+
+**🔴 Rot, Freigabe gesperrt**
+
+- Aufbau, Verweise oder Bilder stimmen nicht
+- Gegenstand außerhalb der Ablagefläche, Standpunkt nicht erreichbar
+- Hintergrund hat ein anderes Seitenverhältnis als `size`
+- Kapitel nicht lösbar, Sackgasse, verlangter Lösungsweg fehlt oder zu viele Spielstände für eine vollständige Prüfung
+- Szene oder Objekt kommt nie vor
+- Pflichttext fehlt: `ansehen` bei jedem Objekt außer Ausgängen, `reden` bei jeder Figur
+- Aktion geht noch nicht und `blocked` fehlt, oder eine erfolgreiche Aktion bleibt ohne Text
+- Spielstand lässt sich nicht speichern und laden
+- Kapitel ohne `finish`
+
+**🟡 Gelb, bitte ansehen**
+
+- Trefferflächen überlappen um mehr als ein Viertel, Zeichen liegen fast übereinander
+- Gegenstand ist verdeckt oder ragt aus dem Bild
+- Größe auffällig: Gegenstände unter 3 oder über 80 cm, Figuren unter 80 oder über 210 cm, derselbe Gegenstand in zwei Szenen mehr als ein Viertel verschieden
+- Bild nicht freigestellt oder Zustandsbild mit anderem Seitenverhältnis als `box`
+- Regel, Zustand oder Dialog wird nie benutzt, oder der Hinweise-Knopf hat keine Hilfe
+
+**🟢 Grün** heißt technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
+
+Zu Fehlern im Spielablauf nennt der Bericht die Schritte dorthin. Dazu listet er, wo nur eine Standardantwort erscheint. Das ist kein Fehler.
+
+## 12. Vollständiges Beispiel
 
 Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der Werkstattleiterin sprechen.
 
@@ -168,7 +197,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
 {
   "schemaVersion": 2, "id": "test-werkstatt", "title": "Die Kiste", "revision": 1,
   "player": "test-held", "startScene": "test-raum", "finish": "test-fertig", "intro": "test-anfang",
-  "flags": ["test-auf", "test-fertig"], "units": ["test-werkzeug"],
+  "flags": ["test-auf", "test-geholfen", "test-fertig"], "units": ["test-werkzeug"],
   "scenes": [
     {"id": "test-raum", "name": "Werkstatt", "exits": [{"object": "test-tuer", "to": "test-hof", "entry": "test-tor"}]},
     {"id": "test-hof", "name": "Hof", "arrival": "test-luft", "exits": [{"object": "test-zurueck", "to": "test-raum", "entry": "test-start"}]}
@@ -191,6 +220,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"id": "test-luft", "speaker": "test-held", "text": "Frische Luft."},
     {"id": "test-frage", "speaker": "test-held", "text": "Brauchst du Hilfe?", "choices": [
       {"id": "test-ja", "text": "Ja, bitte.", "effects": [{"type": "say", "dialogue": "test-tipp"}]},
+      {"id": "test-mach", "text": "Machst du sie auf?", "effects": [{"type": "flag", "flag": "test-auf"}, {"type": "flag", "flag": "test-geholfen"}, {"type": "say", "dialogue": "test-klick"}]},
       {"id": "test-nein", "text": "Nein, danke.", "effects": []}]},
     {"id": "test-tipp", "speaker": "test-held", "text": "Griff und Klinge gehören zusammen."},
     {"id": "test-ende", "speaker": "test-held", "text": "Geschafft!"}
@@ -211,6 +241,10 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"when": {"inInventory": "test-dreher"}, "text": "Damit bekomme ich die Kiste auf."},
     {"when": {"moved": "test-klinge"}, "text": "Griff und Klinge passen zusammen."},
     {"when": {}, "text": "Ich schaue auf die Werkbank."}
+  ],
+  "solutions": [
+    {"name": "Selbst gebaut", "when": {"moved": "test-griff"}},
+    {"name": "Chefin hilft", "when": {"requires": "test-geholfen"}}
   ],
   "progress": {"total": 3, "steps": [{"moved": "test-klinge"}, {"requires": "test-auf"}, {"requires": "test-fertig"}]},
   "map": [

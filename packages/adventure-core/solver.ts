@@ -33,14 +33,24 @@ function* commands(s:State,c:Chapter):Generator<Command> {
     yield r.with ? {verb:r.verb,target:r.target,with:r.with} : {verb:r.verb,target:r.target}
 }
 
+export type Explored = {
+  complete:boolean
+  states:State[]
+  goals:number[]
+  // Zustände, von denen aus das Ziel nicht mehr erreichbar ist. Nur bei vollständiger Suche aussagekräftig.
+  stranded:number[]
+  trace:(id:number)=>Command[]
+}
+
 // Breadth first for the shortest witness, then reverse traversal from ALL goals.
 // A reachable cycle without a route to any goal is a dead end as well.
-export function solve(c:Chapter,limit=10000):Report {
+export function explore(c:Chapter,limit=10000):Explored {
   if (!Number.isSafeInteger(limit) || limit<1) throw Error('Ungültige Suchgrenze')
   const initial=start(c)
   const nodes:Node[]=[{state:initial,incoming:new Set()}]
   const ids=new Map([[key(initial,c),0]])
-  const goals:number[]=[]
+  const goals:number[]=initial.finished ? [0] : []
+  let complete=true
   function trace(id:number):Command[] {
     const path:Command[]=[]
     let via=nodes[id]!.via
@@ -50,8 +60,7 @@ export function solve(c:Chapter,limit=10000):Report {
     }
     return path.reverse()
   }
-  const solution=()=>goals.length ? trace(goals[0]!) : null
-  for (let i=0;i<nodes.length;i++) {
+  search: for (let i=0;i<nodes.length;i++) {
     const {state}=nodes[i]!
     if (state.finished) continue
     for (const command of commands(state,c)) {
@@ -61,9 +70,7 @@ export function solve(c:Chapter,limit=10000):Report {
       const signature=key(next,c)
       let id=ids.get(signature)
       if (id===undefined) {
-        if (nodes.length>=limit) return {
-          complete:false,reason:'limit',states:nodes.length,solution:solution(),deadEnds:null
-        }
+        if (nodes.length>=limit) { complete=false; break search }
         id=nodes.length
         ids.set(signature,id)
         nodes.push({state:next,incoming:new Set(),via:{parent:i,command}})
@@ -81,7 +88,13 @@ export function solve(c:Chapter,limit=10000):Report {
       queue.push(predecessor)
     }
   }
-  const stranded=nodes.findIndex((_,i)=>!reachable.has(i))
-  return {complete:true,states:nodes.length,solution:solution(),
-    deadEnds:nodes.length-reachable.size,example:stranded<0 ? null : trace(stranded)}
+  return {complete,states:nodes.map(n=>n.state),goals,trace,
+    stranded:nodes.flatMap((_,i)=>reachable.has(i) ? [] : [i])}
+}
+
+export function solve(c:Chapter,limit=10000):Report {
+  const e=explore(c,limit), solution=e.goals.length ? e.trace(e.goals[0]!) : null
+  if (!e.complete) return {complete:false,reason:'limit',states:e.states.length,solution,deadEnds:null}
+  return {complete:true,states:e.states.length,solution,deadEnds:e.stranded.length,
+    example:e.stranded.length ? e.trace(e.stranded[0]!) : null}
 }

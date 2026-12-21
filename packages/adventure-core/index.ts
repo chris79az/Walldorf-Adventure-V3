@@ -15,7 +15,8 @@ export type GameEvent =
   | {type:'practice'; unit:string}
   | {type:'finished'}
 export type Result =
-  | {ok:false; state:State; reason:string; events:Feedback[]}
+  // generic: kein eigener Text. standard = übliche Antwort, blocked = Sperrgrund fehlt im Kapitel.
+  | {ok:false; state:State; reason:string; events:Feedback[]; generic?:'standard' | 'blocked'}
   | {ok:true; state:State; events:GameEvent[]}
 
 const fallback:Record<Verb,[string,string,...string[]]> = {
@@ -135,19 +136,20 @@ export function resolveCommand(s:State,c:Chapter,cmd:Command,replyIndex=s.turn):
   const route=rule ?? candidates[0]
   const focus=targets.find(t=>t.id===route?.with) ?? other ?? target
 
-  function decline(reason?:string):Result {
+  function decline(reason?:string,missing=false):Result {
     const verb=action.verb
     const key=route?.target ?? action.target
     const source=targets.find(t=>t.id===key) ?? c.scenes.flatMap(r=>r.targets).find(t=>t.id===key)
     const item=c.items.find(i=>i.id===key)
-    const text=reason ?? source?.answers?.[verb] ?? item?.answers?.[verb] ??
-      focus?.answers?.[verb] ?? standard(verb,replyIndex)
+    const own=reason ?? source?.answers?.[verb] ?? item?.answers?.[verb] ?? focus?.answers?.[verb]
+    const text=own ?? standard(verb,replyIndex)
     // A refused action has presentation events only, no committed move or turn.
     const feedback:Feedback[]=[]
     if (focus && focus.waypoint!==s.point)
       feedback.push({type:'walk',room:s.room,point:focus.waypoint})
     feedback.push({type:'reply',text})
-    return {ok:false,state:s,reason:text,events:feedback}
+    return {ok:false,state:s,reason:text,events:feedback,
+      ...(missing ? {generic:'blocked' as const} : own===undefined ? {generic:'standard' as const} : {})}
   }
   if (action.verb==='nehmen' && !target) return decline('Das habe ich schon.')
   if (action.verb==='geben' && (!bag.includes(action.target) || !other))
@@ -155,7 +157,7 @@ export function resolveCommand(s:State,c:Chapter,cmd:Command,replyIndex=s.turn):
   if (!rule) {
     if (!route) return decline()
     if (ids(route.unless).some(f=>s.flags.includes(f))) return decline('Das ist schon erledigt.')
-    return decline(route.blocked ?? 'Dafür fehlt noch etwas.')
+    return decline(route.blocked ?? 'Dafür fehlt noch etwas.',!route.blocked)
   }
   if (focus) walk(focus.waypoint)
   return apply(rule.effects)

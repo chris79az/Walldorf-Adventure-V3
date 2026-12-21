@@ -102,3 +102,5 @@ dialog p{margin:.4em 0}
  #tray{height:clamp(17cqw,14.5dvh - 24px,31cqw)}
 }
 @media(min-width:800px){#stage{max-height:calc(80dvh - 112px)}.room{background:#06121e}}
+/* Erst zeigen, wenn die Bilder der Szene da sind */
+html:not([data-ready]) main{visibility:hidden;position:absolute}

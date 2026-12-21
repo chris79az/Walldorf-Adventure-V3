@@ -1,4 +1,5 @@
-import {allowed,choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command,type Verb} from '../adventure-core/index.ts'
+import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
+import {pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,current,standId} from '../schema/v2.ts'
 import {chapters,chapterImage,characterImage,load} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
@@ -29,6 +30,25 @@ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const geometryOf=(room:string)=>geometry.scenes.find(s=>s.id===room)!
 const sceneName=(room:string)=>logic.scenes.find(s=>s.id===room)!.name
 let geo=geometryOf(state.room)
+// Eine Szene erscheint erst, wenn alle ihre Bilder geladen sind. Nach acht Sekunden geht es trotzdem weiter.
+const cache=new Map<string,Promise<unknown>>()
+const keep:HTMLImageElement[]=[]
+function fetchImage(url:string){
+ let p=cache.get(url)
+ if(!p){
+  const img=new Image();keep.push(img);img.src=url
+  p=img.decode().catch(()=>undefined);cache.set(url,p)
+ }
+ return p
+}
+const bodyImages=(id:string)=>[...characters[id]!.body?.parts.map(p=>p.image)??[],...characters[id]!.portrait?[characters[id]!.portrait!]:[]]
+ .map(p=>characterImage(id,p)!)
+function images(room:string){
+ const g=geometryOf(room),people=[player.id,...g.placements.flatMap(p=>objects.get(p.object)?.character??[])]
+ return [picture(g.background),...people.flatMap(bodyImages),
+  ...g.placements.flatMap(p=>[p.image,...(p.states??[]).map(s=>s.image)]).flatMap(p=>p?[picture(p)]:[])]
+}
+const ready=(room:string)=>Promise.race([Promise.all(images(room).map(fetchImage)),new Promise(done=>setTimeout(done,8000))])
 const build=()=>createScene(stage,geo,sceneName(geo.id),picture(geo.background),player,p=>characterImage(player.id,p)!)
 let scene=build()
 function arrive(){
@@ -43,6 +63,13 @@ function button(parent:HTMLElement,text:string,click:()=>void,icon=''){
  if(icon){const i=document.createElement('i');i.className='ref-icon';i.dataset.art=icon;b.append(i)}
  b.append(document.createTextNode(text));b.onclick=click;parent.append(b)
  return b
+}
+
+// Während die Bilder laden, bleibt die alte Szene stehen und nimmt keine Eingaben an.
+async function enter(){
+ el('main').inert=true
+ await ready(state.room)
+ geo=geometryOf(state.room);scene=build();arrive();el('main').inert=false
 }
 
 // Textfeld. Weitere Texte warten, bis der aktuelle geschlossen wird.
@@ -63,6 +90,11 @@ function say(text:string,speaker=player.id){
 }
 function speak(id:string){const d=logic.dialogues.find(d=>d.id===id)!;say(d.text,d.speaker)}
 const tell=(text:string)=>{waiting=[];say(text)}
+function finale(){
+ el('#line').style.visibility='hidden'
+ const add=panel('Geschafft!',(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Das Kapitel ist gelöst.')+' Fortschritt: '+el('#progress').textContent,'Umsehen')
+ add('Von vorn spielen',restart)
+}
 const hint=()=>tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
 
 function sentence(hover=''){
@@ -130,25 +162,16 @@ function paint(){
  scene.show(items,pick,sentence);controls()
 }
 
-// „Benutzen“ meint je nach Regel und Lage auch Öffnen, Schließen oder Drücken.
-const direct:Verb[]=['benutzen','öffnen','schließen','drücken']
 function pick(id:string){
  if(verb!=='benutzen')return void run({verb,target:id})
  if(first===id)return choose('benutzen')
- if(first){
-  const known=(v:Verb)=>chapter.rules.some(r=>r.verb===v&&(r.target===first&&r.with===id||v==='benutzen'&&r.target===id&&r.with===first))
-  const give=known('geben')||objects.get(id)!.type==='figure'&&!known('benutzen')
-  return void run({verb:give?'geben':'benutzen',target:first,with:id})
- }
- const rules=chapter.rules.filter(r=>r.target===id&&!r.with&&direct.includes(r.verb))
- const rule=rules.find(r=>allowed(r,state))
- if(inventory(state).includes(id)&&!rule){
-  ++job;first=id;controls();return tell('Womit soll ich das benutzen?')
- }
- void run({verb:(rule??rules[0])?.verb??'benutzen',target:id})
+ if(first)return void run(pairAction(chapter,first,id,objects.get(id)!.type==='figure'))
+ const action=useAction(state,chapter,id)
+ if(action)return void run(action)
+ ++job;first=id;controls();tell('Womit soll ich das benutzen?')
 }
 async function run(action:Action){
- if(state.finished)return hint()
+ if(state.finished)return finale()
  const mine=++job,seen=visibleTargets(state,chapter)
  const focus=[action.with,action.target].find(id=>seen.some(t=>t.id===id))
  el('#intention').textContent=cap(action.verb)+' '+label(action.target)+(action.with?(action.verb==='geben'?' an ':' mit ')+label(action.with):'')
@@ -157,16 +180,16 @@ async function run(action:Action){
  const fallback=action.verb==='gehen'&&!place?geo.entries[0]!.at:undefined
  const to=place?.stand??fallback
  if(to&&await scene.walk(to,reduced)===false||mine!==job)return
- verb='ansehen';first='';commit(action)
+ verb='ansehen';first='';await commit(action)
 }
-async function reply(command:Command){++job;waiting=[];dismiss();commit(command)}
-function commit(command:Command){
+async function reply(command:Command){++job;waiting=[];dismiss();await commit(command)}
+async function commit(command:Command){
  const reachable=()=>logic.map.filter(m=>exitTo(m.scene)).length
  const before=state.room,places=reachable(),result=resolveCommand(state,chapter,command,attempt++)
  if(!result.ok){controls();return tell(result.reason)}
  state=result.state;persist()
  const moved=state.room!==before
- if(moved){geo=geometryOf(state.room);scene=build();arrive();tab='Inventar'}
+ if(moved){await enter();tab='Inventar'}
  else if(reachable()>places)tab='Karte'
  else if(result.events.some(e=>e.type==='move'))tab='Inventar'
  paint()
@@ -175,6 +198,7 @@ function commit(command:Command){
  for(const e of result.events){
   if(e.type==='say')speak(e.dialogue)
   // Wörter und Auswertung folgen in Paket 04.
+  if(e.type==='finished')waiting.push(finale)
   if(e.type==='practice')panel('Kurz üben','Hier startet die Übung mit fünf Wörtern. Bereich: '+e.unit,'Weiter')
  }
 }
@@ -189,14 +213,17 @@ function panel(title:string,text:string,close='Schließen'){
 const saved=()=>panel('Spielstand',(safe?'Dein Stand wird nach jedem Schritt in diesem Browser gespeichert. ':'Dieser Stand wird nicht gespeichert. ')
  +'Fortschritt: '+el('#progress').textContent)
 const team=()=>panel('Multiplayer','Du spielst allein. Gemeinsam spielen kommt nach der ersten Version.')
+async function restart(){
+ modal.close();state=start(chapter);safe=true;persist();waiting=[]
+ ++job;await enter();verb='ansehen';first='';tab='Karte';paint();begin(false)
+}
 function settings(){
  const add=panel('Einstellungen','Änderungen gelten sofort.')
  add(reduced?'Laufbewegung einschalten':'Laufbewegung ausschalten',()=>{reduced=!reduced;modal.close()})
  add('Spiel neu starten',()=>{
   const ask=panel('Neu starten?','Dein Stand in diesem Kapitel wird gelöscht.','Abbrechen')
   ask('Ja, neu starten',()=>{
-   modal.close();state=start(chapter);safe=true;persist()
-   geo=geometryOf(state.room);scene=build();arrive();verb='ansehen';first='';tab='Karte';++job;paint();begin(false)
+   restart()
   })
  })
 }
@@ -237,7 +264,11 @@ arrive();paint()
 const known='walldorf.v3.bedienung'
 let unknown=true
 try{unknown=!localStorage.getItem(known);localStorage.setItem(known,'1')}catch{/* ohne Speicher jedes Mal erklären */}
-if(stored.fresh)begin(unknown);else hint()
-if(stored.note)panel('Spielstand',stored.note)
-document.documentElement.dataset.ready='1'
-el('#boot').remove()
+void ready(state.room).then(()=>{
+ document.documentElement.dataset.ready='1'
+ el('#boot').remove()
+ if(stored.fresh)begin(unknown);else if(state.finished)finale();else hint()
+ if(stored.note)panel('Spielstand',stored.note)
+ // Die übrigen Räume im Hintergrund laden, damit der Wechsel sofort klappt.
+ for(const s of logic.scenes)void ready(s.id)
+})

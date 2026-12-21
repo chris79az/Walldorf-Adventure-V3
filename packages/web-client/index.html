@@ -17,7 +17,7 @@
   }
   addEventListener('error',function(e){show(e.message||('Datei fehlt: '+(e.target&&(e.target.src||e.target.href))))},true)
   addEventListener('unhandledrejection',function(e){show(String(e.reason))})
-  setTimeout(function(){show('Zeitüberschreitung · '+navigator.userAgent)},10000)
+  setTimeout(function(){show('Zeitüberschreitung · '+navigator.userAgent)},15000)
  })()
  </script>
 </head>

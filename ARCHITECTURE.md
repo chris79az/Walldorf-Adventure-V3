@@ -100,7 +100,7 @@ Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereig
 save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt weder die Persistenz noch die spätere Altstandskonvertierung.
 
 ### Automatische Durchspielprüfung
-`npm run solve` prüft alle Kapitel, `npm run solve -- content/chapters/<id>` ein einzelnes, `--weg` zeigt den Lösungsweg. `npm run check` führt die Prüfung zusätzlich zu Typen, Tests und Schemaexport aus.
+`npm run pruefen` spielt alle Kapitel durch, `npm run pruefen -- content/chapters/<id>` ein einzelnes. Je Kapitel entsteht ein Bericht in `dist/pruefbericht`, dazu `dist/chapter.schema.json`. Rot beendet den Befehl mit Fehler. `npm run check` führt Typprüfung, Tests und Prüfer aus.
 
 Der Solver ruft resolveCommand für alle Regelbefehle, Laufziele, Antworten und Abbrüche auf. Abgelehnte Aktionen verändern nichts. Er fasst Zustände mit identischen spielrelevanten Daten zusammen. Nur die Zugnummer entfällt, weil keine Regel davon abhängt. Bei einer künftigen zeit- oder zugabhängigen Regel muss der Suchschlüssel entsprechend erweitert werden.
 
@@ -116,11 +116,16 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 | `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. Auswahl mit `?kapitel=<id>`, sonst das erste. |
 | `packages/web-client/scene.ts` | Zeichnet Hintergrund, Figur, Vordergrund und Ziele nur aus Daten. |
 | `packages/web-client/app.ts` | Bedienung und Verbindung zum Kern. |
+| `packages/adventure-core/input.ts` | Übersetzt „Benutzen“ in den gemeinten Befehl. Oberfläche und Prüfer verwenden dieselbe Funktion. |
+| `packages/check/` | Prüfer: Aufbau, Bilder, Testspieler, Pflichttexte, Speichern, Lösungswege, Hinweise. Reine Daten hinein, Bericht heraus. |
+| `tools/pruefen.mts` | Liest Kapitel und Bildgrößen, ruft den Prüfer auf und schreibt die Berichte. |
 | `tools/preview/` | Zugangsschutz und Konfiguration der Testadresse `walldorf-claude-03a`. |
 
 **Geometrie.** Koordinaten sind Bildpunkte des Hintergrunds gemäß `size`. `perspective` nennt für zwei Höhen die Bildpunkte je Zentimeter, dazwischen wird linear gerechnet. `foreground` beschreibt Teile des Hintergrunds, hinter denen eine Figur verschwindet, sobald ihr Fußpunkt über `base` liegt. `stand` ist der feste Standpunkt je Objekt. Freies Laufen ändert den Spielstand nicht.
 
 **Texte und Laufziel.** Antippen des Textfelds oder Loslaufen schließt den aktuellen Text, danach folgt ein wartender. Das Textfeld hat eine feste Höhe. Die Bedienung erklärt der Client nur beim allerersten Start, der Merker liegt im Browser unter `walldorf.v3.bedienung`. Bei freiem Laufen zeigt ein goldener Punkt das tatsächliche Ziel.
+
+**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach acht Sekunden. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet jede Aktion das Fenster „Geschafft!“ mit „Von vorn spielen“.
 
 **Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
 
@@ -130,7 +135,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 
-**Offen.** Abnahme auf dem iPhone in Safari. Danach 03B.
+**Stand.** 03A und 03B gebaut. Es folgt 03C.
 
 **Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI, Figuren und einzelne Inventarbilder unter `assets/privat`. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 
