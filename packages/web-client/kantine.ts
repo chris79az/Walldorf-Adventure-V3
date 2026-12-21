@@ -11,7 +11,7 @@ const modal=document.querySelector('dialog')!
 const key='walldorf.v3.sap.'+chapter.revision
 let state=start(chapter), writable=true
 try{const raw=localStorage.getItem(key);if(raw)state=restore(raw,chapter)}catch{writable=false}
-const actions={gehen:'walk',ansehen:'look',reden:'talk',benutzen:'use'}
+const actions={nehmen:'take',ansehen:'look',reden:'talk',benutzen:'use'}
 type Button=keyof typeof actions
 let verb:Button='ansehen',first='',tab='Karte',generation=0,attempt=0
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -31,7 +31,7 @@ function line(text:string,mama=false){
  el('#line b').textContent=mama?'MAMA':'CARLOS'
  el('#line span').textContent=text
  el('#line div').scrollTop=0
- el('#line img').style.display=mama?'none':''
+ el('#portrait').style.display=mama?'none':''
 }
 const progress=()=>Number(state.flags.includes('gefragt'))+Number(state.locations.koffer==='inventory')+
  Number(state.locations.zettel!=='kantine')+Number(state.flags.includes('zugeordnet'))+Number(state.finished)
@@ -81,9 +81,9 @@ function change(next:string){tab=next;controls()}
 function pose(step=0,left=false){
  const scale=1+(y-806)*.00128
  el('#actor').setAttribute('transform',`translate(${x} ${y}) scale(${left?-scale:scale} ${scale}) translate(-255 -806)`)
- el('#stride').setAttribute('transform','translate(0 '+(-Math.abs(step)*5)+')')
- el('#nearLeg').setAttribute('transform','rotate('+(step*10)+' 253 591)')
- el('#farLeg').setAttribute('transform','rotate('+(-step*9)+' 264 591)')
+ el('#stride').setAttribute('transform','translate(255 '+(806-Math.abs(step)*5)+') scale(.98) translate(-574 -932)')
+ el('#nearLeg').setAttribute('transform','rotate('+(step*10)+' 552 717)')
+ el('#farLeg').setAttribute('transform','rotate('+(-step*9)+' 596 717)')
 }
 function paint(){
  pose()
@@ -132,7 +132,7 @@ function choose(v:Button){
  ++generation;pose();verb=v;first='';controls()
 }
 function pick(id:string){
- if(verb!=='benutzen')return void run({verb:verb==='gehen'&&inventory(state).includes(id)?'ansehen':verb,target:id})
+ if(verb!=='benutzen')return void run({verb,target:id})
  if(first){
   if(first===id){choose('benutzen');return}
   const give=chapter.rules.some(r=>r.verb==='geben'&&r.with===id)
@@ -141,7 +141,7 @@ function pick(id:string){
  if(inventory(state).includes(id)){
   first=id;controls();line('Jetzt wähle ich das zweite Ziel.');return
  }
- const direct=chapter.rules.find(r=>r.target===id&&!r.with&&(['nehmen','drücken','öffnen','schließen','benutzen'] as Verb[]).includes(r.verb))
+ const direct=chapter.rules.find(r=>r.target===id&&!r.with&&(['drücken','öffnen','schließen','benutzen'] as Verb[]).includes(r.verb))
  void run({verb:direct?.verb??'benutzen',target:id})
 }
 async function run(action:Action){
@@ -154,7 +154,7 @@ async function run(action:Action){
  el('#intention').textContent=cap(action.verb)+' '+(action.with?name(action.target)+(action.verb==='geben'?' an ':' mit '):'')+(target?.name??'')
  first=''
  if(goal&&!await walk(goal,token))return
- verb='gehen'
+ verb='ansehen'
  if(!result.ok){controls();line(result.reason);return}
  state=result.state
  if(writable)try{localStorage.setItem(key,save(state))}catch{writable=false}
@@ -200,14 +200,25 @@ for(const [title,icon] of Object.entries({Spielstand:'save',Hinweise:'hint',Mult
 document.querySelectorAll<HTMLElement>('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel!))
 el('#show').onclick=reveal
 el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'?'visible':'hidden'}
-el('#intention').onclick=()=>choose('gehen')
+el('#intention').onclick=()=>choose('ansehen')
 document.onkeydown=e=>{
  if(modal.open)return
- if(e.key==='Escape')choose('gehen')
+ if(e.key==='Escape')choose('ansehen')
  if(e.code==='Space'){e.preventDefault();reveal()}
 }
 for(const img of document.querySelectorAll('#back,#front'))img.setAttribute('href',asset(room.background))
 for(const img of document.querySelectorAll('.atlas'))img.setAttribute('href',asset('assets/figuren.webp'))
-el('#line img').setAttribute('src',asset('assets/portrait.webp'))
+// Use the original private character sheet and masks from ui:import for both views.
+const {carlos}=await fetch('/cast.json').then(r=>r.json()) as {
+ carlos:{src:string,width:number,height:number,portrait:string,parts:string[]}
+}
+const original=`<image href="/${carlos.src}" width="${carlos.width}" height="${carlos.height}"/>`
+el('#portrait').setAttribute('viewBox',carlos.portrait)
+el('#portrait').innerHTML=original
+el('#stride').innerHTML=carlos.parts.map((path,i)=>{
+ const part=['nearLeg','farLeg','torso'][i]
+ return `<clipPath id="mask-${part}"><path d="${path}"/></clipPath>
+  <g id="${part}" clip-path="url(#mask-${part})">${original}</g>`
+}).join('')
 paint()
 line(state.turn?hint():'Gelbes Klebeband? Mamas Koffer sah doch anders aus.')

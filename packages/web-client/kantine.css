@@ -20,7 +20,7 @@ header button,footer button{height:8cqw;flex-direction:column;gap:.2cqw}
 .reveal text{visibility:visible!important}
 .speech{display:flex;align-items:center;gap:.7cqw;padding:.3cqw 2.3cqw 1.6cqw;background:linear-gradient(#b59983,#927560)}
 #line{flex:1;height:11cqw;justify-content:start;padding:.6cqw 1cqw;border-color:#ffc742;border-radius:2.6cqw;gap:1.3cqw}
-#line img{width:8.6cqw;border:1px solid gold;border-radius:50%}
+#portrait{flex:none;width:8.6cqw;height:8.6cqw;overflow:hidden;border:1px solid gold;border-radius:50%}
 #line div{max-height:100%;overflow:auto}
 #line b{display:block;color:#ffce42;letter-spacing:.12em;font-size:2.9cqw}
 #line span{font:500 2.88cqw/1.1 'Arial Narrow',sans-serif}

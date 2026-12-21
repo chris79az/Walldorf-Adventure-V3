@@ -19,10 +19,6 @@
 <section class="room">
  <svg id="stage" viewBox="0 102 909 728" aria-label="SAP-Kantine" role="group">
   <defs>
-   <clipPath id="boy"><path d="M225 419L217 410 222 408 221 398 233 389 237 381 241 384Q255 374 268 382L278 381 279 385 291 396 289 403 294 410 285 417 281 436 277 445 275 458 296 470 305 503 303 530 308 558 315 584 304 599 308 625 303 661 306 704 300 728 304 765 326 773Q345 796 289 793L279 789 270 805Q254 823 219 812L214 800 220 786 212 768 216 727 209 678 214 638 207 585 210 566 184 565 175 550 178 502 191 468 210 461 232 450 242 445 234 436 228 438Z"/></clipPath>
-   <clipPath id="upper"><rect x="150" y="350" width="200" height="253"/></clipPath>
-   <clipPath id="near"><path d="M190 586H261L260 648 271 701 269 751 278 789 270 833H190Z"/></clipPath>
-   <clipPath id="far"><path d="M260 586H339V814L280 798 267 765 269 735 271 701 260 646Z"/></clipPath>
    <clipPath id="case"><path d="M352 718L406 703 407 693 443 687 449 691 471 687 503 697 507 706 504 753 407 793 355 780 349 772Z"/></clipPath>
    <clipPath id="paper"><path d="M682 448L710 427 710 434 724 444 739 447 754 441 762 432 768 433 751 460Z"/></clipPath>
    <clipPath id="mother"><path d="M547 407Q567 358 615 421L633 515 615 545 615 598 599 609 603 727 613 797 526 800 544 763 565 728 540 619 526 606 539 553 527 502 557 459 535 440Z"/></clipPath>
@@ -34,11 +30,7 @@
   <image id="back" y="102" width="909" height="728"/>
   <g id="actor" pointer-events="none">
    <ellipse cx="288" cy="801" rx="88" ry="15" fill="#28190f" opacity=".34"/>
-   <g id="stride">
-    <g id="farLeg" clip-path="url(#far)"><image class="atlas" clip-path="url(#boy)" y="102" width="909" height="728"/></g>
-    <g id="nearLeg" clip-path="url(#near)"><image class="atlas" clip-path="url(#boy)" y="102" width="909" height="728"/></g>
-    <g clip-path="url(#upper)"><image class="atlas" clip-path="url(#boy)" y="102" width="909" height="728"/></g>
-   </g>
+   <g id="stride"></g>
   </g>
   <image id="front" clip-path="url(#mother)" y="102" width="909" height="728"/>
   <g id="caseArt"><ellipse cx="451" cy="763" rx="100" ry="26" transform="rotate(-10 451 763)" fill="#211915" opacity=".38"/><image class="atlas" clip-path="url(#case)" y="102" width="909" height="728"/></g>
@@ -46,7 +38,7 @@
   <g id="zones"></g>
  </svg>
  <div class="speech">
- <div id="line" aria-live="polite"><img alt=""><div><b></b><span></span></div></div>
+ <div id="line" aria-live="polite"><svg id="portrait" aria-hidden="true"></svg><div><b></b><span></span></div></div>
  <button id="talk" aria-label="Sprechblase"><i data-art="speech"></i></button>
  <button id="show" aria-label="Objekte anzeigen"><i data-art="search"></i></button>
  </div>
