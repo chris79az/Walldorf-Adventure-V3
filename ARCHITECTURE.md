@@ -113,7 +113,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 |---|---|
 | `packages/schema/v2.ts` | Zod-Definition für `chapter_logic.json`, `scene_geometry.json` und `character.json`. `assemble` prüft beide Kapiteldateien gemeinsam und erzeugt das Laufzeitmodell für den unveränderten Kern. |
 | `packages/geometry/path.ts` | Wegsuche auf begehbaren Flächen um Hindernisse. Client und Prüfung nutzen dieselbe Funktion. |
-| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. Auswahl mit `?kapitel=<id>`, sonst das erste. |
+| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. Auswahl mit `?kapitel=<id>`, sonst das aus `content/start.json`. |
 | `packages/web-client/scene.ts` | Zeichnet Hintergrund, Figur, Vordergrund und Ziele nur aus Daten. |
 | `packages/web-client/app.ts` | Bedienung und Verbindung zum Kern. |
 | `packages/adventure-core/input.ts` | Übersetzt „Benutzen“ in den gemeinten Befehl. Oberfläche und Prüfer verwenden dieselbe Funktion. |
@@ -137,7 +137,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Stand.** 03A, 03B und 03C gebaut. Es folgt die unabhängige Testszene.
 
-**Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI, Figuren und einzelne Inventarbilder unter `assets/privat`. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
+**Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI, Figuren und Kapitelbilder unter `assets/privat`. Welche Bilder ein Kapitel braucht, steht in seiner `bilder.json`. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 
 ```sh
 npm ci

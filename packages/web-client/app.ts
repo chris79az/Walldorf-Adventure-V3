@@ -1,14 +1,14 @@
 import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
 import {pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,current,standId} from '../schema/v2.ts'
-import {chapters,chapterImage,characterImage,load} from './load.ts'
+import {first as home,chapterImage,characterImage,load} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
 import {open,storeKey} from './store.ts'
 
 const el=(s:string)=>document.querySelector<HTMLElement>(s)!
 const stage=document.querySelector<SVGSVGElement>('#stage')!
 const modal=document.querySelector('dialog')!
-const loaded=load(new URLSearchParams(location.search).get('kapitel')??chapters[0]!)
+const loaded=load(new URLSearchParams(location.search).get('kapitel')??home)
 const {logic,geometry,characters,chapter}=loaded
 const player=characters[logic.player]!
 const picture=(path:string)=>chapterImage(logic.id,path)!

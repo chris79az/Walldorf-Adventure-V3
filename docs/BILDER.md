@@ -10,5 +10,5 @@ Vorhandene Bilder verwenden. Claude zeichnet und gestaltet keine Bilder. Erlaubt
 
 - Herkunft und Ersteller festhalten.
 - Echte Personen, private Daten, fremde Logos und Marken melden. Christoph entscheidet, ob das Bild öffentlich sein darf.
-- Ungeklärte Bilder nicht einchecken. Sie liegen unter `assets/privat` und kommen erst beim Bauen dazu (`content/import.mjs`).
+- Ungeklärte Bilder nicht einchecken. Sie liegen unter `assets/privat` und kommen erst beim Bauen dazu. `bilder.json` im Kapitel nennt je Bild den Pfad im ersten Repo, `content/import.mjs` kopiert sie unverändert.
 - GUI-Grafiken, Schrift und Figuren stammen aus dem ersten Repo und werden ebenfalls nur beim Bauen übernommen.

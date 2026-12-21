@@ -1,0 +1,1 @@
+{"schemaVersion": 2, "id": "opa", "name": "Opa", "heightCm": 174, "portrait": "assets/portrait.webp", "body": {"height": 1000, "foot": [1199, 1008], "parts": [{"image": "assets/koerper.webp", "box": [1019, 11, 360, 1004], "pivot": [1199, 1011], "swing": 0}]}}

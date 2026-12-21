@@ -1,0 +1,1 @@
+{"schemaVersion": 2, "id": "chani", "name": "Chani", "heightCm": 165, "portrait": "assets/portrait.webp", "body": {"height": 988, "foot": [1177, 998], "parts": [{"image": "assets/koerper.webp", "box": [1011, 13, 332, 992], "pivot": [1177, 1001], "swing": 0}]}}

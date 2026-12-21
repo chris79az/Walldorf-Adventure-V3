@@ -1,1 +1,1 @@
-{"schemaVersion": 2, "id": "alex", "name": "Mama", "heightCm": 170, "portrait": "assets/portrait.webp"}
+{"schemaVersion": 2, "id": "alex", "name": "Mama", "heightCm": 170, "portrait": "assets/portrait.webp", "body": {"height": 475, "foot": [563, 472], "parts": [{"image": "assets/koerper.webp", "box": [472, 0, 196, 479], "pivot": [563, 475], "swing": 0}]}}

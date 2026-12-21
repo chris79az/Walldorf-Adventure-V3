@@ -49,15 +49,30 @@ export function newPlacement(s:SceneGeometry,o:Logic['objects'][number],free:boo
  return {object:o.id,...(o.type==='figure'&&free?{at:[x,y] as XY,facing:'left' as const}:{}),...base}
 }
 
+// Maßstab, in dem Gegenstand oder Figur an ihrem Platz gezeichnet wird.
+const drawn=(s:SceneGeometry,p:Placement)=>s.surfaces.find(a=>a.id===p.surface)?.pxPerCm??scaleAt(s,p.at![1])
+// Trefferfläche, Zeichen und Hindernis wachsen und schrumpfen mit dem Bild.
+function grow(s:SceneGeometry,p:Placement,factor:number){
+ if(!p.at||Math.abs(factor-1)<.001)return
+ const [x,y]=p.at,go=(q:Point)=>inBox(s.size,[x+(q[0]-x)*factor,y+(q[1]-y)*factor])
+ p.hotspot=p.hotspot.map(go);p.marker=go(p.marker)
+ if(p.blocks)p.blocks=p.blocks.map(go)
+}
+export function resizePlacement(s:SceneGeometry,p:Placement,widthCm:number){
+ const before=p.widthCm;p.widthCm=widthCm
+ if(before)grow(s,p,widthCm/before)
+}
+
 // Bild, Trefferfläche, Zeichen und Hindernis gehören zusammen und bewegen sich gemeinsam.
 export function movePlacement(s:SceneGeometry,p:Placement,dx:number,dy:number){
- const go=(q:Point)=>inBox(s.size,[q[0]+dx,q[1]+dy])
+ const go=(q:Point)=>inBox(s.size,[q[0]+dx,q[1]+dy]),before=p.at&&drawn(s,p)
  if(p.at)p.at=go(p.at)
  p.hotspot=p.hotspot.map(go);p.marker=go(p.marker)
  if(p.blocks)p.blocks=p.blocks.map(go)
  // Auf eine andere Ablage gezogen: Sie gilt ab dann, samt ihrem Maßstab.
  const on=(id?:string)=>{const a=s.surfaces.find(a=>a.id===id);return !!a&&inside(p.at!,a.polygon)}
  if(p.surface&&p.at&&!on(p.surface))p.surface=s.surfaces.find(a=>on(a.id))?.id??p.surface
+ if(before)grow(s,p,drawn(s,p)/before)
 }
 
 // Neuer Punkt genau auf der Mitte einer Kante.

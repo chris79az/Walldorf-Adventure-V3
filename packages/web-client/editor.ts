@@ -1,8 +1,8 @@
 import {check,type Media} from '../check/index.ts'
-import {figurePx,format,inBox,middle,missing,movePlacement,newPlacement,newScene,round,split,square,type XY} from '../editor/model.ts'
+import {figurePx,format,inBox,middle,missing,movePlacement,newPlacement,newScene,resizePlacement,round,split,square,type XY} from '../editor/model.ts'
 import {current,scaleAt,type Character,type Geometry,type Logic,type Placement,type SceneGeometry} from '../schema/v2.ts'
 import type {Point} from '../geometry/path.ts'
-import {chapterImage,chapterImages,chapters,characterImage,figures,raw} from './load.ts'
+import {chapterImage,chapterImages,chapters,first as home,characterImage,figures,raw} from './load.ts'
 import {createScene,node,person,type Visible} from './scene.ts'
 
 // Oberfläche des Geometrie-Editors. Zeichnet mit demselben Renderer wie das Spiel.
@@ -121,10 +121,12 @@ function collect():Grip[]{
   const v=look?p.states?.find(x=>x.id===look):undefined
   if(part==='treffer')return outline((v?.hotspot??p.hotspot) as XY[],'#ffd327')
   if(part==='sperre')return p.blocks?outline(p.blocks as XY[],'#ff6f5e'):[]
+  // Beim Ziehen immer vom Ausgangsstand rechnen, sonst summieren sich Rundungen.
+  const from=structuredClone(p),origin:Point=from.at??middle(from.hotspot)
   const center=():Point=>v?.box?[v.box[0]+v.box[2]/2,v.box[1]+v.box[3]/2]:p.at??middle(p.hotspot)
   return [{at:center,color:'#fff',text:'✥',move:to=>{
     if(v?.box){v.box[0]=round(Math.max(0,to[0]-v.box[2]/2));v.box[1]=round(Math.max(0,to[1]-v.box[3]/2));return}
-    const c=center();movePlacement(s,p,to[0]-c[0],to[1]-c[1])
+    Object.assign(p,structuredClone(from));movePlacement(s,p,to[0]-origin[0],to[1]-origin[1])
    }},
    {at:()=>v?.marker??p.marker,color:'#ffd327',text:'Zeichen',move:to=>{if(v?.marker)v.marker=to;else p.marker=to}},
    {at:()=>p.stand,color:'#4fe3e8',text:'Standpunkt',move:to=>{p.stand=to}}]
@@ -277,7 +279,7 @@ function panel(){
   }
   if(p.image&&p.widthCm&&part==='platz'){
    const row=line(root)
-   number(row,'Breite in cm',p.widthCm,1,1,v=>{p.widthCm=v})
+   number(row,'Breite in cm',p.widthCm,1,1,v=>resizePlacement(s,p,v))
    choice(row,'Ablage',p.surface??'',s.surfaces.map(a=>[a.id,a.id]),v=>change(()=>{p.surface=v}))
    choice(row,'Bild',p.image,paths().map(x=>[x,short(x)]),v=>change(()=>{p.image=v}))
    toggle(row,'Liegt flach',!!p.flat,on=>change(()=>{if(on)p.flat=true;else delete p.flat}))
@@ -436,4 +438,4 @@ addEventListener('keydown',e=>{
  if(d&&grips[active]){e.preventDefault();nudge(d[0]!,d[1]!)}
  if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();undo()}
 })
-void builtin(chapters[0]!).then(()=>{document.documentElement.dataset.ready='1'})
+void builtin(home).then(()=>{document.documentElement.dataset.ready='1'})

@@ -8,6 +8,9 @@ const media=import.meta.glob('../../content/{chapters,characters}/*/assets/**/*.
  {eager:true,query:'?url',import:'default'}) as Record<string,string>
 const root='../../content/'
 export const chapters=Object.keys(logic).map(p=>p.split('/').at(-2)!)
+// Welches Kapitel ohne Angabe startet, steht in content/start.json.
+const wanted=Object.values(import.meta.glob('../../content/start.json',{eager:true,import:'default'}))[0] as {kapitel?:string}|undefined
+export const first=wanted?.kapitel&&chapters.includes(wanted.kapitel)?wanted.kapitel:chapters[0]!
 export const characterImage=(id:string,path:string)=>media[root+'characters/'+id+'/'+path]
 export const chapterImage=(id:string,path:string)=>media[root+'chapters/'+id+'/'+path]
 export const figures=Object.values(cast)
