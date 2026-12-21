@@ -62,3 +62,11 @@ Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Test
 4. `npm run schema` prüft die Kapitel und exportiert das JSON-Schema. Die Strukturprüfung allein erkennt keine fehlenden Medien oder Querverweise. Dafür ist der zweite Prüfschritt im selben Befehl erforderlich. Die Lösbarkeit gehört in Paket 02.
 
 Schema 1, Testkapitel Revision 2. requires verlangt ein gesetztes Flag, unless ein ungesetztes. blocked liefert den Sperrgrund. clear entfernt ein Flag. Dialoge mit choices bieten Antwort-IDs mit Text und Effekten. say kann zum nächsten Dialog verzweigen. Leere Antwort-Effekte beenden das Gespräch. Gehen nutzt Punkte, Ziele und Ausgänge ohne gesonderte Regel. Geben erfordert einen Empfänger und verbucht die Übergabe als consumed. Ein Gegenstand liegt genau an einem Ort. Bei einer Ablage in einem Raum muss es dort ein entsprechendes Ziel geben.
+
+
+### Befehl und Spielstand
+Der Einstieg liegt in [packages/adventure-core/index.ts](packages/adventure-core/index.ts). Nur geprüfte Kapitel an start und resolveCommand übergeben. select hält Verb und erste Auswahl lokal. Ein vollständiger Befehl hat verb, target und optional with. Ein offener Dialog akzeptiert nur answer mit Antwort-ID oder cancel. Ungültige Aktionen liefern den unveränderten Stand, einen Grund und keine Ereignisse.
+
+Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereignisse für Laufweg, Eingang, Übergabe, Text, Übung und Abschluss werden als Daten ausgegeben. practice meldet den Anlass an die spätere Lernintegration. Erst nach fünf Antworten darf diese den nächsten Spielabschnitt zeigen. Die Auswertung selbst gehört zu 04.
+
+save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt weder die Persistenz noch die spätere Altstandskonvertierung.
