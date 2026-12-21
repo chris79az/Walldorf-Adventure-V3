@@ -140,11 +140,12 @@ Beides startet als Effekt einer Regel oder Antwort. Der Spielzug ist dann schon 
 
 Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort gibt es je Art einmal am Tag Punkte.
 
+- **Eindeutig:** Das deutsche Wort muss auch ohne Zusammenhang klar sein. „Zettel“ allein kann vieles heißen, „Abholzettel“ nicht.
 - **Passend zur Geschichte:** Die Wortfrage gehört zu dem, was gerade in der Hand oder im Bild ist.
 - **Nicht zu dicht:** Zwischen zwei Wortübungen liegt mindestens eine andere Aktion.
 - Jedes Wort und jeder Bereich kommt je Durchgang nur einmal, auch wenn der Spieler die Aktion wiederholt.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
-- „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst.
+- „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst, dazu immer ein neues Schulwort.
 
 ## 7. Räume, Karte und Abschluss
 

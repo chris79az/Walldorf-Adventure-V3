@@ -39,6 +39,7 @@ for(const c of readdirSync(join(here,'chapters'))){
 }
 // Schulwörter: nur einzelne Wörter. Sie liegen nie im öffentlichen Repo.
 const one=t=>/^\p{L}+(?:['’-]\p{L}+)*$/u.test(t),words=[],known=new Set(),dir=join(base,'schulwoerter')
+const fix=json(join(here,'schulwoerter-korrektur.json')),drop=new Set(fix.weglassen)
 let unit=''
 for(const file of existsSync(dir)?readdirSync(dir).filter(f=>f.endsWith('.txt')):[])for(const line of readFileSync(join(dir,file),'utf8').split(/\r?\n/)){
  const head=line.match(/^#\s*unit\s*:\s*(.+)$/i)
@@ -46,8 +47,12 @@ for(const file of existsSync(dir)?readdirSync(dir).filter(f=>f.endsWith('.txt'))
  if(line.startsWith('#')||!line.includes('='))continue
  const [left,right]=line.split('=').map(t=>t.trim()),en=left.split('/')[0].trim(),means=right.split(/[,;/]/).map(t=>t.trim()).filter(Boolean),de=means.find(one)
  // Artikel und gleich geschriebene Wörter wie „Pizza“ sind keine sinnvolle Frage.
- if(!one(en)||!de||/^(der|die|das|ein|eine)$/i.test(de)||en.toLowerCase()===de.toLowerCase()||known.has(en.toLowerCase()))continue
- known.add(en.toLowerCase());words.push({en,de,means,unit})
+ if(!one(en)||!de||/^(der|die|das|ein|eine)$/i.test(de)||en.toLowerCase()===de.toLowerCase()||known.has(en.toLowerCase())||drop.has(en))continue
+ known.add(en.toLowerCase())
+ // Wörter, die beide richtig sein könnten, teilen ein Kennzeichen und erscheinen nie in derselben Frage.
+ const apart=fix['nie-zusammen'].filter(p=>p.includes(en)).map(p=>p.join('+'))
+ words.push({en,de:fix.bedeutung[en]??de,means:[...means,...apart],unit})
 }
+for(const en of [...drop,...Object.keys(fix.bedeutung),...fix['nie-zusammen'].flat()])if(existsSync(dir)&&!drop.has(en)&&!known.has(en))console.log('Korrektur ohne Wort: '+en)
 mkdirSync(join(here,'privat'),{recursive:true});writeFileSync(join(here,'privat/schulwoerter.json'),JSON.stringify(words))
 console.log('Bilder und '+words.length+' Schulwörter importiert')

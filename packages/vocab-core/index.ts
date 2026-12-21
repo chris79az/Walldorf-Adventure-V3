@@ -6,7 +6,7 @@ export type Word={en:string;de:string;unit?:string|undefined;means?:string[]|und
 export const XP={word:30,practice:10} as const
 export const ROUND=5,CHOICES=3
 // Lernkasten 1 bis 5. Falsch: sofort wieder dran. Richtig: frühestens nach so vielen Tagen.
-const DAYS=[0,0,1,2,4,8]
+const DAYS=[0,0,1,3,8,30]
 
 const question=z.strictObject({en:z.string(),de:z.string(),options:z.array(z.string()).min(2)})
 const item=z.discriminatedUnion('kind',[
@@ -34,7 +34,8 @@ export function parse(raw:string):Learning{
 
 const id=(en:string)=>en.toLowerCase()
 const meanings=(w:Word)=>[w.de,...w.means??[]].flatMap(t=>t.split(/[,;/]/)).map(t=>t.trim().toLowerCase()).filter(Boolean)
-const noun=(w:Word)=>/^\p{Lu}/u.test(w.de)
+// Grobe Wortart am Deutschen: Nomen groß, Verben enden auf -n. Dazu, ob das englische Wort groß beginnt.
+const sort=(w:Word)=>(/^\p{Lu}/u.test(w.de)?'nomen':/\p{Ll}n$/u.test(w.de)?'verb':'sonst')+(/^\p{Lu}/u.test(w.en)?' groß':'')
 const run=(l:Learning,chapter:string)=>l.runs[chapter]??{asked:[],queue:[]}
 const withRun=(l:Learning,chapter:string,r:Learning['runs'][string]):Learning=>({...l,runs:{...l.runs,[chapter]:r}})
 function shuffle<T>(list:T[],random:()=>number):T[]{
@@ -48,7 +49,7 @@ const unique=(list:Word[])=>{const seen=new Set<string>();return list.filter(w=>
 export function ask(w:Word,own:Word[],other:Word[],random:()=>number):Question{
  const taken=[w],fits=(v:Word)=>!taken.some(t=>id(t.en)===id(v.en)||meanings(t).some(m=>meanings(v).includes(m)))
  for(const same of [true,false])for(const list of [own,other])for(const v of shuffle(list,random))
-  if(taken.length<CHOICES&&(noun(v)===noun(w))===same&&fits(v))taken.push(v)
+  if(taken.length<CHOICES&&(sort(v)===sort(w))===same&&fits(v))taken.push(v)
  return {en:w.en,de:w.de,options:shuffle(taken.map(t=>t.en),random)}
 }
 
@@ -58,10 +59,11 @@ function ranked(l:Learning,list:Word[],now:number){
  const all=unique(list).map((w,i)=>({w,r:rank(w),i})).sort((a,b)=>a.r[0]!-b.r[0]!||a.r[1]!-b.r[1]!||a.i-b.i)
  return {open:all.filter(x=>x.r[0]!<2).map(x=>x.w),rest:all.filter(x=>x.r[0]===2).map(x=>x.w)}
 }
-// Fünf Wörter: drei aus dem Kapitel und zwei Schulwörter. Fehlt etwas, füllt die andere Liste auf.
+// Fünf Wörter: drei aus dem Kapitel, ein fälliges und ein neues Schulwort. Fehlt etwas, füllt der Rest auf.
+// Der feste Platz für Neues sorgt dafür, dass mit der Zeit wirklich alle Schulwörter drankommen.
 export function choose(l:Learning,own:Word[],school:Word[],now:number):Word[]{
- const known=new Set(own.map(w=>id(w.en))),a=ranked(l,own,now),b=ranked(l,school.filter(w=>!known.has(id(w.en))),now)
- return unique([...a.open.slice(0,3),...b.open.slice(0,ROUND-3),...a.open,...b.open,...a.rest,...b.rest]).slice(0,ROUND)
+ const fresh=(w:Word)=>!l.words[id(w.en)],known=new Set(own.map(w=>id(w.en))),a=ranked(l,own,now),b=ranked(l,school.filter(w=>!known.has(id(w.en))),now)
+ return unique([...a.open.slice(0,3),...b.open.filter(w=>!fresh(w)).slice(0,1),...b.open.filter(fresh).slice(0,1),...b.open.slice(0,ROUND-3),...a.open,...b.open,...a.rest,...b.rest]).slice(0,ROUND)
 }
 // Wörter eines Übungsbereichs. Ist keinem Wort der Bereich zugeordnet, gelten alle Wörter des Kapitels.
 export const pool=(words:Word[],unit:string)=>{const own=words.filter(w=>w.unit===unit);return own.length?own:words}
@@ -99,11 +101,13 @@ export type Answered={ok:boolean;question:Question;xp:number;already:boolean
 export function answer(l:Learning,chapter:string,text:string,now:number):{learning:Learning;result:Answered}|undefined{
  const r=run(l,chapter),i=r.queue[0],q=currentQuestion(l,chapter)
  if(!i||!q||!q.options.includes(text))return
- const ok=text===q.en,key=id(q.en),old=l.words[key],box=ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1
+ const ok=text===q.en,key=id(q.en),old=l.words[key]
+ // Vor der Fälligkeit bleibt ein richtiges Wort, wo es ist. Sonst wäre es nach vier Fragen am selben Tag „gelernt“.
+ const early=ok&&!!old&&old.due>now,box=early?old.box:ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1
  const bill=i.kind+':'+key,already=ok&&l.paid[bill]===day(now),xp=ok&&!already?XP[i.kind]:0
  const answers=i.kind==='practice'?[...i.answers,ok]:[],done=i.kind==='word'||answers.length===i.questions.length
  const next:Learning={...l,xp:l.xp+xp,paid:xp?{...l.paid,[bill]:day(now)}:l.paid,
-  words:{...l.words,[key]:{seen:(old?.seen??0)+1,ok:(old?.ok??0)+Number(ok),bad:(old?.bad??0)+Number(!ok),box,last:now,due:now+DAYS[box]!*864e5}}}
+  words:{...l.words,[key]:{seen:(old?.seen??0)+1,ok:(old?.ok??0)+Number(ok),bad:(old?.bad??0)+Number(!ok),box,last:now,due:early?old.due:now+DAYS[box]!*864e5}}}
  return {learning:withRun(next,chapter,{asked:r.asked,queue:done?r.queue.slice(1):[{...i,answers} as Item,...r.queue.slice(1)]}),
   result:{ok,question:q,xp,already,...(i.kind==='practice'?{round:{right:answers.filter(Boolean).length,total:i.questions.length,done}}:{})}}
 }

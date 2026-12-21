@@ -314,7 +314,7 @@
   ],
   "words": [
     {"en": "suitcase", "de": "Koffer", "unit": "in-der-kantine"},
-    {"en": "ticket", "de": "Zettel", "unit": "in-der-kantine"},
+    {"en": "ticket", "de": "Abholzettel", "unit": "in-der-kantine"},
     {"en": "table", "de": "Tisch", "unit": "in-der-kantine"},
     {"en": "chair", "de": "Stuhl", "unit": "in-der-kantine"},
     {"en": "coffee", "de": "Kaffee", "unit": "in-der-kantine"},

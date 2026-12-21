@@ -89,3 +89,24 @@ test('zwei Anlässe warten hintereinander, andere Kapitel bleiben getrennt',()=>
  l=answer(l,C,right(l),NOW)!.learning
  expect(pending(l,C)!.kind).toBe('practice')
 })
+test('ein Schulplatz bleibt für Neues, so kommen mit der Zeit alle Schulwörter dran',()=>{
+ const many:Word[]=Array.from({length:120},(_,i)=>({en:'word'+String.fromCharCode(97+i%26,97+Math.floor(i/26)),de:'Wort'+i}))
+ let l=empty();const seen=new Set<string>()
+ for(let d=0;d<130;d++){
+  const now=NOW+d*DAY;l=offer(restartRun(l,C),C,{kind:'practice',unit:'test-bereich'},{words,school:many,now,random:seeded(d+1)})
+  for(let i=0;i<5;i++){seen.add(right(l));l=answer(l,C,right(l),now)!.learning}
+ }
+ expect(many.filter(w=>seen.has(w.en))).toHaveLength(120)
+})
+test('ein Wort steigt nur auf, wenn es fällig ist',()=>{
+ let l=empty()
+ const again=(now:number)=>{l=offer(restartRun(l,C),C,{kind:'word',en:'door'},src(now));l=answer(l,C,'door',now)!.learning;return l.words.door!.box}
+ expect([again(NOW),again(NOW+1),again(NOW+2),again(NOW+DAY),again(NOW+DAY+1),again(NOW+4*DAY)]).toEqual([2,2,2,3,3,4])
+})
+test('falsche Antworten passen in Wortart und Großschreibung, soweit möglich',()=>{
+ const list:Word[]=[{en:'German',de:'Deutsch'},{en:'English',de:'Englisch'},{en:'Maths',de:'Mathematik'},{en:'hear',de:'hören'},{en:'eat',de:'essen'},{en:'write',de:'schreiben'},{en:'over',de:'über'},{en:'knife',de:'Messer'}]
+ for(let n=1;n<80;n++){
+  expect(ask(list[0]!,list,[],seeded(n)).options.sort()).toEqual(['English','German','Maths'])
+  expect(ask(list[3]!,list,[],seeded(n)).options.sort()).toEqual(['eat','hear','write'])
+ }
+})

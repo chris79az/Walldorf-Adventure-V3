@@ -1,0 +1,12 @@
+{
+  "hinweis": "Die Schulwortliste ist für Übersetzungen mit Zusammenhang gemacht. Für Fragen nach einem einzelnen Wort gelten diese Ausnahmen. Die Liste selbst bleibt unverändert.",
+  "weglassen": ["after", "to", "towards", "across", "then", "well", "memory", "operator", "notice", "terrific", "grade", "spaghetti", "cousin"],
+  "bedeutung": {
+    "special": "besonderer", "outside": "draußen", "chat": "Plauderei", "meet": "sich treffen", "prize": "Gewinn", "walk": "zu Fuß gehen",
+    "put": "legen, stellen", "ride": "reiten", "call": "anrufen", "wear": "anhaben", "girlfriend": "feste Freundin", "match": "Wettkampf",
+    "runner": "Läufer", "racing": "Rennsport", "usually": "normalerweise", "outlaw": "Gesetzloser", "sign": "Schild", "castle": "Burg",
+    "history": "Geschichte (Schulfach)", "grocer": "Lebensmittelhändler", "assistant": "Assistent, Assistentin", "player": "Spieler, Spielerin",
+    "caller": "Anrufer, Anruferin", "coach": "Trainer, Trainerin"
+  },
+  "nie-zusammen": [["make", "do"], ["bring", "take"], ["say", "tell"], ["shout", "cry"], ["piece", "play"], ["sight", "attraction"], ["hike", "walk"], ["exciting", "interesting"]]
+}
