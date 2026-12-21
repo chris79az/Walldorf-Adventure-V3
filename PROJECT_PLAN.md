@@ -1,0 +1,43 @@
+# Walldorf Adventure V3 – Projektplan
+
+Ziel ist ein wiederverwendbares Browser-Adventure mit eigenständigem Lernbereich. ZAP-Koffer dient als Referenz. Codex entwickelt allein. Christoph beurteilt Bedienung und Spielgefühl und entscheidet über die Freigabe. Die [Arbeitsregeln](AGENTS.md), [Abnahmetests](REQUIREMENTS.md) und [Schnittstellen](ARCHITECTURE.md) ergänzen diesen Plan. Der aktuelle Stand und alle Belege gehören ausschließlich in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1).
+
+## 00 · Bestandsprüfung und Referenzanalyse
+Nur das erste Repository lesen. Alte Fehler nach beobachteter Wirkung gruppieren, Gegenproben definieren und Handbücher klassischer Adventures sowie Touch-Bedienung auswerten. Medien, Geschichten, Wortbestand, GUI-Vorlage und SQL-Struktur erfassen. Modulverträge, Gerätebindung und Online-Pflicht festlegen. Kein Altcode-Audit, keine Datenmigration.
+
+**Freigabe** — Christoph prüft alle vier Dokumente einschließlich Datenbankbefund und Migrationsvorschlag. Erst ausdrückliche Zustimmung erlaubt Paket 01.
+
+## 01 · Fundament und Inhaltsprüfung
+TypeScript, Vite, Zod, Vitest und GitHub Actions einrichten. Modulgrenzen und Testdaten für SAP-Kantine und Ladeparkplatz anlegen. Aus dem Schema die öffentliche Kapitelbeschreibung mit Beispielen erzeugen. Prüfen auf unbekannte IDs, doppelte Ziele, fehlende Bilder, unzulässige Effekte, defekte Ausgänge und Koordinaten außerhalb des Bilds.
+
+**Freigabe** — Typprüfung, gültige Testszene und gezielt fehlerhafte Testdaten liefern in CI die erwarteten Ergebnisse. Keine Implementierung der Spielregeln im Kapitel.
+
+## 02 · Adventure-Kern und Solver
+Zustand, neun Verben, Auswahl und Abbruch, Inventar, Kombinationen, Dialoge, Bedingungen, Effekte, Szenenwechsel, Ereignisse und Abschluss implementieren. Snapshot speichern und verlustfrei wiederherstellen. Headless-Solver verwendet die produktiven Befehle. Einen Lösungsweg zeigen und zusätzlich im endlichen Testmodell erreichbare Zustände auf Rückwege zum Ziel prüfen. Wiederholungen und alternative Reihenfolgen einschließen.
+
+**Freigabe** — Zwei-Raum-Rätsel ohne Browser lösbar. Alle Verbpaare aus positivem und negativem Test bestanden. Absichtlich eingebaute Sackgasse erkannt. Suchgrenzen offen ausweisen. Ein abgebrochener Suchlauf ist kein Nachweis der Sackgassenfreiheit.
+
+## 03 · Erste interne Spielversion
+Originalentwurf vergleichen. HTML/CSS und SVG mit Wegpunkten, Animationen, Fußlinien, Sprechblasen, Karte, Ortswahl und vollständiger Bedienleiste anbinden. Kleiner lokaler HTML-Helfer zum Zeichnen und Exportieren der Zielpolygone. Alle neun Aktionen in den zwei Räumen bedienbar machen. Playwright mit WebKit bei 390 × 844 prüft sichtbare, bedienbare Aktionsleiste und Inventar sowie Aufnahme und Raumwechsel. Laptop mit Maus prüfen.
+
+**Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Erst bei positivem Urteil zum Spielgefühl mit 04 fortfahren. Keine öffentliche Demo.
+
+## 04 · Lernen, Speicherung und Teamspiel
+Zuerst Lernregeln und getrennte XP testen. Danach Familiengeräte, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Gleicher Online-Speicherpfad für Einzel- und Mehrspieler. Gleichzeitige Aufnahme, Doppeltipp, Netzverlust nach dem Speichern, Wiederverbindung und falsche Familienzuordnung testen.
+
+**Freigabe** — Zwei Browser sehen denselben Raum und dieselben Gegenstände. Pro Kind getrennte Ergebnisse. Falsche Antwort blockiert nie und bringt keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
+
+## 05 · Vollständiges ZAP-Kapitel und Elternbereich
+Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
+
+**Freigabe** — Alle zwölf Referenzrätsel lösbar, Lernbestand abgeglichen, keine bekannten Funktions- oder Darstellungsfehler. Alle relevanten CI-Prüfungen grün.
+
+## 06 · Unabhängiger Inhaltstest und Gesamtabnahme
+Eine externe Person erstellt ausschließlich aus dokumentiertem Format und Medien ein eigenes Kapitel. Kein Engine-Einblick, keine Mitentwicklung. Nur Inhaltsdateien hinzufügen. Unklarheiten der Dokumentation und erforderliche Kernänderungen als Abnahmefehler erfassen. Nach Korrektur den unabhängigen Nachweis wiederholen.
+
+Selbstreview des gesamten V3-Diffs gegen alle Anforderungen. Tests für Schema, Solver, Lernen, Speichern, Team und Browser vollständig ausführen. Echte Geräte erneut prüfen. Christoph spielt das Referenzkapitel und bewertet Verständlichkeit, Tempo, Humor und Rätsellogik.
+
+**Freigabe** — Alle Kriterien in Issue #1 belegt, keine offenen Funktionsfehler. Vor öffentlicher Demo separate ausdrückliche Freigabe durch Christoph einholen.
+
+## Späterer Umfang
+Weitere Kapitel in Walldorf, St. Leon-Rot und Ecuador, zusätzliche Statistiken, erweiterte Autorenwerkzeuge, iOS-Verpackung über Capacitor und möglicher Offline-Modus sind eigene Folgeentscheidungen. Die erste Version bleibt online. Keine Termin- oder Kostenzusage ohne Daten zur tatsächlichen Umsetzung.
