@@ -1,0 +1,68 @@
+# Anforderungen und praktische Abnahme
+
+Für 11–14-Jährige. Ziel sind 30–45 Minuten pro vollem Kapitel, freie Erkundung, Familienhumor und nachvollziehbare Rätsel. Sprache und Bilder müssen zusammenpassen. Kinder sagen Mama, Objekttexte verwenden Alex. Die folgenden Tests sind Sollvorgaben, keine bestandenen Prüfungen.
+
+## Warum der bisherige Ablauf scheiterte
+Grundlage sind Christophs Spielberichte, [Fehlerliste](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/BUGS.md) und [Abnahmeliste](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/docs/qa/ABNAHME.md) des ersten Repos. Ein lösbares Rätsel kann praktisch unbedienbar sein, wenn der Spieler sein Ziel nicht findet, sein Verb verliert oder die Wirkung nicht erkennt. Ein bestandener Durchlauf sagt zudem nichts über korrekte Lernpunkte aus. Das sind beobachtbare Probleme und abgeleitete Gegenmaßnahmen. Die internen Ursachen des alten Codes wurden bewusst nicht untersucht.
+
+| Fehlerbild | Verbindlicher Gegencheck |
+|---|---|
+| Heckklappe am Rad, Personen nur an den Beinen, Trainingsrad kaum erkennbar | Auf beiden Geräten Mitte und Rand jedes sichtbaren Ziels prüfen. Rad löst keine Heckklappe aus. Körper und Kopf treffen die Figur. |
+| Unsichtbare Ziele oder störende Emojis | Kleines dezentes goldenes Ziel-Icon dauerhaft über jedem aktiven Szenenziel, auch nach Reload. Inaktive Ziele verlieren Icon und Klickfläche gleichzeitig. Keine Emoji- oder Text-Chips. |
+| Inventarklick erzwingt Benutzen, unlogische Verbwahl | Ansehen und Öffnen direkt am Inventar ausführen. Sinnvolle Alternativen für Übergaben im Kapitel definieren. Falsche Kombination erklärt sich aus der Szene. |
+| Koffer doppelt oder über Carlos’ Kopf | Aufnahme genau einmal. Auch nach Raumwechsel und Reload nur ein Ort. Kein Inventarsymbol als Figurenbild. |
+| Weiße Ränder, Chani ohne Kopfhörer, falsches Bild zum Text | Sichtprüfung vor beiden Hintergründen, Kopfhörer, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
+| Inventar verdeckt, drei Menüs identisch | Safari-Leiste ein- und ausblenden. Alle Plätze erreichbar. Wörterbuch zeigt Bedeutungen, Üben startet Fragen, Fortschritt zeigt Ergebnisse. |
+| Alle sechs Antworten falsch und dennoch hohe XP | 12 Rätsel mit sechs Fehlern abschließen. Exakt 0 Vokabel-XP, richtige Lösungen sichtbar. Abenteuerfortschritt getrennt ausweisen. |
+| Frage erzwingt Wiederholung oder hält Rätsel an | Handlung vor Frage speichern. Ein Versuch, überspringbar. Andere Spieler dürfen weiterziehen. |
+| Doppelte Optionen, 348 statt erwarteter 445 | Normalisierte Optionen eindeutig. Dateisummen pro Unit gegen Import, Spiel und Elternsicht prüfen. Abweichungen einzeln begründen. |
+| Profilwechsel, verlorener Stand, doppelte Aktionen | Gleiche Anzeigenamen, zwei Browser, gleichzeitige Aufnahme, Netzabbruch und Wiedereinstieg mit getrennten Statistiken prüfen. |
+
+## Referenzanalyse für Paket 00
+Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in eigene V3-Prüfungen. Keine Übernahme von Grafiken, Dialogen oder Figuren. Keine gemessenen Original-Laufzeiten.
+
+| Quelle und Beobachtung | Regel und konkreter Test |
+|---|---|
+| [The Secret of Monkey Island](https://retrogamer.biz/wp-content/uploads/2016/02/Monkey-Island-The-Secret-of-Monkey-Island-Manual.pdf#page=5) verwendet Gehen als Standard und benennt Ziele in der Befehlszeile. | Freien Boden antippen lässt Carlos zum erreichbaren Wegpunkt laufen. Beim Anvisieren am Laptop erscheint der Objektname. Nach einer abgeschlossenen Aktion ist wieder Gehen aktiv. |
+| [Monkey Island 2](https://www.mocagh.org/lucasfilm/mi2uk-alt-manual.pdf#page=5) zeigt das voreingestellte Verb im Befehl. | Vor der Aktion ist erkennbar, was passiert. Ansehen wählen, Zettel antippen. Der Text beschreibt den Zettel, ohne Benutzen vorzuwählen. |
+| [Zak McKracken](https://files.replacementdocs.com/Zak_McKracken_-_Manual_-_PC.pdf#page=8) verbindet Inventarobjekte mit der sichtbaren Satzbildung. | Benutzen → Gegenstand zeigt die noch fehlende Ergänzung. Abbrechen oder Verbwechsel löscht den unvollständigen Satz ohne Zustandsänderung. |
+| [Fate of Atlantis](https://www.gamesdatabase.org/Media/SYSTEM/Microsoft_DOS/manual/Formated/Indiana_Jones_and_the_Fate_of_Atlantis.pdf#page=7) lässt Gesprächsentscheidungen auf weitere Antwortmöglichkeiten wirken. | Chani gibt einen nachvollziehbaren Hinweis. Nach Lösung ändert sich die passende Antwort. Gespräch verlassen und erneut beginnen darf keinen Hinweis unwiederbringlich sperren. |
+| [Day of the Tentacle](https://www.mocagh.org/lucasfilm/samnmax-maniac2-indyatlantis-manual.pdf#page=20) trennt Geben, Benutzen und Aufheben und bietet Dialogauswahl. | Geben erfordert Objekt und Empfänger. Eine unpassende Übergabe liefert eine kurze Reaktion der Figur. Richtige Übergabe zeigt erkennbar, wer das Objekt erhalten hat. |
+| [Thimbleweed Park – Touch-Leitfaden](https://www.appunwrapper.com/2017/09/20/thimbleweed-park-touch-controls-guide/) beschreibt direktes Tippen auf Verb, Objekt und Kombinationsziel. | Auf dem iPhone reicht ein Tipp je Auswahl. Keine Mausbewegung, kein Doppeltipp oder langes Drücken erforderlich. Ein Tipp auf das Icon wirkt wie ein Tipp auf sein Objekt. |
+
+### Bewegungen und Rückmeldungen
+- Auf Eingabe sofort sichtbare Auswahl oder Zielrückmeldung. Für Greifen und Reden läuft die Figur selbst zum passenden Standpunkt. Für das Lesen im Inventar bleibt sie stehen. Kein zusätzlicher Tipp zum Bestätigen.
+- Vor der eigentlichen Interaktion darf ein neues Gehziel den Lauf ändern. Bereits vollzogene Handlungen nicht erneut auslösen. Unerreichbare Ziele geben eine kurze Erklärung. Keine Wege durch Auto, Tresen oder Figuren.
+- Beim Raumwechsel landet Carlos am passenden Eingang. Kein sichtbarer Sprung aus der Bildmitte. Die Sprechblase folgt dem Sprecher, bleibt vollständig lesbar und verdeckt weder das angesprochene Ziel noch die nächste Auswahl.
+- Hover oder Touch hebt die Kontur hervor. Drei Sekunden zusätzliche Hervorhebung aller Ziele per „Objekte anzeigen“ oder Leertaste. Die goldenen Icons bleiben anschließend sichtbar. Keine Zeitvorgabe für Texte, die Kinder zum schnellen Lesen zwingt.
+
+## Oberfläche und Verben
+Dunkelblau und Gold nach verlinktem Original in ARCHITECTURE.md. Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
+
+| Verb | Erwartetes Verhalten |
+|---|---|
+| Gehen | Boden, erreichbaren Standpunkt oder Ausgang ansteuern. |
+| Reden | Gespräch mit der richtigen Figur beginnen. |
+| Ansehen | Szene oder Inventar beschreiben, ohne den Gegenstand zu verbrauchen. |
+| Nehmen | Einen erreichbaren Gegenstand einmal ins Inventar übernehmen. |
+| Benutzen | Direkt anwenden oder passend zum Gegenstand ein zweites Ziel verlangen. |
+| Geben | Empfänger auswählen, Übergabe prüfen und Besitz genau einmal ändern. |
+| Öffnen | Zugänglichen Behälter öffnen, Sperrgrund bei verriegeltem Ziel erklären. |
+| Schließen | Geöffnetes Ziel schließen, Inhalt entsprechend ausblenden. |
+| Drücken | Taste oder Schalter betätigen und die sichtbare Wirkung zeigen. |
+
+Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Eingaben dürfen keine unbeabsichtigten Effekte erzeugen.
+
+## Lernen, Familie und Eltern
+Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Freiwillige Fünferübungen, gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch oder ausgelassen null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
+
+V3.0 ist auch solo online. Familie koppelt Geräte einmalig. Danach Namensauswahl ohne Kinder-Code. Gemeinsamer Raum, Rätsel und Inventar, persönliche Fragen und Ergebnisse. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Kein Zugriff auf fremde Familien.
+
+## Fünf Minuten auf Christophs echtem iPhone nach 03
+1. Minute 1 — Ohne Erklärung in der Kantine ein Ziel finden und Carlos bewegen. Sind die Icons sichtbar und unaufdringlich?
+2. Minute 2 — Reden, Text lesen, abbrechen und erneut ansprechen. Reagiert die richtige Person verständlich?
+3. Minute 3 — Zettel aufnehmen, ansehen, eine falsche Kombination probieren und korrigieren. Ist die aktuelle Absicht jederzeit klar?
+4. Minute 4 — Zum Parkplatz wechseln, Heckklappe und angrenzendes Rad antippen. Stimmen Laufweg, Trefffläche und Rückmeldung?
+5. Minute 5 — Safari-Leiste umschalten, Inventar öffnen und zurückgehen. Bleibt alles erreichbar? Würdest du freiwillig weiterspielen?
+
+Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzeln. Störende Wartezeit, Rätselraten über die Bedienung oder ein fehlender Gerätebeleg sperren Paket 04. Befund mit Szene und Aktion in Issue #1 festhalten, korrigieren und betroffenen Schritt erneut abnehmen.
