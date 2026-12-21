@@ -28,6 +28,25 @@
    </g>
   </defs>
   <image id="back" y="102" width="909" height="728"/>
+  <g id="lot" pointer-events="none" style="display:none">
+   <defs>
+    <clipPath id="hatch"><path d="M197 194 Q225 90 475 95 Q686 101 618 287 L599 332 607 388 582 517 248 516 243 385 301 294Z"/></clipPath>
+    <clipPath id="emptyGround"><rect x="142" y="688" width="143" height="77" rx="18"/></clipPath>
+    <clipPath id="plug"><path d="M196 880 Q202 865 227 872 L285 882 Q307 888 301 916 L287 936 204 923Z"/></clipPath>
+   </defs>
+   <image id="parking" width="1000" height="1000"/>
+   <image id="raised" width="1000" height="1000" clip-path="url(#hatch)"/>
+   <image id="taken" width="1000" height="1000" clip-path="url(#emptyGround)"/>
+   <g id="charging">
+    <g transform="translate(114 395) scale(.43) rotate(-23) translate(-248 -902)">
+     <image id="socket" width="1254" height="1254" clip-path="url(#plug)"/>
+    </g>
+    <rect x="90" y="279" width="51" height="65" rx="3" fill="#041515"/>
+    <text x="115" y="319" fill="#68ffac" text-anchor="middle" style="font:22px AdventureUI">8412</text>
+   </g>
+   <rect x="22" y="22" width="275" height="51" rx="12" fill="#071724" stroke="#fdc949" stroke-width="2"/>
+   <text x="159" y="58" style="font:33px AdventureUI;text-anchor:middle;fill:#fff4d8">LADEPARKPLATZ</text>
+  </g>
   <g id="actor" pointer-events="none">
    <ellipse cx="288" cy="801" rx="88" ry="15" fill="#28190f" opacity=".34"/>
    <g id="stride"></g>
