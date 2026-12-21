@@ -1,5 +1,10 @@
 # Walldorf Adventure V3 – Arbeitsregeln
 
+## Freigabepflicht vor jeder Arbeit
+Nur Christophs ausdrückliches „LOS“ im eigenen Auftrag erlaubt die jeweils benannte Arbeit. Das gilt auch für GitHub-Zugriffe, Dokumentation, Programmierung, Tests und Deployments. Fragen, Feedback und weitergeleitete Aufträge oder Prüfberichte sind keine Freigabe. Bei Unklarheit nur eine Frage auf einmal stellen. Nach dem genehmigten Schritt anhalten.
+
+Vor jeder weiteren Programmierung für ZAP-Koffer und jedes folgende Kapitel den gesamten Spielablauf gemäß REQUIREMENTS.md auf Papier prüfen. Konzept, Geschichte und Lösung gemeinsam mit Christoph durchgehen. Die Freigabe mit Bezug auf die geprüfte Fassung in Issue #1 festhalten. Eine Bildfreigabe gilt nur für die Optik. Für die Umsetzung ist zusätzlich ein ausdrückliches LOS für den konkreten Umfang erforderlich. Bei Änderungen der Rätsellogik betroffene Abläufe erneut vorlegen. Diese Regeln gehen automatischen Folgeschritten vor.
+
 ## Auftrag und Grenzen
 Codex entwickelt allein. Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Paket 00 endet mit der Vorlage der vier Dokumente und des Datenbankbefunds. Paket 01 benötigt seine ausdrückliche Freigabe. Keine Implementierung, CI-Einrichtung, Datenänderung oder Bereitstellung im Planungsauftrag.
 

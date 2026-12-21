@@ -99,3 +99,12 @@ Schon beim Entwurf aus Spielersicht durchgehen und während der Umsetzung prüfe
 - Was passiert bei einer plausiblen Fehlhandlung? Eine konkrete, zur Situation passende Antwort geben. Sobald alle sachlichen Voraussetzungen erfüllt sind, muss der nächste Schritt sichtbar verfügbar sein.
 
 Vor der Fertigmeldung den vorgesehenen Weg und mindestens eine naheliegende Alternative aus Spielersicht prüfen. Ein erfolgreicher automatischer Durchlauf allein belegt nur die Lösbarkeit. Unbegründete Pflichtschritte sind offene Logikfehler.
+
+## Verbindlicher Ablaufplan pro Kapitel
+Vor der Programmierung muss für jede Szene und jedes Rätsel nachvollziehbar sein, was ein elfjähriges Kind ohne Vorwissen erkennen und entscheiden kann.
+
+- **Einstieg und Ziel.** Was weiß Carlos, was will er erreichen und warum? Welche Information hat der Spieler tatsächlich schon erhalten?
+- **Bild und Bedienung.** Wo befinden sich Figuren, Gegenstände und Ausgänge? Standpunkte, Trefferflächen, Markierungen, Schatten und Verdeckungen festlegen. Rätselrelevante Nummern, Anhänger und andere Details in lesbaren Nahaufnahmen zeigen.
+- **Lösung und Alternativen.** Je Schritt Ausgangszustand, sichtbaren Hinweis, mögliche Eingaben, Reaktion, Inventaränderung und neuen Zustand angeben. Andere Reihenfolgen, erneutes Ansprechen, falsche Kombinationen und Rückkehr in frühere Räume berücksichtigen. Keine stummen Fehlklicks.
+- **Übergang.** Dialog, tatsächliche Voraussetzungen, Karte und sichtbarer Ausgang müssen übereinstimmen. Wenn Mama zum Auto schickt, muss der Weg erkennbar und nutzbar sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
+- **Lernen und Abschluss.** Auslöser, Rückmeldung und Rückkehr ins Abenteuer für jede Wortaufgabe beschreiben. Die Auflösung erklärt den Verbleib aller wichtigen Gegenstände. Abschlussbild, Fortschritt und Ergebnis müssen zum erreichten Ziel passen.

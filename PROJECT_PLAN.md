@@ -2,6 +2,14 @@
 
 Ziel ist ein wiederverwendbares Browser-Adventure mit eigenständigem Lernbereich. ZAP-Koffer dient als Referenz. Codex entwickelt allein. Christoph beurteilt Bedienung und Spielgefühl und entscheidet über die Freigabe. Die [Arbeitsregeln](AGENTS.md), [Abnahmetests](REQUIREMENTS.md) und [Schnittstellen](ARCHITECTURE.md) ergänzen diesen Plan. Der aktuelle Stand und alle Belege gehören ausschließlich in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1).
 
+## Pflicht vor weiterer Programmierung · Konzept und Lösung
+Gilt ab sofort für das laufende Paket 03 und jedes weitere Kapitel. Die bisherige Reihenfolge der Pakete bleibt bestehen.
+
+1. Geschichte vom Einstieg bis zur Auflösung mit Motivation, Lernmomenten und Übergängen vollständig beschreiben.
+2. Für jede Szene die Rätselschritte gemäß REQUIREMENTS.md aufschreiben. Alle Abhängigkeiten über Raumgrenzen hinweg prüfen.
+3. Den Ablauf mit Christoph aus Sicht eines elfjährigen Erstspielers durchgehen. Zunächst ohne Hilfemenü oder Lösungswissen, dann mit anderen plausiblen Reihenfolgen und Fehlversuchen. Unklare Stellen auf dem Papier korrigieren.
+4. Die konkrete Fassung und Christophs Entscheidung in Issue #1 festhalten. Bis zur Freigabe und zum ausdrücklichen LOS für die Umsetzung bleibt die Programmierung gesperrt. Die spätere Geräte- und Spielabnahme bleibt erforderlich.
+
 ## 00 · Bestandsprüfung und Referenzanalyse
 Nur das erste Repository lesen. Alte Fehler nach beobachteter Wirkung gruppieren, Gegenproben definieren und Handbücher klassischer Adventures sowie Touch-Bedienung auswerten. Medien, Geschichten, Wortbestand, GUI-Vorlage und SQL-Struktur erfassen. Modulverträge, Namensauswahl und Online-Pflicht festlegen. Kein Altcode-Audit, keine Datenmigration.
 
