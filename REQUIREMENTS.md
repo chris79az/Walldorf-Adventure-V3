@@ -14,9 +14,9 @@ Grundlage sind Christophs Spielberichte, [Fehlerliste](https://github.com/chris7
 | Weiße Ränder, Chani ohne Kopfhörer, falsches Bild zum Text | Sichtprüfung vor beiden Hintergründen, Kopfhörer, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
 | Inventar verdeckt, drei Menüs identisch | Safari-Leiste ein- und ausblenden. Alle Plätze erreichbar. Wörterbuch zeigt Bedeutungen, Üben startet Fragen, Fortschritt zeigt Ergebnisse. |
 | Alle sechs Antworten falsch und dennoch hohe XP | 12 Rätsel mit sechs Fehlern abschließen. Exakt 0 Vokabel-XP, richtige Lösungen sichtbar. Abenteuerfortschritt getrennt ausweisen. |
-| Frage erzwingt Wiederholung oder hält Rätsel an | Handlung vor Frage speichern. Ein Versuch, überspringbar. Andere Spieler dürfen weiterziehen. |
+| Frage erzwingt Wiederholung oder hält Rätsel an | Handlung vor Frage speichern. Bei „Kurz üben“ alle fünf Antworten verlangen. Fehler kosten keine Wiederholung. |
 | Doppelte Optionen, 348 statt erwarteter 445 | Normalisierte Optionen eindeutig. Dateisummen pro Unit gegen Import, Spiel und Elternsicht prüfen. Abweichungen einzeln begründen. |
-| Profilwechsel, verlorener Stand, doppelte Aktionen | Gleiche Anzeigenamen, zwei Browser, gleichzeitige Aufnahme, Netzabbruch und Wiedereinstieg mit getrennten Statistiken prüfen. |
+| Profilwechsel, verlorener Stand, doppelte Aktionen | Eindeutige Namensauswahl, zwei Browser, gleichzeitige Aufnahme, Netzabbruch und Wiedereinstieg mit getrennten Statistiken prüfen. |
 
 ## Referenzanalyse für Paket 00
 Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in eigene V3-Prüfungen. Keine Übernahme von Grafiken, Dialogen oder Figuren. Keine gemessenen Original-Laufzeiten.
@@ -54,9 +54,9 @@ Dunkelblau und Gold nach verlinktem Original in ARCHITECTURE.md. Identisches qua
 Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Eingaben dürfen keine unbeabsichtigten Effekte erzeugen.
 
 ## Lernen, Familie und Eltern
-Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Freiwillige Fünferübungen, gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch oder ausgelassen null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
+Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwörter per Foto einzulesen ist erst nach V3 vorgesehen. Vorhandene Wörter bleiben erhalten. Gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
 
-V3.0 ist auch solo online. Familie koppelt Geräte einmalig. Danach Namensauswahl ohne Kinder-Code. Gemeinsamer Raum, Rätsel und Inventar, persönliche Fragen und Ergebnisse. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Kein Zugriff auf fremde Familien.
+V3.0 ist auch solo online. Kinder wählen nur ihren Spielernamen. Keine Gerätefreischaltung, kein Code, kein Link. Gemeinsamer Raum, Rätsel und Inventar, persönliche Fragen und Ergebnisse. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Die Namenswahl allein weist keine Identität nach. Keine privaten Daten in der öffentlichen Auswahl.
 
 ## Fünf Minuten auf Christophs echtem iPhone nach 03
 1. Minute 1 — Ohne Erklärung in der Kantine ein Ziel finden und Carlos bewegen. Sind die Icons sichtbar und unaufdringlich?
@@ -66,3 +66,9 @@ V3.0 ist auch solo online. Familie koppelt Geräte einmalig. Danach Namensauswah
 5. Minute 5 — Safari-Leiste umschalten, Inventar öffnen und zurückgehen. Bleibt alles erreichbar? Würdest du freiwillig weiterspielen?
 
 Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzeln. Störende Wartezeit, Rätselraten über die Bedienung oder ein fehlender Gerätebeleg sperren Paket 04. Befund mit Szene und Aktion in Issue #1 festhalten, korrigieren und betroffenen Schritt erneut abnehmen.
+
+### „Kurz üben“ ist Pflicht
+Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
+
+### Altstände
+Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren und prüfen. Bei unklarer Zuordnung von Profil, Kapitel oder Fortschritt Christoph fragen. Bis zur Klärung Original erhalten, weder löschen noch überschreiben oder neu starten.

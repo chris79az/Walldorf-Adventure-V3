@@ -3,7 +3,7 @@
 Ziel ist ein wiederverwendbares Browser-Adventure mit eigenständigem Lernbereich. ZAP-Koffer dient als Referenz. Codex entwickelt allein. Christoph beurteilt Bedienung und Spielgefühl und entscheidet über die Freigabe. Die [Arbeitsregeln](AGENTS.md), [Abnahmetests](REQUIREMENTS.md) und [Schnittstellen](ARCHITECTURE.md) ergänzen diesen Plan. Der aktuelle Stand und alle Belege gehören ausschließlich in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1).
 
 ## 00 · Bestandsprüfung und Referenzanalyse
-Nur das erste Repository lesen. Alte Fehler nach beobachteter Wirkung gruppieren, Gegenproben definieren und Handbücher klassischer Adventures sowie Touch-Bedienung auswerten. Medien, Geschichten, Wortbestand, GUI-Vorlage und SQL-Struktur erfassen. Modulverträge, Gerätebindung und Online-Pflicht festlegen. Kein Altcode-Audit, keine Datenmigration.
+Nur das erste Repository lesen. Alte Fehler nach beobachteter Wirkung gruppieren, Gegenproben definieren und Handbücher klassischer Adventures sowie Touch-Bedienung auswerten. Medien, Geschichten, Wortbestand, GUI-Vorlage und SQL-Struktur erfassen. Modulverträge, Namensauswahl und Online-Pflicht festlegen. Kein Altcode-Audit, keine Datenmigration.
 
 **Freigabe** — Christoph prüft alle vier Dokumente einschließlich Datenbankbefund und Migrationsvorschlag. Erst ausdrückliche Zustimmung erlaubt Paket 01.
 
@@ -23,9 +23,9 @@ Originalentwurf vergleichen. HTML/CSS und SVG mit Wegpunkten, Animationen, Fußl
 **Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Erst bei positivem Urteil zum Spielgefühl mit 04 fortfahren. Keine öffentliche Demo.
 
 ## 04 · Lernen, Speicherung und Teamspiel
-Zuerst Lernregeln und getrennte XP testen. Danach Familiengeräte, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Gleicher Online-Speicherpfad für Einzel- und Mehrspieler. Gleichzeitige Aufnahme, Doppeltipp, Netzverlust nach dem Speichern, Wiederverbindung und falsche Familienzuordnung testen.
+Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Gleicher Online-Speicherpfad für Einzel- und Mehrspieler. Gleichzeitige Aufnahme, Doppeltipp, Netzverlust nach dem Speichern, Wiederverbindung und Profilverwechslung testen.
 
-**Freigabe** — Zwei Browser sehen denselben Raum und dieselben Gegenstände. Pro Kind getrennte Ergebnisse. Falsche Antwort blockiert nie und bringt keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
+**Freigabe** — Zwei Browser sehen denselben Raum und dieselben Gegenstände. Pro Kind getrennte Ergebnisse. Pflichtrunde endet nach fünf Antworten, Fehler bringen keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
 
 ## 05 · Vollständiges ZAP-Kapitel und Elternbereich
 Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.

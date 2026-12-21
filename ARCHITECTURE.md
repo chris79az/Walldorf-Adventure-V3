@@ -12,7 +12,7 @@ Stichtag 21.12.2026. Nur chris79az/walldorf-adventure. [main](https://github.com
 | school_files / player | Hash und Zeitpunkt als Importnachweis behandeln. Kein Lernfortschritt. |
 | answers / id | Spieler, Wort, Ergebnis, Eingabe, Level und Zeit nur nach geprüfter Zuordnung importieren. Eindeutiger Herkunftsschlüssel je Quelle und Datensatz. |
 | progress / player + word | seen, ok, bad, box, last, due erhalten. Nicht zusätzlich aus bereits verbuchten Antworten aufaddieren. |
-| saves / player + episode | Altes game-Format nicht als V3-Snapshot laden. V3 beginnt mit neuem Abenteuerstand. Altdaten unverändert lassen. |
+| saves / player + episode | Alte Spielstände übernehmen. Versionierten Konverter für Profil, Kapitel, Raum, Gegenstände und Fortschritt vorsehen. Konvertierten Snapshot validieren und probeweise laden. Bei Mehrdeutigkeit anhalten und Christoph fragen. Niemals das Original löschen oder überschreiben. |
 | Elternzugang | Im Worker als Secret PARENT_PIN_HASH referenziert. Keine PIN-Tabelle übernehmen. V3 erhält getrennte Einrichtung je Familie. |
 
 ### Migrationsprüfung in 04
@@ -44,8 +44,11 @@ content/chapters/<id>/chapter.json und assets/ mit backgrounds, characters und o
 - Snapshot enthält Formatversion, Kapitel-ID und Revision, Raum, Objektorte, Flags, Dialogstand, Abschluss und fortlaufende Zugnummer. Unbekannte Versionen kontrolliert ablehnen, niemals still zurücksetzen.
 
 ## Familiengeräte und Sitzungen
-Eltern ordnen das Gerät über einen zeitlich begrenzten, einmalig einlösbaren Link zu. Danach bleibt eine widerrufbare Gerätesitzung per sicherem HttpOnly-Cookie erhalten. Nach Löschung oder Widerruf neu koppeln. Die Namensauswahl zeigt nur Familienprofile, bei gleichen Namen mit unterscheidbaren Symbolen. Interne ID statt Name verwenden. Kein Kinder-Code. Die Auswahl auf einem gemeinsam genutzten Gerät beweist nicht die Identität des Kindes. Elternfunktionen separat per PIN mit Versuchslimit schützen.
+Kinder wählen nur ihren Spielernamen, ohne Code, Link oder Freischaltung durch Eltern. Server ordnet den ausgewählten Eintrag einer stabilen Profil-ID zu und erstellt eine Sitzung. Keine dauerhafte Gerätebindung. Bei Namensgleichheit unterscheidbare Anzeigenamen verwenden. Namenswahl ist kein Identitätsnachweis. Auswahl auf den Spielkontext beschränken, keine globale Profil- oder Statistikliste. Elternfunktionen separat per PIN mit Versuchslimit schützen.
 
 Solo und Team laufen online über denselben Speicherpfad. Alle im selben Raum, Inventar gemeinsam. Der Client sendet Aktions-ID, erwartete Revision, Verb und Ziele. Server prüft Profil und Sitzung, verwirft veraltete Züge mit aktuellem Stand und beantwortet Wiederholungen ohne erneute Wirkung. Erst speichern, dann an alle verteilen. Nach Verbindungsabbruch Snapshot neu beziehen. Keine zweite maßgebliche Kopie in D1.
 
 Ein Lernanlass wird mit dem Spielzug gesichert und je berechtigtem Profil separat zugestellt. Versuch und XP je Sitzung, Anlass und Profil einmalig verbuchen. Bei Übertragungsfehler erneut zustellen, bereits gewertete Antworten nicht erneut zählen. Kein Zurückrollen des Spielzugs bei Lernfehlern. Elternstatistiken bleiben profilgebunden.
+
+### Lernpflicht und Umfang
+„Kurz üben“ erzeugt pro teilnehmendem Profil fünf feste Wort-IDs und einen gespeicherten Antwortstand. Je Position genau ein Versuch. Keine leeren Antworten oder Überspringen. Bei Fehler 0 XP und richtige Lösung anzeigen. Der auslösende Zug bleibt gespeichert. Fortsetzung nach fünf Antworten unabhängig vom Ergebnis. Teamregel bei Verbindungsabbruch vor Paket 04 klären. Fotoimport für Schulwörter liegt außerhalb von V3.
