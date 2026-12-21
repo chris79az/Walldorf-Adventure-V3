@@ -13,6 +13,27 @@ content/characters/<figuren-id>/
 
 **Stand:** erste Fassung aus Paket 03A, verbindlich nach 03C.
 
+## Vor dem Bauen
+
+Zuerst das Drehbuch schreiben und freigeben lassen, dann die Dateien. Der Prüfer erkennt Fehler in der Technik, aber keine Widersprüche in Geschichte oder Bild. Jede Frage muss sich klar beantworten lassen. Sonst das Rätsel ändern.
+
+**Geschichte, für jedes Rätsel**
+
+- Warum gibt es das Problem? Passt es zu Tageszeit, Ort und Wetter im Bild?
+- Warum hilft keine der anwesenden Figuren sofort? Der Grund muss einleuchten und nicht nur das Rätsel verlängern.
+- Warum löst genau dieser Gegenstand das Problem? Gäbe es im Bild etwas Naheliegenderes?
+- Woher weiß die Figur, was sie sagt? Behauptet sie etwas, das sie noch nicht wissen oder sehen kann?
+- Wo ist am Ende jeder Gegenstand? Geliehenes wird zurückgegeben, Versprochenes eingelöst.
+
+**Bild, für jeden Ort**
+
+- Ist alles zu sehen, wovon die Texte sprechen? Stimmen Licht, Farbe, Anzahl und Zustand?
+- Hat jeder Weg eine sichtbare Tür oder Öffnung? Sonst nur über die Karte wechseln.
+- Stimmen die Größen zu Figuren und Umgebung? Ist jeder Gegenstand auf dem Handy erkennbar und nicht verdeckt?
+- Steht jedes eingesetzte Bild glaubwürdig im Raum? Es darf nicht auf einem ähnlichen Gegenstand des Hintergrunds kleben.
+
+Fehlt ein passendes Bild, melden. Nicht mit einem unpassenden bauen.
+
 ## 1. IDs
 
 - Kleinbuchstaben, Ziffern und Bindestrich, beginnend mit einem Buchstaben. Ordnername und `id` des Kapitels sind gleich.

@@ -5,6 +5,8 @@ Nur Christophs ausdrückliches „LOS“ im eigenen Auftrag erlaubt die jeweils 
 
 Vor der Programmierung jedes Kapitels den gesamten Spielablauf gemäß REQUIREMENTS.md auf Papier prüfen. Konzept, Geschichte und Lösung gemeinsam mit Christoph durchgehen. Die Freigabe mit Bezug auf die geprüfte Fassung in Issue #1 festhalten. Eine Bildfreigabe gilt nur für die Optik. Für die Umsetzung ist zusätzlich ein ausdrückliches LOS für den konkreten Umfang erforderlich. Bei Änderungen der Rätsellogik betroffene Abläufe erneut vorlegen. Diese Regeln gehen automatischen Folgeschritten vor.
 
+**Ohne Ausnahme:** Das gilt auch für Testkapitel, Beispiele und Kapitel von KI-Helfern. Ohne freigegebenes Drehbuch entsteht keine Kapiteldatei. Ablauf unter „Vom Drehbuch zum Bau“ in REQUIREMENTS.md.
+
 ## Auftrag und Grenzen
 Für 03A bis 03C gilt das [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md). Claude entwickelt sie auf `claude/03a-engine`, solange ändert nur Claude den Code in V3. Codex bereitet Bilder, Texte und Geschichten vor. Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Paket 00 endet mit der Vorlage der vier Dokumente und des Datenbankbefunds. Paket 01 benötigt seine ausdrückliche Freigabe. Keine Implementierung, CI-Einrichtung, Datenänderung oder Bereitstellung im Planungsauftrag.
 

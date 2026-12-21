@@ -244,6 +244,7 @@ Ein **eigenes Kapitel mit zwei kleinen Räumen**. Claude und Codex kennen den Co
 
 **Der Autor bekommt nur:**
 
+- ein freigegebenes Drehbuch, siehe „Vom Drehbuch zum Bau“ in [REQUIREMENTS.md](../REQUIREMENTS.md)
 - `chapter.schema.json`, automatisch erzeugt
 - `docs/KAPITEL_FORMAT.md`, die Schnittstellen-Doku
 - freigegebene Bilder und Figuren
@@ -323,6 +324,7 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 | Safari auf dem iPhone bleibt leer | Test mit dem Minimalgerüst, bevor weitergebaut wird |
 | Claude und Codex ändern dieselben Dateien | Aufteilung nach A5 |
 | Technik ist grün, aber das Spiel macht keinen Spaß | iPhone-Test nach jedem Paket |
+| Technik ist grün, aber Geschichte oder Bild widersprechen sich | Drehbuch und Probebilder vor dem Bau freigeben |
 
 ---
 
@@ -343,6 +345,8 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 ---
 
 # Änderungen
+
+**Nach der Testszene:** Drehbuch und Probebilder sind Pflicht vor jedem Bau, auch bei Testkapiteln.
 
 **Nach 03A:** Einzelheiten des ersten Kapitels in dessen Notizen verschoben, Beispiele allgemein gefasst.
 

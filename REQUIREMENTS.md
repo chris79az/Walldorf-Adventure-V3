@@ -109,6 +109,17 @@ Vor der Programmierung muss für jede Szene und jedes Rätsel nachvollziehbar se
 - **Übergang.** Dialog, tatsächliche Voraussetzungen, Karte und sichtbarer Ausgang müssen übereinstimmen. Schickt eine Figur den Spieler irgendwohin, muss der Weg erkennbar und nutzbar sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
 - **Lernen und Abschluss.** Auslöser, Rückmeldung und Rückkehr ins Abenteuer für jede Wortaufgabe beschreiben. Die Auflösung erklärt den Verbleib aller wichtigen Gegenstände. Abschlussbild, Fortschritt und Ergebnis müssen zum erreichten Ziel passen.
 
+### Vom Drehbuch zum Bau
+Widersprüche werden auf dem Papier ausgeschlossen, nicht im fertigen Kapitel. Jeder Schritt muss fertig sein, bevor der nächste beginnt.
+
+1. **Drehbuch.** Höchstens eine halbe Seite mit Geschichte, Rätseln und Auflösung. Zu jedem Rätsel stehen die Antworten auf die Prüffragen aus dem Abschnitt „Vor dem Bauen“ in [KAPITEL_FORMAT.md](docs/KAPITEL_FORMAT.md).
+2. **Bildabgleich.** Jede Aussage der Geschichte mit den vorhandenen Bildern vergleichen. Passt etwas nicht, die Geschichte ändern oder das fehlende Bild melden.
+3. **Gegenprüfung.** Jemand, der nicht mitgeschrieben hat, sucht nur nach Widersprüchen. Alle Funde vor der Vorlage beheben.
+4. **Freigabe.** Christoph erhält Drehbuch und ein Probebild je Ort, zusammengesetzt aus den vorhandenen Bildern. Sein Ja mit Bezug auf die Fassung kommt in Issue #1. Erst danach wird mit seinem LOS gebaut.
+5. **Nach dem Bau.** Der Prüfer testet die Technik. Zusätzlich das Kapitel im Browser durchspielen und jeden Text mit dem Bild vergleichen. Abweichungen vom Drehbuch erneut vorlegen. Offene Widersprüche in der Meldung an Christoph zuerst nennen.
+
+Ein grüner Prüfbericht sagt nichts darüber, ob Geschichte und Bild stimmen.
+
 ## Abnahme der Entwicklungsumgebung vor Paket 04
 - **Rot – gesperrt.** Schema- oder Referenzfehler, fehlende Medien, falsches Bildformat oder Seitenverhältnis, unzulässige Ablageflächen, unerreichbare Standpunkte, widersprüchliche Zustände, fehlende Reaktionen, Sackgassen oder fehlerhaftes Wiederherstellen. Größen nur gegen eine definierte Perspektivskala und Toleranz prüfen.
 - **Gelb – Sichtprüfung offen.** Mögliche Überdeckungen, unklare Größenverhältnisse und uneindeutige Hotspots prüfen. Menschen beurteilen Zeichenstil, Licht, natürliche Bewegung, Verständlichkeit, Humor, Lernqualität und Spielgefühl. Ein Bildvergleich allein genügt nicht.

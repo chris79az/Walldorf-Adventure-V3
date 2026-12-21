@@ -14,6 +14,21 @@ Nachweis nach Pflichtenheft B7. Gehört nicht zum fertigen Spiel. Aufruf mit `?k
 - Er stellte 14 Fragen zur Anleitung und arbeitete mit eigenen Annahmen weiter. Die Antworten stehen jetzt in `docs/KAPITEL_FORMAT.md`. Streng nach B7 müsste ein neuer Autor die ergänzte Anleitung noch einmal erproben. Das entscheidet Christoph.
 - Beim Aufnehmen ins Repo waren zwei Tests rot, beide ohne Bezug zur Engine. Ein älterer Test benutzte `laufband` als erfundenen Namen, er heißt dort jetzt `test-laufband`. Die Geometriedatei hatte andere Zeilenumbrüche als der Editor sie schreibt, sie ist jetzt in dessen Schreibweise gespeichert. Der Inhalt ist unverändert.
 
+## Inhaltliche Schwächen
+
+Christoph hat das Level am 21.12.2026 gespielt: „ganz viele Ungereimtheiten“. Es belegt nur die Technik und ist **kein Vorbild** für andere Kapitel. Es wird nicht nachgebessert. Drehbuch und Probebilder wurden ihm vorher nicht vorgelegt, obwohl das Regelwerk es verlangt.
+
+Bei der Durchsicht danach gefunden:
+
+- Heller Tag und offene Klappe, trotzdem ist der Kofferraum „stockdunkel“.
+- Opa steht daneben und kennt den Schalter, hilft aber erst nach einem Klingeln.
+- Die Taschenlampe dient nur dazu, einen Lichtschalter zu finden.
+- Carlos sagt, dass die Tüte im Kofferraum liegt, obwohl er nichts sieht.
+- Chanis Taschenlampe wird nie zurückgegeben.
+- Opas Auto ist ein aufgesetztes Heck vor einem fast gleichen Auto.
+- Im Fitnessraum fehlt eine sichtbare Tür nach draußen.
+- Die Koffer im Regal sind zu klein und fast verdeckt, die Tüte ist zu groß.
+
 ## Hinweise des Prüfers
 
 Vier gelbe: Je eine Regel für Mama und Chani und zwei Texte (Alex, Chani) kommen nie vor. Sie sind für die Zeit nach dem Ende gedacht, dann ist das Kapitel aber schon beendet.
