@@ -1,0 +1,213 @@
+import data from '../../content/chapters/kantine/chapter.json' with {type:'json'}
+import {validate} from '../schema/index.ts'
+import {start,resolveCommand,save,restore,visibleTargets,inventory,type Action,type Verb} from '../adventure-core/index.ts'
+const files=import.meta.glob<string>('../../content/chapters/kantine/assets/*.webp',{eager:true,query:'?url',import:'default'})
+const asset=(file:string)=>files['../../content/chapters/kantine/'+file]!
+const chapter=validate(data,path=>!!asset(path))
+const room=chapter.scenes[0]!
+const el=(s:string)=>document.querySelector<HTMLElement>(s)!
+const stage=document.querySelector<SVGSVGElement>('#stage')!
+const modal=document.querySelector('dialog')!
+const key='walldorf.v3.sap.'+chapter.revision
+let state=start(chapter), writable=true
+try{const raw=localStorage.getItem(key);if(raw)state=restore(raw,chapter)}catch{writable=false}
+const actions={gehen:'walk',ansehen:'look',reden:'talk',benutzen:'use'}
+type Button=keyof typeof actions
+let verb:Button='ansehen',first='',tab='Karte',generation=0,attempt=0
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const name=(id:string)=>room.targets.find(t=>t.id===id)?.name??id
+const cap=(s:string)=>s[0]!.toUpperCase()+s.slice(1)
+const xy=(x:number,y:number)=>[x*.909,102+y*.842] as const
+const at=(id:string)=>xy(...room.points.find(p=>p.id===id)!.at)
+let [x,y]=at(state.point)
+function button(parent:HTMLElement,label:string,click:()=>void,icon=''){
+ const b=document.createElement('button')
+ if(icon)b.innerHTML='<i class="ref-icon" data-art="'+icon+'"></i>'
+ b.append(label);b.onclick=click;parent.append(b)
+ return b
+}
+function line(text:string,mama=false){
+ el('#line').style.visibility='visible'
+ el('#line b').textContent=mama?'MAMA':'CARLOS'
+ el('#line span').textContent=text
+ el('#line div').scrollTop=0
+ el('#line img').style.display=mama?'none':''
+}
+const progress=()=>Number(state.flags.includes('gefragt'))+Number(state.locations.koffer==='inventory')+
+ Number(state.locations.zettel!=='kantine')+Number(state.flags.includes('zugeordnet'))+Number(state.finished)
+function hint(){
+ if(state.finished)return 'Die Kantine ist geschafft. Mama hat die Autoschlüssel.'
+ if(!state.flags.includes('gefragt'))return 'Ich sollte Mama auf den Koffer ansprechen.'
+ if(state.locations.zettel==='kantine')return 'Auf der Theke liegt ein blauer Zettel.'
+ if(state.locations.koffer==='kantine')return 'Ich nehme den Koffer mit dem gelben Band.'
+ return state.flags.includes('zugeordnet')?'Ich zeige Mama den Abholzettel.':'Ich vergleiche den Zettel mit dem Koffer.'
+}
+function sentence(hover=''){
+ el('#intention').textContent=cap(verb)+' '+(first?name(first)+' mit ':'')+(hover||'…')
+}
+function tray(){
+ const area=el('#tray');area.replaceChildren()
+ const message=(s:string)=>{const p=document.createElement('p');p.textContent=s;area.append(p)}
+ if(tab==='Karte'){
+  for(const [i,title] of ['SAP-Kantine','Ladeparkplatz','ZAP-Studio'].entries()){
+   const b=button(area,title,()=>change('Inventar'))
+   b.disabled=i!==0;b.className='place'+(i?'':' current')
+   const pic=document.createElement('span')
+   pic.style.backgroundImage='url('+asset('assets/orte.webp')+')'
+   pic.style.backgroundPosition=i*50+'% center';b.prepend(pic)
+  }
+ }else if(tab==='Vokabeln')message('suitcase · Koffer　 ticket · Zettel　 table · Tisch　 chair · Stuhl　 coffee · Kaffee')
+ else{
+  const ids=inventory(state)
+  if(!ids.length)message('Inventar leer')
+  for(const id of ids){
+   const b=button(area,name(id),()=>pick(id))
+   const img=new Image();img.alt='';img.dataset.item=id;img.src=asset(chapter.items.find(i=>i.id===id)!.image)
+   b.prepend(img);b.classList.toggle('active',first===id)
+  }
+ }
+}
+function controls(){
+ sentence()
+ for(const b of document.querySelectorAll('#actions button,#tabs button')){
+  const on=b.textContent===cap(verb)||b.textContent===tab
+  b.setAttribute('aria-pressed',String(on));b.classList.toggle('active',on)
+ }
+ el('#progress').textContent=progress()+'/12'
+ el('#progress').style.setProperty('--progress',progress()/12*100+'%')
+ tray()
+}
+function change(next:string){tab=next;controls()}
+function pose(step=0,left=false){
+ const scale=1+(y-806)*.00128
+ el('#actor').setAttribute('transform',`translate(${x} ${y}) scale(${left?-scale:scale} ${scale}) translate(-255 -806)`)
+ el('#stride').setAttribute('transform','translate(0 '+(-Math.abs(step)*5)+')')
+ el('#nearLeg').setAttribute('transform','rotate('+(step*10)+' 253 591)')
+ el('#farLeg').setAttribute('transform','rotate('+(-step*9)+' 264 591)')
+}
+function paint(){
+ pose()
+ el('#paperArt').style.display=state.locations.zettel==='kantine'?'':'none'
+ el('#caseArt').style.display=state.locations.koffer==='kantine'?'':'none'
+ const zones=el('#zones');zones.replaceChildren()
+ for(const t of visibleTargets(state,chapter)){
+  const [ax,ay]=xy(...t.anchor)
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g')
+  g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',t.name)
+  g.innerHTML=`<polygon class="hit" points="${t.polygon.map(p=>xy(...p)).join(' ')}"/>
+  <g transform="translate(${ax} ${ay})"><circle r="45" fill="transparent"/><use href="#aim"/>
+  <text x="${Math.min(0,760-ax)}" y="-38"></text></g>`
+  g.querySelector('text')!.textContent=t.name
+  g.onpointerenter=e=>{if(e.pointerType==='mouse')sentence(t.name)}
+  g.onpointerleave=()=>sentence()
+  g.onclick=e=>{e.stopPropagation();pick(t.id)}
+  g.onkeydown=e=>{if(e.key==='Enter')pick(t.id)}
+  zones.append(g)
+ }
+ controls()
+}
+// The aisle passes behind the foreground case and to the left of the counter.
+async function walk(id:string,token:number){
+ const [dx,dy]=at(id)
+ const points=[at('mitte'),at('gang')].filter(([a])=>a>Math.min(x,dx)&&a<Math.max(x,dx))
+ if(dx<x)points.reverse()
+ for(const [a,b] of [...points,[dx,dy] as const]){
+  const sx=x,sy=y,startTime=performance.now(),ms=reduced?0:Math.hypot(a-x,b-y)*1.75
+  if(ms>2)await new Promise<void>(done=>{
+   function tick(now:number){
+    if(token!==generation)return done()
+    const u=Math.min(1,Math.max(0,(now-startTime)/ms))
+    x=sx+(a-sx)*u;y=sy+(b-sy)*u
+    pose(Math.sin(u*ms/76),a<sx)
+    if(u<1)requestAnimationFrame(tick);else done()
+   }
+   requestAnimationFrame(tick)
+  })
+  if(token!==generation)return false
+  x=a;y=b;pose()
+ }
+ return true
+}
+function choose(v:Button){
+ ++generation;pose();verb=v;first='';controls()
+}
+function pick(id:string){
+ if(verb!=='benutzen')return void run({verb:verb==='gehen'&&inventory(state).includes(id)?'ansehen':verb,target:id})
+ if(first){
+  if(first===id){choose('benutzen');return}
+  const give=chapter.rules.some(r=>r.verb==='geben'&&r.with===id)
+  return void run({verb:give?'geben':'benutzen',target:first,with:id})
+ }
+ if(inventory(state).includes(id)){
+  first=id;controls();line('Jetzt wähle ich das zweite Ziel.');return
+ }
+ const direct=chapter.rules.find(r=>r.target===id&&!r.with&&(['nehmen','drücken','öffnen','schließen','benutzen'] as Verb[]).includes(r.verb))
+ void run({verb:direct?.verb??'benutzen',target:id})
+}
+async function run(action:Action){
+ if(state.finished){line(hint());return}
+ const token=++generation
+ const result=resolveCommand(state,chapter,action,attempt++)
+ const target=room.targets.find(t=>t.id===(action.with??action.target))
+ const move=result.events.find(e=>e.type==='walk')
+ const goal=(move?.type==='walk'?move.point:undefined)??(target&&visibleTargets(state,chapter).includes(target)?target.waypoint:undefined)
+ el('#intention').textContent=cap(action.verb)+' '+(action.with?name(action.target)+(action.verb==='geben'?' an ':' mit '):'')+(target?.name??'')
+ first=''
+ if(goal&&!await walk(goal,token))return
+ verb='gehen'
+ if(!result.ok){controls();line(result.reason);return}
+ state=result.state
+ if(writable)try{localStorage.setItem(key,save(state))}catch{writable=false}
+ if(result.events.some(e=>e.type==='move'))tab='Inventar'
+ paint()
+ const say=result.events.find(e=>e.type==='say')
+ if(say)line(say.text,action.verb==='reden'||action.verb==='geben')
+ else if(action.verb==='gehen')el('#line').style.visibility='hidden'
+}
+stage.onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse())
+ if(p.y<500||p.x>650)return
+ const distance=(v:typeof room.points[number])=>{const [a,b]=at(v.id);return Math.hypot(a-p.x,b-p.y)}
+ const goal=[...room.points].sort((a,b)=>distance(a)-distance(b))[0]!
+ void run({verb:'gehen',target:goal.id})
+}
+function panel(title:string){
+ if(title==='Hinweise'){line(hint());return}
+ modal.replaceChildren()
+ const text=document.createElement('p')
+ text.textContent=title==='Spielstand'?(writable?'Lokaler Spielstand · '+progress()+'/12':'Der lokale Speicher ist nicht verfügbar.'):
+ title==='Multiplayer'?'Die SAP-Kantine ist im Einzelspielermodus.':'Einstellungen'
+ modal.append(text)
+ if(title==='Einstellungen'){
+  button(modal,reduced?'Laufbewegung einschalten':'Bewegung reduzieren',()=>{reduced=!reduced;modal.close()})
+  button(modal,'Kantine neu starten',()=>{
+   modal.replaceChildren('Nur diesen lokalen Kantinenstand zurücksetzen?')
+   button(modal,'Zurücksetzen',()=>{if(writable)localStorage.removeItem(key);location.reload()})
+   button(modal,'Abbrechen',()=>modal.close())
+  })
+ }
+ button(modal,'Schließen',()=>modal.close());modal.showModal()
+}
+let timer=0
+function reveal(){
+ el('#zones').classList.add('reveal');clearTimeout(timer)
+ timer=window.setTimeout(()=>el('#zones').classList.remove('reveal'),3000)
+}
+document.querySelectorAll('i').forEach(i=>i.className='ref-icon')
+for(const v of Object.keys(actions) as Button[])button(el('#actions'),cap(v),()=>choose(v),actions[v])
+for(const [title,icon] of Object.entries({Inventar:'inventory',Karte:'map',Vokabeln:'vocab'}))button(el('#tabs'),title,()=>change(title),icon)
+for(const [title,icon] of Object.entries({Spielstand:'save',Hinweise:'hint',Multiplayer:'team',Einstellungen:'settings'}))button(el('footer'),title,()=>panel(title),icon)
+document.querySelectorAll<HTMLElement>('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel!))
+el('#show').onclick=reveal
+el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'?'visible':'hidden'}
+el('#intention').onclick=()=>choose('gehen')
+document.onkeydown=e=>{
+ if(modal.open)return
+ if(e.key==='Escape')choose('gehen')
+ if(e.code==='Space'){e.preventDefault();reveal()}
+}
+for(const img of document.querySelectorAll('#back,#front'))img.setAttribute('href',asset(room.background))
+for(const img of document.querySelectorAll('.atlas'))img.setAttribute('href',asset('assets/figuren.webp'))
+el('#line img').setAttribute('src',asset('assets/portrait.webp'))
+paint()
+line(state.turn?hint():'Gelbes Klebeband? Mamas Koffer sah doch anders aus.')

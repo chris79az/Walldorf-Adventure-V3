@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "id": "sap-kantine",
+  "revision": 1,
+  "title": "ZAP-Koffer",
+  "startScene": "kantine",
+  "finishFlag": "bereit",
+  "flags": [
+    "gefragt",
+    "zugeordnet",
+    "bereit"
+  ],
+  "units": [],
+  "scenes": [
+    {
+      "id": "kantine",
+      "points": [
+        {
+          "id": "start",
+          "at": [
+            280,
+            836
+          ]
+        },
+        {
+          "id": "links",
+          "at": [
+            215,
+            808
+          ]
+        },
+        {
+          "id": "mitte",
+          "at": [
+            422,
+            652
+          ]
+        },
+        {
+          "id": "gang",
+          "at": [
+            510,
+            522
+          ]
+        },
+        {
+          "id": "theke",
+          "at": [
+            680,
+            590
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "alex",
+          "name": "Mama",
+          "waypoint": "mitte",
+          "polygon": [
+            [
+              580,
+              368
+            ],
+            [
+              634,
+              336
+            ],
+            [
+              688,
+              395
+            ],
+            [
+              715,
+              551
+            ],
+            [
+              666,
+              697
+            ],
+            [
+              666,
+              824
+            ],
+            [
+              568,
+              824
+            ],
+            [
+              572,
+              519
+            ]
+          ],
+          "anchor": [
+            625,
+            318
+          ],
+          "answers": {
+            "ansehen": "Mama sieht aus, als hätte ihr Laptop gerade Urlaub beantragt.",
+            "benutzen": "Ich könnte sie einfach fragen."
+          }
+        },
+        {
+          "id": "kaffee",
+          "name": "Kaffeemaschine",
+          "waypoint": "theke",
+          "polygon": [
+            [
+              816,
+              255
+            ],
+            [
+              991,
+              249
+            ],
+            [
+              993,
+              392
+            ],
+            [
+              851,
+              392
+            ],
+            [
+              816,
+              342
+            ]
+          ],
+          "anchor": [
+            890,
+            245
+          ],
+          "answers": {
+            "ansehen": "Zwei Düsen, zwölf Knöpfe. Mama kennt alle auswendig.",
+            "reden": "Sie antwortet nur auf Italienisch."
+          }
+        },
+        {
+          "id": "zettel",
+          "name": "Abholzettel",
+          "waypoint": "theke",
+          "polygon": [
+            [
+              744,
+              410
+            ],
+            [
+              777,
+              376
+            ],
+            [
+              858,
+              382
+            ],
+            [
+              832,
+              436
+            ],
+            [
+              746,
+              428
+            ]
+          ],
+          "anchor": [
+            810,
+            376
+          ],
+          "answers": {
+            "ansehen": "ZAP. Schließfach sieben. Das ist doch Chanis Fitnessstudio!"
+          }
+        },
+        {
+          "id": "koffer",
+          "name": "Koffer",
+          "waypoint": "mitte",
+          "polygon": [
+            [
+              380,
+              724
+            ],
+            [
+              482,
+              679
+            ],
+            [
+              560,
+              709
+            ],
+            [
+              561,
+              779
+            ],
+            [
+              448,
+              829
+            ],
+            [
+              380,
+              805
+            ]
+          ],
+          "anchor": [
+            479,
+            670
+          ],
+          "answers": {
+            "ansehen": "Gelbes Klebeband? Mamas Koffer sah doch anders aus.",
+            "öffnen": "Der gehört jemand anderem. Ich lasse ihn zu."
+          }
+        }
+      ],
+      "background": "assets/kantine.webp",
+      "exits": []
+    }
+  ],
+  "items": [
+    {
+      "id": "koffer",
+      "location": "kantine",
+      "image": "assets/koffer.webp"
+    },
+    {
+      "id": "zettel",
+      "location": "kantine",
+      "image": "assets/zettel.webp"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "weiter",
+      "text": "Der Abholzettel und der Koffer gehören zusammen. Nimm beides mit zum Auto!"
+    },
+    {
+      "id": "frage",
+      "text": "Das ist nicht mein Projektorkoffer! Findest du heraus, wem er gehört?"
+    },
+    {
+      "id": "espresso",
+      "text": "Ein Espresso für mich? Mama würde bis Weihnachten kein Auge zutun."
+    },
+    {
+      "id": "lesen",
+      "text": "ZAP, Nummer sieben. Die Sieben kommt mir bekannt vor."
+    },
+    {
+      "id": "tragen",
+      "text": "Ganz schön schwer für einen Koffer voller Sportklamotten!"
+    },
+    {
+      "id": "paar",
+      "text": "Die Nummer auf dem Griff passt! Ich zeige Mama den Zettel."
+    },
+    {
+      "id": "ende",
+      "text": "Gut gesehen, Carlos! Wir bringen den Koffer ins ZAP. Die Autoschlüssel habe ich."
+    }
+  ],
+  "rules": [
+    {
+      "verb": "reden",
+      "target": "alex",
+      "requires": "zugeordnet",
+      "effects": [
+        {
+          "type": "say",
+          "dialogue": "weiter"
+        }
+      ]
+    },
+    {
+      "verb": "reden",
+      "target": "alex",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "gefragt"
+        },
+        {
+          "type": "say",
+          "dialogue": "frage"
+        }
+      ]
+    },
+    {
+      "verb": "drücken",
+      "target": "kaffee",
+      "effects": [
+        {
+          "type": "say",
+          "dialogue": "espresso"
+        }
+      ]
+    },
+    {
+      "verb": "nehmen",
+      "target": "zettel",
+      "effects": [
+        {
+          "type": "move",
+          "item": "zettel",
+          "location": "inventory"
+        },
+        {
+          "type": "say",
+          "dialogue": "lesen"
+        }
+      ]
+    },
+    {
+      "verb": "nehmen",
+      "target": "koffer",
+      "requires": "gefragt",
+      "blocked": "Ich frage lieber erst Mama, bevor ich mit fremdem Gepäck verschwinde.",
+      "effects": [
+        {
+          "type": "move",
+          "item": "koffer",
+          "location": "inventory"
+        },
+        {
+          "type": "say",
+          "dialogue": "tragen"
+        }
+      ]
+    },
+    {
+      "verb": "benutzen",
+      "target": "zettel",
+      "with": "koffer",
+      "inInventory": "zettel",
+      "blocked": "Ich muss den Abholzettel erst nehmen.",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "zugeordnet"
+        },
+        {
+          "type": "say",
+          "dialogue": "paar"
+        }
+      ]
+    },
+    {
+      "verb": "geben",
+      "target": "zettel",
+      "with": "alex",
+      "requires": [
+        "zugeordnet",
+        "gefragt"
+      ],
+      "inInventory": "koffer",
+      "blocked": "Erst mit Mama reden, die Nummern vergleichen und den Koffer nehmen.",
+      "effects": [
+        {
+          "type": "move",
+          "item": "zettel",
+          "location": "consumed"
+        },
+        {
+          "type": "flag",
+          "flag": "bereit"
+        },
+        {
+          "type": "say",
+          "dialogue": "ende"
+        }
+      ]
+    }
+  ]
+}
