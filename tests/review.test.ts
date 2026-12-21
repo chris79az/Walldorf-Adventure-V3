@@ -7,11 +7,11 @@ import { reference } from './reference.ts'
 // The four Chani stages are fixture data only.
 function stages() {
   const c=reference()
-  c.flags.push('laufband','rueckgabe')
+  c.flags.push('test-laufband','test-rueckgabe')
   const rows = [
-    {requires:['laufband','test-abgegeben','rueckgabe'],line:'test-danke'},
-    {requires:['laufband','test-abgegeben'],unless:['rueckgabe','test-fertig'],inInventory:['test-zettel'],line:'test-bereit'},
-    {requires:['laufband'],unless:['rueckgabe'],line:'test-licht'},
+    {requires:['test-laufband','test-abgegeben','test-rueckgabe'],line:'test-danke'},
+    {requires:['test-laufband','test-abgegeben'],unless:['test-rueckgabe','test-fertig'],inInventory:['test-zettel'],line:'test-bereit'},
+    {requires:['test-laufband'],unless:['test-rueckgabe'],line:'test-licht'},
     {line:'test-frage'}
   ]
   c.rules = c.rules.filter(r=>r.verb!=='reden')
@@ -30,11 +30,11 @@ test('Chani / erste passende Regel für vier Phasen, alle Bedingungen gelten zus
     return resolveCommand(s,c,{verb:'reden',target:'test-chani'}).events
   }
   expect(response([])).toMatchObject([{dialogue:'test-frage'}])
-  expect(response(['laufband'])).toMatchObject([{dialogue:'test-licht'}])
-  expect(response(['laufband','test-abgegeben'])).toMatchObject([{dialogue:'test-licht'}])
-  expect(response(['laufband'],true)).toMatchObject([{dialogue:'test-licht'}])
-  expect(response(['laufband','test-abgegeben'],true)).toMatchObject([{dialogue:'test-bereit'}])
-  expect(response(['laufband','test-abgegeben','rueckgabe'],true)).toMatchObject([{dialogue:'test-danke'}])
+  expect(response(['test-laufband'])).toMatchObject([{dialogue:'test-licht'}])
+  expect(response(['test-laufband','test-abgegeben'])).toMatchObject([{dialogue:'test-licht'}])
+  expect(response(['test-laufband'],true)).toMatchObject([{dialogue:'test-licht'}])
+  expect(response(['test-laufband','test-abgegeben'],true)).toMatchObject([{dialogue:'test-bereit'}])
+  expect(response(['test-laufband','test-abgegeben','test-rueckgabe'],true)).toMatchObject([{dialogue:'test-danke'}])
 })
 
 test('Unbekannte oder widersprüchliche Listen ablehnen',()=>{
@@ -172,9 +172,9 @@ test('Gleiche Bedingungen bleiben auch bei umgekehrten Listen und Zielen ein Dup
 
 test('Inventarantwort ohne Szenenziel und ohne Laufweg',()=>{
   const data=reference()
-  data.items.push({id:'ticket',location:'inventory',image:'assets/zettel.svg',answers:{ansehen:'Reihe vier.'}})
+  data.items.push({id:'test-ticket',location:'inventory',image:'assets/zettel.svg',answers:{ansehen:'Reihe vier.'}})
   const c=validate(data,()=>true)
-  expect(resolveCommand(start(c),c,{verb:'gehen',target:'ticket'}).events)
+  expect(resolveCommand(start(c),c,{verb:'gehen',target:'test-ticket'}).events)
     .toEqual([{type:'reply',text:'Reihe vier.'}])
 })
 

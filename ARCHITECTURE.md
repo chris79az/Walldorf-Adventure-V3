@@ -135,7 +135,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 
-**Stand.** 03A, 03B und 03C gebaut. Es folgt die unabhängige Testszene.
+**Stand.** 03A, 03B und 03C gebaut. Die unabhängige Testszene `beweislevel` läuft ohne Änderung an `packages` oder `tools`.
 
 **Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI, Figuren und Kapitelbilder unter `assets/privat`. Welche Bilder ein Kapitel braucht, steht in seiner `bilder.json`. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 

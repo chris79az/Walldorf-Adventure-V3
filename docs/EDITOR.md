@@ -6,7 +6,7 @@ Legt fest, wo in einer Szene was ist. Er ändert nur `scene_geometry.json`. Gesc
 
 ## Vorhandenes Kapitel bearbeiten
 
-Oben Kapitel und Szene wählen, ändern, **Speichern**. Die Datei ersetzt `content/chapters/<id>/scene_geometry.json`.
+Oben Kapitel und Szene wählen, ändern, **Speichern**. Die Datei ersetzt `content/chapters/<id>/scene_geometry.json`. Von Hand geschriebene Geometrie einmal im Editor laden und speichern: `npm run check` verlangt dessen Schreibweise.
 
 ## Neues Kapitel
 

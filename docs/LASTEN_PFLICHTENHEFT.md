@@ -1,7 +1,7 @@
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
-**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B und 03C gebaut
+**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B, 03C und Testszene fertig, Abnahme offen
 **Grundlage:** Branch `feature/03-originaloberflaeche`, Commit `b362bdf`
 
 **Lastenheft (Teil A):** Was soll die Umgebung können? Das legt Christoph fest.
@@ -269,15 +269,15 @@ Das Beispiel wird bei jeder Prüfung mitgetestet, damit es nicht veraltet. Die P
 
 Nachzuweisen sind:
 
-- [ ] Raumwechsel hin und zurück
-- [ ] Zwei verschiedene Lösungswege
-- [ ] Gegenstand aufnehmen und kombinieren
-- [ ] Sichtbarer Zustandswechsel
-- [ ] Verzweigter Dialog
-- [ ] Auslöser für „Kurz üben“
-- [ ] Speichern und Fortsetzen
-- [ ] Sinnvolle Antworten auf falsche Aktionen
-- [ ] **Keine Änderung in `packages` oder `tools`**
+- [x] Raumwechsel hin und zurück
+- [x] Zwei verschiedene Lösungswege
+- [x] Gegenstand aufnehmen und kombinieren
+- [x] Sichtbarer Zustandswechsel
+- [x] Verzweigter Dialog
+- [x] Auslöser für „Kurz üben“
+- [x] Speichern und Fortsetzen
+- [x] Sinnvolle Antworten auf falsche Aktionen
+- [x] **Keine Änderung in `packages` oder `tools`**
 
 **Bewertung**
 
@@ -336,8 +336,9 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 - [x] LOS für Paket 03B am 21.12.2026
 - [ ] Christoph hat den Prüfbericht angesehen
 - [x] LOS für Paket 03C am 21.12.2026
-- [ ] Christoph hat im Editor einen Gegenstand verschoben
-- [ ] LOS für die Testszene
+- [x] Christoph hat im Editor auf dem iPhone in Safari einen Gegenstand verschoben
+- [x] LOS für die Testszene am 21.12.2026
+- [ ] Christoph hat die Testszene gespielt und gibt die Umgebung frei
 
 ---
 
