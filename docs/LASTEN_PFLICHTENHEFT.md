@@ -69,6 +69,7 @@ Ansehen, Nehmen, Reden, Benutzen, Kombinieren, Geben, Öffnen, Schließen, Drüc
 - Claude arbeitet auf `claude/03a-engine`. `main`, `staging` und Codex' Branch bleiben unberührt.
 - Solange 03A läuft, ändert nur Claude den Code in V3. Codex kann Bilder, Texte und Geschichten vorbereiten.
 - Das V3-Repo ist **öffentlich**. Die GUI-Grafiken aus dem ersten Repo werden dort nicht eingecheckt, sondern nur beim Bauen übernommen. Für alle anderen Bilder gilt die Bildprüfung in B2.
+- Claude zeichnet keine Bilder. Vorhandene werden verwendet und höchstens freigestellt, fehlende kommen von Christoph oder Codex.
 - Jeder fertige Teilschritt wird sofort gesichert. Dokumente und Issue #1 werden im selben Schritt aktualisiert.
 - In den gemeinsamen Stand kommt nur, was Christoph freigegeben hat.
 
@@ -166,7 +167,7 @@ Die Bilder, die schon im Repo liegen, werden in 03A einmal nachgeprüft.
 | P6 | Freies Laufen ist reine Darstellung. Regeln und Spielstand kennen nur die festen Standpunkte, damit der Solver weiter alles prüfen kann. Nach dem Neuladen steht Carlos am letzten Standpunkt. | L5, L9 |
 | P7 | Bild, Hotspot und Fadenkreuz wechseln immer gemeinsam mit dem Zustand. Aufgenommene Gegenstände verschwinden samt Schatten. | L4, L7 |
 | P8 | Hinweise, Fortschritt, Karte, Sprecher und Wortliste kommen aus der Kapiteldatei. | L1, L4 |
-| P9 | Koffer, Zettel und Adapter werden eigene freigestellte Bilder. | L4 |
+| P9 | Koffer, Zettel und Adapter werden aus vorhandenen Bildern freigestellt. | L4 |
 | P10 | „Kurz üben“ wird ausgelöst und angezeigt, noch ohne Wörter und Auswertung. | L4 |
 | P11 | Vorhandene Browser-Spielstände werden übernommen. Ist das nicht möglich, bleibt das Original erhalten. | L4 |
 | P12 | Die Sackgasse bei Mama wird in der Kapiteldatei behoben, siehe B4. | L9 |

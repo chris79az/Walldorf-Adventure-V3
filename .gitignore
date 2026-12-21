@@ -8,5 +8,6 @@ coverage/
 
 /test-results/
 
-# Figurenbilder kommen beim Bauen aus dem privaten ersten Repo
+# Diese Bilder kommen beim Bauen aus dem privaten ersten Repo
 /content/characters/*/assets/
+/content/chapters/*/assets/privat/

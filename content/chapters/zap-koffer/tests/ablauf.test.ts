@@ -5,7 +5,7 @@ import {resolveCommand,start,visibleTargets,type Command,type State} from '../..
 import {solve} from '../../../../packages/adventure-core/solver.ts'
 const base='content/chapters/zap-koffer/',read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 const c=assemble(read(base+'chapter_logic.json'),read(base+'scene_geometry.json'),
- ['alex','carlos'].map(n=>read('content/characters/'+n+'/character.json')),p=>statSync(base+p).size>0,()=>true).chapter
+ ['alex','carlos'].map(n=>read('content/characters/'+n+'/character.json')),p=>p.startsWith('assets/privat/')||statSync(base+p).size>0,()=>true).chapter
 const talk:Command={verb:'reden',target:'alex'},paper:Command={verb:'nehmen',target:'zettel'},
  bag:Command={verb:'nehmen',target:'koffer'},match:Command={verb:'benutzen',target:'zettel',with:'koffer'},
  give:Command={verb:'geben',target:'zettel',with:'alex'}

@@ -11,7 +11,7 @@ const cast=readdirSync(people,{withFileTypes:true}).filter(d=>d.isDirectory()).m
 const step=(c:object)=>Object.values(c).join(' · ')
 for (const base of chosen.length ? chosen : readdirSync(root).map(d=>join(root,d))) {
   const c=assemble(read(join(base,'chapter_logic.json')),read(join(base,'scene_geometry.json')),cast,
-    p=>existsSync(join(base,p)),()=>true)
+    p=>p.startsWith('assets/privat/') || existsSync(join(base,p)),()=>true)
   if (c.draft) { console.log(c.logic.id+' · ENTWURF, nicht freigebbar'); continue }
   const r=solve(c.chapter), ok=r.complete && r.solution && r.deadEnds===0
   console.log(c.logic.id+' · '+r.states+' Zustände · '+(r.complete ? (r.solution ? 'lösbar in '+r.solution.length+' Schritten' : 'NICHT LÖSBAR')+' · Sackgassen: '+r.deadEnds : 'Suchlimit erreicht, nicht bestanden'))

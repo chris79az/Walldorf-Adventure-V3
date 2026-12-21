@@ -23,6 +23,9 @@ Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle.
 - [Projektplan](PROJECT_PLAN.md) für Reihenfolge und Freigaben.
 - Nur Issue #1 enthält laufenden Status und Nachweise. Keine parallelen Fortschrittsdateien.
 
+## Bilder
+**Claude zeichnet, malt und gestaltet keine Bilder.** Immer zuerst die vorhandenen Bilder und Objekte aus V3 und dem ersten Repo verwenden. Claude darf sie nur unverändert freistellen, ausschneiden oder zusammensetzen. Fehlt ein Bild oder ist es unbrauchbar, anhalten und melden. Neue Bilder kommen von Christoph oder Codex. Herkunft in [BILDER.md](docs/BILDER.md) festhalten.
+
 ## Verbindliche Arbeitsweise für die Oberfläche
 [Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Wer entwickelt, prüft gezielt die geänderten Stellen. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
 

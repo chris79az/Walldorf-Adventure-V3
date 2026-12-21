@@ -143,12 +143,12 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Offen.** Abnahme auf dem iPhone in Safari. Danach 03B.
 
-**Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI und Figuren. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
+**Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI, Figuren und einzelne Inventarbilder unter `assets/privat`. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 
 ```sh
 npm ci
 npm run ui:import -- /pfad/zum/ersten-repo
-node content/characters/import.mjs /pfad/zum/ersten-repo
+node content/import.mjs /pfad/zum/ersten-repo
 npm run ui:dev
 ```
 

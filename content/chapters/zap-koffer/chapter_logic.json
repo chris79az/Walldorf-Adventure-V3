@@ -51,7 +51,7 @@
       "name": "Abholzettel",
       "type": "item",
       "start": "kantine",
-      "icon": "assets/zettel.webp",
+      "icon": "assets/privat/zettel.webp",
       "answers": {"ansehen": "ZAP. Schließfach sieben. Das ist doch Chanis Fitnessstudio!"}
     },
     {

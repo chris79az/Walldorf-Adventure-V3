@@ -157,7 +157,7 @@ Jeder Standpunkt muss vom ersten Ankunftspunkt aus erreichbar sein, auch wenn no
 
 ## 10. Bilder
 
-WebP, PNG oder SVG in `assets/`. Gegenstände, Icons und Figuren sind freigestellt mit durchsichtigem Hintergrund. Zustandsbilder sind deckungsgleich mit dem Hintergrund. Keine goldenen Zeichen im Bild, die setzt das Spiel.
+WebP, PNG oder SVG in `assets/`. Bilder unter `assets/privat/` liegen nicht im öffentlichen Repo und kommen erst beim Bauen dazu. Gegenstände, Icons und Figuren sind freigestellt mit durchsichtigem Hintergrund. Zustandsbilder sind deckungsgleich mit dem Hintergrund. Keine goldenen Zeichen im Bild, die setzt das Spiel.
 
 ## 11. Vollständiges Beispiel
 

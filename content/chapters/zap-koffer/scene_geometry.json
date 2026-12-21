@@ -99,12 +99,12 @@
         {
           "object": "zettel",
           "image": "assets/zettel-theke.webp",
-          "at": [725, 361],
-          "widthCm": 30.3,
+          "at": [725, 360],
+          "widthCm": 30,
           "surface": "theke",
           "flat": true,
           "hotspot": [[676, 345], [706, 317], [780, 322], [756, 367], [678, 360]],
-          "marker": [732, 312],
+          "marker": [736, 317],
           "stand": [628, 520]
         },
         {

@@ -1,10 +1,10 @@
-// Schneidet die Figuren aus dem privaten ersten Repo frei. Ergebnis bleibt lokal (siehe .gitignore).
-// Aufruf: node content/characters/import.mjs <Pfad zum ersten Repo>
-import {mkdirSync,readFileSync} from 'node:fs'
+// Holt Bilder, die nicht im öffentlichen Repo liegen, aus dem ersten Repo: Figuren und Inventarbilder. Ergebnis bleibt lokal (siehe .gitignore).
+// Aufruf: node content/import.mjs <Pfad zum ersten Repo>
+import {copyFileSync,mkdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import sharp from 'sharp'
 if(!process.argv[2])throw Error('Pfad zum ersten Repository fehlt')
-const base=join(process.argv[2],'public'), here=import.meta.dirname, sheet=join(base,'duo.webp')
+const base=join(process.argv[2],'public'), here=join(import.meta.dirname,'characters'), sheet=join(base,'duo.webp')
 const read=id=>JSON.parse(readFileSync(join(here,id,'character.json'),'utf8'))
 const masks=[...readFileSync(join(base,'figures.mjs'),'utf8').split(' carlos:{')[1].split(' alex:{')[0]
  .matchAll(/'(M[^']+)'/g)].map(m=>m[1])
@@ -23,4 +23,7 @@ for(const [i,p] of parts.entries()){
  await sharp(cut).extract({left,top,width:w,height:Math.min(h,height-top)}).extend({bottom:Math.max(0,top+h-height),background:'#0000'})
   .webp({quality:92}).toFile(join(here,'carlos',p.image))
 }
-console.log('Figuren importiert')
+const extra=join(import.meta.dirname,'chapters/zap-koffer/assets/privat')
+mkdirSync(extra,{recursive:true})
+copyFileSync(join(base,'levels/zap-koffer/zettel.webp'),join(extra,'zettel.webp'))
+console.log('Figuren und Inventarbilder importiert')
