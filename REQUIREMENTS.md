@@ -86,6 +86,16 @@ Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzel
 ### „Kurz üben“ ist Pflicht
 Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
 
+### Wortfragen im Spielfluss
+Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktion kommt eine einzelne Frage zu einem Wort aus der Geschichte.
+
+- Die Aktion zählt sofort und wird gespeichert, die Frage kommt danach. Sie hält das Rätsel nie auf.
+- Drei Antworten, ein Versuch. Falsch zeigt die richtige Lösung, dann geht es weiter.
+- Nie mitten im Gespräch und nicht bei zwei Aktionen direkt hintereinander.
+- Neuladen gibt keinen zweiten Versuch und überspringt nichts.
+
+**Punkte:** Wortfrage richtig 30 XP, „Kurz üben“ 10 XP je richtigem Wort. Falsch 0 XP, nie Abzüge.
+
 ### Altstände
 Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren und prüfen. Bei unklarer Zuordnung von Profil, Kapitel oder Fortschritt Christoph fragen. Bis zur Klärung Original erhalten, weder löschen noch überschreiben oder neu starten.
 
@@ -94,6 +104,7 @@ Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren u
 Schon beim Entwurf aus Spielersicht durchgehen und während der Umsetzung prüfen. Vor der Abnahme für jedes Rätsel festhalten:
 
 - Woran erkennen Spieler das Ziel und den nächsten sinnvollen Schritt? Alle nötigen Hinweise müssen aus Szene, Dialog oder Inventar hervorgehen. Die Hilfefunktion darf dafür nicht erforderlich sein.
+- Ist ein Gegenstand frei, sobald der Spieler weiß, wofür er ihn braucht? Es genügt jeder Hinweis, egal aus welcher Quelle.
 - Welche anderen Handlungen und Reihenfolgen sind naheliegend? Gleichwertige Lösungen akzeptieren. Wenn eine Reihenfolge sachlich nötig ist, muss die Reaktion den Grund verständlich machen.
 - Was wissen die Figuren bereits, was wurde erledigt? Fortschritt berücksichtigen. Keine Wiederholung von Gesprächen, Übergaben oder Bestätigungen allein zum Setzen eines internen Merkmals.
 - Was passiert bei einer plausiblen Fehlhandlung? Eine konkrete, zur Situation passende Antwort geben. Sobald alle sachlichen Voraussetzungen erfüllt sind, muss der nächste Schritt sichtbar verfügbar sein.

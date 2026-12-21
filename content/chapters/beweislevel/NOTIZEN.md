@@ -1,6 +1,6 @@
 # Notizen zum Beweislevel „Licht im Kofferraum“
 
-Nachweis nach Pflichtenheft B7. Gehört nicht zum fertigen Spiel. Aufruf mit `?kapitel=beweislevel`.
+Erster Versuch des Nachweises nach Pflichtenheft B7, **nicht bestanden**: Ausgänge reagierten nicht auf Antippen, dafür musste die Engine geändert werden. Gehört nicht zum fertigen Spiel. Aufruf mit `?kapitel=beweislevel`.
 
 **Autor:** eigener KI-Helfer, 21.12.2026. Er bekam nur Anleitung, Schema, Bilder und Auftrag.
 
@@ -25,6 +25,7 @@ Bei der Durchsicht danach gefunden:
 - Die Taschenlampe dient nur dazu, einen Lichtschalter zu finden.
 - Carlos sagt, dass die Tüte im Kofferraum liegt, obwohl er nichts sieht.
 - Chanis Taschenlampe wird nie zurückgegeben.
+- Opa sagt, dass er beim Klingeln aufhört. Die Glocke bleibt trotzdem gesperrt, bis der Kofferraum untersucht ist.
 - Opas Auto ist ein aufgesetztes Heck vor einem fast gleichen Auto.
 - Im Fitnessraum fehlt eine sichtbare Tür nach draußen.
 - Die Koffer im Regal sind zu klein und fast verdeckt, die Tüte ist zu groß.

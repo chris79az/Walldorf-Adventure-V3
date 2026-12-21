@@ -1,7 +1,7 @@
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
-**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B, 03C und Testszene fertig, Abnahme offen
+**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B und 03C gebaut, Nachweis mit der Testszene nicht bestanden
 **Grundlage:** Branch `feature/03-originaloberflaeche`, Commit `b362bdf`
 
 **Lastenheft (Teil A):** Was soll die Umgebung können? Das legt Christoph fest.
@@ -270,7 +270,7 @@ Das Beispiel wird bei jeder Prüfung mitgetestet, damit es nicht veraltet. Die P
 
 Nachzuweisen sind:
 
-- [x] Raumwechsel hin und zurück
+- [ ] Raumwechsel hin und zurück, auch durch Antippen des Ausgangs
 - [x] Zwei verschiedene Lösungswege
 - [x] Gegenstand aufnehmen und kombinieren
 - [x] Sichtbarer Zustandswechsel
@@ -278,7 +278,9 @@ Nachzuweisen sind:
 - [x] Auslöser für „Kurz üben“
 - [x] Speichern und Fortsetzen
 - [x] Sinnvolle Antworten auf falsche Aktionen
-- [x] **Keine Änderung in `packages` oder `tools`**
+- [ ] **Keine Änderung in `packages` oder `tools`**
+
+**Ergebnis der ersten Testszene:** nicht bestanden. Ausgänge ließen sich antippen, der Raum wechselte aber nur über die Karte. Das ist ein Fehler der Engine und verlangt eine Code-Änderung. Die eigenen Durchläufe hatten nur die Karte benutzt. Wiederholt wird der Nachweis mit dem nächsten echten Kapitel und einem freigegebenen Drehbuch.
 
 **Bewertung**
 
@@ -345,6 +347,8 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 ---
 
 # Änderungen
+
+**22.12.2026:** Nachweis B7 zurückgenommen. Reihenfolge geändert mit Christophs LOS: Reparatur, dann Vokabeln (Paket 04, Teil 1), danach der neue Nachweis.
 
 **Nach der Testszene:** Drehbuch und Probebilder sind Pflicht vor jedem Bau, auch bei Testkapiteln.
 

@@ -23,6 +23,7 @@ Zuerst das Drehbuch schreiben und freigeben lassen, dann die Dateien. Der Prüfe
 - Warum hilft keine der anwesenden Figuren sofort? Der Grund muss einleuchten und nicht nur das Rätsel verlängern.
 - Warum löst genau dieser Gegenstand das Problem? Gäbe es im Bild etwas Naheliegenderes?
 - Woher weiß die Figur, was sie sagt? Behauptet sie etwas, das sie noch nicht wissen oder sehen kann?
+- Ist jeder Gegenstand frei, sobald der Spieler weiß, wofür er ihn braucht? Egal, von wem der Hinweis kam.
 - Wo ist am Ende jeder Gegenstand? Geliehenes wird zurückgegeben, Versprochenes eingelöst.
 
 **Bild, für jeden Ort**
