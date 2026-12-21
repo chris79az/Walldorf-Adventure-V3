@@ -36,7 +36,7 @@ let [x,y]=at(state.point)
 function button(parent:HTMLElement,label:string,click:()=>void,icon=''){
  const b=document.createElement('button')
  if(icon)b.innerHTML='<i class="ref-icon" data-art="'+icon+'"></i>'
- b.append(label);b.onclick=click;parent.append(b)
+ b.append(document.createTextNode(label));b.onclick=click;parent.append(b)
  return b
 }
 function line(text:string,mama=false){
@@ -212,6 +212,18 @@ async function run(action:Action){
  if(say)line(say.text,action.verb==='reden'||action.verb==='geben')
  else if(action.verb==='gehen')el('#line').style.visibility='hidden'
 }
+// Use the original private character sheet and masks from ui:import for both views.
+const {carlos}=await fetch('/cast.json').then(r=>r.json()) as {
+ carlos:{src:string,width:number,height:number,portrait:string,parts:string[]}
+}
+const original=`<image href="/${carlos.src}" width="${carlos.width}" height="${carlos.height}"/>`
+el('#portrait').setAttribute('viewBox',carlos.portrait)
+el('#portrait').innerHTML=original
+el('#stride').innerHTML=carlos.parts.map((path,i)=>{
+ const part=['nearLeg','farLeg','torso'][i]
+ return `<clipPath id="mask-${part}"><path d="${path}"/></clipPath>
+  <g id="${part}" clip-path="url(#mask-${part})">${original}</g>`
+}).join('')
 stage.onclick=e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse())
  if(outside()?p.y<680:(p.y<500||p.x>650))return
@@ -229,7 +241,7 @@ function panel(title:string){
  if(title==='Einstellungen'){
   button(modal,reduced?'Laufbewegung einschalten':'Bewegung reduzieren',()=>{reduced=!reduced;modal.close()})
   button(modal,'Spiel neu starten',()=>{
-   modal.replaceChildren('Nur diesen lokalen Kantinenstand zurücksetzen?')
+   modal.textContent='Nur diesen lokalen Kantinenstand zurücksetzen?'
    button(modal,'Zurücksetzen',()=>{if(writable)localStorage.setItem(key,save(start(chapter)));location.reload()})
    button(modal,'Abbrechen',()=>modal.close())
   })
@@ -258,17 +270,5 @@ for(const img of document.querySelectorAll('#back,#front'))img.setAttribute('hre
 for(const id of ['#parking','#socket'])el(id).setAttribute('href',asset('assets/parkplatz.webp'))
 for(const id of ['#raised','#taken'])el(id).setAttribute('href',asset('assets/offen.webp'))
 for(const img of document.querySelectorAll('.atlas'))img.setAttribute('href',asset('assets/figuren.webp'))
-// Use the original private character sheet and masks from ui:import for both views.
-const {carlos}=await fetch('/cast.json').then(r=>r.json()) as {
- carlos:{src:string,width:number,height:number,portrait:string,parts:string[]}
-}
-const original=`<image href="/${carlos.src}" width="${carlos.width}" height="${carlos.height}"/>`
-el('#portrait').setAttribute('viewBox',carlos.portrait)
-el('#portrait').innerHTML=original
-el('#stride').innerHTML=carlos.parts.map((path,i)=>{
- const part=['nearLeg','farLeg','torso'][i]
- return `<clipPath id="mask-${part}"><path d="${path}"/></clipPath>
-  <g id="${part}" clip-path="url(#mask-${part})">${original}</g>`
-}).join('')
 paint()
 line(state.turn?hint():'Gelbes Klebeband? Mamas Koffer sah doch anders aus.')

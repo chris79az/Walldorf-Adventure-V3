@@ -14,7 +14,7 @@ function button(parent:HTMLElement,label:string,fn:()=>void,key?:string){
   const b=document.createElement('button')
   b.type='button'
   if(key)b.innerHTML=icon(key)
-  b.append(label)
+  b.append(document.createTextNode(label))
   b.onclick=fn
   parent.append(b)
   return b
