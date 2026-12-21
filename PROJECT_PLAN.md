@@ -18,7 +18,11 @@ Zustand, neun Verben, Auswahl und Abbruch, Inventar, Kombinationen, Dialoge, Bed
 **Freigabe** — Zwei-Raum-Rätsel ohne Browser lösbar. Alle Verbpaare aus positivem und negativem Test bestanden. Absichtlich eingebaute Sackgasse erkannt. Suchgrenzen offen ausweisen. Ein abgebrochener Suchlauf ist kein Nachweis der Sackgassenfreiheit.
 
 ## 03 · Erste interne Spielversion
-Originalentwurf vergleichen. HTML/CSS und SVG mit Wegpunkten, Animationen, Fußlinien, Sprechblasen, Karte, Ortswahl und vollständiger Bedienleiste anbinden. Kleiner lokaler HTML-Helfer zum Zeichnen und Exportieren der Zielpolygone. Alle neun Aktionen in den zwei Räumen bedienbar machen. Playwright mit WebKit bei 390 × 844 prüft sichtbare, bedienbare Aktionsleiste und Inventar sowie Aufnahme und Raumwechsel. Laptop mit Maus prüfen.
+[Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) als verbindliche Vorlage verwenden. Bestehenden V3-Kern mit neun internen Verben weiterverwenden.
+
+1. Nur die SAP-Kantine überarbeiten. Vier Aktionen, kontextabhängiges Benutzen, Inventarkombinationen und goldene Fadenkreuze gemäß REQUIREMENTS.md. Figuren, Requisiten, Beleuchtung und Laufwege gemäß ARCHITECTURE.md. Den Abholzettel auf der Theke in die Rätselkette einpassen.
+2. Echten Screenshot aus der programmierten Oberfläche mit dem Entwurf vergleichen und Christoph zur visuellen Abnahme vorlegen. Bis zur Freigabe keine Arbeit an weiteren Szenen.
+3. Anschließend den Parkplatz nach derselben Methode abstimmen. Den bisherigen Automaten ersetzen. Zwei Räume mit Karte, Dialogen, vollständiger Bedienleiste und lokalem Polygonhelfer abnehmen. Codex prüft Änderungen gezielt, Claude übernimmt den vollständigen Durchlauf einschließlich WebKit bei 390 × 844, Inventar, Raumwechsel und Laptop mit Maus.
 
 **Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Erst bei positivem Urteil zum Spielgefühl mit 04 fortfahren. Keine öffentliche Demo.
 

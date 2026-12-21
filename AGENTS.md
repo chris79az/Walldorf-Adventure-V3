@@ -17,3 +17,8 @@ Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle.
 - [Architektur](ARCHITECTURE.md) für Datenbefund, Schnittstellen, Design und Kapitelformat.
 - [Projektplan](PROJECT_PLAN.md) für Reihenfolge und Freigaben.
 - Nur Issue #1 enthält laufenden Status und Nachweise. Keine parallelen Fortschrittsdateien.
+
+## Verbindliche Arbeitsweise für die Oberfläche
+[Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Codex entwickelt allein und prüft gezielt die geänderten Stellen. Claude übernimmt die vollständigen Tests und meldet Befunde. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
+
+Zuerst ausschließlich die SAP-Kantine in Paket 03. Keine neue Engine, keine separate Demo, keine eigenmächtigen Designänderungen. Die Freigabe des Entwurfs ersetzt keine Abnahme der Umsetzung. Christoph erhält einen echten Screenshot aus dem laufenden Spiel. Erst nach seiner visuellen Freigabe weitere Szenen bearbeiten. Für jede Szene zuerst die vollständige Bildkomposition mit Objekten freigeben lassen. Keine Platzhalter oder ungeprüften Positionen. Die freigegebene PNG ist ausschließlich Designreferenz.

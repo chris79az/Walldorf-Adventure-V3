@@ -8,8 +8,8 @@ Grundlage sind Christophs Spielberichte, [Fehlerliste](https://github.com/chris7
 | Fehlerbild | Verbindlicher Gegencheck |
 |---|---|
 | Heckklappe am Rad, Personen nur an den Beinen, Trainingsrad kaum erkennbar | Auf beiden Geräten Mitte und Rand jedes sichtbaren Ziels prüfen. Rad löst keine Heckklappe aus. Körper und Kopf treffen die Figur. |
-| Unsichtbare Ziele oder störende Emojis | Kleines dezentes goldenes Ziel-Icon dauerhaft über jedem aktiven Szenenziel, auch nach Reload. Inaktive Ziele verlieren Icon und Klickfläche gleichzeitig. Keine Emoji- oder Text-Chips. |
-| Inventarklick erzwingt Benutzen, unlogische Verbwahl | Ansehen und Öffnen direkt am Inventar ausführen. Sinnvolle Alternativen für Übergaben im Kapitel definieren. Falsche Kombination erklärt sich aus der Szene. |
+| Unsichtbare Ziele oder störende Emojis | Kleines dezentes goldenes Fadenkreuz dauerhaft über jedem aktiven Szenenziel, auch nach Reload. Inaktive Ziele verlieren Icon und Klickfläche gleichzeitig. Keine Emoji- oder Text-Chips. |
+| Inventarklick erzwingt Benutzen, unlogische Verbwahl | Ansehen direkt und Öffnen über Benutzen im Inventar ausführen. Sinnvolle Alternativen für Übergaben im Kapitel definieren. Falsche Kombination erklärt sich aus der Szene. |
 | Koffer doppelt oder über Carlos’ Kopf | Aufnahme genau einmal. Auch nach Raumwechsel und Reload nur ein Ort. Kein Inventarsymbol als Figurenbild. |
 | Weiße Ränder, Chani ohne Kopfhörer, falsches Bild zum Text | Sichtprüfung vor beiden Hintergründen, Kopfhörer, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
 | Inventar verdeckt, drei Menüs identisch | Safari-Leiste ein- und ausblenden. Alle Plätze erreichbar. Wörterbuch zeigt Bedeutungen, Üben startet Fragen, Fortschritt zeigt Ergebnisse. |
@@ -34,10 +34,21 @@ Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in ei
 - Auf Eingabe sofort sichtbare Auswahl oder Zielrückmeldung. Für Greifen und Reden läuft die Figur selbst zum passenden Standpunkt. Für das Lesen im Inventar bleibt sie stehen. Kein zusätzlicher Tipp zum Bestätigen.
 - Vor der eigentlichen Interaktion darf ein neues Gehziel den Lauf ändern. Bereits vollzogene Handlungen nicht erneut auslösen. Unerreichbare Ziele geben eine kurze Erklärung. Keine Wege durch Auto, Tresen oder Figuren.
 - Beim Raumwechsel landet Carlos am passenden Eingang. Kein sichtbarer Sprung aus der Bildmitte. Die Sprechblase folgt dem Sprecher, bleibt vollständig lesbar und verdeckt weder das angesprochene Ziel noch die nächste Auswahl.
-- Hover oder Touch hebt die Kontur hervor. Drei Sekunden zusätzliche Hervorhebung aller Ziele per „Objekte anzeigen“ oder Leertaste. Die goldenen Icons bleiben anschließend sichtbar. Keine Zeitvorgabe für Texte, die Kinder zum schnellen Lesen zwingt.
+- Hover oder Touch hebt die Kontur hervor. Drei Sekunden zusätzliche Hervorhebung aller Ziele per „Objekte anzeigen“ oder Leertaste. Die goldenen Fadenkreuze bleiben anschließend sichtbar. Keine Zeitvorgabe für Texte, die Kinder zum schnellen Lesen zwingt.
 
 ## Oberfläche und Verben
-Dunkelblau und Gold nach verlinktem Original in ARCHITECTURE.md. Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
+Dunkelblau und Gold nach [Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png). Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
+
+**Genau vier sichtbare Aktionen** im 2×2-Raster. Oben Gehen und Ansehen, darunter Reden und Benutzen. Aktive Aktion gold umrandet. Aktionszeile, Dialog mit Porträt, Inventar, Karte mit Ortsbildern und Sperrstatus, Vokabeln und untere Leiste wie im Entwurf.
+
+Benutzen wählt je nach Objekt und Zustand automatisch Nehmen, Öffnen, Schließen, Drücken oder die direkte Nutzung. Für Kombination oder Übergabe unter Benutzen den Inventargegenstand und anschließend das Ziel antippen. Bei einer Person gilt die passende Übergaberegel. Ansehen im Inventar bleibt direkt möglich. Kein zusätzliches Verbmenü.
+
+Kleine goldene Fadenkreuze mit schwarzer Kontur bleiben an allen aktiven Zielen sichtbar. Bei Figuren knapp über dem Kopf, bei Objekten direkt am Objekt. Kein verdecktes Gesicht, keine Rauten oder Emojis. Objekt und Fadenkreuz lösen dieselbe Aktion aus.
+
+**Visuelle Abnahme** in der SAP-Kantine mit Carlos, Alex, Koffer mit gelbem Band auf dem Boden, blauem Abholzettel auf der Theke und Kaffeemaschine. Keine freistehende Fundfach-Grafik. Auch der alte gezeichnete Parkplatzautomat muss vor dessen Abnahme ersetzt werden. Figuren bleiben anhand von Gesicht, Haaren, Silhouette und Proportionen erkennbar, auch mit anderen Kostümen und beim Laufen. Licht, Schatten, Maßstab, Linien und Perspektive aller Objekte müssen zur Umgebung passen.
+
+### Neun interne Verben des Kerns
+Die folgende Tabelle beschreibt die Engine und ihre Prüffälle. Nur die vier oben genannten Aktionen haben eigene Schaltflächen.
 
 | Verb | Erwartetes Verhalten |
 |---|---|
