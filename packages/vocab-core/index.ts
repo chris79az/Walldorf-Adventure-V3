@@ -1,0 +1,114 @@
+import {z} from 'zod'
+
+// Wörter, Fragen und Lernstand. Reine Logik ohne Oberfläche, Uhr oder Zufall: Beides kommt von außen.
+// Verändert nie den Abenteuerstand. Alle Funktionen liefern einen neuen Lernstand zurück.
+export type Word={en:string;de:string;unit?:string|undefined;means?:string[]|undefined}
+export const XP={word:30,practice:10} as const
+export const ROUND=5,CHOICES=3
+// Lernkasten 1 bis 5. Falsch: sofort wieder dran. Richtig: frühestens nach so vielen Tagen.
+const DAYS=[0,0,1,2,4,8]
+
+const question=z.strictObject({en:z.string(),de:z.string(),options:z.array(z.string()).min(2)})
+const item=z.discriminatedUnion('kind',[
+ z.strictObject({kind:z.literal('word'),question}),
+ z.strictObject({kind:z.literal('practice'),unit:z.string(),questions:z.array(question).min(1),answers:z.array(z.boolean())})
+])
+const count=z.int().nonnegative()
+const learning=z.strictObject({
+ version:z.literal(1), xp:count,
+ words:z.record(z.string(),z.strictObject({seen:count,ok:count,bad:count,box:z.int().min(1).max(5),last:z.number(),due:z.number()})),
+ paid:z.record(z.string(),z.string()), // Punkte gibt es je Wort und Art höchstens einmal am Tag.
+ runs:z.record(z.string(),z.strictObject({asked:z.array(z.string()),queue:z.array(item)}))
+})
+export type Question=z.infer<typeof question>
+export type Item=z.infer<typeof item>
+export type Learning=z.infer<typeof learning>
+
+export const empty=():Learning=>({version:1,xp:0,words:{},paid:{},runs:{}})
+export function parse(raw:string):Learning{
+ const l=learning.parse(JSON.parse(raw))
+ for(const r of Object.values(l.runs))for(const q of r.queue)
+  if(q.kind==='practice'&&q.answers.length>=q.questions.length)throw Error('Ungültige Übung')
+ return l
+}
+
+const id=(en:string)=>en.toLowerCase()
+const meanings=(w:Word)=>[w.de,...w.means??[]].flatMap(t=>t.split(/[,;/]/)).map(t=>t.trim().toLowerCase()).filter(Boolean)
+const noun=(w:Word)=>/^\p{Lu}/u.test(w.de)
+const run=(l:Learning,chapter:string)=>l.runs[chapter]??{asked:[],queue:[]}
+const withRun=(l:Learning,chapter:string,r:Learning['runs'][string]):Learning=>({...l,runs:{...l.runs,[chapter]:r}})
+function shuffle<T>(list:T[],random:()=>number):T[]{
+ const a=[...list]
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j]!,a[i]!]}
+ return a
+}
+const unique=(list:Word[])=>{const seen=new Set<string>();return list.filter(w=>!seen.has(id(w.en))&&seen.add(id(w.en)))}
+
+// Falsche Antworten kommen erst aus der eigenen Liste und haben dieselbe Wortart. Gleiche Bedeutung ist ausgeschlossen.
+export function ask(w:Word,own:Word[],other:Word[],random:()=>number):Question{
+ const taken=[w],fits=(v:Word)=>!taken.some(t=>id(t.en)===id(v.en)||meanings(t).some(m=>meanings(v).includes(m)))
+ for(const same of [true,false])for(const list of [own,other])for(const v of shuffle(list,random))
+  if(taken.length<CHOICES&&(noun(v)===noun(w))===same&&fits(v))taken.push(v)
+ return {en:w.en,de:w.de,options:shuffle(taken.map(t=>t.en),random)}
+}
+
+// Reihenfolge: zuletzt falsche und wieder fällige Wörter, dann neue, dann die am längsten nicht geübten.
+function ranked(l:Learning,list:Word[],now:number){
+ const rank=(w:Word)=>{const s=l.words[id(w.en)];return !s?[1,0]:s.due<=now?[0,s.box]:[2,s.last]}
+ const all=unique(list).map((w,i)=>({w,r:rank(w),i})).sort((a,b)=>a.r[0]!-b.r[0]!||a.r[1]!-b.r[1]!||a.i-b.i)
+ return {open:all.filter(x=>x.r[0]!<2).map(x=>x.w),rest:all.filter(x=>x.r[0]===2).map(x=>x.w)}
+}
+// Fünf Wörter: drei aus dem Kapitel und zwei Schulwörter. Fehlt etwas, füllt die andere Liste auf.
+export function choose(l:Learning,own:Word[],school:Word[],now:number):Word[]{
+ const known=new Set(own.map(w=>id(w.en))),a=ranked(l,own,now),b=ranked(l,school.filter(w=>!known.has(id(w.en))),now)
+ return unique([...a.open.slice(0,3),...b.open.slice(0,ROUND-3),...a.open,...b.open,...a.rest,...b.rest]).slice(0,ROUND)
+}
+// Wörter eines Übungsbereichs. Ist keinem Wort der Bereich zugeordnet, gelten alle Wörter des Kapitels.
+export const pool=(words:Word[],unit:string)=>{const own=words.filter(w=>w.unit===unit);return own.length?own:words}
+
+export type Occasion={kind:'word';en:string}|{kind:'practice';unit:string}
+export type Source={words:Word[];school:Word[];now:number;random:()=>number}
+// Merkt eine Frage vor. Jeder Anlass kommt je Durchgang nur einmal, auch wenn die Aktion wiederholt wird.
+export function offer(l:Learning,chapter:string,what:Occasion,s:Source):Learning{
+ const r=run(l,chapter),key=what.kind==='word'?'word:'+id(what.en):'practice:'+what.unit
+ if(r.asked.includes(key))return l
+ let next:Item
+ if(what.kind==='word'){
+  const w=s.words.find(w=>id(w.en)===id(what.en))
+  if(!w)return l
+  next={kind:'word',question:ask(w,s.words,s.school,s.random)}
+ }else{
+  const chosen=choose(l,pool(s.words,what.unit),s.school,s.now),own=new Set(s.words.map(w=>id(w.en)))
+  if(!chosen.length)return l
+  next={kind:'practice',unit:what.unit,answers:[],questions:shuffle(chosen,s.random)
+   .map(w=>own.has(id(w.en))?ask(w,s.words,s.school,s.random):ask(w,s.school,s.words,s.random))}
+ }
+ return withRun(l,chapter,{asked:[...r.asked,key],queue:[...r.queue,next]})
+}
+
+export const pending=(l:Learning,chapter:string):Item|undefined=>run(l,chapter).queue[0]
+export function currentQuestion(l:Learning,chapter:string):Question|undefined{
+ const i=pending(l,chapter)
+ return i?.kind==='practice'?i.questions[i.answers.length]:i?.question
+}
+const day=(now:number)=>{const d=new Date(now);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')}
+
+export type Answered={ok:boolean;question:Question;xp:number;already:boolean
+ round?:{right:number;total:number;done:boolean}}
+// Ein Versuch. Das Ergebnis zählt sofort, die Frage ist damit weg.
+export function answer(l:Learning,chapter:string,text:string,now:number):{learning:Learning;result:Answered}|undefined{
+ const r=run(l,chapter),i=r.queue[0],q=currentQuestion(l,chapter)
+ if(!i||!q||!q.options.includes(text))return
+ const ok=text===q.en,key=id(q.en),old=l.words[key],box=ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1
+ const bill=i.kind+':'+key,already=ok&&l.paid[bill]===day(now),xp=ok&&!already?XP[i.kind]:0
+ const answers=i.kind==='practice'?[...i.answers,ok]:[],done=i.kind==='word'||answers.length===i.questions.length
+ const next:Learning={...l,xp:l.xp+xp,paid:xp?{...l.paid,[bill]:day(now)}:l.paid,
+  words:{...l.words,[key]:{seen:(old?.seen??0)+1,ok:(old?.ok??0)+Number(ok),bad:(old?.bad??0)+Number(!ok),box,last:now,due:now+DAYS[box]!*864e5}}}
+ return {learning:withRun(next,chapter,{asked:r.asked,queue:done?r.queue.slice(1):[{...i,answers} as Item,...r.queue.slice(1)]}),
+  result:{ok,question:q,xp,already,...(i.kind==='practice'?{round:{right:answers.filter(Boolean).length,total:i.questions.length,done}}:{})}}
+}
+// Neuer Durchgang: Anlässe beginnen von vorn, Lernstand und Punkte bleiben.
+export function restartRun(l:Learning,chapter:string):Learning{
+ const {[chapter]:_,...runs}=l.runs
+ return {...l,runs}
+}

@@ -81,6 +81,7 @@ const yellow:[string,string,(p:Parts)=>void][]=[
  ['Zustandsbild verzerrt','Seitenverhältnis',({images})=>{images['assets/kiste-offen.png']={width:200,height:110,alpha:true}}],
  ['Hinweis fehlt','Kein Hinweis',({l})=>{l.hints.pop()}],
  ['Regel verdeckt eine andere','Nie benutzt',({l})=>{l.rules.push({...rule(l,'reden','test-chefin'),inInventory:'test-dreher'})}],
+ ['Wortfragen direkt hintereinander','Fragen zu dicht',({l})=>{rule(l,'benutzen','test-dreher').effects.push({type:'word',en:'door'})}],
  ['Dialog nie benutzt','Nie benutzt',({l})=>{l.dialogues.push({id:'test-rest',speaker:'test-held',text:'Rest.'})}]
 ]
 test.each(yellow)('gelb: %s',(_,kind,damage)=>{

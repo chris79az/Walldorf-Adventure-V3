@@ -57,7 +57,8 @@ export const logic=z.strictObject({
     locked:media.optional().describe('Bild, solange der Ort nicht erreichbar ist'),
     scene:id.optional().describe('Fehlt sie, bleibt der Ort gesperrt'),
     blocked:text.describe('Antwort, solange der Ort nicht erreichbar ist')})),
-  words:z.array(z.strictObject({en:text, de:text}))
+  words:z.array(z.strictObject({en:text, de:text,
+    unit:id.optional().describe('Übungsbereich. Fehlt er überall, gelten alle Wörter für jede Übung.')}))
 })
 
 export const geometry=z.strictObject({
@@ -170,6 +171,18 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
   l.hints.forEach((h,i)=>condition(h.when,'hints '+(i+1)))
   l.solutions?.forEach(s=>condition(s.when,'solutions '+s.name))
   l.progress.steps.forEach((w,i)=>condition(w,'progress '+(i+1)))
+  unique(l.words.map(w=>w.en.toLowerCase()),'Wort'); unique(l.words.map(w=>w.de.toLowerCase()),'Bedeutung')
+  for (const w of l.words) if (w.unit) check(l.units.includes(w.unit),'Unit fehlt: '+w.unit)
+  for (const e of [...l.rules,...l.dialogues.flatMap(d=>d.choices ?? [])].flatMap(r=>r.effects)) {
+    if (e.type==='word') {
+      check(l.words.some(w=>w.en===e.en),'Wort fehlt in words: '+e.en)
+      check(l.words.length>=3,'Eine Wortfrage braucht mindestens drei Wörter in words')
+    }
+    if (e.type==='practice') {
+      const own=l.words.filter(w=>w.unit===e.unit).length || l.words.length
+      check(own>=5,'„Kurz üben“ braucht mindestens fünf Wörter: '+e.unit)
+    }
+  }
   check(l.progress.steps.length<=l.progress.total,'progress hat mehr Schritte als total')
   for (const m of l.map) {
     image(m.image); image(m.locked)

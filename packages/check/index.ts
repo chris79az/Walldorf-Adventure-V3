@@ -1,4 +1,4 @@
-import {allowed,inventory,resolveCommand,restore,save,visibleTargets,type Action,type Command,type State,type Verb} from '../adventure-core/index.ts'
+import {allowed,inventory,resolveCommand,restore,save,start,visibleTargets,type Action,type Command,type State,type Verb} from '../adventure-core/index.ts'
 import {pairAction,useAction} from '../adventure-core/input.ts'
 import {explore} from '../adventure-core/solver.ts'
 import {applies,assemble,character,current,geometry,logic,scaleAt,type Loaded,type Placement,type SceneGeometry} from '../schema/v2.ts'
@@ -139,6 +139,20 @@ export function check(input:Input,limit=LIMITS.states):Report{
  if(e.goals.length){
   solutions.push({name:'Kürzester Weg',steps:route(e.trace(e.goals[0]!))})
   const wanted=c.logic.solutions??[]
+  // Zwei Fragen bei direkt aufeinanderfolgenden Aktionen stören das Spiel.
+  for(const g of [e.goals[0]!,...wanted.flatMap(w=>e.goals.find(g=>applies(w.when,e.states[g]!,c.logic))??[])]){
+   let s=start(c.chapter),before='',seen=new Set<string>()
+   for(const cmd of e.trace(g)){
+    const r=resolveCommand(s,c.chapter,cmd);s=r.state
+    if('verb' in cmd&&cmd.verb==='gehen')continue
+    const ask=r.ok&&r.events.find(ev=>(ev.type==='word'||ev.type==='practice')&&!seen.has(JSON.stringify(ev)))
+    if(ask){
+     seen.add(JSON.stringify(ask))
+     if(before)add('gelb','Fragen zu dicht',before+' → '+describe(cmd),'Zwei Wortübungen folgen direkt aufeinander. Dazwischen sollte mindestens eine Aktion liegen.')
+    }
+    before=ask?describe(cmd):''
+   }
+  }
   for(const w of wanted){
    const goal=e.goals.find(g=>applies(w.when,e.states[g]!,c.logic)&&
     wanted.every(o=>o===w||!applies(o.when,e.states[g]!,c.logic)))

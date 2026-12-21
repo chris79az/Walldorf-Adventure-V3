@@ -44,9 +44,8 @@ export type Explored = {
 
 // Breadth first for the shortest witness, then reverse traversal from ALL goals.
 // A reachable cycle without a route to any goal is a dead end as well.
-export function explore(c:Chapter,limit=10000):Explored {
+export function explore(c:Chapter,limit=10000,initial:State=start(c)):Explored {
   if (!Number.isSafeInteger(limit) || limit<1) throw Error('Ungültige Suchgrenze')
-  const initial=start(c)
   const nodes:Node[]=[{state:initial,incoming:new Set()}]
   const ids=new Map([[key(initial,c),0]])
   const goals:number[]=initial.finished ? [0] : []

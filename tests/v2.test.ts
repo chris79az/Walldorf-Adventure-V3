@@ -89,7 +89,7 @@ test('Doku nennt jede Bedingung, jeden Effekt, jede Aktion und jedes reservierte
  type Kind={properties:{type:{const:string}}}
  const when=(schema.properties.logic.properties.hints!.items.properties.when as {properties:object}).properties
  const kinds=(rule.effects.items.oneOf??rule.effects.items.anyOf)!.map(k=>k.properties.type.const)
- expect(kinds.length).toBe(5)
+ expect(kinds.length).toBe(6)
  const guards=Object.keys(rule).filter(k=>!['verb','effects','target','with'].includes(k))
  for(const word of [...kinds,...rule.verb.enum,...Object.keys(when),...guards,...RESERVED])
   expect(guide,word+' fehlt in docs/KAPITEL_FORMAT.md').toContain('`'+word+'`')
@@ -112,4 +112,15 @@ test('Engine, Werkzeuge und Tests kennen keine Kapitelinhalte',()=>{
   for(const id of own)if(new RegExp(`(['"\`])${id}\\1`).test(code))found.push(dir+'/'+f+': '+id)
  }
  expect(found).toEqual([])
+})
+
+test('Wortübungen verweisen auf vorhandene Wörter und brauchen genug davon',()=>{
+ const broken=(change:(l:ReturnType<typeof logic>)=>void)=>{const l=logic();change(l);return ()=>make(l)}
+ expect(broken(()=>{})).not.toThrow()
+ expect(broken(l=>{l.rules.at(-2).effects.at(-1).en='banana'})).toThrow(/Wort fehlt/)
+ expect(broken(l=>{l.words.splice(0,1)})).toThrow(/fünf Wörter/)
+ expect(broken(l=>{l.words.push({en:'Box',de:'Karton'})})).toThrow(/Wort doppelt/)
+ expect(broken(l=>{l.words.push({en:'chest',de:'Kiste'})})).toThrow(/Bedeutung doppelt/)
+ expect(broken(l=>{l.words[0].unit='test-fremd'})).toThrow(/Unit fehlt/)
+ expect(broken(l=>{l.rules.at(-2).effects.push({type:'practice',unit:'test-werkzeug'})})).toThrow(/Mehrere Wortübungen/)
 })

@@ -22,7 +22,8 @@ const effect = z.discriminatedUnion('type', [
   z.strictObject({type:z.literal('move'), item:id, location:id}),
   z.strictObject({type:z.literal('say'), dialogue:id,
     after:z.strictObject({flag:id,dialogue:id}).optional()}),
-  z.strictObject({type:z.literal('practice'), unit:id})
+  z.strictObject({type:z.literal('practice'), unit:id}),
+  z.strictObject({type:z.literal('word'), en:label})
 ])
 // Keep chapter v1's single-flag spelling as a shorthand.
 const condition = z.union([id,z.array(id)]).optional()
@@ -110,6 +111,7 @@ export function validate(input:unknown, exists:(path:string)=>boolean, draft=fal
   let hasFinish = false
   function effects(list:z.infer<typeof effect>[]) {
     check(list.filter(e=>e.type==='say').length<=1,'Mehrere Dialoge in einem Schritt')
+    check(list.filter(e=>e.type==='word' || e.type==='practice').length<=1,'Mehrere Wortübungen in einem Schritt')
     unique(list.flatMap(e=>e.type==='move' ? [e.item] : []),'Ortswechsel')
     unique(list.flatMap(e=>e.type==='flag' || e.type==='clear' ? [e.flag] : []),'Flag-Änderung')
     for (const e of list) {

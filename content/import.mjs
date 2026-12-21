@@ -1,7 +1,7 @@
 // Holt Bilder, die nicht im öffentlichen Repo liegen, unverändert aus dem ersten Repo. Ergebnis bleibt lokal (siehe .gitignore).
 // Aufruf: node content/import.mjs <Pfad zum ersten Repo>
 // Kapitel nennen ihre Bilder in bilder.json: {"assets/privat/name.webp": "pfad/im/ersten/repo/public.webp"}
-import {copyFileSync,existsSync,mkdirSync,readdirSync,readFileSync} from 'node:fs'
+import {copyFileSync,existsSync,mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import sharp from 'sharp'
 if(!process.argv[2])throw Error('Pfad zum ersten Repository fehlt')
@@ -37,4 +37,17 @@ for(const c of readdirSync(join(here,'chapters'))){
   mkdirSync(dirname(join(here,'chapters',c,to)),{recursive:true});copyFileSync(join(base,from),join(here,'chapters',c,to))
  }
 }
-console.log('Bilder importiert')
+// Schulwörter: nur einzelne Wörter. Sie liegen nie im öffentlichen Repo.
+const one=t=>/^\p{L}+(?:['’-]\p{L}+)*$/u.test(t),words=[],known=new Set(),dir=join(base,'schulwoerter')
+let unit=''
+for(const file of existsSync(dir)?readdirSync(dir).filter(f=>f.endsWith('.txt')):[])for(const line of readFileSync(join(dir,file),'utf8').split(/\r?\n/)){
+ const head=line.match(/^#\s*unit\s*:\s*(.+)$/i)
+ if(head)unit=head[1].trim()
+ if(line.startsWith('#')||!line.includes('='))continue
+ const [left,right]=line.split('=').map(t=>t.trim()),en=left.split('/')[0].trim(),means=right.split(/[,;/]/).map(t=>t.trim()).filter(Boolean),de=means.find(one)
+ // Artikel und gleich geschriebene Wörter wie „Pizza“ sind keine sinnvolle Frage.
+ if(!one(en)||!de||/^(der|die|das|ein|eine)$/i.test(de)||en.toLowerCase()===de.toLowerCase()||known.has(en.toLowerCase()))continue
+ known.add(en.toLowerCase());words.push({en,de,means,unit})
+}
+mkdirSync(join(here,'privat'),{recursive:true});writeFileSync(join(here,'privat/schulwoerter.json'),JSON.stringify(words))
+console.log('Bilder und '+words.length+' Schulwörter importiert')

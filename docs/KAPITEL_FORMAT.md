@@ -103,9 +103,10 @@ Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingung
 | `clear` | nimmt ihn zurück. Der Abschluss lässt sich nicht zurücknehmen. |
 | `move` | legt `item` an `location`: Szene, `inventory` oder `consumed` |
 | `say` | zeigt einen Dialog. Mit `after` erscheint ein anderer Dialog, wenn der genannte Zustand gesetzt ist, egal wie lange schon. |
-| `practice` | löst „Kurz üben“ für einen Bereich aus `units` aus |
+| `practice` | löst „Kurz üben“ mit fünf Wörtern für einen Bereich aus `units` aus |
+| `word` | stellt danach eine einzelne Wortfrage. `en` nennt das Wort aus `words`. |
 
-Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, jeder Gegenstand und jeder Zustand nur einmal.
+Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, höchstens eine Wortübung (`practice` oder `word`), jeder Gegenstand und jeder Zustand nur einmal.
 
 - `nehmen` muss den Gegenstand nach `inventory` legen, `geben` nach `consumed`.
 - `ansehen` darf nichts bewegen.
@@ -122,20 +123,33 @@ Bei `geben` zählt zuerst `answers.geben` des Gegenstands, dann die der Figur. W
 
 ## 5. Dialoge
 
-Jeder Dialog hat `speaker` und `text`. Kurz halten: Bis etwa 90 Zeichen passen gut ins Textfeld. Bilder und Name kommen von der Figur.
+Jeder Dialog hat `speaker` und `text`. Kurz halten: Bis etwa 90 Zeichen passen gut ins Textfeld. Bei längeren Texten wächst die Sprechblase nach oben über das Bild. Bilder und Name kommen von der Figur.
 
 **Verzweigung.** Mit `choices` wählt der Spieler eine Antwort. Jede hat `id`, `text` und eigene `effects`. Ein `say` darin führt zum nächsten Dialog. Leere `effects` beenden das Gespräch. Der Spieler kann ein Gespräch jederzeit beenden und die Figur neu ansprechen, deshalb darf kein nötiger Hinweis nur einmal vorkommen.
 
 `intro` ist der Dialog beim ersten Start.
 
-## 6. „Kurz üben“
+## 6. Wörter üben
 
-Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann schon gespeichert. Es folgen fünf Wörter, danach geht das Abenteuer weiter, auch bei Fehlern. Hier wird nur der Auslöser festgelegt. Wörter und Auswertung kommen mit Paket 04.
+Beides startet als Effekt einer Regel oder Antwort. Der Spielzug ist dann schon gespeichert, Fehler halten das Abenteuer nie auf. Das Spiel stellt die Fragen, mischt die Antworten und zählt die Punkte. Der Autor legt nur Wort und Zeitpunkt fest.
+
+| Effekt | Was passiert | Punkte |
+|---|---|---|
+| `{"type": "word", "en": "key"}` | Eine Frage im Spielfluss: drei Antworten, ein Versuch | 30 XP |
+| `{"type": "practice", "unit": "werkstatt"}` | „Kurz üben“: fünf Wörter hintereinander, ohne Überspringen | 10 XP je Wort |
+
+Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort gibt es je Art einmal am Tag Punkte.
+
+- **Passend zur Geschichte:** Die Wortfrage gehört zu dem, was gerade in der Hand oder im Bild ist.
+- **Nicht zu dicht:** Zwischen zwei Wortübungen liegt mindestens eine andere Aktion.
+- Jedes Wort und jeder Bereich kommt je Durchgang nur einmal, auch wenn der Spieler die Aktion wiederholt.
+- Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
+- „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst.
 
 ## 7. Räume, Karte und Abschluss
 
 - `exits` einer Szene nennen das Ausgangs-Objekt, die Zielszene `to` und dort den Ankunftspunkt `entry`.
-- Hat ein Ausgang einen Platz in der Geometrie, ist er antippbar. Ohne Platz ist er nur über die Karte erreichbar. Das ist die richtige Lösung, wenn im Bild keine Tür zu sehen ist.
+- Hat ein Ausgang einen Platz in der Geometrie, geht die Figur beim Antippen hindurch, egal welche Aktion gewählt ist. Ohne Platz ist er nur über die Karte erreichbar. Das ist die richtige Lösung, wenn im Bild keine Tür zu sehen ist.
 - `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
 - `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
@@ -153,7 +167,7 @@ Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann sch
 - `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
 - `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl.
 - `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach.
-- `words`: Wortliste im Reiter Vokabeln, immer Wort zu Wort.
+- `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich, ohne Zuordnung gelten alle.
 - `previous`: nur bei neuer Fassung eines Kapitels nötig. Erhöht sich `revision`, passen alte Spielstände sonst nicht mehr.
 
 ## 9. Geometrie
@@ -213,6 +227,7 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 - Größe auffällig: Gegenstände unter 3 oder über 80 cm, Figuren unter 80 oder über 210 cm, derselbe Gegenstand in zwei Szenen mehr als ein Viertel verschieden
 - Bild nicht freigestellt oder Zustandsbild mit anderem Seitenverhältnis als `box`
 - Regel, Zustand oder Dialog wird nie benutzt, oder der Hinweise-Knopf hat keine Hilfe
+- Zwei Wortübungen folgen auf einem Lösungsweg direkt aufeinander
 
 **🟢 Grün** heißt technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
 
@@ -263,7 +278,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"verb": "benutzen", "target": "test-dreher", "with": "test-kiste", "unless": "test-auf",
       "effects": [{"type": "flag", "flag": "test-auf"}, {"type": "say", "dialogue": "test-klick"}]},
     {"verb": "öffnen", "target": "test-kiste", "requires": "test-auf", "blocked": "Dafür brauche ich Werkzeug.",
-      "effects": [{"type": "flag", "flag": "test-fertig"}, {"type": "say", "dialogue": "test-ende"}]},
+      "effects": [{"type": "flag", "flag": "test-fertig"}, {"type": "say", "dialogue": "test-ende"}, {"type": "word", "en": "box"}]},
     {"verb": "reden", "target": "test-chefin", "effects": [{"type": "say", "dialogue": "test-frage"}]}
   ],
   "hints": [
@@ -281,7 +296,11 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"name": "Werkstatt", "scene": "test-raum", "image": "assets/karte-raum.png", "blocked": "Da komme ich nicht hin."},
     {"name": "Hof", "scene": "test-hof", "image": "assets/karte-hof.png", "blocked": "Da komme ich nicht hin."}
   ],
-  "words": [{"en": "screwdriver", "de": "Schraubendreher"}]
+  "words": [
+    {"en": "screwdriver", "de": "Schraubendreher", "unit": "test-werkzeug"}, {"en": "handle", "de": "Griff", "unit": "test-werkzeug"},
+    {"en": "blade", "de": "Klinge", "unit": "test-werkzeug"}, {"en": "bench", "de": "Werkbank", "unit": "test-werkzeug"},
+    {"en": "screw", "de": "Schraube", "unit": "test-werkzeug"}, {"en": "box", "de": "Kiste"}, {"en": "door", "de": "Tür"}
+  ]
 }
 ```
 

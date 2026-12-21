@@ -13,6 +13,7 @@ export type GameEvent =
   | {type:'say'; dialogue:string; text:string}
   | {type:'move'; item:string; location:string; recipient?:string}
   | {type:'practice'; unit:string}
+  | {type:'word'; en:string}
   | {type:'finished'}
 export type Result =
   // generic: kein eigener Text. standard = übliche Antwort, blocked = Sperrgrund fehlt im Kapitel.
@@ -80,7 +81,7 @@ export function resolveCommand(s:State,c:Chapter,cmd:Command,replyIndex=s.turn):
           next.dialogue = line.choices ? line.id : null
           break
         }
-        case 'practice': events.push({...effect}); break
+        case 'practice': case 'word': events.push({...effect}); break
       }
     }
     next.flags.sort()

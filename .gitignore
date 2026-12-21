@@ -11,3 +11,5 @@ coverage/
 # Diese Bilder kommen beim Bauen aus dem privaten ersten Repo
 /content/characters/*/assets/
 /content/chapters/*/assets/privat/
+# Schulwörter ebenso
+/content/privat/
