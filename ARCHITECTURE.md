@@ -70,3 +70,10 @@ Der Einstieg liegt in [packages/adventure-core/index.ts](packages/adventure-core
 Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereignisse für Laufweg, Eingang, Übergabe, Text, Übung und Abschluss werden als Daten ausgegeben. practice meldet den Anlass an die spätere Lernintegration. Erst nach fünf Antworten darf diese den nächsten Spielabschnitt zeigen. Die Auswertung selbst gehört zu 04.
 
 save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt weder die Persistenz noch die spätere Altstandskonvertierung.
+
+### Automatische Durchspielprüfung
+`npm run solve` prüft das Referenzkapitel, `npm run solve -- content/chapters/<id>` ein anderes Verzeichnis. `npm run check` führt die Prüfung für ZAP zusätzlich zu Typen, Tests und Schemaexport aus.
+
+Der Solver ruft resolveCommand für alle Regelbefehle, Laufziele, Antworten und Abbrüche auf. Abgelehnte Aktionen verändern nichts. Er fasst Zustände mit identischen spielrelevanten Daten zusammen. Nur die Zugnummer entfällt, weil keine Regel davon abhängt. Bei einer künftigen zeit- oder zugabhängigen Regel muss der Suchschlüssel entsprechend erweitert werden.
+
+Breitensuche liefert einen kürzesten Weg. Rückwärtssuche ab sämtlichen Abschlüssen bestimmt alle Zustände mit mindestens einem Weg zum Ziel. deadEnds zählt jeden erreichbaren Zustand ohne solchen Weg, auch in Kreisläufen. example zeigt einen Weg in die Sackgasse. Bei 10.000 Zuständen und weiteren unbekannten Folgezuständen meldet der Solver complete=false und deadEnds=null. In diesem Fall, bei Unlösbarkeit oder bei Sackgassen scheitert die Prüfung. Die Aussage gilt für die geprüfte Kapitelfassung und ihre Adventure-Logik. Gerätebedienung und spätere Lernintegration sind eigene Prüfungen.
