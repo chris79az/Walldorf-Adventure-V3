@@ -1,0 +1,18 @@
+import {assemble,type Loaded} from '../schema/v2.ts'
+// Kapitel und Figuren werden allein über ihre Ordner gefunden.
+type Files=Record<string,unknown>
+const logic=import.meta.glob('../../content/chapters/*/chapter_logic.json',{eager:true,import:'default'}) as Files
+const geometry=import.meta.glob('../../content/chapters/*/scene_geometry.json',{eager:true,import:'default'}) as Files
+const cast=import.meta.glob('../../content/characters/*/character.json',{eager:true,import:'default'}) as Files
+const media=import.meta.glob('../../content/{chapters,characters}/*/assets/**/*.{webp,png,svg}',
+ {eager:true,query:'?url',import:'default'}) as Record<string,string>
+const root='../../content/'
+export const chapters=Object.keys(logic).map(p=>p.split('/').at(-2)!)
+export const characterImage=(id:string,path:string)=>media[root+'characters/'+id+'/'+path]
+export const chapterImage=(id:string,path:string)=>media[root+'chapters/'+id+'/'+path]
+export function load(id:string):Loaded{
+ const dir=root+'chapters/'+id+'/'
+ if(!logic[dir+'chapter_logic.json'])throw Error('Kapitel nicht gefunden: '+id)
+ return assemble(logic[dir+'chapter_logic.json'],geometry[dir+'scene_geometry.json'],Object.values(cast),
+  p=>!!chapterImage(id,p),(who,p)=>!!characterImage(who,p))
+}

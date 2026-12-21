@@ -45,7 +45,8 @@ export const chapter = z.strictObject({
 export type Chapter = z.infer<typeof chapter>
 
 // Cross-references and external assets require a second pass after structural validation.
-export function validate(input:unknown, exists:(path:string)=>boolean): Chapter {
+// draft: ein Kapitel ohne Abschluss darf geladen, aber nicht freigegeben werden.
+export function validate(input:unknown, exists:(path:string)=>boolean, draft=false): Chapter {
   const c = chapter.parse(input)
   const errors:string[] = []
   function check(ok:boolean, message:string) { if (!ok) errors.push(message) }
@@ -168,7 +169,7 @@ export function validate(input:unknown, exists:(path:string)=>boolean): Chapter 
     if (r.verb==='ansehen') check(!r.effects.some(e=>e.type==='move'),'Ansehen verschiebt Gegenstand')
     effects(r.effects)
   }
-  check(hasFinish,'Abschlussflag wird nie gesetzt')
+  check(hasFinish || draft,'Abschlussflag wird nie gesetzt')
   if (errors.length) throw new Error(errors.join('\n'))
   return c
 }

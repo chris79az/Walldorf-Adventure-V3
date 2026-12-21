@@ -6,7 +6,7 @@ Nur Christophs ausdrückliches „LOS“ im eigenen Auftrag erlaubt die jeweils 
 Vor jeder weiteren Programmierung für ZAP-Koffer und jedes folgende Kapitel den gesamten Spielablauf gemäß REQUIREMENTS.md auf Papier prüfen. Konzept, Geschichte und Lösung gemeinsam mit Christoph durchgehen. Die Freigabe mit Bezug auf die geprüfte Fassung in Issue #1 festhalten. Eine Bildfreigabe gilt nur für die Optik. Für die Umsetzung ist zusätzlich ein ausdrückliches LOS für den konkreten Umfang erforderlich. Bei Änderungen der Rätsellogik betroffene Abläufe erneut vorlegen. Diese Regeln gehen automatischen Folgeschritten vor.
 
 ## Auftrag und Grenzen
-Codex entwickelt allein. Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Paket 00 endet mit der Vorlage der vier Dokumente und des Datenbankbefunds. Paket 01 benötigt seine ausdrückliche Freigabe. Keine Implementierung, CI-Einrichtung, Datenänderung oder Bereitstellung im Planungsauftrag.
+Für 03A bis 03C gilt das [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md). Claude entwickelt sie auf `claude/03a-engine`, solange ändert nur Claude den Code in V3. Codex bereitet Bilder, Texte und Geschichten vor. Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Paket 00 endet mit der Vorlage der vier Dokumente und des Datenbankbefunds. Paket 01 benötigt seine ausdrückliche Freigabe. Keine Implementierung, CI-Einrichtung, Datenänderung oder Bereitstellung im Planungsauftrag.
 
 Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle. Walldorf-Adventure-V2 und vorhandene Demos bleiben unangetastet. Keine Tiefenanalyse oder Übernahme der alten Engine. Keine privaten Daten, Zugangsdaten, PINs, Datenbankexporte oder ungeklärten Assets im öffentlichen Repository.
 
@@ -24,7 +24,7 @@ Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle.
 - Nur Issue #1 enthält laufenden Status und Nachweise. Keine parallelen Fortschrittsdateien.
 
 ## Verbindliche Arbeitsweise für die Oberfläche
-[Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Codex entwickelt allein und prüft gezielt die geänderten Stellen. Claude übernimmt die vollständigen Tests und meldet Befunde. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
+[Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Wer entwickelt, prüft gezielt die geänderten Stellen. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
 
 Zuerst ausschließlich die SAP-Kantine in Paket 03. Keine neue Engine, keine separate Demo, keine eigenmächtigen Designänderungen. Die Freigabe des Entwurfs ersetzt keine Abnahme der Umsetzung. Christoph erhält einen echten Screenshot aus dem laufenden Spiel. Erst nach seiner visuellen Freigabe weitere Szenen bearbeiten. Für jede Szene zuerst die vollständige Bildkomposition mit Objekten freigeben lassen. Keine Platzhalter oder ungeprüften Positionen. Die freigegebene PNG ist ausschließlich Designreferenz.
 

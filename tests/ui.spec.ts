@@ -1,31 +1,13 @@
 import {test,expect} from '@playwright/test'
-test('Original-GUI, Aufnahme, Inventar und Ortswechsel',async({page,isMobile},info)=>{
-  page.on('pageerror',e=>console.error(e.message))
-  await page.goto('/')
-  const act=async(name:string)=>{
-    const b=page.getByRole('button',{name,exact:true})
-    if(isMobile)await b.tap()
-    else await b.click()
-  }
-  await expect(page.locator('.verbs button')).toHaveCount(9)
-  await page.evaluate(()=>document.fonts.ready)
-  if(process.env.UI_CAPTURE)await page.screenshot({path:'/tmp/'+info.project.name+'.png'})
-  for(const area of ['.verbs','.tab-content','.game-footer']){
-    await expect(page.locator(area)).toBeInViewport({ratio:0.99})
-  }
-  await act('Nehmen')
-  await act('Abholmarke')
-  const item=page.locator('#inventory .item')
-  await expect(item).toHaveText('Abholmarke')
-  await expect(item).toBeInViewport({ratio:0.99})
-  await expect(page.locator('#zones [aria-label="Abholmarke"]')).toHaveCount(0)
-  await act('Abholmarke')
-  await expect(page.locator('#dialogText')).toContainText('Chani abgeben')
-  await act('Ladeparkplatz')
-  await expect(page.locator('#placeName')).toContainText('LADEPARKPLATZ')
-  await act('Ansehen'); await act('Heckklappe')
-  await expect(page.locator('#dialogText')).toContainText('Heckklappe')
-  await act('Ansehen'); await act('Hinterrad')
-  await expect(page.locator('#dialogText')).toContainText('Hinterrad')
-  await expect(item).toHaveText('Abholmarke')
+test('Spiel startet, Aktionen sichtbar, Ziel antwortet',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('/')
+ await expect(page.locator('html')).toHaveAttribute('data-ready','1')
+ await expect(page.locator('#actions button')).toHaveCount(4)
+ await expect(page.locator('footer')).toBeInViewport({ratio:.99})
+ const before=await page.locator('#line span').textContent()
+ await page.getByRole('button',{name:'Reden',exact:true}).click()
+ await page.locator('#zones [role=button]').first().dispatchEvent('click')
+ await expect(page.locator('#line span')).not.toHaveText(before!)
+ expect(errors).toEqual([])
 })

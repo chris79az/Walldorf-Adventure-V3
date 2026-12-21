@@ -69,7 +69,6 @@ header button i,footer button i,#score i{width:21px;height:21px}
 #line span{display:block;font:normal 3.35cqw/1.12 AdventureUI,sans-serif;text-wrap:balance}
 #actions .ref-icon{width:7cqw;height:7cqw}
 #actions button{gap:4cqw;padding-left:7cqw}
-#tray img[data-item="zettel"]{clip-path:polygon(0 60%,31% 0,40% 42%,66% 56%,92% 20%,100% 20%,80% 100%)}
 @media(max-width:799px){
  .speech button{width:8cqw;height:9cqw}
  #actions button{height:clamp(44px,6.2dvh,14cqw)}
@@ -78,3 +77,5 @@ header button i,footer button i,#score i{width:21px;height:21px}
  footer button{height:clamp(44px,6dvh,14cqw)}
  #tray{height:clamp(25cqw,14dvh,31cqw)}
 }
+#boot{margin:2rem 1rem;font:17px/1.4 system-ui;user-select:text;-webkit-user-select:text}
+#portrait{object-fit:cover}

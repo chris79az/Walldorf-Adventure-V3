@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "id": "zap-koffer",
+  "title": "ZAP-Koffer",
+  "revision": 3,
+  "player": "carlos",
+  "startScene": "kantine",
+  "intro": "anfang",
+  "flags": ["gefragt"],
+  "units": [],
+  "scenes": [{"id": "kantine", "name": "SAP-Kantine", "exits": []}],
+  "objects": [
+    {
+      "id": "alex",
+      "name": "Mama",
+      "type": "figure",
+      "character": "alex",
+      "scene": "kantine",
+      "answers": {
+        "ansehen": "Mama sieht aus, als hätte ihr Laptop gerade Urlaub beantragt.",
+        "benutzen": "Ich könnte sie einfach fragen."
+      }
+    }
+  ],
+  "dialogues": [
+    {"id": "anfang", "speaker": "carlos", "text": "Mama sieht ratlos aus. Ich frage sie mal."},
+    {
+      "id": "frage",
+      "speaker": "alex",
+      "text": "Das ist nicht mein Projektorkoffer! Findest du heraus, wem er gehört?"
+    }
+  ],
+  "rules": [
+    {
+      "verb": "reden",
+      "target": "alex",
+      "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "frage"}]
+    }
+  ]
+}

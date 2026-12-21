@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "id": "carlos",
+  "name": "Carlos",
+  "heightCm": 155,
+  "portrait": "assets/portrait.webp",
+  "body": {
+    "height": 441,
+    "foot": [574, 932],
+    "parts": [
+      {"image": "assets/bein-links.webp", "box": [495, 710, 95, 226], "pivot": [552, 717], "swing": 10},
+      {"image": "assets/bein-rechts.webp", "box": [573, 710, 85, 226], "pivot": [596, 717], "swing": -9},
+      {"image": "assets/koerper.webp", "box": [500, 486, 146, 256], "pivot": [574, 717], "swing": 0}
+    ]
+  }
+}

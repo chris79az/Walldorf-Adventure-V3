@@ -7,3 +7,6 @@ coverage/
 /packages/web-client/public/
 
 /test-results/
+
+# Figurenbilder kommen beim Bauen aus dem privaten ersten Repo
+/content/characters/*/assets/

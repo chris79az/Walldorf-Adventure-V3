@@ -115,23 +115,34 @@ Der Solver ruft resolveCommand für alle Regelbefehle, Laufziele, Antworten und 
 
 Breitensuche liefert einen kürzesten Weg. Rückwärtssuche ab sämtlichen Abschlüssen bestimmt alle Zustände mit mindestens einem Weg zum Ziel. deadEnds zählt jeden erreichbaren Zustand ohne solchen Weg, auch in Kreisläufen. example zeigt einen Weg in die Sackgasse. Bei 10.000 Zuständen und weiteren unbekannten Folgezuständen meldet der Solver complete=false und deadEnds=null. In diesem Fall, bei Unlösbarkeit oder bei Sackgassen scheitert die Prüfung. Die Aussage gilt für die geprüfte Kapitelfassung und ihre Adventure-Logik. Gerätebedienung und spätere Lernintegration sind eigene Prüfungen.
 
-## Paket 03 · Interne Zwei-Raum-Oberfläche
+## Paket 03A · Stand des Umbaus auf Schema 2
+Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Räume ist entfernt, sein letzter Stand liegt auf `feature/03-originaloberflaeche`.
 
-**Historischer Prototyp vor der Designfreigabe.** Fundfach und Automat sind zur Ablösung vorgesehen. Der Webclient in `packages/web-client` verwendet den unveränderten Kern aus Paket 02. `content/chapters/zap-test/playable.json` enthält die spielbare Variante des Abholzettel-Rätsels mit zwei Orten, Trefferflächen, Iconpositionen und Wegpunkten. Die kleine Testdatei `chapter.json` bleibt für bestehende Kerntests erhalten. Der Szenenadapter `scenes.ts` ordnet die Originalbilder zu, zeichnet Fundfach und Automat und liefert kapitelbezogene Hinweise. Es ist noch kein allgemeiner Renderer für beliebige neue Kapitel. Das SVG nutzt die Koordinaten 0 bis 1000. Treffen sich Ziele, erhält die kleinere Fläche Vorrang. Die Lupe und Leertaste zeigen zusätzlich die Namen an.
+| Datei | Aufgabe |
+|---|---|
+| `packages/schema/v2.ts` | Zod-Definition für `chapter_logic.json`, `scene_geometry.json` und `character.json`. `assemble` prüft beide Kapiteldateien gemeinsam und erzeugt das Laufzeitmodell für den unveränderten Kern. |
+| `packages/geometry/path.ts` | Wegsuche auf begehbaren Flächen um Hindernisse. Client und Prüfung nutzen dieselbe Funktion. |
+| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. Auswahl mit `?kapitel=<id>`, sonst das erste. |
+| `packages/web-client/scene.ts` | Zeichnet Hintergrund, Figur, Vordergrund und Ziele nur aus Daten. |
+| `packages/web-client/app.ts` | Bedienung und Verbindung zum Kern. |
+| `tools/preview/` | Zugangsschutz und Konfiguration der Testadresse `walldorf-claude-03a`. |
 
-**Lokaler Aufbau** mit Node 24, aus dem V3-Stammverzeichnis. Ein autorisierter Checkout des ersten Repositorys `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` ist für die Originalgrafiken erforderlich.
+**Geometrie.** Koordinaten sind Bildpunkte des Hintergrunds gemäß `size`. `perspective` nennt für zwei Höhen die Bildpunkte je Zentimeter, dazwischen wird linear gerechnet. `foreground` beschreibt Teile des Hintergrunds, hinter denen eine Figur verschwindet, sobald ihr Fußpunkt über `base` liegt. `stand` ist der feste Standpunkt je Objekt. Freies Laufen ändert den Spielstand nicht.
+
+**Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
+
+**Noch offen in 03A.** Parkplatz, Gegenstände, Inventar, Karte, Hinweise, Fortschritt, Objektzustände, Dialogauswahl, Speichern und die übrigen Leistungen des Pflichtenhefts. Vorlage für die Umstellung ist `content/chapters/zap-koffer/chapter.v1.json`. Die ID-Prüfung erfasst bisher nur `packages`, das Testkapitel `zap-test` liegt noch in Schema 1 vor.
+
+**Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI und Figuren. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 
 ```sh
 npm ci
 npm run ui:import -- /pfad/zum/ersten-repo
+node content/characters/import.mjs /pfad/zum/ersten-repo
 npm run ui:dev
 ```
 
-Der Import liest ausschließlich die GUI-Stile, Grafiken und Figurenmasken. Er führt keine alte Spiellogik aus. Das erzeugte Verzeichnis `packages/web-client/public` und der Build bleiben privat und sind von Git ausgeschlossen. Für den kurzen WebKit-Check einmalig `npx playwright install --with-deps webkit`, danach `npm run ui:build` und `npm run ui:smoke`. Der Check verwendet den lokalen Produktionsbuild auf Port 4367. Ein echtes iPhone bleibt für die Freigabe erforderlich.
-
-**Hotspots** mit `tools/hotspot-editor.html` lokal zeichnen. Quadratisches Bild auswählen, Umriss, Icon und Standpunkt setzen und die beiden JSON-Einträge unter `targets` und `points` ergänzen. Das Bild bleibt auf dem Gerät.
-
-**Speichergrenze** in 03 ist ein eigener lokaler Browserstand mit Versionskennung. Bei nicht lesbarem Stand bleibt die Speicherung gesperrt. Es werden keine alten Spielstände oder Konten geändert. Wortliste und Soloansicht gehören zur Oberfläche. Bewertung, Pflichtübung und Übernahme alter Stände gehören zu 04. Keine öffentliche Bereitstellung.
+**Hotspots** lassen sich weiter mit `tools/hotspot-editor.html` zeichnen. Der Umbau zum Geometrie-Editor ist 03C.
 
 ## Zielbild für Paket 03
 Die vier Bedienelemente übersetzen Eingaben in die neun bestehenden Kernbefehle. Nehmen, Ansehen und Reden sind direkte Aktionen. Gehen erfolgt automatisch oder durch Bodentipp. Benutzen berücksichtigt Ziel, Zustand und deklarierte Interaktionen. Eine geschlossene Klappe geöffnet, eine offene geschlossen und eine Taste gedrückt. Die Kombination aus Inventarauswahl und Ziel ergibt je nach Regel Geben oder Benutzen. Geben ist gerichtet. Ein falscher Versuch erzeugt eine passende Antwort ohne automatische Rätsellösung. Die Spiellogik bleibt im Kern. Die Oberfläche zeigt den beabsichtigten Befehl.

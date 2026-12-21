@@ -1,6 +1,6 @@
 # Walldorf Adventure V3 – Projektplan
 
-Ziel ist ein wiederverwendbares Browser-Adventure mit eigenständigem Lernbereich. ZAP-Koffer dient als Referenz. Codex entwickelt allein. Christoph beurteilt Bedienung und Spielgefühl und entscheidet über die Freigabe. Die [Arbeitsregeln](AGENTS.md), [Abnahmetests](REQUIREMENTS.md) und [Schnittstellen](ARCHITECTURE.md) ergänzen diesen Plan. Der aktuelle Stand und alle Belege gehören ausschließlich in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1).
+Ziel ist ein wiederverwendbares Browser-Adventure mit eigenständigem Lernbereich. ZAP-Koffer dient als Referenz. Zuständigkeiten stehen in den Arbeitsregeln. Christoph beurteilt Bedienung und Spielgefühl und entscheidet über die Freigabe. Die [Arbeitsregeln](AGENTS.md), [Abnahmetests](REQUIREMENTS.md) und [Schnittstellen](ARCHITECTURE.md) ergänzen diesen Plan. Der aktuelle Stand und alle Belege gehören ausschließlich in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1).
 
 ## Pflicht vor weiterer Programmierung · Konzept und Lösung
 Gilt ab sofort für das laufende Paket 03 und jedes weitere Kapitel. Die bisherige Reihenfolge der Pakete bleibt bestehen.
@@ -35,6 +35,8 @@ Zustand, neun Verben, Auswahl und Abbruch, Inventar, Kombinationen, Dialoge, Bed
 **Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Zusätzlich ist die Abnahme von 03A–03C vor 04 verpflichtend. Keine öffentliche Demo.
 
 ## 03A · Gemeinsamer Renderer und Objektbibliothek
+Verbindliche Einzelheiten, Ablauf und Abnahme für 03A bis 03C im [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md).
+
 Bestehende V3-Basis weiterverwenden. Datenvertrag aus ARCHITECTURE.md umsetzen. Kantine und Parkplatz aus getrennten Logik- und Geometriedateien mit demselben Renderer laden. Szenenspezifische Regeln und Darstellung aus dem Programmcode in Inhalte überführen.
 
 ## 03B · Validator und Testspieler
