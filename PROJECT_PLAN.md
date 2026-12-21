@@ -16,7 +16,7 @@ Nur das erste Repository lesen. Alte Fehler nach beobachteter Wirkung gruppieren
 **Freigabe** — Christoph prüft alle vier Dokumente einschließlich Datenbankbefund und Migrationsvorschlag. Erst ausdrückliche Zustimmung erlaubt Paket 01.
 
 ## 01 · Fundament und Inhaltsprüfung
-TypeScript, Vite, Zod, Vitest und GitHub Actions einrichten. Modulgrenzen und Testdaten für SAP-Kantine und Ladeparkplatz anlegen. Aus dem Schema die öffentliche Kapitelbeschreibung mit Beispielen erzeugen. Prüfen auf unbekannte IDs, doppelte Ziele, fehlende Bilder, unzulässige Effekte, defekte Ausgänge und Koordinaten außerhalb des Bilds.
+TypeScript, Vite, Zod, Vitest und GitHub Actions einrichten. Modulgrenzen und Testdaten für zwei Räume anlegen. Aus dem Schema die öffentliche Kapitelbeschreibung mit Beispielen erzeugen. Prüfen auf unbekannte IDs, doppelte Ziele, fehlende Bilder, unzulässige Effekte, defekte Ausgänge und Koordinaten außerhalb des Bilds.
 
 **Freigabe** — Typprüfung, gültige Testszene und gezielt fehlerhafte Testdaten liefern in CI die erwarteten Ergebnisse. Keine Implementierung der Spielregeln im Kapitel.
 
@@ -26,18 +26,16 @@ Zustand, neun Verben, Auswahl und Abbruch, Inventar, Kombinationen, Dialoge, Bed
 **Freigabe** — Zwei-Raum-Rätsel ohne Browser lösbar. Alle Verbpaare aus positivem und negativem Test bestanden. Absichtlich eingebaute Sackgasse erkannt. Suchgrenzen offen ausweisen. Ein abgebrochener Suchlauf ist kein Nachweis der Sackgassenfreiheit.
 
 ## 03 · Erste interne Spielversion
-[Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) als verbindliche Vorlage verwenden. Bestehenden V3-Kern mit neun internen Verben weiterverwenden.
+[Freigegebenen Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png) als verbindliche Vorlage verwenden. Bestehenden V3-Kern mit neun internen Verben weiterverwenden.
 
-1. Nur die SAP-Kantine überarbeiten. Vier Aktionen, kontextabhängiges Benutzen, Inventarkombinationen und goldene Fadenkreuze gemäß REQUIREMENTS.md. Figuren, Requisiten, Beleuchtung und Laufwege gemäß ARCHITECTURE.md. Den Abholzettel auf der Theke in die Rätselkette einpassen.
-2. Echten Screenshot aus der programmierten Oberfläche mit dem Entwurf vergleichen und Christoph zur visuellen Abnahme vorlegen. Bis zur Freigabe keine Arbeit an weiteren Szenen.
-3. Anschließend den Parkplatz nach derselben Methode abstimmen. Den bisherigen Automaten ersetzen. Zwei Räume mit Karte, Dialogen, vollständiger Bedienleiste und lokalem Polygonhelfer abnehmen. Codex prüft Änderungen gezielt, Claude übernimmt den vollständigen Durchlauf einschließlich WebKit bei 390 × 844, Inventar, Raumwechsel und Laptop mit Maus.
+Beide vorhandenen Szenen einzeln umsetzen und einzeln visuell abnehmen lassen. Erst danach weitere Szenen. Einzelheiten stehen in den Notizen des Kapitels.
 
 **Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Zusätzlich ist die Abnahme von 03A–03C vor 04 verpflichtend. Keine öffentliche Demo.
 
 ## 03A · Gemeinsamer Renderer und Objektbibliothek
 Verbindliche Einzelheiten, Ablauf und Abnahme für 03A bis 03C im [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md).
 
-Bestehende V3-Basis weiterverwenden. Datenvertrag aus ARCHITECTURE.md umsetzen. Kantine und Parkplatz aus getrennten Logik- und Geometriedateien mit demselben Renderer laden. Szenenspezifische Regeln und Darstellung aus dem Programmcode in Inhalte überführen.
+Bestehende V3-Basis weiterverwenden. Datenvertrag aus ARCHITECTURE.md umsetzen. Beide vorhandenen Szenen aus getrennten Logik- und Geometriedateien mit demselben Renderer laden. Szenenspezifische Regeln und Darstellung aus dem Programmcode in Inhalte überführen.
 
 ## 03B · Validator und Testspieler
 Vorhandenen Validator und Solver nach REQUIREMENTS.md erweitern. Fehler und Warnungen getrennt ausgeben. Lösungswege, Sackgassen, Zustandswechsel und Speicherstände nachvollziehbar belegen.
@@ -53,7 +51,7 @@ Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zu
 **Freigabe** — Pro Kind getrennte Ergebnisse. Pflichtrunde endet nach fünf Antworten, Fehler bringen keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
 
 ## 05 · Vollständiges ZAP-Kapitel und Elternbereich
-Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
+Alle Szenen, Figuren, Hinweise, Gegenstände, Karte, Finale und Lernanlässe des Kapitels integrieren. Umfang in den Notizen des Kapitels. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
 
 **Freigabe** — Alle zwölf Referenzrätsel lösbar, Lernbestand abgeglichen, keine bekannten Funktions- oder Darstellungsfehler. Alle relevanten CI-Prüfungen grün.
 

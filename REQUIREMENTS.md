@@ -1,17 +1,17 @@
 # Anforderungen und praktische Abnahme
 
-Für 11–14-Jährige. Ziel sind 30–45 Minuten pro vollem Kapitel, freie Erkundung, Familienhumor und nachvollziehbare Rätsel. Sprache und Bilder müssen zusammenpassen. Kinder sagen Mama, Objekttexte verwenden Alex. Die folgenden Tests sind Sollvorgaben, keine bestandenen Prüfungen.
+Für 11–14-Jährige. Ziel sind 30–45 Minuten pro vollem Kapitel, freie Erkundung, Familienhumor und nachvollziehbare Rätsel. Sprache und Bilder müssen zusammenpassen. Die folgenden Tests sind Sollvorgaben, keine bestandenen Prüfungen.
 
 ## Warum der bisherige Ablauf scheiterte
 Grundlage sind Christophs Spielberichte, [Fehlerliste](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/BUGS.md) und [Abnahmeliste](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/docs/qa/ABNAHME.md) des ersten Repos. Ein lösbares Rätsel kann praktisch unbedienbar sein, wenn der Spieler sein Ziel nicht findet, sein Verb verliert oder die Wirkung nicht erkennt. Ein bestandener Durchlauf sagt zudem nichts über korrekte Lernpunkte aus. Das sind beobachtbare Probleme und abgeleitete Gegenmaßnahmen. Die internen Ursachen des alten Codes wurden bewusst nicht untersucht.
 
 | Fehlerbild | Verbindlicher Gegencheck |
 |---|---|
-| Heckklappe am Rad, Personen nur an den Beinen, Trainingsrad kaum erkennbar | Auf beiden Geräten Mitte und Rand jedes sichtbaren Ziels prüfen. Rad löst keine Heckklappe aus. Körper und Kopf treffen die Figur. |
+| Tipp trifft das Nachbarobjekt, Personen nur an den Beinen, Ziele kaum erkennbar | Auf beiden Geräten Mitte und Rand jedes sichtbaren Ziels prüfen. Benachbarte Ziele lösen sich nicht gegenseitig aus. Körper und Kopf treffen die Figur. |
 | Unsichtbare Ziele oder störende Emojis | Kleines dezentes goldenes Fadenkreuz dauerhaft über jedem aktiven Szenenziel, auch nach Reload. Inaktive Ziele verlieren Icon und Klickfläche gleichzeitig. Keine Emoji- oder Text-Chips. |
 | Inventarklick erzwingt Benutzen, unlogische Verbwahl | Ansehen direkt und Öffnen über Benutzen im Inventar ausführen. Sinnvolle Alternativen für Übergaben im Kapitel definieren. Falsche Kombination erklärt sich aus der Szene. |
-| Koffer doppelt oder über Carlos’ Kopf | Aufnahme genau einmal. Auch nach Raumwechsel und Reload nur ein Ort. Kein Inventarsymbol als Figurenbild. |
-| Weiße Ränder, Chani ohne Kopfhörer, falsches Bild zum Text | Sichtprüfung vor beiden Hintergründen, Kopfhörer, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
+| Gegenstand doppelt oder falsch an der Figur | Aufnahme genau einmal. Auch nach Raumwechsel und Reload nur ein Ort. Kein Inventarsymbol als Figurenbild. |
+| Weiße Ränder, falsche Ausstattung, falsches Bild zum Text | Sichtprüfung vor jedem Hintergrund, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
 | Inventar verdeckt, drei Menüs identisch | Safari-Leiste ein- und ausblenden. Alle Plätze erreichbar. Wörterbuch zeigt Bedeutungen, Üben startet Fragen, Fortschritt zeigt Ergebnisse. |
 | Alle sechs Antworten falsch und dennoch hohe XP | 12 Rätsel mit sechs Fehlern abschließen. Exakt 0 Vokabel-XP, richtige Lösungen sichtbar. Abenteuerfortschritt getrennt ausweisen. |
 | Frage erzwingt Wiederholung oder hält Rätsel an | Handlung vor Frage speichern. Bei „Kurz üben“ alle fünf Antworten verlangen. Fehler kosten keine Wiederholung. |
@@ -23,21 +23,21 @@ Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in ei
 
 | Quelle und Beobachtung | Regel und konkreter Test |
 |---|---|
-| [The Secret of Monkey Island](https://retrogamer.biz/wp-content/uploads/2016/02/Monkey-Island-The-Secret-of-Monkey-Island-Manual.pdf#page=5) verwendet Gehen als Standard und benennt Ziele in der Befehlszeile. | Freien Boden antippen lässt Carlos zum erreichbaren Wegpunkt laufen. Beim Anvisieren am Laptop erscheint der Objektname. Nach einer abgeschlossenen Aktion ist wieder Gehen aktiv. |
-| [Monkey Island 2](https://www.mocagh.org/lucasfilm/mi2uk-alt-manual.pdf#page=5) zeigt das voreingestellte Verb im Befehl. | Vor der Aktion ist erkennbar, was passiert. Ansehen wählen, Zettel antippen. Der Text beschreibt den Zettel, ohne Benutzen vorzuwählen. |
+| [The Secret of Monkey Island](https://retrogamer.biz/wp-content/uploads/2016/02/Monkey-Island-The-Secret-of-Monkey-Island-Manual.pdf#page=5) verwendet Gehen als Standard und benennt Ziele in der Befehlszeile. | Freien Boden antippen lässt die Spielfigur zum erreichbaren Wegpunkt laufen. Beim Anvisieren am Laptop erscheint der Objektname. Nach einer abgeschlossenen Aktion ist wieder Gehen aktiv. |
+| [Monkey Island 2](https://www.mocagh.org/lucasfilm/mi2uk-alt-manual.pdf#page=5) zeigt das voreingestellte Verb im Befehl. | Vor der Aktion ist erkennbar, was passiert. Ansehen wählen, Gegenstand antippen. Der Text beschreibt ihn, ohne Benutzen vorzuwählen. |
 | [Zak McKracken](https://files.replacementdocs.com/Zak_McKracken_-_Manual_-_PC.pdf#page=8) verbindet Inventarobjekte mit der sichtbaren Satzbildung. | Benutzen → Gegenstand zeigt die noch fehlende Ergänzung. Abbrechen oder Verbwechsel löscht den unvollständigen Satz ohne Zustandsänderung. |
-| [Fate of Atlantis](https://www.gamesdatabase.org/Media/SYSTEM/Microsoft_DOS/manual/Formated/Indiana_Jones_and_the_Fate_of_Atlantis.pdf#page=7) lässt Gesprächsentscheidungen auf weitere Antwortmöglichkeiten wirken. | Chani gibt einen nachvollziehbaren Hinweis. Nach Lösung ändert sich die passende Antwort. Gespräch verlassen und erneut beginnen darf keinen Hinweis unwiederbringlich sperren. |
+| [Fate of Atlantis](https://www.gamesdatabase.org/Media/SYSTEM/Microsoft_DOS/manual/Formated/Indiana_Jones_and_the_Fate_of_Atlantis.pdf#page=7) lässt Gesprächsentscheidungen auf weitere Antwortmöglichkeiten wirken. | Eine Figur gibt einen nachvollziehbaren Hinweis. Nach Lösung ändert sich die passende Antwort. Gespräch verlassen und erneut beginnen darf keinen Hinweis unwiederbringlich sperren. |
 | [Day of the Tentacle](https://www.mocagh.org/lucasfilm/samnmax-maniac2-indyatlantis-manual.pdf#page=20) trennt Geben, Benutzen und Aufheben und bietet Dialogauswahl. | Geben erfordert Objekt und Empfänger. Eine unpassende Übergabe liefert eine kurze Reaktion der Figur. Richtige Übergabe zeigt erkennbar, wer das Objekt erhalten hat. |
 | [Thimbleweed Park – Touch-Leitfaden](https://www.appunwrapper.com/2017/09/20/thimbleweed-park-touch-controls-guide/) beschreibt direktes Tippen auf Verb, Objekt und Kombinationsziel. | Auf dem iPhone reicht ein Tipp je Auswahl. Keine Mausbewegung, kein Doppeltipp oder langes Drücken erforderlich. Ein Tipp auf das Icon wirkt wie ein Tipp auf sein Objekt. |
 
 ### Bewegungen und Rückmeldungen
 - Auf Eingabe sofort sichtbare Auswahl oder Zielrückmeldung. Für Greifen und Reden läuft die Figur selbst zum passenden Standpunkt. Für das Lesen im Inventar bleibt sie stehen. Kein zusätzlicher Tipp zum Bestätigen.
-- Vor der eigentlichen Interaktion darf ein neues Gehziel den Lauf ändern. Bereits vollzogene Handlungen nicht erneut auslösen. Unerreichbare Ziele geben eine kurze Erklärung. Keine Wege durch Auto, Tresen oder Figuren.
-- Beim Raumwechsel landet Carlos am passenden Eingang. Kein sichtbarer Sprung aus der Bildmitte. Die Sprechblase folgt dem Sprecher, bleibt vollständig lesbar und verdeckt weder das angesprochene Ziel noch die nächste Auswahl.
+- Vor der eigentlichen Interaktion darf ein neues Gehziel den Lauf ändern. Bereits vollzogene Handlungen nicht erneut auslösen. Unerreichbare Ziele geben eine kurze Erklärung. Keine Wege durch Hindernisse oder Figuren.
+- Beim Raumwechsel landet die Spielfigur am passenden Eingang. Kein sichtbarer Sprung aus der Bildmitte. Die Sprechblase folgt dem Sprecher, bleibt vollständig lesbar und verdeckt weder das angesprochene Ziel noch die nächste Auswahl.
 - Hover oder Touch hebt die Kontur hervor. Drei Sekunden zusätzliche Hervorhebung aller Ziele per „Objekte anzeigen“ oder Leertaste. Die goldenen Fadenkreuze bleiben anschließend sichtbar. Keine Zeitvorgabe für Texte, die Kinder zum schnellen Lesen zwingt.
 
 ## Oberfläche und Verben
-Dunkelblau und Gold nach [Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png). Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
+Dunkelblau und Gold nach dem [freigegebenen Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png). Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
 
 **Genau vier sichtbare Aktionen** im 2×2-Raster. Oben Nehmen und Ansehen, darunter Reden und Benutzen. Aktive Aktion gold umrandet. Aktionszeile, Dialog mit Porträt, Inventar, Karte mit Ortsbildern und Sperrstatus, Vokabeln und untere Leiste wie im Entwurf.
 
@@ -45,7 +45,7 @@ Gehen erfolgt automatisch oder durch Bodentipp. Benutzen wählt je nach Objekt u
 
 Kleine goldene Fadenkreuze mit schwarzer Kontur bleiben an allen aktiven Zielen sichtbar. Bei Figuren knapp über dem Kopf, bei Objekten direkt am Objekt. Kein verdecktes Gesicht, keine Rauten oder Emojis. Objekt und Fadenkreuz lösen dieselbe Aktion aus.
 
-**Visuelle Abnahme** in der SAP-Kantine mit Carlos, Alex, Koffer mit gelbem Band auf dem Boden, blauem Abholzettel auf der Theke und Kaffeemaschine. Keine freistehende Fundfach-Grafik. Auch der alte gezeichnete Parkplatzautomat muss vor dessen Abnahme ersetzt werden. Figuren bleiben anhand von Gesicht, Haaren, Silhouette und Proportionen erkennbar, auch mit anderen Kostümen und beim Laufen. Licht, Schatten, Maßstab, Linien und Perspektive aller Objekte müssen zur Umgebung passen.
+**Visuelle Abnahme** je Szene. Figuren bleiben anhand von Gesicht, Haaren, Silhouette und Proportionen erkennbar, auch mit anderen Kostümen und beim Laufen. Licht, Schatten, Maßstab, Linien und Perspektive aller Objekte müssen zur Umgebung passen. Was genau in einer Szene zu sehen sein muss, steht in den Notizen des Kapitels.
 
 ### Neun interne Verben des Kerns
 Die folgende Tabelle beschreibt die Engine und ihre Prüffälle. Nur die vier oben genannten Aktionen haben eigene Schaltflächen.
@@ -65,7 +65,7 @@ Die folgende Tabelle beschreibt die Engine und ihre Prüffälle. Nur die vier ob
 Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Eingaben dürfen keine unbeabsichtigten Effekte erzeugen.
 
 - Mehrere Regeln für denselben Befehl stehen in Kapitelreihenfolge. Die erste vollständig passende Regel gewinnt. Vier verschiedene Gesprächsphasen müssen allein über gesetzte Flags, fehlende Flags und Inventarbesitz formulierbar sein.
-- Bei einer Ablehnung am sichtbaren Ziel zuerst zum Standpunkt laufen, dann Carlos antworten lassen. Steht er dort schon oder betrifft die Aktion nur das Inventar, direkt antworten. Kein Weg zu verdeckten oder entfernten Zielen. Ablehnungen verändern weder Rätselstand noch Inventar oder Zugnummer.
+- Bei einer Ablehnung am sichtbaren Ziel zuerst zum Standpunkt laufen, dann die Spielfigur antworten lassen. Steht er dort schon oder betrifft die Aktion nur das Inventar, direkt antworten. Kein Weg zu verdeckten oder entfernten Zielen. Ablehnungen verändern weder Rätselstand noch Inventar oder Zugnummer.
 - Für einzelne Ziele und Verben können Autoren kurze Antworten ohne eigene Regel angeben. Sonst stehen mehrere Standardtexte zur Verfügung. Beim wiederholten Versuch die lokale Variantenwahl weiterschalten.
 - Andere ausdrücklich gewählte Verben bleiben beim Inventarklick erhalten. Unterstützt ein Gegenstand direkte und kombinierte Nutzung, muss beides zugänglich sein.
 
@@ -75,10 +75,10 @@ Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwö
 V3.0 ist im ersten Release ausschließlich im Einzelspielerbetrieb online. Kinder wählen nur ihren Spielernamen. Keine Gerätefreischaltung, kein Code, kein Link. Spiel- und Lernstand pro Profil. Multiplayer folgt später. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Die Namenswahl allein weist keine Identität nach. Keine privaten Daten in der öffentlichen Auswahl.
 
 ## Fünf Minuten auf Christophs echtem iPhone nach 03
-1. Minute 1 — Ohne Erklärung in der Kantine ein Ziel finden und Carlos bewegen. Sind die Icons sichtbar und unaufdringlich?
+1. Minute 1 — Ohne Erklärung in der ersten Szene ein Ziel finden und die Spielfigur bewegen. Sind die Icons sichtbar und unaufdringlich?
 2. Minute 2 — Reden, Text lesen, abbrechen und erneut ansprechen. Reagiert die richtige Person verständlich?
-3. Minute 3 — Zettel aufnehmen, ansehen, eine falsche Kombination probieren und korrigieren. Ist die aktuelle Absicht jederzeit klar?
-4. Minute 4 — Zum Parkplatz wechseln, Heckklappe und angrenzendes Rad antippen. Stimmen Laufweg, Trefffläche und Rückmeldung?
+3. Minute 3 — Einen Gegenstand aufnehmen, ansehen, eine falsche Kombination probieren und korrigieren. Ist die aktuelle Absicht jederzeit klar?
+4. Minute 4 — Den Raum wechseln und zwei benachbarte Ziele antippen. Stimmen Laufweg, Trefffläche und Rückmeldung?
 5. Minute 5 — Safari-Leiste umschalten, Inventar öffnen und zurückgehen. Bleibt alles erreichbar? Würdest du freiwillig weiterspielen?
 
 Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzeln. Störende Wartezeit, Rätselraten über die Bedienung oder ein fehlender Gerätebeleg sperren Paket 04. Befund mit Szene und Aktion in Issue #1 festhalten, korrigieren und betroffenen Schritt erneut abnehmen.
@@ -103,10 +103,10 @@ Vor der Fertigmeldung den vorgesehenen Weg und mindestens eine naheliegende Alte
 ## Verbindlicher Ablaufplan pro Kapitel
 Vor der Programmierung muss für jede Szene und jedes Rätsel nachvollziehbar sein, was ein elfjähriges Kind ohne Vorwissen erkennen und entscheiden kann.
 
-- **Einstieg und Ziel.** Was weiß Carlos, was will er erreichen und warum? Welche Information hat der Spieler tatsächlich schon erhalten?
+- **Einstieg und Ziel.** Was weiß die Spielfigur, was will sie erreichen und warum? Welche Information hat der Spieler tatsächlich schon erhalten?
 - **Bild und Bedienung.** Wo befinden sich Figuren, Gegenstände und Ausgänge? Standpunkte, Trefferflächen, Markierungen, Schatten und Verdeckungen festlegen. Rätselrelevante Nummern, Anhänger und andere Details in lesbaren Nahaufnahmen zeigen.
 - **Lösung und Alternativen.** Je Schritt Ausgangszustand, sichtbaren Hinweis, mögliche Eingaben, Reaktion, Inventaränderung und neuen Zustand angeben. Andere Reihenfolgen, erneutes Ansprechen, falsche Kombinationen und Rückkehr in frühere Räume berücksichtigen. Keine stummen Fehlklicks.
-- **Übergang.** Dialog, tatsächliche Voraussetzungen, Karte und sichtbarer Ausgang müssen übereinstimmen. Wenn Mama zum Auto schickt, muss der Weg erkennbar und nutzbar sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
+- **Übergang.** Dialog, tatsächliche Voraussetzungen, Karte und sichtbarer Ausgang müssen übereinstimmen. Schickt eine Figur den Spieler irgendwohin, muss der Weg erkennbar und nutzbar sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
 - **Lernen und Abschluss.** Auslöser, Rückmeldung und Rückkehr ins Abenteuer für jede Wortaufgabe beschreiben. Die Auflösung erklärt den Verbleib aller wichtigen Gegenstände. Abschlussbild, Fortschritt und Ergebnis müssen zum erreichten Ziel passen.
 
 ## Abnahme der Entwicklungsumgebung vor Paket 04
@@ -114,4 +114,4 @@ Vor der Programmierung muss für jede Szene und jedes Rätsel nachvollziehbar se
 - **Gelb – Sichtprüfung offen.** Mögliche Überdeckungen, unklare Größenverhältnisse und uneindeutige Hotspots prüfen. Menschen beurteilen Zeichenstil, Licht, natürliche Bewegung, Verständlichkeit, Humor, Lernqualität und Spielgefühl. Ein Bildvergleich allein genügt nicht.
 - **Grün – technisch bestanden.** Alle erforderlichen Prüfungen vollständig und ohne Fehler. Offene Warnungen vor Abnahme klären. Die technische Prüfung ersetzt keine Freigabe durch Christoph.
 
-**Pflichtnachweis.** SAP-Kantine, Ladeparkplatz und eine unabhängig erstellte dritte Szene laufen mit identischem Kern und Client. Die dritte Szene muss Raumwechsel mit Rückkehr, zwei unterschiedliche erfolgreiche Lösungswege, Aufnahme und Kombination, sichtbaren Bildwechsel, verzweigte Dialoge, sinnvolle Fehlerantworten, Speichern und Wiederherstellen sowie einen Vokabel-Auslöser zeigen. Vor 04 genügt der Nachweis des ausgelösten Lernereignisses. Beide Lösungen mit ihren Aktionsfolgen belegen. Eine reine Dialogänderung muss die Geometriedatei unverändert lassen. Für die dritte Szene dürfen ausschließlich Kapiteldateien und Medien hinzukommen.
+**Pflichtnachweis.** Die zwei vorhandenen Szenen und eine unabhängig erstellte dritte Szene laufen mit identischem Kern und Client. Die dritte Szene muss Raumwechsel mit Rückkehr, zwei unterschiedliche erfolgreiche Lösungswege, Aufnahme und Kombination, sichtbaren Bildwechsel, verzweigte Dialoge, sinnvolle Fehlerantworten, Speichern und Wiederherstellen sowie einen Vokabel-Auslöser zeigen. Vor 04 genügt der Nachweis des ausgelösten Lernereignisses. Beide Lösungen mit ihren Aktionsfolgen belegen. Eine reine Dialogänderung muss die Geometriedatei unverändert lassen. Für die dritte Szene dürfen ausschließlich Kapiteldateien und Medien hinzukommen.

@@ -21,11 +21,11 @@ Neue Point-and-Click-Kapitel entstehen nur aus Inhalten und Bildern. Am Engine-C
 
 | Vorhanden und brauchbar | Problem |
 |---|---|
-| Engine-Kern, Datenprüfung und Solver, 83 Tests bestanden | Die Oberfläche ist fest auf Kantine und Parkplatz programmiert |
-| Freigegebene Optik für Kantine und Parkplatz | Logik und Positionen stehen gemischt in einer Datei |
+| Engine-Kern, Datenprüfung und Solver, 83 Tests bestanden | Die Oberfläche ist fest auf zwei Räume programmiert |
+| Freigegebene Optik für zwei Räume | Logik und Positionen stehen gemischt in einer Datei |
 | Einfacher Hotspot-Helfer | Gegenstände werden im Code aus großen Bildern ausgeschnitten |
-| Speichern im Browser | Die Kantine hat eine Sackgasse, die automatische Prüfung bemerkt sie nicht |
-| | Am Parkplatz ist die untere Leiste bei 390 × 844 abgeschnitten |
+| Speichern im Browser | Ein Kapitel mit Sackgasse wird von der automatischen Prüfung nicht bemerkt |
+| | In quadratischen Szenen ist die untere Leiste bei 390 × 844 abgeschnitten |
 | | Safari auf dem echten iPhone zeigte eine leere Seite, die Korrektur ist dort noch nicht bestätigt |
 
 ## A3 Anforderungen
@@ -38,13 +38,13 @@ Neue Point-and-Click-Kapitel entstehen nur aus Inhalten und Bildern. Am Engine-C
 | L2 | Geschichte und Geometrie liegen in getrennten Dateien. Eine Textänderung verändert nie eine Position. |
 | L3 | Es gibt nur eine Definition des Datenformats. Alle anderen Beschreibungen entstehen automatisch daraus. |
 | L4 | Die Engine übernimmt Darstellung, Perspektive, Laufwege, Hotspots, Inventar, Dialoge, Zustände und Speichern für alle Kapitel gleich. |
-| L5 | Carlos läuft nur auf begehbaren Flächen und um Hindernisse herum. |
+| L5 | Die Spielfigur läuft nur auf begehbaren Flächen und um Hindernisse herum. |
 | L6 | Jeder Gegenstand liegt auf einer erlaubten Fläche und hat eine zur Szene passende Größe. |
 | L7 | Aktive Ziele zeigen dauerhaft das kleine goldene Fadenkreuz. |
 | L8 | Jede Aktion bekommt eine verständliche Antwort, auch eine falsche. Welche Texte Pflicht sind und wann eine Standardantwort genügt, regelt B5. |
 | L9 | Kein Kapitel mit Fehlern oder Sackgassen kann freigegeben werden. |
 | L10 | Ein einfaches Werkzeug setzt Flächen, Punkte und Größen im Browser. |
-| L11 | Die freigegebene Optik von Kantine und Parkplatz bleibt erhalten. |
+| L11 | Die freigegebene Optik der vorhandenen Räume bleibt erhalten. |
 | L12 | Das Spiel läuft auf Christophs iPhone in Safari und am Laptop mit Maus. |
 | L13 | Eine unabhängig erstellte Testszene beweist L1. |
 | L14 | Das Kapitelformat ist so beschrieben, dass jemand ohne Kenntnis des Codes ein Kapitel bauen kann. |
@@ -60,7 +60,7 @@ Ansehen, Nehmen, Reden, Benutzen, Kombinieren, Geben, Öffnen, Schließen, Drüc
 - Zahlenschlösser und Minispiele
 - Tragehaltungen oder zusätzliche Posen, es bleibt bei der vorhandenen Laufbewegung
 - Vokabeltrainer mit Auswertung, Profile, Datenbank und Elternbereich (Paket 04 und 05)
-- Der Raum ZAP-Studio (Paket 05)
+- Weitere Räume des ersten Kapitels (Paket 05)
 - Multiplayer (nach dem ersten Release)
 - Ein eigenes Repo für die Umgebung (frühestens nach der Abnahme)
 
@@ -93,7 +93,7 @@ Ansehen, Nehmen, Reden, Benutzen, Kombinieren, Geben, Öffnen, Schließen, Drüc
 
 - Eine automatische Prüfung liest alle Kapitel-, Szenen-, Objekt-, Figuren-, Dialog- und Zustands-IDs aus `content` und sucht sie als feste Texte in `packages`, `tools` und `tests`. Ein Treffer ist ein Fehler.
 - Tests der Engine nutzen nur erfundene Daten in `tests/fixtures`. Deren IDs beginnen immer mit `test-`, zum Beispiel `test-raum-a`. Echte Kapitel dürfen `test-` nicht verwenden. So blockiert die Prüfung nie an den eigenen Tests.
-- Tests für ein echtes Kapitel, zum Beispiel ein Durchlauf der Kantine, liegen beim Kapitel in `content/chapters/<id>/tests`.
+- Tests für ein echtes Kapitel, zum Beispiel ein vollständiger Durchlauf, liegen beim Kapitel in `content/chapters/<id>/tests`.
 - Wörter, die die Engine selbst braucht, etwa `inventory`, sind reserviert. Verwendet ein Kapitel eines davon als ID, meldet die Prüfung das als Fehler **im Kapitel**. Die Liste steht in der Schnittstellen-Doku.
 - Die heutigen Tests mit dem Kapitel `zap-test` werden auf erfundene Daten umgestellt.
 
@@ -117,13 +117,13 @@ Beispiel für einen Gegenstand (vereinfacht):
 
 ```json
 // chapter_logic.json
-{ "id": "adapter", "name": "Adapter", "type": "item", "start": "parkplatz", "icon": "assets/adapter.webp",
-  "answers": { "ansehen": "Zwei Kontakte. Der passt bestimmt irgendwo rein." } }
+{ "id": "schluessel", "name": "Schlüssel", "type": "item", "start": "werkstatt", "icon": "assets/schluessel.webp",
+  "answers": { "ansehen": "Der passt bestimmt irgendwo rein." } }
 ```
 
 ```json
 // scene_geometry.json
-{ "object": "adapter", "image": "assets/adapter.webp", "at": [208, 746], "widthCm": 38.5, "surface": "asphalt",
+{ "object": "schluessel", "image": "assets/schluessel.webp", "at": [208, 746], "widthCm": 8, "surface": "boden",
   "hotspot": [[143, 690], [269, 690], [269, 756], [143, 756]], "marker": [203, 663], "stand": [330, 800] }
 ```
 
@@ -139,13 +139,13 @@ Grundsatz: Was nur an einem Platz in einer Szene gilt, steht in `scene_geometry.
 | Gegenstand in einer Szene | `scene_geometry.json`, Bild je Zustand | Pflicht, sobald das Objekt in einer Szene liegen kann. |
 | Figur mit Laufbild, Porträt, Körpergröße und Fußpunkt | `content/characters/<id>/character.json` | Einmal definiert, in allen Kapiteln nutzbar. Das Kapitel nennt nur die Figuren-ID. |
 | Platz und Blickrichtung einer Figur | `scene_geometry.json` | Je Szene. |
-| Karte mit Ortsbildern, Namen, Freischaltung und Sperrgrund | `chapter_logic.json`, Bereich `map` | Ein Ort ohne Szene, etwa das ZAP-Studio, ist erlaubt und immer gesperrt. |
+| Karte mit Ortsbildern, Namen, Freischaltung und Sperrgrund | `chapter_logic.json`, Bereich `map` | Ein Ort ohne Szene ist erlaubt und immer gesperrt. |
 
 `character.json` gehört zum selben Zod-Schema und wird genauso geprüft. Der Startwert `none` ist neu und gilt für alle Kapitel.
 
 **Bildprüfung vor dem Einchecken**
 
-Bevor ein Bild ins öffentliche V3-Repo kommt, wird geprüft und in `docs/BILDER.md` festgehalten:
+Bevor ein Bild ins öffentliche V3-Repo kommt, wird geprüft und in den Notizen des Kapitels festgehalten:
 
 - Woher stammt es und wer hat es erstellt?
 - Zeigt es echte Personen, private Daten, fremde Logos oder Marken?
@@ -159,60 +159,35 @@ Die Bilder, die schon im Repo liegen, werden in 03A einmal nachgeprüft.
 
 | Nr. | Leistung | Erfüllt |
 |---|---|---|
-| P1 | Kantine und Parkplatz werden auf die zwei neuen Dateien umgestellt. | L2, L11 |
+| P1 | Die zwei vorhandenen Räume werden auf die zwei neuen Dateien umgestellt. | L2, L11 |
 | P2 | Ein gemeinsamer Renderer zeichnet jede Szene nur aus den Daten. Der alte Code für einzelne Räume entfällt. | L1, L4 |
 | P3 | Kapitel werden automatisch in `content/chapters` gefunden. Kein Eintrag im Code nötig. | L1 |
 | P4 | Größe und Reihenfolge von Figuren und Gegenständen ergeben sich aus der Fußposition und der Perspektive der Szene. | L4, L6 |
 | P5 | Wegsuche über begehbare Flächen und um Hindernisse herum. Ein neues Ziel während des Laufens ändert den Weg. | L5 |
-| P6 | Freies Laufen ist reine Darstellung. Regeln und Spielstand kennen nur die festen Standpunkte, damit der Solver weiter alles prüfen kann. Nach dem Neuladen steht Carlos am letzten Standpunkt. | L5, L9 |
+| P6 | Freies Laufen ist reine Darstellung. Regeln und Spielstand kennen nur die festen Standpunkte, damit der Solver weiter alles prüfen kann. Nach dem Neuladen steht die Spielfigur am letzten Standpunkt. | L5, L9 |
 | P7 | Bild, Hotspot und Fadenkreuz wechseln immer gemeinsam mit dem Zustand. Aufgenommene Gegenstände verschwinden samt Schatten. | L4, L7 |
 | P8 | Hinweise, Fortschritt, Karte, Sprecher und Wortliste kommen aus der Kapiteldatei. | L1, L4 |
-| P9 | Koffer, Zettel und Adapter werden aus vorhandenen Bildern freigestellt. | L4 |
+| P9 | Die Gegenstände werden aus vorhandenen Bildern freigestellt. | L4 |
 | P10 | „Kurz üben“ wird ausgelöst und angezeigt, noch ohne Wörter und Auswertung. | L4 |
 | P11 | Vorhandene Browser-Spielstände werden übernommen. Ist das nicht möglich, bleibt das Original erhalten. | L4 |
-| P12 | Die Sackgasse bei Mama wird in der Kapiteldatei behoben, siehe B4. | L9 |
+| P12 | Bekannte Sackgassen des vorhandenen Kapitels werden in der Kapiteldatei behoben. | L9 |
 | P13 | Die untere Leiste ist an jedem Ort vollständig erreichbar. | L12 |
 | P14 | Die automatische Prüfung untersucht jedes Kapitel auf Sackgassen, nicht mehr nur das Testkapitel. | L9 |
 | P25 | ID-Prüfung nach B1, Tests der Engine nur mit erfundenen Daten. | L1 |
 | P26 | Grafiken ohne feste Szene nach B2, einschließlich Start-Inventar und neu entstehender Gegenstände. | L1, L4 |
-| P27 | Bildprüfung nach B2 mit `docs/BILDER.md`. | A5 |
+| P27 | Bildprüfung nach B2, Ergebnis in den Notizen des Kapitels. | A5 |
 | P28 | Erste Fassung der Schnittstellen-Doku nach B7. | L14 |
 
 **Ablauf in 03A**
 
-1. **Minimalgerüst:** eine Szene aus den neuen Dateien, Carlos läuft, ein Ziel antwortet, die Bedienleiste ist sichtbar.
-2. **Früher Safari-Test:** Das Gerüst geht sofort auf `walldorf-claude-03a`. Christoph öffnet es auf dem echten iPhone: Erscheint die Seite, reagieren die Knöpfe, läuft Carlos? Erst danach geht es weiter, damit nichts auf einem kaputten Fundament entsteht.
+1. **Minimalgerüst:** eine Szene aus den neuen Dateien, die Spielfigur läuft, ein Ziel antwortet, die Bedienleiste ist sichtbar.
+2. **Früher Safari-Test:** Das Gerüst geht sofort auf `walldorf-claude-03a`. Christoph öffnet es auf dem echten iPhone: Erscheint die Seite, reagieren die Knöpfe, läuft die Spielfigur? Erst danach geht es weiter, damit nichts auf einem kaputten Fundament entsteht.
 3. **Ausbau:** beide Räume vollständig mit allen Leistungen P1 bis P14 und P25 bis P28.
 4. **Abnahme** nach B8.
 
-## B4 Geänderte Rätselregel in der Kantine
+## B4 Einzelheiten des Kapitels
 
-**Abgrenzung:** B4 ist eine reine Datenänderung in `chapter_logic.json` der Kantine. Weder Engine noch Solver bekommen dafür eigenen Code. Regeln mit Bedingungen kann der Kern bereits.
-
-**Fehler heute:** Zettel nehmen → mit dem Koffer vergleichen → mit Mama reden. Danach lässt sich der Koffer nie mehr nehmen.
-
-**Neu:** Mit Mama reden zählt immer. Es gilt die erste passende Zeile von oben:
-
-| Stand | Mit Mama reden bewirkt |
-|---|---|
-| 1. Parkplatz schon frei | Mama schickt Carlos zum Auto. |
-| 2. Verglichen, Koffer und Zettel dabei | Der Parkplatz wird frei. |
-| 3. Verglichen, Koffer steht noch da | Mama sagt, dass beides zusammengehört und Carlos den Koffer mitnehmen soll. Er darf jetzt genommen werden. |
-| 4. Nicht verglichen, Koffer schon dabei | Mama fragt, ob Carlos herausgefunden hat, wem der Koffer gehört. Sie spricht **nicht** davon, dass er ihn nehmen darf. |
-| 5. Nicht verglichen, Koffer steht noch da | Mama erklärt, dass es nicht ihr Koffer ist. Er darf jetzt genommen werden. |
-
-**Vergleichen von Zettel und Koffer**
-
-- Carlos muss den Zettel dabeihaben. Der Koffer darf in der Szene stehen **oder** im Inventar liegen.
-- Die Reihenfolge beim Antippen ist egal.
-- Es klappt vor und nach dem Gespräch mit Mama.
-
-**Zettel geben**
-
-- Verglichen und Koffer dabei: gleiches Ergebnis wie Reden, der Parkplatz wird frei.
-- Sonst behält Carlos den Zettel und sagt, was noch fehlt: vergleichen oder Koffer mitnehmen.
-
-**Abnahme:** Alle Reihenfolgen aus Reden, Zettel nehmen, Koffer nehmen und Vergleichen führen zum Parkplatz. Versucht Carlos den Koffer vor dem ersten Gespräch zu nehmen, sagt er wie bisher, dass er erst Mama fragt. Alle anderen Rätsel bleiben unverändert.
+Rätselregeln, Texte und Bilder des ersten Kapitels stehen nicht hier, sondern in `content/chapters/zap-koffer/NOTIZEN.md`. Für jedes Kapitel gilt: Rätsel sind reine Daten in der Kapiteldatei. Engine und Solver bekommen dafür keinen eigenen Code.
 
 ## B5 Paket 03B · Prüfung und Testspieler *(L6, L8, L9)*
 
@@ -310,7 +285,7 @@ Nachzuweisen sind:
 
 | Paket | Technisch fertig, wenn | Christoph prüft |
 |---|---|---|
-| 03A | Alle Tests grün, keine Sackgasse, ID-Prüfung bestanden, alle Reihenfolgen aus B4 geprüft, Bilder nachgeprüft, beide Räume durchgespielt | Früh: Minimalgerüst auf dem iPhone. Am Ende: beide Räume in Safari, Optik unverändert |
+| 03A | Alle Tests grün, keine Sackgasse, ID-Prüfung bestanden, naheliegende Reihenfolgen des Kapitels geprüft, Bilder nachgeprüft, beide Räume durchgespielt | Früh: Minimalgerüst auf dem iPhone. Am Ende: beide Räume in Safari, Optik unverändert |
 | 03B | Absichtlich eingebaute Fehler werden alle gefunden, beide Räume ohne Rot | Bericht verständlich? |
 | 03C | Laden und Speichern ohne Änderung ergibt dieselbe Datei | Einen Gegenstand selbst verschieben |
 | Testszene | Alle Punkte aus B7 belegt | Testszene auf dem iPhone spielen |
@@ -340,7 +315,7 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 | Risiko | Umgang |
 |---|---|
 | Der Umbau verändert die Optik | Vorher-Nachher-Bilder beider Räume vergleichen |
-| Der Zettel ist nur als kleiner Ausschnitt mit einem Rest Fadenkreuz vorhanden | Bild aus dem ersten Repo nach der Bildprüfung in B2 nutzen, sonst neues Bild von Codex |
+| Ein Bild fehlt oder ist unbrauchbar | Melden. Neue Bilder kommen von Christoph oder Codex |
 | Safari auf dem iPhone bleibt leer | Test mit dem Minimalgerüst, bevor weitergebaut wird |
 | Claude und Codex ändern dieselben Dateien | Aufteilung nach A5 |
 | Technik ist grün, aber das Spiel macht keinen Spaß | iPhone-Test nach jedem Paket |
@@ -351,7 +326,6 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 
 - [ ] Lastenheft (Teil A) passt
 - [ ] Pflichtenheft (Teil B) passt
-- [ ] Neue Regel bei Mama (B4) passt
 - [x] LOS für Paket 03A, Schritt 1 und 2 (Minimalgerüst und früher Safari-Test)
 - [x] Weiterbau, LOS vom 21.12.2026
 - [ ] Abnahme 03A auf dem iPhone in Safari
@@ -360,6 +334,6 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 
 # Änderungen
 
-**Umsetzung 03A:** Feldnamen im Beispiel an das Schema angepasst. Der Adapter ist im freigegebenen Bild gut 38 cm groß, das wird bei den Größenregeln in 03B entschieden.
+**Nach 03A:** Einzelheiten des ersten Kapitels in dessen Notizen verschoben, Beispiele allgemein gefasst.
 
-**Entwurf 2:** B4 vollständig mit allen Ständen und als reine Datenänderung, Grafiken ohne feste Szene und Bildprüfung in B2, Abgrenzung der Standardantworten in B5, ID-Prüfung mit erfundenen Testdaten in B1, Schnittstellen-Doku und Bewertung in B7, früher Safari-Test in B3.
+**Entwurf 2:** Grafiken ohne feste Szene und Bildprüfung in B2, Abgrenzung der Standardantworten in B5, ID-Prüfung mit erfundenen Testdaten in B1, Schnittstellen-Doku und Bewertung in B7, früher Safari-Test in B3.

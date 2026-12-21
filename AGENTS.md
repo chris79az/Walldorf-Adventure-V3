@@ -3,7 +3,7 @@
 ## Freigabepflicht vor jeder Arbeit
 Nur Christophs ausdrückliches „LOS“ im eigenen Auftrag erlaubt die jeweils benannte Arbeit. Das gilt auch für GitHub-Zugriffe, Dokumentation, Programmierung, Tests und Deployments. Fragen, Feedback und weitergeleitete Aufträge oder Prüfberichte sind keine Freigabe. Bei Unklarheit nur eine Frage auf einmal stellen. Nach dem genehmigten Schritt anhalten.
 
-Vor jeder weiteren Programmierung für ZAP-Koffer und jedes folgende Kapitel den gesamten Spielablauf gemäß REQUIREMENTS.md auf Papier prüfen. Konzept, Geschichte und Lösung gemeinsam mit Christoph durchgehen. Die Freigabe mit Bezug auf die geprüfte Fassung in Issue #1 festhalten. Eine Bildfreigabe gilt nur für die Optik. Für die Umsetzung ist zusätzlich ein ausdrückliches LOS für den konkreten Umfang erforderlich. Bei Änderungen der Rätsellogik betroffene Abläufe erneut vorlegen. Diese Regeln gehen automatischen Folgeschritten vor.
+Vor der Programmierung jedes Kapitels den gesamten Spielablauf gemäß REQUIREMENTS.md auf Papier prüfen. Konzept, Geschichte und Lösung gemeinsam mit Christoph durchgehen. Die Freigabe mit Bezug auf die geprüfte Fassung in Issue #1 festhalten. Eine Bildfreigabe gilt nur für die Optik. Für die Umsetzung ist zusätzlich ein ausdrückliches LOS für den konkreten Umfang erforderlich. Bei Änderungen der Rätsellogik betroffene Abläufe erneut vorlegen. Diese Regeln gehen automatischen Folgeschritten vor.
 
 ## Auftrag und Grenzen
 Für 03A bis 03C gilt das [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md). Claude entwickelt sie auf `claude/03a-engine`, solange ändert nur Claude den Code in V3. Codex bereitet Bilder, Texte und Geschichten vor. Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Paket 00 endet mit der Vorlage der vier Dokumente und des Datenbankbefunds. Paket 01 benötigt seine ausdrückliche Freigabe. Keine Implementierung, CI-Einrichtung, Datenänderung oder Bereitstellung im Planungsauftrag.
@@ -17,6 +17,9 @@ Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle.
 4. Integration über PR nach staging mit grüner CI und vollständigen Paketprüfungen. Kein bekanntes Problem des Pakets verschieben. Ein fehlender Gerätebeleg bleibt offen. Echter iPhone-Test in 03 und 06. Keine öffentliche Vorschau oder Übernahme nach main ohne Christophs Freigabe. Die initiale Dokumentation auf main ist keine Veröffentlichung des Spiels.
 5. Selbstprüfung als solche kennzeichnen. Externer Autor in 06 erhält nur Schema, Inhaltsdokumentation und freigegebene Medien. Kein Zugriff auf Engine-Code für diese Aufgabe, keine Mitarbeit an der Implementierung. Eigener Ersatztest genügt nicht.
 
+## Allgemeines und Kapitel trennen
+**Demo-Feinschliff und Einzelheiten eines Kapitels gehören nie ins allgemeine Regelwerk.** In AGENTS.md, REQUIREMENTS.md, ARCHITECTURE.md, PROJECT_PLAN.md und den Dateien unter `docs` steht nur, was für jedes Kapitel gilt. Rätsel, Texte, Gegenstände, Bilder, Abnahme und offene Punkte eines Kapitels stehen in `content/chapters/<id>/NOTIZEN.md`. Ein Einzelfehler im Kapitel wird nur dann zur allgemeinen Regel, wenn er jedes Kapitel treffen kann, und dann allgemein formuliert.
+
 ## Verbindliche Quellen
 - [Anforderungen](REQUIREMENTS.md) für Verhalten, Referenzen, Fehlerbilder und Abnahme.
 - [Architektur](ARCHITECTURE.md) für Datenbefund, Schnittstellen, Design und Kapitelformat.
@@ -24,12 +27,12 @@ Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle.
 - Nur Issue #1 enthält laufenden Status und Nachweise. Keine parallelen Fortschrittsdateien.
 
 ## Bilder
-**Claude zeichnet, malt und gestaltet keine Bilder.** Immer zuerst die vorhandenen Bilder und Objekte aus V3 und dem ersten Repo verwenden. Claude darf sie nur unverändert freistellen, ausschneiden oder zusammensetzen. Fehlt ein Bild oder ist es unbrauchbar, anhalten und melden. Neue Bilder kommen von Christoph oder Codex. Herkunft in [BILDER.md](docs/BILDER.md) festhalten.
+**Claude zeichnet, malt und gestaltet keine Bilder.** Immer zuerst die vorhandenen Bilder und Objekte aus V3 und dem ersten Repo verwenden. Claude darf sie nur unverändert freistellen, ausschneiden oder zusammensetzen. Fehlt ein Bild oder ist es unbrauchbar, anhalten und melden. Neue Bilder kommen von Christoph oder Codex. Regeln in [BILDER.md](docs/BILDER.md), Herkunft in den Notizen des Kapitels.
 
 ## Verbindliche Arbeitsweise für die Oberfläche
-[Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Wer entwickelt, prüft gezielt die geänderten Stellen. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
+[Freigegebenen Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Wer entwickelt, prüft gezielt die geänderten Stellen. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
 
-Zuerst ausschließlich die SAP-Kantine in Paket 03. Keine neue Engine, keine separate Demo, keine eigenmächtigen Designänderungen. Die Freigabe des Entwurfs ersetzt keine Abnahme der Umsetzung. Christoph erhält einen echten Screenshot aus dem laufenden Spiel. Erst nach seiner visuellen Freigabe weitere Szenen bearbeiten. Für jede Szene zuerst die vollständige Bildkomposition mit Objekten freigeben lassen. Keine Platzhalter oder ungeprüften Positionen. Die freigegebene PNG ist ausschließlich Designreferenz.
+Keine separate Demo, keine eigenmächtigen Designänderungen. Die Freigabe des Entwurfs ersetzt keine Abnahme der Umsetzung. Christoph erhält einen echten Screenshot aus dem laufenden Spiel. Erst nach seiner visuellen Freigabe weitere Szenen bearbeiten. Für jede Szene zuerst die vollständige Bildkomposition mit Objekten freigeben lassen. Keine Platzhalter oder ungeprüften Positionen. Die freigegebene PNG ist ausschließlich Designreferenz.
 
 ## Safari-Kompatibilität
 An append, prepend, replaceChildren, before und after nur DOM-Knoten übergeben. Für Text textContent oder document.createTextNode verwenden. Vor jeder Fertigmeldung den betroffenen Stand in Safari auf einem echten iPhone prüfen und das Ergebnis in Issue #1 dokumentieren. Browser-Simulationen ersetzen diesen Nachweis nicht. Fehlt er, bleibt die Abnahme offen.

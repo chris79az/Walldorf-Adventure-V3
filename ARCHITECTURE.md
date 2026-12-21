@@ -20,10 +20,8 @@ Zuerst isolierter Test mit synthetischen Profilen. Vor Echtdatenübernahme autor
 
 ## Inhalte und Design
 - [Manifest](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/environments.json) führt signal, ecuador, doener, pause, demo-fundbuero, demo-sap-zap, pruef-koffer, pruef-kiste und zap-koffer. Signal und Ecuador bleiben spätere Geschichten. Nur ZAP ist Referenzkapitel. Andere Inhalte bleiben erhalten.
-- [ZAP-Koffer](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/public/levels/zap-koffer/level.mjs) führt von der SAP-Kantine über den Ladeparkplatz zum ZAP. Vertauschte Koffer, Adapter, Heckklappe und London-Anruf bilden die Handlung. Carlos, Mama Alex und Schwester Chani sind die zentralen Figuren. Opa gehört zum weiteren Figurenbestand. Texte und Hinweise vor Übernahme mit den Bildern abgleichen.
-- 18 referenzierte WebP-Dateien unter public/levels/zap-koffer/ am Prüfstand als Binärdateien abgerufen. Räume kantine, parkplatz, zap. Finale abschluss. Weitere Bilder training, demo, zettel, lampe, adapter, tuete, frei, heck, fund, details, anruf, dunkel, hell, glocke. Dateinachweis ersetzt keine Freistellungs-, Rechte- oder Sichtprüfung. Familienfiguren nur in freigegebenen Ansichten übernehmen.
 - [Schulwortdatei](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/public/schulwoerter/carlos.txt) enthält 445 nicht auskommentierte Paare mit 445 verschiedenen englischen Schlüsseln nach Trimmen und Kleinschreibung. Units 1–8 jeweils 58, 57, 59, 55, 61, 53, 73, 26 plus 3 unregelmäßige Verben. Dies ist der Dateibestand, keine Live-Zählung. Zulässige Mehrwortformen vor der Auswahl für Einzelwortübungen getrennt prüfen. Alte Satzaufgaben ausschließen.
-- [Freigegebener Entwurf der SAP-Kantine](docs/design/SAP-Kantine-V3.png) ist maßgeblich für V3. Für die Laptop-Aufteilung bleibt die frühere Vorlage ergänzend erhalten.
+- Der [freigegebene Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png) ist maßgeblich für V3. Für die Laptop-Aufteilung bleibt die frühere Vorlage ergänzend erhalten.
 - [Frühere GUI-Vorlage](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/docs/design/Walldorf-Adventure-freigegebener-Originalentwurf.webp), Blob c242a5d1003c5a7097fe96744a0bd878d322ce37.
 
 ## Modulverträge
@@ -58,7 +56,7 @@ Die bisherigen Kapiteldateien und der spezialisierte Webclient sind Ausgangsstan
 - Kopf mit schemaVersion, id, revision, title, startScene und Abschlussbedingung. Szenen definieren Bild, Ausgänge, Kartenziele, Wege, Fußpunkte, Figuren, Ziele und Sichtbedingungen.
 - Ein Ziel enthält ID, Namen, Polygon und Anker für das goldene, schwarz umrandete Fadenkreuz. Beide folgen der Transformation bewegter Figuren. SVG viewBox 0 0 1000 1000. Pointer über die inverse Bildschirmtransformation umrechnen. Sortierung nach Fußlinie mit stabiler ID bei Gleichstand.
 - Jeder Gegenstand hat genau einen Ort, etwa Szene, Inventar, Figur oder verbraucht. Darstellung und aktive Ziele leiten sich daraus ab. Regeln verbinden Verb, erstes und optional zweites Ziel mit Bedingungen und Effekten. Erlaubt sind Datenoperationen wie Ort wechseln, Flag setzen, Dialog auslösen und Lernanlass melden. Keine eingebetteten Skripte. Fehlende Ziele und identische Befehlsbedingungen ablehnen.
-- Beispielszenario für den Testentwurf: Nehmen des Zettels in der Kantine verschiebt ihn ins Inventar. Ansehen liefert einen Hinweis. Benutzen mit einem passenden Ziel am Parkplatz setzt genau ein Flag. Wiederholen darf keinen zweiten Gegenstand erzeugen. Das ist eine Testvariante, keine Änderung der vollständigen Geschichte.
+- Beispiel: Nehmen verschiebt einen Gegenstand ins Inventar. Ansehen liefert einen Hinweis. Benutzen mit einem passenden Ziel setzt genau einen Zustand. Wiederholen darf keinen zweiten Gegenstand erzeugen.
 - Snapshot enthält Formatversion, Kapitel-ID und Revision, Raum, Objektorte, Flags, Dialogstand, Abschluss und fortlaufende Zugnummer. Unbekannte Versionen kontrolliert ablehnen, niemals still zurücksetzen.
 
 ## Familiengeräte und Sitzungen
@@ -73,16 +71,7 @@ Ein Lernanlass wird mit dem Spielzug gesichert und je berechtigtem Profil separa
 
 ## Laufzeitmodell des Kerns (Schema 1)
 
-Autoren verwenden Schema 2 nach [KAPITEL_FORMAT.md](docs/KAPITEL_FORMAT.md). Dieses Modell entsteht beim Laden automatisch. Das frühere Kapitel `zap-test` liegt jetzt mit erfundenen IDs in `tests/fixtures/test-kern`, Pfade und Befehle in diesem Abschnitt beschreiben den Stand vor 03A.
-Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Tests und alle Kapitel und schreibt das öffentliche Schema nach `dist/chapter.schema.json`. GitHub Actions stellt es als Artefakt kapitel-schema bereit. Bei der Integration ist die Prüfung im PR gegen staging maßgeblich.
-
-1. [Beispiel](content/chapters/zap-test/chapter.json) mit assets in eigenen Unterordner kopieren. Ordnername und id müssen gleich sein. IDs beginnen mit einem Kleinbuchstaben, danach sind auch Ziffern und Bindestriche erlaubt.
-2. Start, Räume, Standpunkte und Zielpolygone definieren. Ziele haben kapitelweit eindeutige IDs. Jeder Ausgang benennt ein lokales Ziel sowie Zielraum und dortigen Einstiegspunkt. Die SVGs sind Geometriedaten für den Test. Keine Demo.
-3. Gegenstand und zugehöriges Ziel teilen ihre ID. Startort ist Raum-ID, inventory oder consumed. Regeln wählen verb und target, optional with und Bedingungen. Mehrere Regeln werden in Dateireihenfolge geprüft. effects enthält ausschließlich move, say, flag, clear oder practice. Beispiel: nehmen + zettel verschiebt nach inventory. benutzen + zettel + leser prüft den Zettel. Die Bestätigung setzt fertig und verweist auf unit-1.
-4. `npm run schema` prüft die Kapitel und exportiert das JSON-Schema. Die Strukturprüfung allein erkennt keine fehlenden Medien oder Querverweise. Dafür ist der zweite Prüfschritt im selben Befehl erforderlich. Die Lösbarkeit gehört in Paket 02.
-
-Schema 1, Testkapitel Revision 2. requires, unless und inInventory erlauben Listen oder eine einzelne ID. blocked liefert den Sperrgrund. clear entfernt ein Flag. Dialoge mit choices bieten Antwort-IDs mit Text und Effekten. say kann zum nächsten Dialog verzweigen. Das optionale after mit flag und dialogue ersetzt bei gesetztem Flag die Antwort. Maßgeblich ist der Zustand an der Stelle des Effekts. Pro Schritt darf sich jeder Objektort und jedes Flag nur einmal ändern. Leere Antwort-Effekte beenden das Gespräch. Gehen nutzt Punkte, Ziele und Ausgänge ohne gesonderte Regel. Geben erfordert einen Empfänger und verbucht die Übergabe als consumed. Ein Gegenstand liegt genau an einem Ort. Bei einer Ablage in einem Raum muss es dort ein entsprechendes Ziel geben.
-
+Autoren verwenden Schema 2 nach [KAPITEL_FORMAT.md](docs/KAPITEL_FORMAT.md). Dieses Modell entsteht beim Laden automatisch und wird nicht von Hand geschrieben. Ein Beispiel mit erfundenen IDs liegt in `tests/fixtures/test-kern`.
 
 ### Regeln, Kombinationen und Kurzantworten
 
@@ -92,10 +81,10 @@ Beispiel für einen Dialogausschnitt mit vier Phasen. Die verwendeten IDs müsse
 
 ```json
 [
-  {"verb":"reden","target":"chani","requires":["rueckgabe"],"effects":[{"type":"say","dialogue":"danke"}]},
-  {"verb":"reden","target":"chani","requires":["laufband","abgegeben"],"unless":["rueckgabe","fertig"],"inInventory":["zettel"],"effects":[{"type":"say","dialogue":"bereit"}]},
-  {"verb":"reden","target":"chani","requires":["laufband"],"effects":[{"type":"say","dialogue":"licht"}]},
-  {"verb":"reden","target":"chani","effects":[{"type":"say","dialogue":"frage"}]}
+  {"verb":"reden","target":"test-figur","requires":["test-erledigt"],"effects":[{"type":"say","dialogue":"danke"}]},
+  {"verb":"reden","target":"test-figur","requires":["test-gefragt","test-geholt"],"unless":["test-erledigt","test-ende"],"inInventory":["test-ding"],"effects":[{"type":"say","dialogue":"bereit"}]},
+  {"verb":"reden","target":"test-figur","requires":["test-gefragt"],"effects":[{"type":"say","dialogue":"licht"}]},
+  {"verb":"reden","target":"test-figur","effects":[{"type":"say","dialogue":"frage"}]}
 ]
 ```
 
@@ -111,7 +100,7 @@ Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereig
 save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt weder die Persistenz noch die spätere Altstandskonvertierung.
 
 ### Automatische Durchspielprüfung
-`npm run solve` prüft das Referenzkapitel, `npm run solve -- content/chapters/<id>` ein anderes Verzeichnis. `npm run check` führt die Prüfung für ZAP zusätzlich zu Typen, Tests und Schemaexport aus.
+`npm run solve` prüft alle Kapitel, `npm run solve -- content/chapters/<id>` ein einzelnes, `--weg` zeigt den Lösungsweg. `npm run check` führt die Prüfung zusätzlich zu Typen, Tests und Schemaexport aus.
 
 Der Solver ruft resolveCommand für alle Regelbefehle, Laufziele, Antworten und Abbrüche auf. Abgelehnte Aktionen verändern nichts. Er fasst Zustände mit identischen spielrelevanten Daten zusammen. Nur die Zugnummer entfällt, weil keine Regel davon abhängt. Bei einer künftigen zeit- oder zugabhängigen Regel muss der Suchschlüssel entsprechend erweitert werden.
 
@@ -139,7 +128,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Passt er nicht zur Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
 
-**Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in [BILDER.md](docs/BILDER.md).
+**Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 
 **Offen.** Abnahme auf dem iPhone in Safari. Danach 03B.
 

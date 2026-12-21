@@ -1,0 +1,94 @@
+# Notizen zum Kapitel ZAP-Koffer
+
+Alles, was nur dieses Kapitel betrifft. Allgemeine Regeln stehen in `AGENTS.md`. Demo-Feinschliff an diesem Kapitel hat keinen Vorrang vor der Entwicklungsumgebung.
+
+## Rätselregel in der Kantine
+
+Freigegeben von Christoph am 21.12.2026.
+
+**Abgrenzung:** Das ist eine reine Datenänderung in `chapter_logic.json` der Kantine. Weder Engine noch Solver bekommen dafür eigenen Code. Regeln mit Bedingungen kann der Kern bereits.
+
+**Früherer Fehler, behoben:** Zettel nehmen → mit dem Koffer vergleichen → mit Mama reden. Danach lässt sich der Koffer nie mehr nehmen.
+
+**Regel:** Mit Mama reden zählt immer. Es gilt die erste passende Zeile von oben:
+
+| Stand | Mit Mama reden bewirkt |
+|---|---|
+| 1. Parkplatz schon frei | Mama schickt Carlos zum Auto. |
+| 2. Verglichen, Koffer und Zettel dabei | Der Parkplatz wird frei. |
+| 3. Verglichen, Koffer steht noch da | Mama sagt, dass beides zusammengehört und Carlos den Koffer mitnehmen soll. Er darf jetzt genommen werden. |
+| 4. Nicht verglichen, Koffer schon dabei | Mama fragt, ob Carlos herausgefunden hat, wem der Koffer gehört. Sie spricht **nicht** davon, dass er ihn nehmen darf. |
+| 5. Nicht verglichen, Koffer steht noch da | Mama erklärt, dass es nicht ihr Koffer ist. Er darf jetzt genommen werden. |
+
+**Vergleichen von Zettel und Koffer**
+
+- Carlos muss den Zettel dabeihaben. Der Koffer darf in der Szene stehen **oder** im Inventar liegen.
+- Die Reihenfolge beim Antippen ist egal.
+- Es klappt vor und nach dem Gespräch mit Mama.
+
+**Zettel geben**
+
+- Verglichen und Koffer dabei: gleiches Ergebnis wie Reden, der Parkplatz wird frei.
+- Sonst behält Carlos den Zettel und sagt, was noch fehlt: vergleichen oder Koffer mitnehmen.
+
+**Abnahme:** Alle Reihenfolgen aus Reden, Zettel nehmen, Koffer nehmen und Vergleichen führen zum Parkplatz. Versucht Carlos den Koffer vor dem ersten Gespräch zu nehmen, sagt er wie bisher, dass er erst Mama fragt. Alle anderen Rätsel bleiben unverändert.
+
+## Sprache
+
+Kinder sagen Mama, Objekttexte verwenden Alex.
+
+## Bilder
+
+Geprüft am 21.12.2026.
+
+| Bild | Herkunft | Auffälligkeit |
+|---|---|---|
+| `kantine.webp` | von Codex auf `feature/03-originaloberflaeche` eingecheckt | Schriftzug „SAP-KANTINE“, Mama als gezeichnete Figur |
+| `parkplatz.webp` | aus Codex' Parkplatzbild, Adapter entfernt | **Mercedes-Stern** auf Heck und Felgen |
+| `heck-offen.webp` | Ausschnitt aus Codex' Bild mit offener Klappe | **Mercedes-Stern** |
+| `saeule-strom.webp` | aus Codex' Parkplatzbild zusammengesetzt | keine |
+| `koffer.webp`, `adapter.webp` | aus Codex' Bildern freigestellt | keine |
+| `zettel-theke.webp` | Codex' Original aus dem freigegebenen Entwurf, freigestellt | Rest des Fadenkreuzes liegt unter dem Zeichen des Spiels |
+| `karte-*.webp` | Ausschnitte aus Codex' Bildern | Parkplatz mit **Mercedes-Stern** |
+| `docs/design/SAP-Kantine-V3.png` | freigegebener Entwurf | „SAP“, Carlos und Mama gezeichnet |
+
+Nur beim Bauen übernommen: der Zettel im Inventar unter `assets/privat`.
+
+- [ ] Christoph entscheidet, ob Mercedes-Stern und der Name SAP öffentlich bleiben dürfen. Beides lag schon vor 03A im Repo.
+
+Der Adapter ist im freigegebenen Bild gut 38 cm groß.
+
+## Optische Abnahme
+
+**Visuelle Abnahme** in der SAP-Kantine mit Carlos, Alex, Koffer mit gelbem Band auf dem Boden, blauem Abholzettel auf der Theke und Kaffeemaschine. Keine freistehende Fundfach-Grafik. Auch der alte gezeichnete Parkplatzautomat muss vor dessen Abnahme ersetzt werden. Figuren bleiben anhand von Gesicht, Haaren, Silhouette und Proportionen erkennbar, auch mit anderen Kostümen und beim Laufen. Licht, Schatten, Maßstab, Linien und Perspektive aller Objekte müssen zur Umgebung passen.
+
+## Frühere Fehlerbilder
+
+| Fehlerbild | Gegencheck |
+|---|---|
+| Heckklappe am Rad, Personen nur an den Beinen, Trainingsrad kaum erkennbar | Auf beiden Geräten Mitte und Rand jedes sichtbaren Ziels prüfen. Rad löst keine Heckklappe aus. Körper und Kopf treffen die Figur. |
+| Koffer doppelt oder über Carlos’ Kopf | Aufnahme genau einmal. Auch nach Raumwechsel und Reload nur ein Ort. Kein Inventarsymbol als Figurenbild. |
+| Weiße Ränder, Chani ohne Kopfhörer, falsches Bild zum Text | Sichtprüfung vor beiden Hintergründen, Kopfhörer, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
+
+## iPhone-Test, kapitelbezogene Schritte
+
+1. Minute 1 — Ohne Erklärung in der Kantine ein Ziel finden und Carlos bewegen. Sind die Icons sichtbar und unaufdringlich?
+3. Minute 3 — Zettel aufnehmen, ansehen, eine falsche Kombination probieren und korrigieren. Ist die aktuelle Absicht jederzeit klar?
+4. Minute 4 — Zum Parkplatz wechseln, Heckklappe und angrenzendes Rad antippen. Stimmen Laufweg, Trefffläche und Rückmeldung?
+
+## Bestand im ersten Repo
+
+- [ZAP-Koffer](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/public/levels/zap-koffer/level.mjs) führt von der SAP-Kantine über den Ladeparkplatz zum ZAP. Vertauschte Koffer, Adapter, Heckklappe und London-Anruf bilden die Handlung. Carlos, Mama Alex und Schwester Chani sind die zentralen Figuren. Opa gehört zum weiteren Figurenbestand. Texte und Hinweise vor Übernahme mit den Bildern abgleichen.
+- 18 referenzierte WebP-Dateien unter public/levels/zap-koffer/ am Prüfstand als Binärdateien abgerufen. Räume kantine, parkplatz, zap. Finale abschluss. Weitere Bilder training, demo, zettel, lampe, adapter, tuete, frei, heck, fund, details, anruf, dunkel, hell, glocke. Dateinachweis ersetzt keine Freistellungs-, Rechte- oder Sichtprüfung. Familienfiguren nur in freigegebenen Ansichten übernehmen.
+
+## Aus dem Projektplan
+
+**Paket 03**
+
+1. Nur die SAP-Kantine überarbeiten. Vier Aktionen, kontextabhängiges Benutzen, Inventarkombinationen und goldene Fadenkreuze gemäß REQUIREMENTS.md. Figuren, Requisiten, Beleuchtung und Laufwege gemäß ARCHITECTURE.md. Den Abholzettel auf der Theke in die Rätselkette einpassen.
+2. Echten Screenshot aus der programmierten Oberfläche mit dem Entwurf vergleichen und Christoph zur visuellen Abnahme vorlegen. Bis zur Freigabe keine Arbeit an weiteren Szenen.
+3. Anschließend den Parkplatz nach derselben Methode abstimmen. Den bisherigen Automaten ersetzen. Zwei Räume mit Karte, Dialogen, vollständiger Bedienleiste und lokalem Polygonhelfer abnehmen. Codex prüft Änderungen gezielt, Claude übernimmt den vollständigen Durchlauf einschließlich WebKit bei 390 × 844, Inventar, Raumwechsel und Laptop mit Maus.
+
+**Paket 05**
+
+Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
