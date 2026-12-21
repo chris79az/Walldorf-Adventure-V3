@@ -1,0 +1,11 @@
+{
+  "assets/privat/fitnessraum.webp": "levels/zap-koffer/zap.webp",
+  "assets/privat/vorplatz.webp": "sap-zap/pickup-square.webp",
+  "assets/privat/taschenlampe.webp": "levels/zap-koffer/lampe.webp",
+  "assets/privat/glocke.webp": "levels/zap-koffer/glocke.webp",
+  "assets/privat/tuete.webp": "levels/zap-koffer/tuete.webp",
+  "assets/privat/koffer-gelb.webp": "levels/zap-koffer/training.webp",
+  "assets/privat/koffer-rot.webp": "levels/zap-koffer/demo.webp",
+  "assets/privat/kofferraum-dunkel.webp": "levels/zap-koffer/dunkel.webp",
+  "assets/privat/kofferraum-hell.webp": "levels/zap-koffer/hell.webp"
+}

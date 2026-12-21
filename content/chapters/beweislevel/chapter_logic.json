@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "id": "beweislevel",
+  "title": "Licht im Kofferraum",
+  "revision": 1,
+  "player": "carlos",
+  "startScene": "fitnessraum",
+  "finish": "fertig",
+  "intro": "anfang",
+  "flags": ["dunkel-gesehen", "chani-gefragt", "opa-gefragt", "hilfe", "opa-wach", "licht-an", "mit-lampe", "mit-opa", "tuete-geholt", "fertig"],
+  "units": ["licht-und-auto"],
+  "scenes": [
+    {"id": "fitnessraum", "name": "Fitnessraum", "exits": [{"object": "ausgang-vorplatz", "to": "vorplatz", "entry": "glastuer"}]},
+    {
+      "id": "vorplatz",
+      "name": "Vorplatz",
+      "arrival": "ankunft-vorplatz",
+      "exits": [{"object": "ausgang-fitnessraum", "to": "fitnessraum", "entry": "eingang"}]
+    }
+  ],
+  "objects": [
+    {
+      "id": "koffer-gelb",
+      "name": "Koffer mit gelbem Klebeband",
+      "type": "item",
+      "start": "fitnessraum",
+      "icon": "assets/privat/koffer-gelb.webp",
+      "answers": {
+        "ansehen": "Schwarz mit gelbem Klebeband. Das ist Chanis Koffer.",
+        "benutzen": "Der Verschluss klemmt. Nur Chani kennt den Trick.",
+        "geben": "Der Koffer gehört Chani. Den bekommt nur sie."
+      }
+    },
+    {
+      "id": "koffer-rot",
+      "name": "Koffer mit rotem Anhänger",
+      "type": "item",
+      "start": "fitnessraum",
+      "icon": "assets/privat/koffer-rot.webp",
+      "answers": {
+        "ansehen": "Schwarz mit rotem Anhänger. Das ist Mamas Koffer.",
+        "nehmen": "Roter Anhänger, also Mamas Koffer. Den lasse ich stehen.",
+        "benutzen": "An Mamas Koffer gehe ich nicht. Ich hänge an meinem Leben."
+      }
+    },
+    {
+      "id": "glocke",
+      "name": "Glocke",
+      "type": "item",
+      "start": "fitnessraum",
+      "icon": "assets/privat/glocke.webp",
+      "answers": {
+        "ansehen": "Mamas Glocke. Einmal drücken, und jeder ist hellwach.",
+        "benutzen": "Das laute Ding spare ich mir für jemanden, der es braucht.",
+        "geben": "Hier will gerade niemand klingeln."
+      }
+    },
+    {
+      "id": "taschenlampe",
+      "name": "Taschenlampe",
+      "type": "item",
+      "start": "none",
+      "icon": "assets/privat/taschenlampe.webp",
+      "answers": {
+        "ansehen": "Chanis Taschenlampe. Klein, blau und richtig hell.",
+        "benutzen": "Damit leuchte ich am besten dorthin, wo es dunkel ist.",
+        "geben": "Die hat Chani mir geliehen. Sie bekommt sie nach dem Kurs zurück."
+      }
+    },
+    {
+      "id": "tuete",
+      "name": "Türkise Tüte",
+      "type": "item",
+      "start": "vorplatz",
+      "icon": "assets/privat/tuete.webp",
+      "visibleIf": "licht-an",
+      "answers": {
+        "ansehen": "Türkis, knittrig und voller Springseile.",
+        "benutzen": "Hüpfen kann ich später. Erst muss die Tüte zu Mama.",
+        "geben": "Die Springseile sind für Mama."
+      }
+    },
+    {
+      "id": "alex",
+      "name": "Mama",
+      "type": "figure",
+      "character": "alex",
+      "scene": "fitnessraum",
+      "answers": {
+        "ansehen": "Mama trägt Blazer und Stiefel zum Springseilkurs. Das kann nur sie.",
+        "nehmen": "Mama lässt sich nicht einstecken. Sie hat Termine.",
+        "benutzen": "Mama benutzen? Da rede ich lieber mit ihr."
+      }
+    },
+    {
+      "id": "chani",
+      "name": "Chani",
+      "type": "figure",
+      "character": "chani",
+      "scene": "fitnessraum",
+      "answers": {
+        "ansehen": "Chani steht still wie eine Statue. Sie nennt das Training.",
+        "nehmen": "Sie ist größer als ich. Und sie würde mich kitzeln.",
+        "benutzen": "Kitzeln wäre gemein. Ich rede lieber mit ihr."
+      }
+    },
+    {
+      "id": "boxsack",
+      "name": "Boxsack",
+      "type": "scenery",
+      "scene": "fitnessraum",
+      "answers": {
+        "ansehen": "Ein Boxsack mit orangem Blitz. Der hat schon viel eingesteckt.",
+        "nehmen": "Der ist schwerer als ich.",
+        "benutzen": "Bamm! Aua. Der Boxsack hat gewonnen.",
+        "reden": "Er lässt sich einfach hängen."
+      }
+    },
+    {
+      "id": "laufband",
+      "name": "Laufband",
+      "type": "scenery",
+      "scene": "fitnessraum",
+      "answers": {
+        "ansehen": "Ein Laufband. Man läuft und läuft und bleibt trotzdem hier.",
+        "nehmen": "Dafür bräuchte ich zehn Freunde und einen Lastwagen.",
+        "benutzen": "Auf dem Laufband komme ich nie bei Opas Auto an.",
+        "reden": "Mit dem Laufband läuft kein Gespräch."
+      }
+    },
+    {"id": "ausgang-vorplatz", "name": "Zum Vorplatz", "type": "exit", "scene": "fitnessraum"},
+    {
+      "id": "opa",
+      "name": "Opa",
+      "type": "figure",
+      "character": "opa",
+      "scene": "vorplatz",
+      "answers": {"nehmen": "Opa bleibt, wo er ist. Er ist ja kein Koffer.", "benutzen": "Anstupsen hilft bei Opa nicht. Ich rede lieber mit ihm."}
+    },
+    {
+      "id": "kofferraum",
+      "name": "Opas Kofferraum",
+      "type": "scenery",
+      "scene": "vorplatz",
+      "answers": {"nehmen": "Den Kofferraum lasse ich lieber am Auto.", "reden": "Hallo, Kofferraum? Keine Antwort."},
+      "states": [{"id": "hell", "when": {"requires": "licht-an", "unless": "tuete-geholt"}}, {"id": "dunkel", "when": {}}]
+    },
+    {
+      "id": "anderes-auto",
+      "name": "Anderes Auto",
+      "type": "scenery",
+      "scene": "vorplatz",
+      "answers": {
+        "ansehen": "Schick, aber das ist nicht Opas Auto. Seins steht rechts, mit offener Klappe.",
+        "nehmen": "Autos passen nicht in meine Tasche.",
+        "benutzen": "Finger weg, das Auto gehört jemand anderem.",
+        "reden": "Das Auto schweigt. Sehr höflich."
+      }
+    },
+    {"id": "ausgang-fitnessraum", "name": "Zum Fitnessraum", "type": "exit", "scene": "vorplatz"}
+  ],
+  "dialogues": [
+    {
+      "id": "anfang",
+      "speaker": "alex",
+      "text": "Carlos, gleich kommen zwölf Leute zum Springseilkurs. Und die Springseile liegen noch in Opas Auto! Holst du mir die türkise Tüte?"
+    },
+    {"id": "ankunft-vorplatz", "speaker": "carlos", "text": "Da rechts steht Opas Auto. Die Klappe ist weit offen."},
+    {
+      "id": "alex-auftrag",
+      "speaker": "alex",
+      "text": "Na, alles klar bei dir?",
+      "choices": [
+        {"id": "was", "text": "Was soll ich noch mal holen?", "effects": [{"type": "say", "dialogue": "alex-was"}]},
+        {"id": "wo", "text": "Wo steht Opas Auto?", "effects": [{"type": "say", "dialogue": "alex-wo"}]},
+        {"id": "los", "text": "Alles klar, bis gleich!", "effects": []}
+      ]
+    },
+    {"id": "alex-was", "speaker": "alex", "text": "Eine türkise Tüte voller Springseile. Sie liegt in Opas Kofferraum."},
+    {"id": "alex-wo", "speaker": "alex", "text": "Draußen auf dem Vorplatz. Es ist das Auto mit der offenen Klappe. Opa steht direkt daneben."},
+    {
+      "id": "alex-dunkel",
+      "speaker": "alex",
+      "text": "Im Kofferraum ist es stockdunkel? Frag mal Chani. Oder Opa, der kennt an seinem Auto jeden Knopf."
+    },
+    {"id": "alex-lampe", "speaker": "alex", "text": "Eine Taschenlampe? Schlau! Damit findest du die Tüte in Opas Kofferraum bestimmt."},
+    {"id": "alex-licht", "speaker": "alex", "text": "Der Kofferraum ist hell? Super! Dann bring mir schnell die Tüte."},
+    {"id": "alex-tuete", "speaker": "alex", "text": "Du hast die Tüte! Gib sie mir bitte, gleich geht es los."},
+    {"id": "alex-fertig", "speaker": "alex", "text": "Zwölf Springseile, null Ausreden. Du hüpfst doch mit, oder?"},
+    {
+      "id": "chani-frage",
+      "speaker": "chani",
+      "text": "Psst, Stillsteh-Training! Sekunde 312. Nur mein Mund darf sich bewegen. Was gibt's?",
+      "choices": [
+        {"id": "warum", "text": "Warum holst du die Tüte nicht?", "effects": [{"type": "say", "dialogue": "chani-warum"}]},
+        {"id": "opa", "text": "Weißt du, was Opa macht?", "effects": [{"type": "say", "dialogue": "chani-opa"}]},
+        {"id": "weiter", "text": "Weiter so, du Statue!", "effects": []}
+      ]
+    },
+    {"id": "chani-warum", "speaker": "chani", "text": "Holen heißt bewegen. Ich komme ja nicht mal an meinen eigenen Koffer im Regal."},
+    {"id": "chani-opa", "speaker": "chani", "text": "Bestimmt seine Atemübung, draußen neben dem Auto. Das kann dauern."},
+    {
+      "id": "chani-frage-dunkel",
+      "speaker": "chani",
+      "text": "Psst, Stillsteh-Training! Sekunde 587. Was gibt's?",
+      "choices": [
+        {
+          "id": "licht",
+          "text": "Opas Kofferraum ist stockdunkel. Hast du Licht?",
+          "effects": [{"type": "flag", "flag": "chani-gefragt"}, {"type": "say", "dialogue": "chani-tipp"}]
+        },
+        {
+          "id": "opa",
+          "text": "Kann Opa mir helfen?",
+          "effects": [{"type": "flag", "flag": "opa-gefragt"}, {"type": "say", "dialogue": "chani-opa-tipp"}]
+        },
+        {"id": "weiter", "text": "Weiter so, du Statue!", "effects": []}
+      ]
+    },
+    {
+      "id": "chani-tipp",
+      "speaker": "chani",
+      "text": "In meinem Koffer ist eine Taschenlampe. Er steht im Regal, schwarz mit gelbem Klebeband. Bring ihn mir, nur ich kriege den Verschluss auf."
+    },
+    {
+      "id": "chani-opa-tipp",
+      "speaker": "chani",
+      "text": "Erst nach seiner Atemübung. Und die endet immer mit einem Klingeln. Mamas Glocke wäre genau richtig."
+    },
+    {
+      "id": "chani-opa-wach",
+      "speaker": "chani",
+      "text": "Opa ist fertig mit Atmen? Dann frag ihn nach Licht. Oder bring mir meinen Koffer aus dem Regal, da ist eine Taschenlampe drin."
+    },
+    {"id": "chani-koffer-da", "speaker": "chani", "text": "Du hast ja meinen Koffer! Gib ihn mir, da ist meine Taschenlampe drin."},
+    {
+      "id": "chani-gibt-lampe",
+      "speaker": "chani",
+      "text": "Mein Koffer! Dafür mache ich kurz Pause. Klack, auf! Hier, meine Taschenlampe. Die leihe ich dir."
+    },
+    {"id": "chani-lampe", "speaker": "chani", "text": "Rekordversuch Nummer zwei! Die Taschenlampe hast du ja. Leuchte mal in Opas Kofferraum."},
+    {"id": "chani-licht", "speaker": "chani", "text": "Im Kofferraum ist Licht? Dann hol die Tüte! Ich würde ja, aber ich stehe gerade."},
+    {"id": "chani-tuete", "speaker": "chani", "text": "Da ist ja die Tüte! Schnell zu Mama damit. Ich bleibe hier stehen."},
+    {"id": "chani-fertig", "speaker": "chani", "text": "Zwölf Leute hüpfen, eine steht. Das nenne ich Rekord!"},
+    {"id": "opa-atmet", "speaker": "opa", "text": "Einatmen … ausatmen … Ich höre erst auf, wenn es klingelt. Einatmen …"},
+    {
+      "id": "opa-ding",
+      "speaker": "opa",
+      "text": "Eine Glocke? Ding! Herrlich, die Atemübung ist geschafft. Was kann ich für dich tun?",
+      "choices": [
+        {
+          "id": "licht",
+          "text": "Kannst du im Kofferraum Licht machen?",
+          "effects": [{"type": "flag", "flag": "licht-an"}, {"type": "flag", "flag": "mit-opa"}, {"type": "say", "dialogue": "opa-licht"}]
+        },
+        {"id": "atmen", "text": "Warum atmest du so laut?", "effects": [{"type": "say", "dialogue": "opa-laut"}]},
+        {"id": "nichts", "text": "Schon gut, bis später!", "effects": []}
+      ]
+    },
+    {
+      "id": "opa-frage",
+      "speaker": "opa",
+      "text": "Ich bin frisch wie der Frühling. Was kann ich für dich tun?",
+      "choices": [
+        {
+          "id": "licht",
+          "text": "Kannst du im Kofferraum Licht machen?",
+          "effects": [{"type": "flag", "flag": "licht-an"}, {"type": "flag", "flag": "mit-opa"}, {"type": "say", "dialogue": "opa-licht"}]
+        },
+        {"id": "atmen", "text": "Warum atmest du so laut?", "effects": [{"type": "say", "dialogue": "opa-laut"}]},
+        {"id": "nichts", "text": "Schon gut, bis später!", "effects": []}
+      ]
+    },
+    {"id": "opa-licht", "speaker": "opa", "text": "Na klar! Der Schalter ist gut versteckt. Klick! Siehst du? Da liegt deine Tüte."},
+    {
+      "id": "opa-laut",
+      "speaker": "opa",
+      "text": "Leise atmen kann jeder. Aber dafür bist du bestimmt nicht hier. Sag ruhig, wenn du Hilfe brauchst."
+    },
+    {"id": "opa-greif-zu", "speaker": "opa", "text": "Der Kofferraum ist hell, die Tüte liegt drin. Greif zu!"},
+    {"id": "opa-tschuess", "speaker": "opa", "text": "Du hast die Tüte schon? Prima. Ich bleibe hier und übe weiter mit der Glocke."},
+    {"id": "opa-schau-atmet", "speaker": "carlos", "text": "Opa macht seine Atemübung. Er klingt wie eine Luftpumpe."},
+    {"id": "opa-schau-wach", "speaker": "carlos", "text": "Opa strahlt. Und er gibt die Glocke nicht mehr her."},
+    {"id": "nimm-koffer", "speaker": "carlos", "text": "Chanis Koffer. Den Verschluss kriegt nur sie auf. Ich bringe ihn ihr."},
+    {"id": "nimm-glocke", "speaker": "carlos", "text": "Mamas Glocke. Die leihe ich mir kurz. Mal sehen, wer ein lautes Ding braucht."},
+    {"id": "nimm-tuete", "speaker": "carlos", "text": "Ich hab die Tüte! Licht aus, sonst ist Opas Batterie leer. Jetzt zurück zu Mama."},
+    {"id": "schau-dunkel", "speaker": "carlos", "text": "Stockdunkel! Da drin liegt die Tüte, aber ich sehe nichts. Ich brauche Licht."},
+    {"id": "schau-hell", "speaker": "carlos", "text": "Jetzt ist es hell. Da liegt die türkise Tüte!"},
+    {"id": "schau-leer", "speaker": "carlos", "text": "Das Licht ist wieder aus. Die Tüte habe ich schon geholt."},
+    {"id": "tasten-dunkel", "speaker": "carlos", "text": "Ich taste mich vor. Autsch, der Wagenheber! Ohne Licht wird das nichts."},
+    {"id": "tasten-hell", "speaker": "carlos", "text": "Hell genug ist es. Ich muss nur noch die Tüte nehmen."},
+    {"id": "tasten-leer", "speaker": "carlos", "text": "Hier bin ich fertig. Die Tüte habe ich schon geholt."},
+    {
+      "id": "lampe-leuchtet",
+      "speaker": "carlos",
+      "text": "Im Lichtkegel sehe ich einen kleinen Schalter. Klick! Jetzt ist der ganze Kofferraum hell. Und da liegt die Tüte!"
+    },
+    {
+      "id": "ende-lampe",
+      "speaker": "alex",
+      "text": "Die Springseile! Du bist mein Held. Und mit Chanis Taschenlampe hast du sie gefunden? Clever! Der Kurs kann starten."
+    },
+    {
+      "id": "ende-opa",
+      "speaker": "alex",
+      "text": "Die Springseile! Du bist mein Held. Der Kurs kann starten. Nur eine Frage: Warum bimmelt Opa da draußen?"
+    }
+  ],
+  "rules": [
+    {
+      "verb": "nehmen",
+      "target": "koffer-gelb",
+      "requires": "dunkel-gesehen",
+      "blocked": "Chanis Koffer brauche ich gerade nicht. Erst sehe ich in Opas Kofferraum nach der Tüte.",
+      "effects": [{"type": "move", "item": "koffer-gelb", "location": "inventory"}, {"type": "say", "dialogue": "nimm-koffer"}]
+    },
+    {
+      "verb": "nehmen",
+      "target": "glocke",
+      "requires": "dunkel-gesehen",
+      "blocked": "Mamas Glocke brauche ich gerade nicht. Erst sehe ich in Opas Kofferraum nach der Tüte.",
+      "effects": [{"type": "move", "item": "glocke", "location": "inventory"}, {"type": "say", "dialogue": "nimm-glocke"}]
+    },
+    {
+      "verb": "nehmen",
+      "target": "tuete",
+      "effects": [
+        {"type": "move", "item": "tuete", "location": "inventory"},
+        {"type": "flag", "flag": "tuete-geholt"},
+        {"type": "say", "dialogue": "nimm-tuete"},
+        {"type": "practice", "unit": "licht-und-auto"}
+      ]
+    },
+    {"verb": "ansehen", "target": "kofferraum", "requires": "tuete-geholt", "effects": [{"type": "say", "dialogue": "schau-leer"}]},
+    {"verb": "ansehen", "target": "kofferraum", "requires": "licht-an", "effects": [{"type": "say", "dialogue": "schau-hell"}]},
+    {"verb": "ansehen", "target": "kofferraum", "effects": [{"type": "flag", "flag": "dunkel-gesehen"}, {"type": "say", "dialogue": "schau-dunkel"}]},
+    {"verb": "benutzen", "target": "kofferraum", "requires": "tuete-geholt", "effects": [{"type": "say", "dialogue": "tasten-leer"}]},
+    {"verb": "benutzen", "target": "kofferraum", "requires": "licht-an", "effects": [{"type": "say", "dialogue": "tasten-hell"}]},
+    {
+      "verb": "benutzen",
+      "target": "kofferraum",
+      "effects": [{"type": "flag", "flag": "dunkel-gesehen"}, {"type": "say", "dialogue": "tasten-dunkel"}]
+    },
+    {
+      "verb": "benutzen",
+      "target": "taschenlampe",
+      "with": "kofferraum",
+      "unless": "licht-an",
+      "blocked": "Leuchten muss ich hier nicht mehr. Die Tüte ist längst gefunden.",
+      "effects": [{"type": "flag", "flag": "licht-an"}, {"type": "flag", "flag": "mit-lampe"}, {"type": "say", "dialogue": "lampe-leuchtet"}]
+    },
+    {
+      "verb": "geben",
+      "target": "koffer-gelb",
+      "with": "chani",
+      "effects": [
+        {"type": "move", "item": "koffer-gelb", "location": "consumed"},
+        {"type": "move", "item": "taschenlampe", "location": "inventory"},
+        {"type": "flag", "flag": "hilfe"},
+        {"type": "say", "dialogue": "chani-gibt-lampe"}
+      ]
+    },
+    {
+      "verb": "geben",
+      "target": "glocke",
+      "with": "opa",
+      "unless": "licht-an",
+      "blocked": "Opa darf in Ruhe weiteratmen. Die Tüte ist längst gefunden.",
+      "effects": [
+        {"type": "move", "item": "glocke", "location": "consumed"},
+        {"type": "flag", "flag": "opa-wach"},
+        {"type": "flag", "flag": "hilfe"},
+        {"type": "say", "dialogue": "opa-ding"}
+      ]
+    },
+    {
+      "verb": "geben",
+      "target": "tuete",
+      "with": "alex",
+      "effects": [
+        {"type": "move", "item": "tuete", "location": "consumed"},
+        {"type": "flag", "flag": "fertig"},
+        {"type": "say", "dialogue": "ende-lampe", "after": {"flag": "mit-opa", "dialogue": "ende-opa"}}
+      ]
+    },
+    {"verb": "reden", "target": "alex", "requires": "fertig", "effects": [{"type": "say", "dialogue": "alex-fertig"}]},
+    {"verb": "reden", "target": "alex", "requires": "tuete-geholt", "effects": [{"type": "say", "dialogue": "alex-tuete"}]},
+    {"verb": "reden", "target": "alex", "requires": "licht-an", "effects": [{"type": "say", "dialogue": "alex-licht"}]},
+    {"verb": "reden", "target": "alex", "inInventory": "taschenlampe", "effects": [{"type": "say", "dialogue": "alex-lampe"}]},
+    {"verb": "reden", "target": "alex", "requires": "dunkel-gesehen", "effects": [{"type": "say", "dialogue": "alex-dunkel"}]},
+    {"verb": "reden", "target": "alex", "effects": [{"type": "say", "dialogue": "alex-auftrag"}]},
+    {"verb": "reden", "target": "chani", "inInventory": "koffer-gelb", "effects": [{"type": "say", "dialogue": "chani-koffer-da"}]},
+    {"verb": "reden", "target": "chani", "requires": "fertig", "effects": [{"type": "say", "dialogue": "chani-fertig"}]},
+    {"verb": "reden", "target": "chani", "requires": "tuete-geholt", "effects": [{"type": "say", "dialogue": "chani-tuete"}]},
+    {"verb": "reden", "target": "chani", "requires": "licht-an", "effects": [{"type": "say", "dialogue": "chani-licht"}]},
+    {"verb": "reden", "target": "chani", "inInventory": "taschenlampe", "effects": [{"type": "say", "dialogue": "chani-lampe"}]},
+    {"verb": "reden", "target": "chani", "requires": "opa-wach", "effects": [{"type": "say", "dialogue": "chani-opa-wach"}]},
+    {"verb": "reden", "target": "chani", "requires": "dunkel-gesehen", "effects": [{"type": "say", "dialogue": "chani-frage-dunkel"}]},
+    {"verb": "reden", "target": "chani", "effects": [{"type": "say", "dialogue": "chani-frage"}]},
+    {"verb": "reden", "target": "opa", "requires": ["opa-wach", "tuete-geholt"], "effects": [{"type": "say", "dialogue": "opa-tschuess"}]},
+    {"verb": "reden", "target": "opa", "requires": ["opa-wach", "licht-an"], "effects": [{"type": "say", "dialogue": "opa-greif-zu"}]},
+    {"verb": "reden", "target": "opa", "requires": "opa-wach", "effects": [{"type": "say", "dialogue": "opa-frage"}]},
+    {"verb": "reden", "target": "opa", "effects": [{"type": "flag", "flag": "opa-gefragt"}, {"type": "say", "dialogue": "opa-atmet"}]},
+    {"verb": "ansehen", "target": "opa", "requires": "opa-wach", "effects": [{"type": "say", "dialogue": "opa-schau-wach"}]},
+    {"verb": "ansehen", "target": "opa", "effects": [{"type": "say", "dialogue": "opa-schau-atmet"}]}
+  ],
+  "hints": [
+    {"when": {"requires": "fertig"}, "text": "Geschafft! Mama hat ihre Springseile."},
+    {"when": {"scene": "vorplatz", "inInventory": "tuete"}, "text": "Ich gehe links durch die Glastür zurück zu Mama."},
+    {"when": {"inInventory": "tuete"}, "text": "Ich gebe Mama die Tüte: erst Benutzen, dann die Tüte, dann Mama."},
+    {"when": {"scene": "vorplatz", "requires": "licht-an"}, "text": "Der Kofferraum ist hell. Ich nehme die türkise Tüte heraus."},
+    {"when": {"requires": "licht-an"}, "text": "Der Kofferraum ist jetzt hell. Ich gehe raus und hole die Tüte."},
+    {
+      "when": {"scene": "vorplatz", "inInventory": "taschenlampe"},
+      "text": "Ich leuchte in den Kofferraum: erst Benutzen, dann die Taschenlampe, dann den Kofferraum."
+    },
+    {"when": {"inInventory": "taschenlampe"}, "text": "Mit der Taschenlampe gehe ich raus zu Opas Kofferraum."},
+    {"when": {"scene": "vorplatz", "requires": "opa-wach"}, "text": "Opa hat jetzt Zeit. Ich rede mit ihm und bitte ihn um Licht im Kofferraum."},
+    {"when": {"requires": "opa-wach"}, "text": "Opa hat jetzt Zeit. Ich gehe raus und bitte ihn um Licht im Kofferraum."},
+    {"when": {"scene": "vorplatz", "inInventory": "glocke"}, "text": "Opa wartet auf ein Klingeln: erst Benutzen, dann die Glocke, dann Opa."},
+    {"when": {"scene": "fitnessraum", "inInventory": "koffer-gelb"}, "text": "Der Koffer gehört Chani: erst Benutzen, dann den Koffer, dann Chani."},
+    {"when": {"inInventory": "glocke"}, "text": "Mit der Glocke gehe ich raus. Opa macht dort seine Atemübung."},
+    {"when": {"inInventory": "koffer-gelb"}, "text": "Chanis Koffer gehört zu Chani. Sie ist drinnen im Fitnessraum."},
+    {"when": {"scene": "vorplatz", "unless": "dunkel-gesehen"}, "text": "Opas Auto steht rechts mit offener Klappe. Ich sehe mir den Kofferraum an."},
+    {"when": {"scene": "vorplatz", "unless": "opa-gefragt"}, "text": "Ich brauche Licht. Opa steht direkt neben dem Auto. Ich rede mit ihm."},
+    {"when": {"scene": "vorplatz"}, "text": "Opa wartet auf ein Klingeln. Drinnen im Regal steht eine Glocke. Und Chani hat vielleicht eine Lampe."},
+    {"when": {"requires": "chani-gefragt"}, "text": "Chanis Koffer steht im Regal. Es ist der mit dem gelben Klebeband."},
+    {"when": {"requires": "opa-gefragt"}, "text": "Opa wartet auf ein Klingeln. Im Regal steht eine Glocke."},
+    {"when": {"requires": "dunkel-gesehen"}, "text": "Im Kofferraum ist es zu dunkel. Ich frage Chani nach Licht."},
+    {"when": {}, "text": "Die Tüte liegt in Opas Auto. Zum Vorplatz geht es am linken Rand hinaus oder über die Karte."}
+  ],
+  "solutions": [
+    {"name": "Chanis Taschenlampe", "when": {"requires": ["fertig", "mit-lampe"]}},
+    {"name": "Opa macht Licht", "when": {"requires": ["fertig", "mit-opa"]}}
+  ],
+  "progress": {
+    "total": 5,
+    "steps": [{"requires": "dunkel-gesehen"}, {"requires": "hilfe"}, {"requires": "licht-an"}, {"requires": "tuete-geholt"}, {"requires": "fertig"}]
+  },
+  "map": [
+    {"name": "Fitnessraum", "scene": "fitnessraum", "image": "assets/privat/fitnessraum.webp", "blocked": "Im Fitnessraum bin ich schon."},
+    {"name": "Vorplatz", "scene": "vorplatz", "image": "assets/privat/vorplatz.webp", "blocked": "Auf dem Vorplatz bin ich schon."}
+  ],
+  "words": [
+    {"en": "flashlight", "de": "Taschenlampe"},
+    {"en": "trunk", "de": "Kofferraum"},
+    {"en": "bag", "de": "Tüte"},
+    {"en": "suitcase", "de": "Koffer"},
+    {"en": "bell", "de": "Glocke"},
+    {"en": "shelf", "de": "Regal"},
+    {"en": "light", "de": "Licht"},
+    {"en": "dark", "de": "dunkel"},
+    {"en": "jump rope", "de": "Springseil"},
+    {"en": "grandpa", "de": "Opa"}
+  ]
+}

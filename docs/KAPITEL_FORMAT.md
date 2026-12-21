@@ -39,7 +39,9 @@ content/characters/<figuren-id>/
 
 **`answers`** sind kurze Antworten je Aktion, wenn keine Regel greift, zum Beispiel `{"ansehen": "Ein alter Hebel."}`. Jedes sichtbare Objekt braucht eine Antwort oder Regel für `ansehen`, jede Figur eine für `reden`. Ausgänge brauchen keine.
 
-**`states`** ändern das Aussehen. Der erste Eintrag, dessen `when` zutrifft, gilt. Bild, Trefferfläche und goldenes Zeichen dazu stehen in der Geometrie.
+Ein `item` ohne Regel für `nehmen` ist erlaubt. Dann erklärt `answers.nehmen`, warum es liegen bleibt. Umgekehrt braucht jede Regel mit `nehmen` ein `item` als Ziel. Soll man etwas aus einer Kulisse holen, geht das mit `benutzen`.
+
+**`states`** ändern das Aussehen. Der erste Eintrag, dessen `when` zutrifft, gilt. Ein letzter Eintrag mit `{}` gilt immer. So kann ein Objekt auch ganz aus Zustandsbildern bestehen, ohne im Hintergrund gemalt zu sein. Bild, Trefferfläche und goldenes Zeichen dazu stehen in der Geometrie.
 
 ## 3. Aktionen
 
@@ -78,7 +80,7 @@ Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingung
 | `flag` | setzt einen Zustand aus der Liste `flags` |
 | `clear` | nimmt ihn zurück. Der Abschluss lässt sich nicht zurücknehmen. |
 | `move` | legt `item` an `location`: Szene, `inventory` oder `consumed` |
-| `say` | zeigt einen Dialog. Mit `after` erscheint ein anderer Dialog, sobald der genannte Zustand gesetzt ist. |
+| `say` | zeigt einen Dialog. Mit `after` erscheint ein anderer Dialog, wenn der genannte Zustand gesetzt ist, egal wie lange schon. |
 | `practice` | löst „Kurz üben“ für einen Bereich aus `units` aus |
 
 Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, jeder Gegenstand und jeder Zustand nur einmal.
@@ -90,13 +92,15 @@ Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, 
 ### Welche Antwort erscheint?
 
 1. Text der passenden Regel
-2. `blocked` der ersten Regel für diese Aktion
+2. `blocked` der ersten Regel für diese Aktion mit demselben `target` und demselben `with`
 3. `answers` des Objekts
 4. Standardantwort des Spiels, zum Beispiel „Das passt so nicht zusammen.“
 
+Bei `geben` zählt zuerst `answers.geben` des Gegenstands, dann die der Figur. Wählt der Spieler unter Benutzen einen Gegenstand aus dem Inventar, fragt das Spiel nach dem zweiten Ziel. `answers.benutzen` erscheint nur bei Objekten in der Szene.
+
 ## 5. Dialoge
 
-Jeder Dialog hat `speaker` und `text`. Bilder und Name kommen von der Figur.
+Jeder Dialog hat `speaker` und `text`. Kurz halten: Bis etwa 90 Zeichen passen gut ins Textfeld. Bilder und Name kommen von der Figur.
 
 **Verzweigung.** Mit `choices` wählt der Spieler eine Antwort. Jede hat `id`, `text` und eigene `effects`. Ein `say` darin führt zum nächsten Dialog. Leere `effects` beenden das Gespräch. Der Spieler kann ein Gespräch jederzeit beenden und die Figur neu ansprechen, deshalb darf kein nötiger Hinweis nur einmal vorkommen.
 
@@ -109,9 +113,9 @@ Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann sch
 ## 7. Räume, Karte und Abschluss
 
 - `exits` einer Szene nennen das Ausgangs-Objekt, die Zielszene `to` und dort den Ankunftspunkt `entry`.
-- Hat ein Ausgang einen Platz in der Geometrie, ist er antippbar. Ohne Platz ist er nur über die Karte erreichbar.
+- Hat ein Ausgang einen Platz in der Geometrie, ist er antippbar. Ohne Platz ist er nur über die Karte erreichbar. Das ist die richtige Lösung, wenn im Bild keine Tür zu sehen ist.
 - `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
-- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt.
+- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
 
 ## 8. Hinweise, Fortschritt und Wörter
@@ -138,7 +142,7 @@ Alle Angaben sind Bildpunkte im Hintergrund, `[x, y]` von links oben. `size` ist
 
 | Feld | Bedeutung |
 |---|---|
-| `perspective` | Zwei Höhen mit Bildpunkten je Zentimeter. Dazwischen wird gerechnet, hinten wird alles kleiner. |
+| `perspective` | Zwei Höhen mit Bildpunkten je Zentimeter. Dazwischen und darüber hinaus wird gleichmäßig weitergerechnet, hinten wird alles kleiner. |
 | `walkable`, `obstacles` | Begehbare Flächen und Hindernisse darin |
 | `surfaces` | Ablageflächen. `pxPerCm` nur, wenn die Fläche einen eigenen Maßstab hat, etwa eine Theke. |
 | `entries` | Ankunftspunkte. Der erste ist der Startpunkt. |
@@ -150,17 +154,19 @@ Alle Angaben sind Bildpunkte im Hintergrund, `[x, y]` von links oben. `size` ist
 | Feld | Bedeutung |
 |---|---|
 | `hotspot`, `marker`, `stand` | Trefferfläche, goldenes Zeichen und Standpunkt der Spielfigur. Immer Pflicht. |
-| `image`, `at`, `widthCm`, `surface` | Pflicht bei Gegenständen. `at` ist die Mitte der Unterkante und muss auf der Ablagefläche liegen. |
+| `image`, `at`, `widthCm`, `surface` | Pflicht bei Gegenständen. `at` ist die Mitte der Unterkante und muss auf der Ablagefläche liegen. `at` und `widthCm` gelten für das ganze Bild samt durchsichtigem Rand. |
 | `flat` | Liegt flach, ohne Schatten |
 | `at`, `facing` | Bei Figuren: Fußpunkt und Blickrichtung. Ohne `at` ist die Figur schon im Hintergrund gemalt. |
 | `blocks` | Bodenfläche, um die herumgelaufen wird, solange das Objekt da ist |
-| `states` | Je Zustand `image` mit `box` `[x, y, Breite, Höhe]`, dazu bei Bedarf neuer `hotspot` und `marker` |
+| `states` | Je Zustand `image` mit `box` `[x, y, Breite, Höhe]`, dazu bei Bedarf neuer `hotspot` und `marker`. Zustandsbilder liegen hinter allen Gegenständen und Figuren. |
+
+Überlappen sich Trefferflächen, gewinnt das Objekt, das in `placements` weiter unten steht. Der Prüfer rechnet mit der Fläche des gerade gültigen Zustands.
 
 Jeder Standpunkt muss vom ersten Ankunftspunkt aus erreichbar sein, auch wenn noch alle Gegenstände im Weg stehen.
 
 ## 10. Bilder
 
-WebP, PNG oder SVG in `assets/`. Bilder unter `assets/privat/` liegen nicht im öffentlichen Repo und kommen erst beim Bauen dazu. Gegenstände, Icons und Figuren sind freigestellt mit durchsichtigem Hintergrund. Zustandsbilder sind deckungsgleich mit dem Hintergrund. Keine goldenen Zeichen im Bild, die setzt das Spiel.
+WebP, PNG oder SVG in `assets/`. Bilder unter `assets/privat/` liegen nicht im öffentlichen Repo und kommen erst beim Bauen dazu. Gegenstände, Icons und Figuren sind freigestellt mit durchsichtigem Hintergrund. Zustandsbilder, die einen Teil des Hintergrunds ersetzen, sind deckungsgleich mit ihm. Eigenständige Objekte dürfen frei in ihrer `box` stehen. Keine goldenen Zeichen im Bild, die setzt das Spiel.
 
 ## 11. Prüfbericht
 
