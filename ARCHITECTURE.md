@@ -58,7 +58,22 @@ Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Test
 
 1. [Beispiel](content/chapters/zap-test/chapter.json) mit assets in eigenen Unterordner kopieren. Ordnername und id müssen gleich sein. IDs beginnen mit einem Kleinbuchstaben, danach sind auch Ziffern und Bindestriche erlaubt.
 2. Start, Räume, Standpunkte und Zielpolygone definieren. Ziele haben kapitelweit eindeutige IDs. Jeder Ausgang benennt ein lokales Ziel sowie Zielraum und dortigen Einstiegspunkt. Die SVGs sind Geometriedaten für den Test. Keine Demo.
-3. Gegenstand und zugehöriges Ziel teilen ihre ID. Startort ist Raum-ID, inventory oder consumed. Regeln wählen verb und target, optional with und requires. Pro Befehl eine Regel. effects enthält ausschließlich move, say, flag oder practice. Beispiel: nehmen + zettel verschiebt nach inventory. benutzen + zettel + leser setzt fertig und verweist auf unit-1.
+3. Gegenstand und zugehöriges Ziel teilen ihre ID. Startort ist Raum-ID, inventory oder consumed. Regeln wählen verb und target, optional with und requires. Pro Befehl eine Regel. effects enthält ausschließlich move, say, flag, clear oder practice. Beispiel: nehmen + zettel verschiebt nach inventory. benutzen + zettel + leser prüft den Zettel. Die Bestätigung setzt fertig und verweist auf unit-1.
 4. `npm run schema` prüft die Kapitel und exportiert das JSON-Schema. Die Strukturprüfung allein erkennt keine fehlenden Medien oder Querverweise. Dafür ist der zweite Prüfschritt im selben Befehl erforderlich. Die Lösbarkeit gehört in Paket 02.
 
-Die ausführbare Fassung 1 deckt den Zwei-Raum-Vertrag ab. Dialoge sind benannte Texte, Bedingungen positive Flags. Verzweigungen, Animationen und Spielerzustände sind keine ausführbaren Bestandteile dieser Testdaten. Die übrigen Module werden erst in ihren jeweiligen Paketen angelegt.
+Schema 1, Testkapitel Revision 2. requires verlangt ein gesetztes Flag, unless ein ungesetztes. blocked liefert den Sperrgrund. clear entfernt ein Flag. Dialoge mit choices bieten Antwort-IDs mit Text und Effekten. say kann zum nächsten Dialog verzweigen. Das optionale after mit flag und dialogue ersetzt bei gesetztem Flag die Antwort. Maßgeblich ist der Zustand an der Stelle des Effekts. Pro Schritt darf sich jeder Objektort und jedes Flag nur einmal ändern. Leere Antwort-Effekte beenden das Gespräch. Gehen nutzt Punkte, Ziele und Ausgänge ohne gesonderte Regel. Geben erfordert einen Empfänger und verbucht die Übergabe als consumed. Ein Gegenstand liegt genau an einem Ort. Bei einer Ablage in einem Raum muss es dort ein entsprechendes Ziel geben.
+
+
+### Befehl und Spielstand
+Der Einstieg liegt in [packages/adventure-core/index.ts](packages/adventure-core/index.ts). Nur geprüfte Kapitel an start und resolveCommand übergeben. select hält Verb und erste Auswahl lokal. Ein vollständiger Befehl hat verb, target und optional with. Ein offener Dialog akzeptiert nur answer mit Antwort-ID oder cancel. Ungültige Aktionen liefern den unveränderten Stand, einen Grund und keine Ereignisse.
+
+Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereignisse für Laufweg, Eingang, Übergabe, Text, Übung und Abschluss werden als Daten ausgegeben. practice meldet den Anlass an die spätere Lernintegration. Erst nach fünf Antworten darf diese den nächsten Spielabschnitt zeigen. Die Auswertung selbst gehört zu 04.
+
+save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt weder die Persistenz noch die spätere Altstandskonvertierung.
+
+### Automatische Durchspielprüfung
+`npm run solve` prüft das Referenzkapitel, `npm run solve -- content/chapters/<id>` ein anderes Verzeichnis. `npm run check` führt die Prüfung für ZAP zusätzlich zu Typen, Tests und Schemaexport aus.
+
+Der Solver ruft resolveCommand für alle Regelbefehle, Laufziele, Antworten und Abbrüche auf. Abgelehnte Aktionen verändern nichts. Er fasst Zustände mit identischen spielrelevanten Daten zusammen. Nur die Zugnummer entfällt, weil keine Regel davon abhängt. Bei einer künftigen zeit- oder zugabhängigen Regel muss der Suchschlüssel entsprechend erweitert werden.
+
+Breitensuche liefert einen kürzesten Weg. Rückwärtssuche ab sämtlichen Abschlüssen bestimmt alle Zustände mit mindestens einem Weg zum Ziel. deadEnds zählt jeden erreichbaren Zustand ohne solchen Weg, auch in Kreisläufen. example zeigt einen Weg in die Sackgasse. Bei 10.000 Zuständen und weiteren unbekannten Folgezuständen meldet der Solver complete=false und deadEnds=null. In diesem Fall, bei Unlösbarkeit oder bei Sackgassen scheitert die Prüfung. Die Aussage gilt für die geprüfte Kapitelfassung und ihre Adventure-Logik. Gerätebedienung und spätere Lernintegration sind eigene Prüfungen.

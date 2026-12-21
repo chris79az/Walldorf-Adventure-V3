@@ -7,7 +7,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "schema": "node tools/export.mts",
-    "check": "npm run typecheck && npm test && npm run schema"
+    "check": "npm run typecheck && npm test && npm run schema && npm run solve",
+    "solve": "node tools/solve.mts"
   },
   "dependencies": {
     "zod": "4.6.7"
