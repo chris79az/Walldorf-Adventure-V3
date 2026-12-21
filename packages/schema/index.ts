@@ -16,19 +16,22 @@ const scene = z.strictObject({
 })
 const effect = z.discriminatedUnion('type', [
   z.strictObject({type:z.literal('flag'), flag:id}),
+  z.strictObject({type:z.literal('clear'), flag:id}),
   z.strictObject({type:z.literal('move'), item:id, location:id}),
   z.strictObject({type:z.literal('say'), dialogue:id}),
   z.strictObject({type:z.literal('practice'), unit:id})
 ])
+const guard = { requires:id.optional(), unless:id.optional(), blocked:label.optional() }
+const choice = z.strictObject({id, text:label, effects:z.array(effect)})
 export const chapter = z.strictObject({
   schemaVersion:z.literal(1), id, title:label, revision:z.int().positive(),
   startScene:id, finishFlag:id, flags:z.array(id), units:z.array(id),
   scenes:z.array(scene).min(1),
   items:z.array(z.strictObject({id, location:id, image:media})),
-  dialogues:z.array(z.strictObject({id, text:label})),
+  dialogues:z.array(z.strictObject({id, text:label, choices:z.array(choice).min(1).optional()})),
   rules:z.array(z.strictObject({
     verb:z.enum(['gehen','reden','ansehen','nehmen','benutzen','geben','öffnen','schließen','drücken']),
-    target:id, with:id.optional(), requires:id.optional(), effects:z.array(effect).min(1)
+    target:id, with:id.optional(), ...guard, effects:z.array(effect).min(1)
   })).min(1)
 })
 export type Chapter = z.infer<typeof chapter>
@@ -88,26 +91,64 @@ export function validate(input:unknown, exists:(path:string)=>boolean): Chapter 
       check(c.scenes.some(s=>s.id===item.location && s.targets.some(t=>t.id===item.id)),
         'Startziel fehlt: '+item.id)
   }
-  // Conditions are positive flags only. Two rules on one command may both match.
+  // One route per exact command. Guards decide whether that route is available.
   unique(c.rules.map(r=>[r.verb,r.target,r.with].join('/')),'Befehl')
-  for (const r of c.rules) {
-    for (const key of [r.target,r.with]) if (key)
-      check(targets.has(key)||items.has(key),'Ziel fehlt: '+key)
-    if (r.requires) flag(r.requires)
-    for (const e of r.effects) {
+  let hasFinish = false
+  function effects(list:z.infer<typeof effect>[]) {
+    check(list.filter(e=>e.type==='say').length<=1,'Mehrere Dialoge in einem Schritt')
+    for (const e of list) {
       switch (e.type) {
-        case 'flag': flag(e.flag); break
+        case 'flag':
+          if (e.flag===c.finishFlag) hasFinish=true
+          flag(e.flag)
+          break
+        case 'clear':
+          flag(e.flag)
+          check(e.flag!==c.finishFlag,'Abschluss kann nicht gelöscht werden')
+          break
         case 'move':
           check(items.has(e.item),'Gegenstand fehlt: '+e.item)
           check(places.has(e.location),'Ort fehlt: '+e.location)
+          if (rooms.has(e.location))
+            check(c.scenes.some(s=>s.id===e.location && s.targets.some(t=>t.id===e.item)),
+              'Ziel für Ablage fehlt: '+e.item)
           break
         case 'say': check(dialogues.has(e.dialogue),'Dialog fehlt: '+e.dialogue); break
         case 'practice': check(units.has(e.unit),'Unit fehlt: '+e.unit); break
       }
     }
   }
-  check(c.rules.some(r=>r.effects.some(e=>e.type==='flag' && e.flag===c.finishFlag)),
-    'Abschlussflag wird nie gesetzt')
+  for (const d of c.dialogues) {
+    unique((d.choices??[]).map(o=>o.id),'Antwort in '+d.id)
+    for (const o of d.choices??[]) effects(o.effects)
+  }
+  for (const s of c.scenes) {
+    for (const p of s.points) check(!targets.has(p.id) && !items.has(p.id),'Wegpunkt kollidiert: '+p.id)
+    for (const e of s.exits) check(!items.has(e.target),'Ausgang ist Gegenstand: '+e.target)
+  }
+  for (const r of c.rules) {
+    for (const key of [r.target,r.with]) if (key)
+      check(targets.has(key)||items.has(key),'Ziel fehlt: '+key)
+    if (r.requires) flag(r.requires)
+    if (r.unless) flag(r.unless)
+    check(!r.requires || r.requires!==r.unless,'Widersprüchliche Bedingung')
+    check(r.verb!=='gehen','Gehen wird über Wegpunkte und Ausgänge definiert')
+    if (r.with) {
+      check(['geben','benutzen'].includes(r.verb) && r.target!==r.with,'Ungültiges Zielpaar')
+      check(!c.rules.some(x=>x.target===r.target && x.verb===r.verb && !x.with),
+        'Direkte und kombinierte Aktion gleichzeitig')
+    }
+    if (r.verb==='geben' || r.verb==='nehmen') {
+      check(items.has(r.target),'Gegenstand fehlt: '+r.target)
+      const location = r.verb==='nehmen' ? 'inventory' : 'consumed'
+      check(r.effects.some(e=>e.type==='move' && e.item===r.target && e.location===location),
+        'Besitzwechsel fehlt: '+r.target)
+      if (r.verb==='geben') check(!!r.with && !items.has(r.with),'Empfänger fehlt')
+    }
+    if (r.verb==='ansehen') check(!r.effects.some(e=>e.type==='move'),'Ansehen verschiebt Gegenstand')
+    effects(r.effects)
+  }
+  check(hasFinish,'Abschlussflag wird nie gesetzt')
   if (errors.length) throw new Error(errors.join('\n'))
   return c
 }

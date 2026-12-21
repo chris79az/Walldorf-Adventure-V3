@@ -1,12 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "zap-test",
-  "title": "ZAP – Zwei-Raum-Schematest",
-  "revision": 1,
+  "title": "ZAP – Der Abholzettel",
+  "revision": 2,
   "startScene": "kantine",
   "finishFlag": "fertig",
   "flags": [
-    "fertig"
+    "fertig",
+    "offen",
+    "strom",
+    "abgegeben",
+    "gefragt",
+    "geprueft"
   ],
   "units": [
     "unit-1"
@@ -22,13 +27,20 @@
             500,
             800
           ]
+        },
+        {
+          "id": "eingang",
+          "at": [
+            860,
+            850
+          ]
         }
       ],
       "exits": [
         {
           "target": "nach-parkplatz",
           "to": "parkplatz",
-          "entry": "stand"
+          "entry": "eingang"
         }
       ],
       "targets": [
@@ -57,7 +69,8 @@
               300,
               630
             ]
-          ]
+          ],
+          "visibleIf": "offen"
         },
         {
           "id": "nach-parkplatz",
@@ -85,6 +98,87 @@
               630
             ]
           ]
+        },
+        {
+          "id": "fach",
+          "name": "Fundfach",
+          "waypoint": "stand",
+          "anchor": [
+            350,
+            670
+          ],
+          "polygon": [
+            [
+              300,
+              680
+            ],
+            [
+              400,
+              680
+            ],
+            [
+              400,
+              780
+            ],
+            [
+              300,
+              780
+            ]
+          ]
+        },
+        {
+          "id": "chani",
+          "name": "Chani",
+          "waypoint": "stand",
+          "anchor": [
+            600,
+            470
+          ],
+          "polygon": [
+            [
+              550,
+              480
+            ],
+            [
+              650,
+              480
+            ],
+            [
+              650,
+              580
+            ],
+            [
+              550,
+              580
+            ]
+          ]
+        },
+        {
+          "id": "marke",
+          "name": "Abholmarke",
+          "waypoint": "stand",
+          "anchor": [
+            150,
+            520
+          ],
+          "polygon": [
+            [
+              100,
+              530
+            ],
+            [
+              200,
+              530
+            ],
+            [
+              200,
+              630
+            ],
+            [
+              100,
+              630
+            ]
+          ]
         }
       ]
     },
@@ -98,13 +192,20 @@
             500,
             800
           ]
+        },
+        {
+          "id": "eingang",
+          "at": [
+            860,
+            850
+          ]
         }
       ],
       "exits": [
         {
           "target": "nach-kantine",
           "to": "kantine",
-          "entry": "stand"
+          "entry": "eingang"
         }
       ],
       "targets": [
@@ -161,6 +262,60 @@
               630
             ]
           ]
+        },
+        {
+          "id": "taste",
+          "name": "Rote Taste",
+          "waypoint": "stand",
+          "anchor": [
+            420,
+            520
+          ],
+          "polygon": [
+            [
+              370,
+              530
+            ],
+            [
+              470,
+              530
+            ],
+            [
+              470,
+              630
+            ],
+            [
+              370,
+              630
+            ]
+          ]
+        },
+        {
+          "id": "bestaetigen",
+          "name": "Bestätigung",
+          "waypoint": "stand",
+          "anchor": [
+            770,
+            520
+          ],
+          "polygon": [
+            [
+              720,
+              530
+            ],
+            [
+              820,
+              530
+            ],
+            [
+              820,
+              630
+            ],
+            [
+              720,
+              630
+            ]
+          ]
         }
       ]
     }
@@ -170,12 +325,75 @@
       "id": "zettel",
       "image": "assets/zettel.svg",
       "location": "kantine"
+    },
+    {
+      "id": "marke",
+      "image": "assets/marke.svg",
+      "location": "kantine"
     }
   ],
   "dialogues": [
     {
       "id": "hinweis",
       "text": "Den Zettel am Parkplatz vorzeigen."
+    },
+    {
+      "id": "frage",
+      "text": "Suchst du etwa schon wieder einen Koffer?",
+      "choices": [
+        {
+          "id": "wo",
+          "text": "Wo ist mein Zettel?",
+          "effects": [
+            {
+              "type": "flag",
+              "flag": "gefragt"
+            },
+            {
+              "type": "say",
+              "dialogue": "fach-hinweis"
+            }
+          ]
+        },
+        {
+          "id": "weg",
+          "text": "Und wenn ich den Zettel habe?",
+          "effects": [
+            {
+              "type": "say",
+              "dialogue": "hinweis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fach-hinweis",
+      "text": "Im Fundfach. Gib mir die Marke, dann kümmere ich mich darum."
+    },
+    {
+      "id": "danke",
+      "text": "Danke! Das Fach ist jetzt entriegelt."
+    },
+    {
+      "id": "licht",
+      "text": "Der Leser leuchtet grün."
+    },
+    {
+      "id": "auf",
+      "text": "Das Fach klappt auf."
+    },
+    {
+      "id": "zu",
+      "text": "Das Fach ist wieder zu."
+    },
+    {
+      "id": "marken-text",
+      "text": "Bitte an Chani zurückgeben."
+    },
+    {
+      "id": "bereit",
+      "text": "Der Zettel passt. Jetzt die Bestätigung drücken."
     }
   ],
   "rules": [
@@ -207,13 +425,130 @@
       "effects": [
         {
           "type": "flag",
+          "flag": "geprueft"
+        },
+        {
+          "type": "say",
+          "dialogue": "bereit"
+        }
+      ],
+      "requires": "strom",
+      "blocked": "Der Leser hat keinen Strom. Wofür ist die rote Taste?"
+    },
+    {
+      "verb": "reden",
+      "target": "chani",
+      "effects": [
+        {
+          "type": "say",
+          "dialogue": "frage"
+        }
+      ]
+    },
+    {
+      "verb": "nehmen",
+      "target": "marke",
+      "effects": [
+        {
+          "type": "move",
+          "item": "marke",
+          "location": "inventory"
+        }
+      ]
+    },
+    {
+      "verb": "ansehen",
+      "target": "marke",
+      "effects": [
+        {
+          "type": "say",
+          "dialogue": "marken-text"
+        }
+      ]
+    },
+    {
+      "verb": "geben",
+      "target": "marke",
+      "effects": [
+        {
+          "type": "move",
+          "item": "marke",
+          "location": "consumed"
+        },
+        {
+          "type": "flag",
+          "flag": "abgegeben"
+        },
+        {
+          "type": "say",
+          "dialogue": "danke"
+        }
+      ],
+      "with": "chani"
+    },
+    {
+      "verb": "öffnen",
+      "target": "fach",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "offen"
+        },
+        {
+          "type": "say",
+          "dialogue": "auf"
+        }
+      ],
+      "requires": "abgegeben",
+      "unless": "offen",
+      "blocked": "Erst die Marke bei Chani abgeben."
+    },
+    {
+      "verb": "schließen",
+      "target": "fach",
+      "effects": [
+        {
+          "type": "clear",
+          "flag": "offen"
+        },
+        {
+          "type": "say",
+          "dialogue": "zu"
+        }
+      ],
+      "requires": "offen",
+      "blocked": "Das Fach ist schon zu."
+    },
+    {
+      "verb": "drücken",
+      "target": "taste",
+      "effects": [
+        {
+          "type": "flag",
+          "flag": "strom"
+        },
+        {
+          "type": "say",
+          "dialogue": "licht"
+        }
+      ],
+      "unless": "strom"
+    },
+    {
+      "verb": "drücken",
+      "target": "bestaetigen",
+      "effects": [
+        {
+          "type": "flag",
           "flag": "fertig"
         },
         {
           "type": "practice",
           "unit": "unit-1"
         }
-      ]
+      ],
+      "requires": "geprueft",
+      "blocked": "Erst den Zettel am Leser benutzen."
     }
   ]
 }

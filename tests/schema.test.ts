@@ -11,6 +11,11 @@ test('ZAP / zwei Räume mit Rückweg',()=>{
   expect(c.scenes.map(s=>s.exits[0]?.to)).toEqual(['parkplatz','kantine'])
 })
 const errors:[string,(c:Chapter)=>void,RegExp][] = [
+  ['Antwort doppelt',c=>{const a=c.dialogues.find(d=>d.choices)!.choices!; a.push(a[0]!)},/Antwort in/],
+  ['Sperre',c=>c.rules[0]!.unless='x',/Flag fehlt/],
+  ['Fehlender Empfänger',c=>delete c.rules.find(r=>r.verb==='geben')!.with,/Empfänger fehlt/],
+  ['Besitzwechsel',c=>c.rules[0]!.effects=[{type:'flag',flag:'offen'}],/Besitzwechsel/],
+  ['Widerspruch',c=>c.rules[2]!.unless='strom',/Widersprüchliche/],
   ['Start',c=>c.startScene='x',/Start fehlt/],
   ['Raum',c=>c.scenes.push(c.scenes[0]!),/Raum doppelt/],
   ['Ziel',c=>c.scenes[1]!.targets[0]!.id='zettel',/Ziel doppelt/],
