@@ -88,3 +88,14 @@ Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten S
 
 ### Altstände
 Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren und prüfen. Bei unklarer Zuordnung von Profil, Kapitel oder Fortschritt Christoph fragen. Bis zur Klärung Original erhalten, weder löschen noch überschreiben oder neu starten.
+
+## Verbindliche Logikprüfung für jedes Rätsel
+
+Schon beim Entwurf aus Spielersicht durchgehen und während der Umsetzung prüfen. Vor der Abnahme für jedes Rätsel festhalten:
+
+- Woran erkennen Spieler das Ziel und den nächsten sinnvollen Schritt? Alle nötigen Hinweise müssen aus Szene, Dialog oder Inventar hervorgehen. Die Hilfefunktion darf dafür nicht erforderlich sein.
+- Welche anderen Handlungen und Reihenfolgen sind naheliegend? Gleichwertige Lösungen akzeptieren. Wenn eine Reihenfolge sachlich nötig ist, muss die Reaktion den Grund verständlich machen.
+- Was wissen die Figuren bereits, was wurde erledigt? Fortschritt berücksichtigen. Keine Wiederholung von Gesprächen, Übergaben oder Bestätigungen allein zum Setzen eines internen Merkmals.
+- Was passiert bei einer plausiblen Fehlhandlung? Eine konkrete, zur Situation passende Antwort geben. Sobald alle sachlichen Voraussetzungen erfüllt sind, muss der nächste Schritt sichtbar verfügbar sein.
+
+Vor der Fertigmeldung den vorgesehenen Weg und mindestens eine naheliegende Alternative aus Spielersicht prüfen. Ein erfolgreicher automatischer Durchlauf allein belegt nur die Lösbarkeit. Unbegründete Pflichtschritte sind offene Logikfehler.
