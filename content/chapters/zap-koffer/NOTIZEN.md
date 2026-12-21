@@ -99,6 +99,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [ ] Zettel und Koffer kombinieren wird zu wenig angedeutet. Mama wiederholt bis dahin denselben Satz.
+- [x] 22.12.2026: Fortschritt zählt bis 9 statt 12, solange der dritte Ort fehlt. „Geschafft!“ bei 9/12 sah nach einem Fehler aus. Mit dem ZAP-Studio wieder auf 12 setzen.
 - [ ] **Bilder:** Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Beides braucht ein neues Bild.
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 

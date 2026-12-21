@@ -94,7 +94,7 @@ Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktio
 - Nie mitten im Gespräch und nicht bei zwei Aktionen direkt hintereinander.
 - Neuladen gibt keinen zweiten Versuch und überspringt nichts.
 
-**Punkte:** Wortfrage richtig 30 XP, „Kurz üben“ 10 XP je richtigem Wort. Falsch 0 XP, nie Abzüge.
+**Punkte:** Wortfrage richtig 30 XP, „Kurz üben“ 10 XP je richtigem Wort. Falsch 0 XP, nie Abzüge. Für jedes Wort zählt je Art nur der erste Versuch am Tag, auch nach einem Neustart. Am nächsten Tag gibt es wieder Punkte.
 
 ### Altstände
 Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren und prüfen. Bei unklarer Zuordnung von Profil, Kapitel oder Fortschritt Christoph fragen. Bis zur Klärung Original erhalten, weder löschen noch überschreiben oder neu starten.

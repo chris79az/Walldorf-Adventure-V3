@@ -5,7 +5,7 @@ const words:Word[]=[['lamp','Lampe'],['door','Tür'],['lever','Hebel'],['spring'
 const school:Word[]=[{en:'walk',de:'laufen',means:['gehen']},{en:'go',de:'gehen'},{en:'light',de:'Lampe'},{en:'cat',de:'Katze'},{en:'dog',de:'Hund'},{en:'sing',de:'singen'},{en:'jump',de:'springen'}]
 const NOW=new Date(2026,5,10,12).getTime(),DAY=864e5
 const seeded=(n=1)=>()=>(n=(n*16807)%2147483647)/2147483647
-const src=(now=NOW,seed=1)=>({words,school,now,random:seeded(seed)})
+const src=(now=NOW)=>({words,school,now})
 const C='test-kapitel'
 const wrong=(l:Learning)=>{const q=currentQuestion(l,C)!;return q.options.find(o=>o!==q.en)!}
 const right=(l:Learning)=>currentQuestion(l,C)!.en
@@ -93,7 +93,7 @@ test('ein Schulplatz bleibt für Neues, so kommen mit der Zeit alle Schulwörter
  const many:Word[]=Array.from({length:120},(_,i)=>({en:'word'+String.fromCharCode(97+i%26,97+Math.floor(i/26)),de:'Wort'+i}))
  let l=empty();const seen=new Set<string>()
  for(let d=0;d<130;d++){
-  const now=NOW+d*DAY;l=offer(restartRun(l,C),C,{kind:'practice',unit:'test-bereich'},{words,school:many,now,random:seeded(d+1)})
+  const now=NOW+d*DAY;l=offer(restartRun(l,C),C,{kind:'practice',unit:'test-bereich'},{words,school:many,now})
   for(let i=0;i<5;i++){seen.add(right(l));l=answer(l,C,right(l),now)!.learning}
  }
  expect(many.filter(w=>seen.has(w.en))).toHaveLength(120)
@@ -109,4 +109,21 @@ test('falsche Antworten passen in Wortart und Großschreibung, soweit möglich',
   expect(ask(list[0]!,list,[],seeded(n)).options.sort()).toEqual(['English','German','Maths'])
   expect(ask(list[3]!,list,[],seeded(n)).options.sort()).toEqual(['eat','hear','write'])
  }
+})
+test('nach falscher Antwort bringt ein Neustart am selben Tag keine Punkte, am nächsten schon',()=>{
+ for(const what of [{kind:'word',en:'door'},{kind:'practice',unit:'test-bereich'}] as const){
+  const asked=new Set<string>(),good:{en:string;xp:number}[]=[]
+  let l=offer(empty(),C,what,src());while(pending(l,C)){asked.add(right(l));l=answer(l,C,wrong(l),NOW)!.learning}
+  l=offer(restartRun(l,C),C,what,src(NOW+1));while(pending(l,C)){const r=answer(l,C,right(l),NOW+1)!;good.push({en:r.result.question.en,xp:r.result.xp});l=r.learning}
+  // Nur ein Wort, das heute noch gar nicht dran war, bringt Punkte.
+  for(const g of good)expect(g.xp>0).toBe(!asked.has(g.en))
+  l=offer(restartRun(l,C),C,what,src(NOW+DAY));while(pending(l,C))l=answer(l,C,right(l),NOW+DAY)!.learning
+  expect(l.xp).toBeGreaterThan(10)
+ }
+})
+test('Neustarten würfelt die Antworten am selben Tag nicht neu',()=>{
+ const what={kind:'word',en:'lever'} as const,first=offer(empty(),C,what,src())
+ for(let i=1;i<5;i++)expect(currentQuestion(offer(restartRun(first,C),C,what,src(NOW+i*1000)),C)).toEqual(currentQuestion(first,C))
+ const days=new Set(Array.from({length:20},(_,d)=>currentQuestion(offer(empty(),C,what,src(NOW+d*DAY)),C)!.options.join()))
+ expect(days.size).toBeGreaterThan(5)
 })

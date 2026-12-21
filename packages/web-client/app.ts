@@ -1,5 +1,5 @@
 import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
-import {pairAction,useAction} from '../adventure-core/input.ts'
+import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,current,standId} from '../schema/v2.ts'
 import {answer,currentQuestion,empty,offer,parse,pending,restartRun,XP,type Learning} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords} from './load.ts'
@@ -38,6 +38,8 @@ function learn(next:Learning){
  if(learnSafe)try{localStorage.setItem(learnKey,JSON.stringify(next))}catch{learnSafe=false}
 }
 recall()
+// Beginnt das Abenteuer neu, beginnen auch seine Fragen neu.
+if(stored.fresh&&learned.runs[logic.id])learn(restartRun(learned,logic.id))
 const exercise=()=>state.dialogue===null?pending(learned,logic.id):undefined
 let verb:Button='ansehen',first='',tab:Tab='Karte',attempt=0,job=0
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -141,7 +143,7 @@ function tray(){
   button(area,'Gespräch beenden',()=>void reply({cancel:true}))
  }else if(exercise()?.kind==='word'){
   const q=currentQuestion(learned,logic.id)!
-  area.className='answers quiz';message(asking(q.de))
+  area.className='answers quiz';message(asking(q.de)+' · '+XP.word+' XP')
   for(const o of q.options)button(area,o,()=>guess(o,q.en)).lang='en'
  }else if(tab==='Karte')for(const m of logic.map){
   const here=m.scene===state.room,exit=exitTo(m.scene)
@@ -169,7 +171,7 @@ function tray(){
  area.style.setProperty('--cols',String(Math.max(3,Math.min(5,area.childElementCount))))
  const answers=area.classList.contains('answers')
  el('.menu').classList.toggle('asking',answers)
- if((answers||asked)&&before!==area.textContent)hush(area)
+ if((answers||asked)&&before!==area.textContent)hush(el('.menu'))
 }
 function controls(){
  sentence()
@@ -217,7 +219,6 @@ function pick(id:string){
 }
 async function run(action:Action){
  if(busy())return
- if(state.finished)return finale()
  const mine=++job,seen=visibleTargets(state,chapter)
  const focus=[action.with,action.target].find(id=>seen.some(t=>t.id===id))
  el('#intention').textContent=cap(action.verb)+(isExit(action.target)?' · ':' ')+label(action.target)+(action.with?(action.verb==='geben'?' an ':' mit ')+label(action.with):'')
@@ -226,7 +227,13 @@ async function run(action:Action){
  const fallback=action.verb==='gehen'&&!place?geo.entries[0]!.at:undefined
  const to=place?.stand??fallback
  if(to&&await scene.walk(to,reduced)===false||mine!==job)return
- verb='ansehen';first='';await commit(action)
+ verb='ansehen';first=''
+ if(!state.finished)return commit(action)
+ const end=afterwards(state,chapter,action,attempt++),moved=end.state.room!==state.room
+ state=end.state;persist()
+ if(moved){await enter();tab='Karte'}
+ paint()
+ if(end.dialogue)speak(end.dialogue);else if(end.text)tell(end.text)
 }
 async function reply(command:Command){++job;waiting=[];el('#line').style.visibility='hidden';await commit(command)}
 async function commit(command:Command){
@@ -236,7 +243,7 @@ async function commit(command:Command){
  state=result.state;recall()
  for(const e of result.events)if(e.type==='word'||e.type==='practice')
   learn(offer(learned,logic.id,e.type==='word'?{kind:'word',en:e.en}:{kind:'practice',unit:e.unit},
-   {words:logic.words,school:schoolWords,now:Date.now(),random:Math.random}))
+   {words:logic.words,school:schoolWords,now:Date.now()}))
  persist()
  const moved=state.room!==before
  if(moved){await enter();tab='Inventar'}
@@ -259,7 +266,7 @@ function proceed(){
 const asking=(de:string)=>'Was heißt „'+de+'“ auf Englisch?'
 const verdict=(r:{ok:boolean;xp:number;already:boolean;question:{de:string;en:string}})=>
  (r.ok?'Richtig! ':'Leider nicht. ')+'„'+r.question.de+'“ heißt „'+r.question.en+'“.'
- +(r.xp?' +'+r.xp+' XP':r.already?' Die XP dafür hast du heute schon.':'')
+ +(r.xp?' +'+r.xp+' XP':r.ok&&r.already?' XP gibt es dafür morgen wieder.':'')
 // Ein Versuch. Hat ein anderer Tab die Frage schon beantwortet, zählt sie hier nicht noch einmal.
 function attempted(text:string,en:string){
  recall()
@@ -270,11 +277,12 @@ function attempted(text:string,en:string){
 function guess(text:string,en:string){
  const r=attempted(text,en)
  controls();if(r)tell(verdict(r))
- proceed()
+ // Folgt gleich „Kurz üben“, bleibt die Lösung stehen, bis der Text geschlossen wird.
+ if(r&&exercise()?.kind==='practice'){waiting.push(practice);mark()}else proceed()
 }
 function practice(){
  const i=exercise(),q=currentQuestion(learned,logic.id)
- if(i?.kind!=='practice'||!q)return
+ if(i?.kind!=='practice'||!q){if(modal.className==='practice')modal.close();return}
  const h=document.createElement('h2'),n=document.createElement('p'),p=document.createElement('p'),out=document.createElement('p')
  h.textContent='Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · je richtiges Wort '+XP.practice+' XP'
  p.className='question';p.textContent=asking(q.de);out.className='verdict';out.setAttribute('role','status')
@@ -304,7 +312,7 @@ function panel(title:string,text:string,close='Schließen'){
  hush(modal)
  return (label:string,click:()=>void)=>{modal.insertBefore(button(modal,label,click),b)}
 }
-const saved=()=>panel('Spielstand',(safe?'Dein Stand wird nach jedem Schritt in diesem Browser gespeichert. ':'Dieser Stand wird nicht gespeichert. ')
+const saved=()=>panel('Spielstand',(!learnSafe?'XP und gelernte Wörter gelten nur, bis du das Spiel schließt. ':'')+(safe?'Dein Stand wird nach jedem Schritt in diesem Browser gespeichert. ':'Dieser Stand wird nicht gespeichert. ')
  +'Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP')
 const team=()=>panel('Multiplayer','Du spielst allein. Gemeinsam spielen kommt nach der ersten Version.')
 async function restart(){
@@ -363,12 +371,15 @@ void ready(state.room).then(()=>{
  el('#boot').remove()
  started=true
  if(stored.fresh)begin(unknown);else hint()
- if(stored.note)panel('Spielstand',stored.note)
+ const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
+ if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()
  else proceed()
  // Die übrigen Räume im Hintergrund laden, damit der Wechsel sofort klappt.
  for(const s of logic.scenes)void ready(s.id)
 })
 // Ein zweiter Tab oder „Zurück“ zeigt sonst einen alten Stand. Neu laden ist hier das Einfachste und Sicherste.
-addEventListener('storage',e=>{if(e.key===null||e.key===storeKey(logic.id)||e.key===learnKey)location.reload()})
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+// Ein Spiel, das nicht gespeichert werden kann, ginge dabei verloren. Dann nur den Lernstand auffrischen.
+const refresh=()=>{if(safe)location.reload();else{recall();controls()}}
+addEventListener('storage',e=>{if(e.key===null||e.key===storeKey(logic.id)||e.key===learnKey)refresh()})
+addEventListener('pageshow',e=>{if(e.persisted)refresh()})

@@ -119,6 +119,8 @@ Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, 
 3. `answers` des Objekts
 4. Standardantwort des Spiels, zum Beispiel „Das passt so nicht zusammen.“
 
+Scheitert eine Regel nur an `unless`, sagt das Spiel „Das ist schon erledigt.“ Passt dieser Satz nicht, darunter eine eigene Regel für diese Lage anlegen.
+
 Bei `geben` zählt zuerst `answers.geben` des Gegenstands, dann die der Figur. Wählt der Spieler unter Benutzen einen Gegenstand aus dem Inventar, fragt das Spiel nach dem zweiten Ziel. `answers.benutzen` erscheint nur bei Objekten in der Szene.
 
 ## 5. Dialoge
@@ -138,7 +140,7 @@ Beides startet als Effekt einer Regel oder Antwort. Der Spielzug ist dann schon 
 | `{"type": "word", "en": "key"}` | Eine Frage im Spielfluss: drei Antworten, ein Versuch | 30 XP |
 | `{"type": "practice", "unit": "werkstatt"}` | „Kurz üben“: fünf Wörter hintereinander, ohne Überspringen | 10 XP je Wort |
 
-Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort gibt es je Art einmal am Tag Punkte.
+Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je Art nur der erste Versuch am Tag.
 
 - **Eindeutig:** Das deutsche Wort muss auch ohne Zusammenhang klar sein. „Zettel“ allein kann vieles heißen, „Abholzettel“ nicht.
 - **Passend zur Geschichte:** Die Wortfrage gehört zu dem, was gerade in der Hand oder im Bild ist.
@@ -150,10 +152,11 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort gibt es je
 ## 7. Räume, Karte und Abschluss
 
 - `exits` einer Szene nennen das Ausgangs-Objekt, die Zielszene `to` und dort den Ankunftspunkt `entry`.
-- Hat ein Ausgang einen Platz in der Geometrie, geht die Figur beim Antippen hindurch, egal welche Aktion gewählt ist. Ohne Platz ist er nur über die Karte erreichbar. Das ist die richtige Lösung, wenn im Bild keine Tür zu sehen ist.
+- Hat ein Ausgang einen Platz in der Geometrie, geht die Figur beim Antippen hindurch, egal welche Aktion gewählt ist. Regeln auf Ausgänge sind deshalb nicht erlaubt. Einen versperrten Weg macht `visibleIf` oder ein Gegenstand davor. Ohne Platz ist er nur über die Karte erreichbar. Das ist die richtige Lösung, wenn im Bild keine Tür zu sehen ist.
 - `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
 - `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
+- Nach dem Abschluss kann sich der Spieler weiter umsehen: ansehen, reden und Orte wechseln. Verändern lässt sich nichts mehr. Dafür eignen sich Regeln mit `requires` auf den Abschluss.
 
 ## 8. Hinweise, Fortschritt und Wörter
 

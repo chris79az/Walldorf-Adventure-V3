@@ -1,5 +1,5 @@
 import {allowed,inventory,resolveCommand,restore,save,start,visibleTargets,type Action,type Command,type State,type Verb} from '../adventure-core/index.ts'
-import {pairAction,useAction} from '../adventure-core/input.ts'
+import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {explore} from '../adventure-core/solver.ts'
 import {applies,assemble,character,current,geometry,logic,scaleAt,type Loaded,type Placement,type SceneGeometry} from '../schema/v2.ts'
 import {inside,type Point} from '../geometry/path.ts'
@@ -89,6 +89,14 @@ export function check(input:Input,limit=LIMITS.states):Report{
    if(state)looks.add(t.id+'/'+state.id)
   }
   layout(c,s,here.map(t=>t.id),add,way(i))
+  if(s.finished)for(const t of here)for(const verb of ['reden','ansehen'] as const){
+   const a=afterwards(s,c.chapter,{verb,target:t.id})
+   if(a.dialogue){
+    said.add(a.dialogue)
+    const n=c.chapter.rules.findIndex(r=>r.verb===verb&&r.target===t.id&&!r.with&&allowed(r,s))
+    if(n>=0)usedRules.add(n)
+   }
+  }
   if(s.finished||s.dialogue!==null)return
   // Alles ausprobieren, was ein Spieler hier antippen kann.
   const things=[...here.map(t=>t.id).filter(x=>c.logic.objects.find(o=>o.id===x)?.type!=='exit'),...bag]

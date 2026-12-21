@@ -1,6 +1,6 @@
 import { expect,test } from 'vitest'
 import { resolveCommand,start,type Command } from '../packages/adventure-core/index.ts'
-import { solve } from '../packages/adventure-core/solver.ts'
+import { explore,solve } from '../packages/adventure-core/solver.ts'
 import { validate, type Chapter } from '../packages/schema/index.ts'
 import { reference } from './reference.ts'
 
@@ -60,4 +60,16 @@ test('Dialogantwort kann zum einzigen Lösungsweg gehören',()=>{
   const report=solve(validate(c,()=>true))
   expect(report.solution).toContainEqual({answer:'test-wo'})
   expect(replay(c,report.solution!).finished).toBe(true)
+})
+
+test('nach dem Abschluss: umsehen, reden und Orte wechseln, ohne etwas zu verändern',async()=>{
+ const {afterwards}=await import('../packages/adventure-core/input.ts'),{make}=await import('./fixtures/v2.ts'),{restore,save}=await import('../packages/adventure-core/index.ts')
+ const c=make().chapter,e=explore(c),end=e.states[e.goals[0]!]!
+ expect(end.finished).toBe(true)
+ const seen=afterwards(end,c,{verb:'nehmen',target:'test-kiste'})
+ expect(seen.state).toBe(end);expect(seen.text).toBe('Fest verschraubt.')
+ // Ein Gespräch mit Auswahl beginnt nicht mehr, dafür kommt der Text fürs Ansehen.
+ expect(afterwards(end,c,{verb:'reden',target:'test-chefin'}).text).toBe('Sie hat alles im Blick.')
+ const away=afterwards(end,c,{verb:'gehen',target:'test-tuer'}).state
+ expect(away.room).toBe('test-hof');expect(away.finished).toBe(true);expect(restore(save(away),c)).toEqual(away)
 })

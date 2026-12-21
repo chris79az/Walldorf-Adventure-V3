@@ -19,13 +19,24 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   const xp=(await p.learned())?.xp??0
   if(n%2)expect(xp).toBe(0)
   await expect(page.locator('dialog')).toContainText(xp+' XP')
-  await p.tap('dialog button','Von vorn spielen')
+  if(n===0){
+   // Umsehen: Objekte antworten weiter, das Fenster drängt sich nicht wieder vor, der Stand bleibt.
+   const end=await p.state(),here=c.geometry.scenes.find(g=>g.id===end!.room)!.placements.map(q=>q.object)
+   await p.tap('dialog button','Umsehen')
+   const thing=c.logic.objects.find(o=>here.includes(o.id)&&o.type==='scenery'&&!o.visibleIf)??c.logic.objects.find(o=>here.includes(o.id)&&o.type==='figure')!
+   await p.object(thing.id)
+   await expect(page.locator('#line')).toBeVisible();await expect(page.locator('dialog')).toBeHidden()
+   expect((await p.state())!.flags).toEqual(end!.flags)
+   await p.restart()
+  }else await p.tap('dialog button','Von vorn spielen')
   await expect.poll(async()=>{const s=(await p.state())!;return {room:s.room,flags:s.flags,bag:inventory(s)}})
    .toEqual({room:begin.room,flags:[],bag:inventory(begin)})
   await expect(page.locator('#xp')).toHaveText(String(xp))
  }))
 
  test('jeder Ausgang funktioniert beim Antippen, mit jeder Aktion',async({page})=>{
+  const placed=c.geometry.scenes.flatMap(g=>g.placements).filter(q=>c.logic.objects.find(o=>o.id===q.object)?.type==='exit')
+  test.skip(!placed.length,'Hier sind alle Wege nur über die Karte erreichbar')
   const p=new Player(page,c)
   for(const r of c.logic.scenes)for(const x of r.exits){
    if(!c.geometry.scenes.find(g=>g.id===r.id)!.placements.some(q=>q.object===x.object))continue
@@ -41,13 +52,17 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
 
  test('alle Texte passen auf kleine und große Handys',async({page})=>{
   test.skip(!styled,'Braucht die Schrift aus dem ersten Repo')
-  const p=new Player(page,c),texts=[...c.logic.dialogues.map(d=>d.text),...c.logic.hints.map(h=>h.text)]
+  const p=new Player(page,c),texts=[...new Set([...c.logic.dialogues.map(d=>d.text),...c.logic.hints.map(h=>h.text),
+   ...c.logic.objects.flatMap(o=>Object.values(o.answers??{})),...c.logic.rules.flatMap(r=>r.blocked??[]),...c.logic.map.map(m=>m.blocked)])]
   for(const [width,height] of [[375,553],[390,664],[430,800]] as const){
    await page.setViewportSize({width,height});await p.open()
    for(const t of texts){
     await page.evaluate(t=>{document.querySelector('#line span')!.textContent=t},t)
     await p.sane(width+'×'+height+' · '+t)
    }
+   await p.tap('#tabs button','Vokabeln')
+   const [list,row]=await page.evaluate(()=>['#tray','#tray p'].map(s=>document.querySelector(s)!.getBoundingClientRect().top))
+   expect(row!,'erstes Wort der Liste sichtbar').toBeGreaterThanOrEqual(list!)
   }
  })
 
@@ -71,6 +86,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   await p.answerWord(true);await p.tap('dialog button','Nächstes Wort');await p.answerWord(false)
   await page.reload();await p.ready()
   await expect(page.locator('dialog')).toContainText('Wort 3 von 5')
+  await page.goto('about:blank');await page.goBack();await p.ready()
+  await expect(page.locator('dialog')).toContainText('Wort 3 von 5')
   // Wegdrücken geht nicht
   for(let i=0;i<4;i++)await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toContainText('Wort 3 von 5')
@@ -88,7 +105,29 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect([...p.errors,...other.errors]).toEqual([])
  })
 
+ test('neuer Tipp unterwegs ersetzt das alte Ziel',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  const p=new Player(page,c);await p.open()
+  const g=c.geometry.scenes.find(g=>g.id===begin.room)!,from=g.entries[0]!.at
+  const far=g.placements.filter(q=>c.logic.objects.find(o=>o.id===q.object)!.type!=='exit'&&!c.logic.objects.find(o=>o.id===q.object)!.visibleIf)
+   .sort((a,b)=>Math.hypot(b.stand[0]-from[0],b.stand[1]-from[1])-Math.hypot(a.stand[0]-from[0],a.stand[1]-from[1]))[0]!
+  await page.locator('#line').tap();await page.locator('#line').tap({timeout:500}).catch(()=>{})
+  await p.object(far.object);await page.waitForTimeout(120)
+  const back=await page.evaluate(at=>{
+   const s=document.querySelector<SVGSVGElement>('#stage')!,q=new DOMPoint(at[0]!,at[1]!).matrixTransform(s.getScreenCTM()!)
+   for(const dx of [0,15,30,45,-15,-30])if(!document.elementFromPoint(q.x+dx,q.y+4)?.closest('#zones g'))return [q.x+dx,q.y+4]
+   return [q.x,q.y]
+  },from)
+  await p.tapAt(back[0]!,back[1]!)
+  await page.waitForTimeout(3500)
+  await expect(page.locator('#line'),'die alte Aktion darf nicht mehr ausgeführt werden').toBeHidden()
+  // Ohne Umlenken kommt die Antwort.
+  await p.object(far.object);await expect(page.locator('#line')).toBeVisible({timeout:12000})
+ })
+
+ // Der zweite Durchgang läuft mit echter Laufbewegung.
  for(const seed of [1,2])test('Wildklicker '+seed+' · '+TAPS+' Tipps, danach noch lösbar',async({page})=>{
+  if(seed===2)await page.emulateMedia({reducedMotion:'no-preference'})
   let n=seed*7919;const random=()=>(n=(n*16807)%2147483647)/2147483647
   const p=new Player(page,c);await p.open()
   const {width,height}=page.viewportSize()!;let xp=0
@@ -106,16 +145,18 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
     if(s)expect(e.states.some(k=>k.room===s.room&&k.dialogue===s.dialogue&&k.flags.join()===s.flags.join()&&JSON.stringify(k.locations)===JSON.stringify(s.locations)),'Stand nach '+(i+1)+' Tipps ist nach den Regeln möglich').toBe(true)
    }
   }
-  // Aus diesem Durcheinander heraus zu Ende spielen
-  await page.reload();await p.ready()
-  if(await page.locator('dialog h2',{hasText:'Geschafft!'}).isVisible())await p.tap('dialog button','Von vorn spielen')
-  await page.waitForTimeout(300);await p.exercise()
+  // Ohne Neuladen aus diesem Durcheinander heraus zu Ende spielen. Ein Hänger der Oberfläche fällt so auf.
+  await page.waitForTimeout(6000)
+  await expect.poll(()=>page.evaluate(()=>(document.querySelector('main') as HTMLElement).inert)).toBe(false)
+  await p.closeWindow();await p.exercise();await p.closeWindow()
+  if((await p.state())?.finished)await p.restart()
+  p.height=await p.stage()
   const s=(await p.state())??begin
-  if(!s.finished){
+  {
    const rest=explore(c.chapter,50000,s)
    expect(rest.goals.length,'noch lösbar').toBeGreaterThan(0)
    await p.play(rest.trace(rest.goals[0]!),s)
   }
-  await expect(page.locator('dialog h2')).toHaveText('Geschafft!',{timeout:15000})
+  await expect(page.locator('dialog h2')).toHaveText('Geschafft!',{timeout:20000})
  })
 })

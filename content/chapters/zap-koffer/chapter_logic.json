@@ -109,7 +109,7 @@
       "type": "scenery",
       "scene": "parkplatz",
       "visibleIf": "offen",
-      "answers": {"ansehen": "Eine blaue Tasche. Da steckt etwas drin."}
+      "answers": {"ansehen": "Eine blaue Tasche. Da steckt etwas drin.", "nehmen": "Einfach mitnehmen? Erst schaue ich hinein."}
     }
   ],
   "dialogues": [
@@ -138,7 +138,7 @@
       "speaker": "carlos",
       "text": "Ein Espresso für mich? Mama würde bis Weihnachten kein Auge zutun."
     },
-    {"id": "lesen", "speaker": "carlos", "text": "ZAP, Nummer sieben. Die Sieben kommt mir bekannt vor."},
+    {"id": "lesen", "speaker": "carlos", "text": "ZAP, Nummer sieben. Ob am Koffer auch eine Nummer steht?"},
     {"id": "nicht-mamas", "speaker": "carlos", "text": "Gelbes Klebeband. Mama gehört er also nicht."},
     {"id": "passt-wohl", "speaker": "carlos", "text": "Eine Buchse ist leer. Der orange Adapter könnte passen."},
     {"id": "tragen", "speaker": "carlos", "text": "Ganz schön schwer! Was da wohl drin ist?"},
@@ -257,7 +257,7 @@
       "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "auf"}, {"type": "word", "en": "boot"}],
       "requires": "strom",
       "unless": "offen",
-      "blocked": "Verriegelt. Erst den Adapter an der Ladesäule einsetzen."
+      "blocked": "Verriegelt. An der Ladesäule ist eine Buchse leer."
     },
     {
       "verb": "schließen",
@@ -288,7 +288,7 @@
     {"when": {}, "text": "Auf der Theke liegt ein blauer Zettel."}
   ],
   "progress": {
-    "total": 12,
+    "total": 9,
     "steps": [
       {"requires": "gefragt"},
       {"moved": "koffer"},

@@ -124,3 +124,7 @@ test('Wortübungen verweisen auf vorhandene Wörter und brauchen genug davon',()
  expect(broken(l=>{l.words[0].unit='test-fremd'})).toThrow(/Unit fehlt/)
  expect(broken(l=>{l.rules.at(-2).effects.push({type:'practice',unit:'test-werkzeug'})})).toThrow(/Mehrere Wortübungen/)
 })
+test('Regeln auf Ausgänge werden abgelehnt, weil Antippen immer hindurchführt',()=>{
+ const l=logic();l.rules.push({verb:'öffnen',target:'test-tuer',effects:[{type:'say',dialogue:'test-klick'}]})
+ expect(()=>make(l)).toThrow(/Ausgang greift nie/)
+})

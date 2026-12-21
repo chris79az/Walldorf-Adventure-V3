@@ -37,7 +37,7 @@ for(const c of readdirSync(join(here,'chapters'))){
   mkdirSync(dirname(join(here,'chapters',c,to)),{recursive:true});copyFileSync(join(base,from),join(here,'chapters',c,to))
  }
 }
-// Schulwörter: nur einzelne Wörter. Sie liegen nie im öffentlichen Repo.
+// Schulwörter: nur einzelne Wörter. Die Liste liegt nie im öffentlichen Repo, dort steht nur, was an einzelnen Wörtern berichtigt wird.
 const one=t=>/^\p{L}+(?:['’-]\p{L}+)*$/u.test(t),words=[],known=new Set(),dir=join(base,'schulwoerter')
 const fix=json(join(here,'schulwoerter-korrektur.json')),drop=new Set(fix.weglassen)
 let unit=''

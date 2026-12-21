@@ -1,6 +1,6 @@
 import {z} from 'zod'
 
-// Wörter, Fragen und Lernstand. Reine Logik ohne Oberfläche, Uhr oder Zufall: Beides kommt von außen.
+// Wörter, Fragen und Lernstand. Reine Logik ohne Oberfläche. Die Uhrzeit kommt von außen.
 // Verändert nie den Abenteuerstand. Alle Funktionen liefern einen neuen Lernstand zurück.
 export type Word={en:string;de:string;unit?:string|undefined;means?:string[]|undefined}
 export const XP={word:30,practice:10} as const
@@ -17,7 +17,7 @@ const count=z.int().nonnegative()
 const learning=z.strictObject({
  version:z.literal(1), xp:count,
  words:z.record(z.string(),z.strictObject({seen:count,ok:count,bad:count,box:z.int().min(1).max(5),last:z.number(),due:z.number()})),
- paid:z.record(z.string(),z.string()), // Punkte gibt es je Wort und Art höchstens einmal am Tag.
+ paid:z.record(z.string(),z.string()), // Je Wort und Art zählt am Tag nur der erste Versuch, ob richtig oder falsch.
  runs:z.record(z.string(),z.strictObject({asked:z.array(z.string()),queue:z.array(item)}))
 })
 export type Question=z.infer<typeof question>
@@ -69,21 +69,29 @@ export function choose(l:Learning,own:Word[],school:Word[],now:number):Word[]{
 export const pool=(words:Word[],unit:string)=>{const own=words.filter(w=>w.unit===unit);return own.length?own:words}
 
 export type Occasion={kind:'word';en:string}|{kind:'practice';unit:string}
-export type Source={words:Word[];school:Word[];now:number;random:()=>number}
+export type Source={words:Word[];school:Word[];now:number}
+// Dieselbe Frage sieht den ganzen Tag gleich aus. Sonst verrät sich die Lösung beim Neustarten: Nur sie bliebe immer stehen.
+function fixed(text:string){
+ let n=2166136261
+ for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619)
+ return ()=>{n=Math.imul(n^n>>>15,2246822507)+0x6d2b79f5|0;return ((n^n>>>13)>>>0)/4294967296}
+}
+const day=(now:number)=>{const d=new Date(now);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')}
 // Merkt eine Frage vor. Jeder Anlass kommt je Durchgang nur einmal, auch wenn die Aktion wiederholt wird.
 export function offer(l:Learning,chapter:string,what:Occasion,s:Source):Learning{
  const r=run(l,chapter),key=what.kind==='word'?'word:'+id(what.en):'practice:'+what.unit
  if(r.asked.includes(key))return l
  let next:Item
+ const dice=(what:string)=>fixed(chapter+'|'+what+'|'+day(s.now)),make=(w:Word,a:Word[],b:Word[])=>ask(w,a,b,dice(key+'|'+id(w.en)))
  if(what.kind==='word'){
   const w=s.words.find(w=>id(w.en)===id(what.en))
   if(!w)return l
-  next={kind:'word',question:ask(w,s.words,s.school,s.random)}
+  next={kind:'word',question:make(w,s.words,s.school)}
  }else{
   const chosen=choose(l,pool(s.words,what.unit),s.school,s.now),own=new Set(s.words.map(w=>id(w.en)))
   if(!chosen.length)return l
-  next={kind:'practice',unit:what.unit,answers:[],questions:shuffle(chosen,s.random)
-   .map(w=>own.has(id(w.en))?ask(w,s.words,s.school,s.random):ask(w,s.school,s.words,s.random))}
+  next={kind:'practice',unit:what.unit,answers:[],questions:shuffle(chosen,dice(key))
+   .map(w=>own.has(id(w.en))?make(w,s.words,s.school):make(w,s.school,s.words))}
  }
  return withRun(l,chapter,{asked:[...r.asked,key],queue:[...r.queue,next]})
 }
@@ -93,7 +101,6 @@ export function currentQuestion(l:Learning,chapter:string):Question|undefined{
  const i=pending(l,chapter)
  return i?.kind==='practice'?i.questions[i.answers.length]:i?.question
 }
-const day=(now:number)=>{const d=new Date(now);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')}
 
 export type Answered={ok:boolean;question:Question;xp:number;already:boolean
  round?:{right:number;total:number;done:boolean}}
@@ -104,9 +111,9 @@ export function answer(l:Learning,chapter:string,text:string,now:number):{learni
  const ok=text===q.en,key=id(q.en),old=l.words[key]
  // Vor der Fälligkeit bleibt ein richtiges Wort, wo es ist. Sonst wäre es nach vier Fragen am selben Tag „gelernt“.
  const early=ok&&!!old&&old.due>now,box=early?old.box:ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1
- const bill=i.kind+':'+key,already=ok&&l.paid[bill]===day(now),xp=ok&&!already?XP[i.kind]:0
+ const bill=i.kind+':'+key,already=l.paid[bill]===day(now),xp=ok&&!already?XP[i.kind]:0
  const answers=i.kind==='practice'?[...i.answers,ok]:[],done=i.kind==='word'||answers.length===i.questions.length
- const next:Learning={...l,xp:l.xp+xp,paid:xp?{...l.paid,[bill]:day(now)}:l.paid,
+ const next:Learning={...l,xp:l.xp+xp,paid:{...l.paid,[bill]:day(now)},
   words:{...l.words,[key]:{seen:(old?.seen??0)+1,ok:(old?.ok??0)+Number(ok),bad:(old?.bad??0)+Number(!ok),box,last:now,due:early?old.due:now+DAYS[box]!*864e5}}}
  return {learning:withRun(next,chapter,{asked:r.asked,queue:done?r.queue.slice(1):[{...i,answers} as Item,...r.queue.slice(1)]}),
   result:{ok,question:q,xp,already,...(i.kind==='practice'?{round:{right:answers.filter(Boolean).length,total:i.questions.length,done}}:{})}}

@@ -85,8 +85,8 @@ header button i,footer button i,#score i{width:21px;height:21px}
 @media(prefers-reduced-motion:reduce){#line.new{animation:none}}
 #line span{text-wrap:wrap}
 .place span{background-size:cover;background-position:center}
-#tray.words{grid-template-columns:1fr 1fr;align-content:center;gap:.8cqw 2cqw;font-size:3.3cqw}
-#tray.words p{grid-column:auto;margin:0;line-height:1.35}
+#tray.words{grid-template-columns:1fr 1fr;align-content:start;gap:.6cqw 2cqw;font-size:3.3cqw}
+#tray.words p{grid-column:auto;margin:0;line-height:1.15;align-self:start}
 /* Antworten nutzen den Platz von Reitern und Ablage zusammen. So bleibt das Bild gleich groß. */
 .menu{--tabs:max(34px,7cqw);--tray:26cqw;--gap:1.6cqw;gap:var(--gap)}
 #tabs button{height:var(--tabs)}

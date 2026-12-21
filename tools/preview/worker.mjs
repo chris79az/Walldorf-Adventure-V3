@@ -1,6 +1,6 @@
 // Zugangsschutz für Testadressen. Das Passwort liegt nur als Secret PASSWORT in Cloudflare.
 // Nur Pfade innerhalb dieser Seite, sonst führt ein präparierter Link nach dem Anmelden woanders hin.
-const inside=(ziel)=>{try{const u=new URL(ziel,'https://hier');return u.origin==='https://hier'&&u.pathname!=='/zugang'?u.pathname+u.search:'/'}catch{return '/'}}
+const inside=(ziel)=>{try{const u=new URL(ziel,'https://hier');return u.origin==='https://hier'&&!u.pathname.startsWith('//')&&u.pathname!=='/zugang'?u.pathname+u.search:'/'}catch{return '/'}}
 const safe=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const page=(wrong,ziel='/')=>new Response(`<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testzugang</title>
 <style>body{font:18px system-ui;background:#020c16;color:#fff4d8;max-width:340px;margin:18vh auto;padding:0 20px}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin-top:12px;border-radius:10px;border:1px solid #8799ac}button{background:#e59818;color:#07121b;font-weight:600}</style>

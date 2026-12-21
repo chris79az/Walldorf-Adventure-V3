@@ -19,7 +19,7 @@ test('falsches Passwort behält das Ziel und öffnet nichts',async()=>{
  expect(r.headers.get('set-cookie')).toBeNull();expect(await r.text()).toContain('value="/editor"')
 })
 test('fremde Ziele und Schadcode werden nie übernommen',async()=>{
- for(const bad of ['https://boese.example/','//boese.example/x','/\\boese.example','javascript:alert(1)','/zugang'])
+ for(const bad of ['https://boese.example/','//boese.example/x','/\\boese.example','javascript:alert(1)','/zugang','/.//boese.example'])
   expect((await enter('test-geheim',bad)).headers.get('location'),bad).toMatch(/^\/(?![/\\])(?!zugang)/)
  expect(await (await get('/?a="><script>')).text()).not.toContain('"><script>')
 })

@@ -90,6 +90,13 @@ export class Player{
   const pair=cmd.with?[cmd.target,cmd.with].sort((a,b)=>Number(bag.includes(b))-Number(bag.includes(a))):[cmd.target]
   for(const id of pair)await this.thing(id,bag)
  }
+ // Ein Fenster, das man schließen darf, über seinen letzten Knopf zumachen.
+ async closeWindow(){if(await this.page.locator('dialog[open]:not(.practice)').count())await this.tap('dialog button:last-of-type')}
+ async restart(){
+  await this.tap('footer button','Einstellungen');await this.tap('dialog button','Spiel neu starten');await this.tap('dialog button','Ja, neu starten')
+  await expect(this.page.locator('dialog')).toBeHidden()
+  await expect.poll(async()=>(await this.state())?.turn).toBe(0)
+ }
  // Nichts abgeschnitten, nichts verrutscht, keine Fehler.
  async sane(where:string){
   expect(this.errors,where).toEqual([])
@@ -138,7 +145,10 @@ export class Player{
    if('verb' in cmd&&cmd.verb==='gehen'&&r.state.room===s.room){s=r.state;continue}
    await this.command(cmd,s);s=r.state
    const where=JSON.stringify(cmd)
-   await expect.poll(async()=>{const now=await this.state();return now&&core(now)},{message:where}).toEqual(core(s))
+   await expect.poll(async()=>{const now=await this.state();return now&&core(now)},{message:where,timeout:15000}).toEqual(core(s))
+   // Auch auf dem Bildschirm muss stehen, was die Regeln sagen.
+   const said=r.ok?r.events.find(e=>e.type==='say'):undefined
+   if(said)await expect(this.page.locator('#line span'),where).toHaveText(said.text)
    await this.page.waitForTimeout(30)
    await this.sane(where);await this.exercise(right);await this.sane(where+' nach der Übung')
   }

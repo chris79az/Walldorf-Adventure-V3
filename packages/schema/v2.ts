@@ -173,6 +173,8 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
   l.progress.steps.forEach((w,i)=>condition(w,'progress '+(i+1)))
   unique(l.words.map(w=>w.en.toLowerCase()),'Wort'); unique(l.words.map(w=>w.de.toLowerCase()),'Bedeutung')
   for (const w of l.words) if (w.unit) check(l.units.includes(w.unit),'Unit fehlt: '+w.unit)
+  for (const r of l.rules) if (!r.with && byObject.get(r.target)?.type==='exit')
+    errors.push('Regel auf einen Ausgang greift nie, Antippen geht immer hindurch: '+r.verb+' '+r.target)
   for (const e of [...l.rules,...l.dialogues.flatMap(d=>d.choices ?? [])].flatMap(r=>r.effects)) {
     if (e.type==='word') {
       check(l.words.some(w=>w.en===e.en),'Wort fehlt in words: '+e.en)
