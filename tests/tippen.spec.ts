@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test'
 import {explore} from '../packages/adventure-core/solver.ts'
 import {inventory,resolveCommand,start,type State} from '../packages/adventure-core/index.ts'
 import {applies} from '../packages/schema/v2.ts'
-import {chapters,Player} from './spieler.ts'
+import {chapters,Player,styled} from './spieler.ts'
 
 const TAPS=Number(process.env.TIPPS??1500)
 for(const c of chapters)test.describe(c.logic.id,()=>{
@@ -40,6 +40,7 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
  })
 
  test('alle Texte passen auf kleine und große Handys',async({page})=>{
+  test.skip(!styled,'Braucht die Schrift aus dem ersten Repo')
   const p=new Player(page,c),texts=[...c.logic.dialogues.map(d=>d.text),...c.logic.hints.map(h=>h.text)]
   for(const [width,height] of [[375,553],[390,664],[430,800]] as const){
    await page.setViewportSize({width,height});await p.open()

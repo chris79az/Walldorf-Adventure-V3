@@ -3,13 +3,13 @@ on:
   pull_request:
     branches: [staging, main]
   push:
-    branches: [staging]
+    branches: [staging, 'claude/**']
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,3 +25,7 @@ jobs:
           name: kapitel-schema
           path: dist/chapter.schema.json
           if-no-files-found: error
+      - run: node tools/ersatzbilder.mjs
+      - run: npm run tippen
+        env:
+          TIPPS: 400

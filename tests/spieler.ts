@@ -11,6 +11,8 @@ export const chapters:Loaded[]=readdirSync('content/chapters').map(id=>{
  const dir='content/chapters/'+id+'/'
  return assemble(read(dir+'chapter_logic.json'),read(dir+'scene_geometry.json'),cast,()=>true,()=>true)
 })
+// Ohne die private Schrift, etwa auf GitHub, sagen Textmaße nichts aus.
+export const styled=existsSync('packages/web-client/public/font.css')
 const core=(s:State)=>({room:s.room,flags:[...s.flags].sort(),locations:s.locations,dialogue:s.dialogue,finished:s.finished})
 
 export class Player{
@@ -91,6 +93,7 @@ export class Player{
  // Nichts abgeschnitten, nichts verrutscht, keine Fehler.
  async sane(where:string){
   expect(this.errors,where).toEqual([])
+  if(!styled)return
   const bad=await this.page.evaluate(()=>{
    const out:string[]=[],cut=(sel:string)=>{for(const e of document.querySelectorAll<HTMLElement>(sel))
     if(getComputedStyle(e).visibility!=='hidden'&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.push(sel+' abgeschnitten: '+e.textContent!.trim().slice(0,60))}

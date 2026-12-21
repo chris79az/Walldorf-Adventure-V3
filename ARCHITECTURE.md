@@ -30,7 +30,7 @@ Zuerst isolierter Test mit synthetischen Profilen. Vor Echtdatenübernahme autor
 | packages/schema | Zod ist die Quelle für Typen und exportiertes JSON-Schema. Struktur, IDs, Referenzen, Medien, Koordinaten und Übergänge prüfen. |
 | packages/adventure-core | Reines TypeScript. resolveCommand(state, chapter, command) liefert Folgezustand und Ereignisse. Gleiche Eingabe ergibt gleiches Ergebnis. Kein DOM, Netz, Zufall oder Zugriff auf die Uhr. Solver verwendet dieselben Regeln. |
 | packages/web-client | Vite, HTML/CSS, SVG. Übersetzt Touch und Maus in Befehle und zeichnet Zustand und Ereignisse. Kein eigener Rätselstand. |
-| packages/vocab-core | Bewertet zugelassene Varianten, erzeugt eindeutige Optionen und Lernresultate. Keine Schreibrechte am Abenteuerstand. |
+| packages/vocab-core | Wählt Wörter, erzeugt eindeutige Antworten, bewertet, führt Lernkasten und XP. Reine Funktionen, Uhr und Zufall kommen von außen. Keine Schreibrechte am Abenteuerstand. Der Lernstand liegt getrennt vom Spielstand im Browser (`walldorf.v3-lernen`), bis Paket 04 Teil 2 den Server anbindet. |
 | packages/backend | Cloudflare Worker authentifiziert und prüft Mitgliedschaft. Ein Durable Object je Sitzung serialisiert Spielzüge und speichert den gültigen Snapshot dauerhaft. D1 ist das geplante Ziel für Familien, Profile, Wörter, Units, Versuche und Lernstatistik. |
 
 ### Inhaltsschnittstelle
