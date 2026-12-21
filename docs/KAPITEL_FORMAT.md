@@ -132,6 +132,8 @@ Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann sch
 
 ## 9. Geometrie
 
+Die Datei entsteht am einfachsten im [Editor](EDITOR.md).
+
 Alle Angaben sind Bildpunkte im Hintergrund, `[x, y]` von links oben. `size` ist die Größe dieses Rasters und muss dasselbe Seitenverhältnis haben wie das Bild.
 
 | Feld | Bedeutung |

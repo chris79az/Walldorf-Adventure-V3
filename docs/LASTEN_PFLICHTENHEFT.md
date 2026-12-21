@@ -1,7 +1,7 @@
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
-**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A und 03B gebaut
+**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B und 03C gebaut
 **Grundlage:** Branch `feature/03-originaloberflaeche`, Commit `b362bdf`
 
 **Lastenheft (Teil A):** Was soll die Umgebung können? Das legt Christoph fest.
@@ -236,6 +236,8 @@ Grün heißt nur technisch in Ordnung. Ob ein Rätsel verständlich ist und Spa�
 - P23 · Die Vorschau in iPhone-Größe nutzt denselben Renderer wie das Spiel.
 - P24 · Verändert nie `chapter_logic.json`.
 
+Der Editor liegt zusätzlich auf der geschützten Testadresse unter `/editor`, damit er ohne Einrichtung auch auf dem iPhone läuft.
+
 ## B7 Testszene *(L1, L13)*
 
 Ein **eigenes Kapitel mit zwei kleinen Räumen**. Claude und Codex kennen den Code und scheiden als Autoren aus. Möglich ist eine frische KI-Sitzung ohne Zugriff auf den Code.
@@ -333,7 +335,9 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 - [x] 03A lädt in Safari auf dem echten iPhone, Rückmeldung „Geht“ am 21.12.2026
 - [x] LOS für Paket 03B am 21.12.2026
 - [ ] Christoph hat den Prüfbericht angesehen
-- [ ] LOS für Paket 03C
+- [x] LOS für Paket 03C am 21.12.2026
+- [ ] Christoph hat im Editor einen Gegenstand verschoben
+- [ ] LOS für die Testszene
 
 ---
 
