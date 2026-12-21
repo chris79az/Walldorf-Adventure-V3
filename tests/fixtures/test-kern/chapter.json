@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "id": "zap-test",
+  "id": "test-kern",
   "title": "ZAP – Der Abholzettel",
   "revision": 2,
-  "startScene": "kantine",
-  "finishFlag": "fertig",
+  "startScene": "test-kantine",
+  "finishFlag": "test-fertig",
   "flags": [
-    "fertig",
-    "offen",
-    "strom",
-    "abgegeben",
-    "gefragt",
-    "geprueft"
+    "test-fertig",
+    "test-offen",
+    "test-strom",
+    "test-abgegeben",
+    "test-gefragt",
+    "test-geprueft"
   ],
   "units": [
-    "unit-1"
+    "test-unit-1"
   ],
   "scenes": [
     {
-      "id": "kantine",
+      "id": "test-kantine",
       "background": "assets/kantine.svg",
       "points": [
         {
-          "id": "stand",
+          "id": "test-stand",
           "at": [
             500,
             800
           ]
         },
         {
-          "id": "eingang",
+          "id": "test-eingang",
           "at": [
             860,
             850
@@ -38,16 +38,16 @@
       ],
       "exits": [
         {
-          "target": "nach-parkplatz",
-          "to": "parkplatz",
-          "entry": "eingang"
+          "target": "test-nach-parkplatz",
+          "to": "test-parkplatz",
+          "entry": "test-eingang"
         }
       ],
       "targets": [
         {
-          "id": "zettel",
+          "id": "test-zettel",
           "name": "Abholzettel",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             350,
             520
@@ -70,12 +70,12 @@
               630
             ]
           ],
-          "visibleIf": "offen"
+          "visibleIf": "test-offen"
         },
         {
-          "id": "nach-parkplatz",
-          "name": "parkplatz",
-          "waypoint": "stand",
+          "id": "test-nach-parkplatz",
+          "name": "test-parkplatz",
+          "waypoint": "test-stand",
           "anchor": [
             900,
             520
@@ -100,9 +100,9 @@
           ]
         },
         {
-          "id": "fach",
+          "id": "test-fach",
           "name": "Fundfach",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             350,
             670
@@ -127,9 +127,9 @@
           ]
         },
         {
-          "id": "chani",
+          "id": "test-chani",
           "name": "Chani",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             600,
             470
@@ -154,9 +154,9 @@
           ]
         },
         {
-          "id": "marke",
+          "id": "test-marke",
           "name": "Abholmarke",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             150,
             520
@@ -183,18 +183,18 @@
       ]
     },
     {
-      "id": "parkplatz",
+      "id": "test-parkplatz",
       "background": "assets/parkplatz.svg",
       "points": [
         {
-          "id": "stand",
+          "id": "test-stand",
           "at": [
             500,
             800
           ]
         },
         {
-          "id": "eingang",
+          "id": "test-eingang",
           "at": [
             860,
             850
@@ -203,16 +203,16 @@
       ],
       "exits": [
         {
-          "target": "nach-kantine",
-          "to": "kantine",
-          "entry": "eingang"
+          "target": "test-nach-kantine",
+          "to": "test-kantine",
+          "entry": "test-eingang"
         }
       ],
       "targets": [
         {
-          "id": "leser",
+          "id": "test-leser",
           "name": "Leser",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             600,
             520
@@ -237,9 +237,9 @@
           ]
         },
         {
-          "id": "nach-kantine",
-          "name": "kantine",
-          "waypoint": "stand",
+          "id": "test-nach-kantine",
+          "name": "test-kantine",
+          "waypoint": "test-stand",
           "anchor": [
             900,
             520
@@ -264,9 +264,9 @@
           ]
         },
         {
-          "id": "taste",
+          "id": "test-taste",
           "name": "Rote Taste",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             420,
             520
@@ -291,9 +291,9 @@
           ]
         },
         {
-          "id": "bestaetigen",
+          "id": "test-bestaetigen",
           "name": "Bestätigung",
-          "waypoint": "stand",
+          "waypoint": "test-stand",
           "anchor": [
             770,
             520
@@ -322,240 +322,240 @@
   ],
   "items": [
     {
-      "id": "zettel",
+      "id": "test-zettel",
       "image": "assets/zettel.svg",
-      "location": "kantine"
+      "location": "test-kantine"
     },
     {
-      "id": "marke",
+      "id": "test-marke",
       "image": "assets/marke.svg",
-      "location": "kantine"
+      "location": "test-kantine"
     }
   ],
   "dialogues": [
     {
-      "id": "hinweis",
+      "id": "test-hinweis",
       "text": "Den Zettel am Parkplatz vorzeigen."
     },
     {
-      "id": "frage",
+      "id": "test-frage",
       "text": "Suchst du etwa schon wieder einen Koffer?",
       "choices": [
         {
-          "id": "wo",
+          "id": "test-wo",
           "text": "Wo ist mein Zettel?",
           "effects": [
             {
               "type": "flag",
-              "flag": "gefragt"
+              "flag": "test-gefragt"
             },
             {
               "type": "say",
-              "dialogue": "fach-hinweis",
+              "dialogue": "test-fach-hinweis",
               "after": {
-                "flag": "abgegeben",
-                "dialogue": "entriegelt"
+                "flag": "test-abgegeben",
+                "dialogue": "test-entriegelt"
               }
             }
           ]
         },
         {
-          "id": "weg",
+          "id": "test-weg",
           "text": "Und wenn ich den Zettel habe?",
           "effects": [
             {
               "type": "say",
-              "dialogue": "hinweis"
+              "dialogue": "test-hinweis"
             }
           ]
         }
       ]
     },
     {
-      "id": "fach-hinweis",
+      "id": "test-fach-hinweis",
       "text": "Im Fundfach. Gib mir die Marke, dann kümmere ich mich darum."
     },
     {
-      "id": "danke",
+      "id": "test-danke",
       "text": "Danke! Das Fach ist jetzt entriegelt."
     },
     {
-      "id": "licht",
+      "id": "test-licht",
       "text": "Der Leser leuchtet grün."
     },
     {
-      "id": "auf",
+      "id": "test-auf",
       "text": "Das Fach klappt auf."
     },
     {
-      "id": "zu",
+      "id": "test-zu",
       "text": "Das Fach ist wieder zu."
     },
     {
-      "id": "marken-text",
+      "id": "test-marken-text",
       "text": "Bitte an Chani zurückgeben."
     },
     {
-      "id": "bereit",
+      "id": "test-bereit",
       "text": "Der Zettel passt. Jetzt die Bestätigung drücken."
     },
     {
-      "id": "entriegelt",
+      "id": "test-entriegelt",
       "text": "Das Fundfach ist entriegelt. Mit dem Zettel geht’s zum Leser am Parkplatz."
     }
   ],
   "rules": [
     {
       "verb": "nehmen",
-      "target": "zettel",
+      "target": "test-zettel",
       "effects": [
         {
           "type": "move",
-          "item": "zettel",
+          "item": "test-zettel",
           "location": "inventory"
         }
       ]
     },
     {
       "verb": "ansehen",
-      "target": "zettel",
+      "target": "test-zettel",
       "effects": [
         {
           "type": "say",
-          "dialogue": "hinweis"
+          "dialogue": "test-hinweis"
         }
       ]
     },
     {
       "verb": "benutzen",
-      "target": "zettel",
-      "with": "leser",
+      "target": "test-zettel",
+      "with": "test-leser",
       "effects": [
         {
           "type": "flag",
-          "flag": "geprueft"
+          "flag": "test-geprueft"
         },
         {
           "type": "say",
-          "dialogue": "bereit"
+          "dialogue": "test-bereit"
         }
       ],
-      "requires": "strom",
+      "requires": "test-strom",
       "blocked": "Der Leser hat keinen Strom. Wofür ist die rote Taste?"
     },
     {
       "verb": "reden",
-      "target": "chani",
+      "target": "test-chani",
       "effects": [
         {
           "type": "say",
-          "dialogue": "frage"
+          "dialogue": "test-frage"
         }
       ]
     },
     {
       "verb": "nehmen",
-      "target": "marke",
+      "target": "test-marke",
       "effects": [
         {
           "type": "move",
-          "item": "marke",
+          "item": "test-marke",
           "location": "inventory"
         }
       ]
     },
     {
       "verb": "ansehen",
-      "target": "marke",
+      "target": "test-marke",
       "effects": [
         {
           "type": "say",
-          "dialogue": "marken-text"
+          "dialogue": "test-marken-text"
         }
       ]
     },
     {
       "verb": "geben",
-      "target": "marke",
+      "target": "test-marke",
       "effects": [
         {
           "type": "move",
-          "item": "marke",
+          "item": "test-marke",
           "location": "consumed"
         },
         {
           "type": "flag",
-          "flag": "abgegeben"
+          "flag": "test-abgegeben"
         },
         {
           "type": "say",
-          "dialogue": "danke"
+          "dialogue": "test-danke"
         }
       ],
-      "with": "chani"
+      "with": "test-chani"
     },
     {
       "verb": "öffnen",
-      "target": "fach",
+      "target": "test-fach",
       "effects": [
         {
           "type": "flag",
-          "flag": "offen"
+          "flag": "test-offen"
         },
         {
           "type": "say",
-          "dialogue": "auf"
+          "dialogue": "test-auf"
         }
       ],
-      "requires": "abgegeben",
-      "unless": "offen",
+      "requires": "test-abgegeben",
+      "unless": "test-offen",
       "blocked": "Erst die Marke bei Chani abgeben."
     },
     {
       "verb": "schließen",
-      "target": "fach",
+      "target": "test-fach",
       "effects": [
         {
           "type": "clear",
-          "flag": "offen"
+          "flag": "test-offen"
         },
         {
           "type": "say",
-          "dialogue": "zu"
+          "dialogue": "test-zu"
         }
       ],
-      "requires": "offen",
+      "requires": "test-offen",
       "blocked": "Das Fach ist schon zu."
     },
     {
       "verb": "drücken",
-      "target": "taste",
+      "target": "test-taste",
       "effects": [
         {
           "type": "flag",
-          "flag": "strom"
+          "flag": "test-strom"
         },
         {
           "type": "say",
-          "dialogue": "licht"
+          "dialogue": "test-licht"
         }
       ],
-      "unless": "strom"
+      "unless": "test-strom"
     },
     {
       "verb": "drücken",
-      "target": "bestaetigen",
+      "target": "test-bestaetigen",
       "effects": [
         {
           "type": "flag",
-          "flag": "fertig"
+          "flag": "test-fertig"
         },
         {
           "type": "practice",
-          "unit": "unit-1"
+          "unit": "test-unit-1"
         }
       ],
-      "requires": "geprueft",
+      "requires": "test-geprueft",
       "blocked": "Erst den Zettel am Leser benutzen."
     }
   ]

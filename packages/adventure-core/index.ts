@@ -36,7 +36,7 @@ function matches(rule:Rule,action:Action) {
   return action.verb==='benutzen' && rule.target===action.with && rule.with===action.target
 }
 
-function allowed(rule:Rule,s:State) {
+export function allowed(rule:Rule,s:State) {
   return ids(rule.requires).every(f=>s.flags.includes(f)) &&
     ids(rule.unless).every(f=>!s.flags.includes(f)) &&
     ids(rule.inInventory).every(i=>s.locations[i]==='inventory')

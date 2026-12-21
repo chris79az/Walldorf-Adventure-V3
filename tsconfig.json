@@ -4,5 +4,5 @@
     "allowImportingTsExtensions":true, "noUncheckedIndexedAccess":true,
     "types":["node"], "skipLibCheck":true
   },
-  "include":["packages","tools","tests","vite.config.ts"]
+  "include":["packages","tools","tests","content","vite.config.ts"]
 }

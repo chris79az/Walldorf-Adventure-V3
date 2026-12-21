@@ -1,0 +1,258 @@
+# Kapitelformat · Schnittstelle für Autoren
+
+Ein Kapitel besteht aus zwei Dateien und einem Bilderordner. Programmieren ist nicht nötig. Welche Felder es gibt, steht in `chapter.schema.json`. Diese Seite erklärt, **was sie bewirken**.
+
+```
+content/chapters/<kapitel-id>/
+  chapter_logic.json     Geschichte, Rätsel, Dialoge, Texte
+  scene_geometry.json    Positionen, Größen, Laufflächen
+  assets/                Bilder
+content/characters/<figuren-id>/
+  character.json         Figur, in allen Kapiteln nutzbar
+```
+
+**Stand:** erste Fassung aus Paket 03A, verbindlich nach 03C.
+
+## 1. IDs
+
+- Kleinbuchstaben, Ziffern und Bindestrich, beginnend mit einem Buchstaben. Ordnername und `id` des Kapitels sind gleich.
+- Beide Dateien sind nur über IDs verbunden. Objekte, Szenen, Zustände und Dialoge werden immer mit ihrer ID genannt.
+- **Reserviert** und als ID verboten: `inventory`, `consumed`, `none`, `unfinished`. IDs mit `test-` sind nur für Beispiele und Tests.
+
+## 2. Objekte
+
+| `type` | Bedeutung | Pflichtangaben |
+|---|---|---|
+| `item` | Gegenstand, den man einstecken kann | `start`, `icon` |
+| `figure` | Person | `scene`, `character` |
+| `scenery` | Teil der Szene, etwa Tür oder Automat | `scene` |
+| `exit` | Ausgang | `scene` |
+
+**Wo ist ein Gegenstand?** Immer an genau einem Ort:
+
+- `start` mit einer Szenen-ID: liegt dort
+- `start: "inventory"`: von Anfang an dabei
+- `start: "none"`: entsteht erst später, zum Beispiel durch Kombinieren
+- `consumed`: verbraucht oder weggegeben, nur als Ziel einer Regel
+
+`visibleIf` blendet ein Objekt erst ein, wenn dieser Zustand gesetzt ist.
+
+**`answers`** sind kurze Antworten je Aktion, wenn keine Regel greift, zum Beispiel `{"ansehen": "Ein alter Hebel."}`. Jedes sichtbare Objekt braucht eine Antwort oder Regel für `ansehen`, jede Figur eine für `reden`. Ausgänge brauchen keine.
+
+**`states`** ändern das Aussehen. Der erste Eintrag, dessen `when` zutrifft, gilt. Bild, Trefferfläche und goldenes Zeichen dazu stehen in der Geometrie.
+
+## 3. Aktionen
+
+Der Spieler sieht vier Knöpfe: **Nehmen, Ansehen, Reden, Benutzen**. Regeln kennen neun Aktionen:
+
+| `verb` | Wie der Spieler sie auslöst |
+|---|---|
+| `nehmen`, `ansehen`, `reden` | gleichnamiger Knopf, dann Objekt |
+| `benutzen` | Benutzen, dann Objekt. Mit `with`: Gegenstand aus dem Inventar, dann zweites Ziel. |
+| `öffnen`, `schließen`, `drücken` | Benutzen, dann Objekt. Das Spiel wählt die Aktion, deren Regel gerade erlaubt ist. |
+| `geben` | Benutzen, Gegenstand aus dem Inventar, dann Figur |
+| `gehen` | Boden oder Karte. Dafür gibt es keine Regeln, sondern `exits`. |
+
+## 4. Regeln
+
+Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingungen stimmen, passieren die `effects`.
+
+**Reihenfolge:** Die Regeln werden von oben nach unten geprüft. **Die erste vollständig passende gewinnt.** Spezielle Fälle gehören nach oben, der allgemeine nach unten.
+
+**Bedingungen.** Alles Angegebene muss gleichzeitig zutreffen. Jede nimmt eine ID oder eine Liste.
+
+| Bedingung | Trifft zu, wenn |
+|---|---|
+| `requires` | alle diese Zustände gesetzt sind |
+| `unless` | keiner dieser Zustände gesetzt ist |
+| `inInventory` | alle diese Gegenstände im Inventar sind |
+
+`blocked` ist der Sperrgrund: Diesen Satz sagt die Spielfigur, wenn die Bedingungen noch nicht stimmen.
+
+**Kombinieren.** Bei `benutzen` mit `with` ist die Reihenfolge der beiden egal. Bei `geben` ist `target` der Gegenstand und `with` die Figur.
+
+### Effekte
+
+| `type` | Wirkung |
+|---|---|
+| `flag` | setzt einen Zustand aus der Liste `flags` |
+| `clear` | nimmt ihn zurück. Der Abschluss lässt sich nicht zurücknehmen. |
+| `move` | legt `item` an `location`: Szene, `inventory` oder `consumed` |
+| `say` | zeigt einen Dialog. Mit `after` erscheint ein anderer Dialog, sobald der genannte Zustand gesetzt ist. |
+| `practice` | löst „Kurz üben“ für einen Bereich aus `units` aus |
+
+Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, jeder Gegenstand und jeder Zustand nur einmal.
+
+- `nehmen` muss den Gegenstand nach `inventory` legen, `geben` nach `consumed`.
+- `ansehen` darf nichts bewegen.
+- Neuer Gegenstand durch Kombinieren: Ausgangsteile nach `consumed`, den neuen mit `start: "none"` nach `inventory`.
+
+### Welche Antwort erscheint?
+
+1. Text der passenden Regel
+2. `blocked` der ersten Regel für diese Aktion
+3. `answers` des Objekts
+4. Standardantwort des Spiels, zum Beispiel „Das passt so nicht zusammen.“
+
+## 5. Dialoge
+
+Jeder Dialog hat `speaker` und `text`. Bilder und Name kommen von der Figur.
+
+**Verzweigung.** Mit `choices` wählt der Spieler eine Antwort. Jede hat `id`, `text` und eigene `effects`. Ein `say` darin führt zum nächsten Dialog. Leere `effects` beenden das Gespräch. Der Spieler kann ein Gespräch jederzeit beenden und die Figur neu ansprechen, deshalb darf kein nötiger Hinweis nur einmal vorkommen.
+
+`intro` ist der Dialog beim ersten Start.
+
+## 6. „Kurz üben“
+
+Der Effekt `practice` nennt einen Bereich aus `units`. Der Spielzug ist dann schon gespeichert. Es folgen fünf Wörter, danach geht das Abenteuer weiter, auch bei Fehlern. Hier wird nur der Auslöser festgelegt. Wörter und Auswertung kommen mit Paket 04.
+
+## 7. Räume, Karte und Abschluss
+
+- `exits` einer Szene nennen das Ausgangs-Objekt, die Zielszene `to` und dort den Ankunftspunkt `entry`.
+- Hat ein Ausgang einen Platz in der Geometrie, ist er antippbar. Ohne Platz ist er nur über die Karte erreichbar.
+- `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
+- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt.
+- `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
+
+## 8. Hinweise, Fortschritt und Wörter
+
+`hints`, `progress.steps` und `states` benutzen `when`. Alles Angegebene muss zutreffen, ein leeres `{}` trifft immer zu.
+
+| Feld in `when` | Trifft zu, wenn |
+|---|---|
+| `requires`, `unless`, `inInventory` | wie bei Regeln |
+| `scene` | der Spieler in dieser Szene ist |
+| `moved` | diese Gegenstände nicht mehr an ihrem Startort sind |
+
+- `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
+- `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl.
+- `words`: Wortliste im Reiter Vokabeln, immer Wort zu Wort.
+- `previous`: nur bei neuer Fassung eines Kapitels nötig. Erhöht sich `revision`, passen alte Spielstände sonst nicht mehr.
+
+## 9. Geometrie
+
+Alle Angaben sind Bildpunkte im Hintergrund, `[x, y]` von links oben. `size` ist die Größe dieses Rasters und muss dasselbe Seitenverhältnis haben wie das Bild.
+
+| Feld | Bedeutung |
+|---|---|
+| `perspective` | Zwei Höhen mit Bildpunkten je Zentimeter. Dazwischen wird gerechnet, hinten wird alles kleiner. |
+| `walkable`, `obstacles` | Begehbare Flächen und Hindernisse darin |
+| `surfaces` | Ablageflächen. `pxPerCm` nur, wenn die Fläche einen eigenen Maßstab hat, etwa eine Theke. |
+| `entries` | Ankunftspunkte. Der erste ist der Startpunkt. |
+| `foreground` | Teile des Hintergrunds, hinter denen Figuren verschwinden, solange ihr Fußpunkt über `base` liegt |
+| `label` | `true`, wenn der Szenenname nicht schon im Bild steht |
+
+**`placements`**, ein Eintrag je Objekt und Szene:
+
+| Feld | Bedeutung |
+|---|---|
+| `hotspot`, `marker`, `stand` | Trefferfläche, goldenes Zeichen und Standpunkt der Spielfigur. Immer Pflicht. |
+| `image`, `at`, `widthCm`, `surface` | Pflicht bei Gegenständen. `at` ist die Mitte der Unterkante und muss auf der Ablagefläche liegen. |
+| `flat` | Liegt flach, ohne Schatten |
+| `at`, `facing` | Bei Figuren: Fußpunkt und Blickrichtung. Ohne `at` ist die Figur schon im Hintergrund gemalt. |
+| `blocks` | Bodenfläche, um die herumgelaufen wird, solange das Objekt da ist |
+| `states` | Je Zustand `image` mit `box` `[x, y, Breite, Höhe]`, dazu bei Bedarf neuer `hotspot` und `marker` |
+
+Jeder Standpunkt muss vom ersten Ankunftspunkt aus erreichbar sein, auch wenn noch alle Gegenstände im Weg stehen.
+
+## 10. Bilder
+
+WebP, PNG oder SVG in `assets/`. Gegenstände, Icons und Figuren sind freigestellt mit durchsichtigem Hintergrund. Zustandsbilder sind deckungsgleich mit dem Hintergrund. Keine goldenen Zeichen im Bild, die setzt das Spiel.
+
+## 11. Vollständiges Beispiel
+
+Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der Werkstattleiterin sprechen.
+
+<!-- chapter_logic.json -->
+```json
+{
+  "schemaVersion": 2, "id": "test-werkstatt", "title": "Die Kiste", "revision": 1,
+  "player": "test-held", "startScene": "test-raum", "finish": "test-fertig", "intro": "test-anfang",
+  "flags": ["test-auf", "test-fertig"], "units": ["test-werkzeug"],
+  "scenes": [
+    {"id": "test-raum", "name": "Werkstatt", "exits": [{"object": "test-tuer", "to": "test-hof", "entry": "test-tor"}]},
+    {"id": "test-hof", "name": "Hof", "arrival": "test-luft", "exits": [{"object": "test-zurueck", "to": "test-raum", "entry": "test-start"}]}
+  ],
+  "objects": [
+    {"id": "test-griff", "name": "Griff", "type": "item", "start": "inventory", "icon": "assets/griff.png", "answers": {"ansehen": "Ein Griff ohne Klinge."}},
+    {"id": "test-klinge", "name": "Klinge", "type": "item", "start": "test-raum", "icon": "assets/klinge.png", "answers": {"ansehen": "Eine Klinge ohne Griff."}},
+    {"id": "test-dreher", "name": "Schraubendreher", "type": "item", "start": "none", "icon": "assets/dreher.png", "answers": {"ansehen": "Selbst gebaut!"}},
+    {"id": "test-kiste", "name": "Kiste", "type": "scenery", "scene": "test-raum", "answers": {"ansehen": "Fest verschraubt."},
+      "states": [{"id": "offen", "when": {"requires": "test-auf"}}]},
+    {"id": "test-chefin", "name": "Chefin", "type": "figure", "character": "test-held", "scene": "test-raum", "answers": {"ansehen": "Sie hat alles im Blick."}},
+    {"id": "test-tuer", "name": "Tür", "type": "exit", "scene": "test-raum"},
+    {"id": "test-zurueck", "name": "Werkstatt", "type": "exit", "scene": "test-hof"}
+  ],
+  "dialogues": [
+    {"id": "test-anfang", "speaker": "test-held", "text": "Was wohl in der Kiste ist?"},
+    {"id": "test-nimm", "speaker": "test-held", "text": "Die kann ich brauchen."},
+    {"id": "test-gebaut", "speaker": "test-held", "text": "Passt! Ein Schraubendreher."},
+    {"id": "test-klick", "speaker": "test-held", "text": "Die Kiste ist auf."},
+    {"id": "test-luft", "speaker": "test-held", "text": "Frische Luft."},
+    {"id": "test-frage", "speaker": "test-held", "text": "Brauchst du Hilfe?", "choices": [
+      {"id": "test-ja", "text": "Ja, bitte.", "effects": [{"type": "say", "dialogue": "test-tipp"}]},
+      {"id": "test-nein", "text": "Nein, danke.", "effects": []}]},
+    {"id": "test-tipp", "speaker": "test-held", "text": "Griff und Klinge gehören zusammen."},
+    {"id": "test-ende", "speaker": "test-held", "text": "Geschafft!"}
+  ],
+  "rules": [
+    {"verb": "nehmen", "target": "test-klinge", "effects": [{"type": "move", "item": "test-klinge", "location": "inventory"}, {"type": "say", "dialogue": "test-nimm"}]},
+    {"verb": "benutzen", "target": "test-griff", "with": "test-klinge", "inInventory": ["test-griff", "test-klinge"], "blocked": "Erst muss ich die Klinge nehmen.",
+      "effects": [{"type": "move", "item": "test-griff", "location": "consumed"}, {"type": "move", "item": "test-klinge", "location": "consumed"},
+        {"type": "move", "item": "test-dreher", "location": "inventory"}, {"type": "say", "dialogue": "test-gebaut"}, {"type": "practice", "unit": "test-werkzeug"}]},
+    {"verb": "benutzen", "target": "test-dreher", "with": "test-kiste", "unless": "test-auf",
+      "effects": [{"type": "flag", "flag": "test-auf"}, {"type": "say", "dialogue": "test-klick"}]},
+    {"verb": "öffnen", "target": "test-kiste", "requires": "test-auf", "blocked": "Dafür brauche ich Werkzeug.",
+      "effects": [{"type": "flag", "flag": "test-fertig"}, {"type": "say", "dialogue": "test-ende"}]},
+    {"verb": "reden", "target": "test-chefin", "effects": [{"type": "say", "dialogue": "test-frage"}]}
+  ],
+  "hints": [
+    {"when": {"requires": "test-auf"}, "text": "Ich öffne die Kiste."},
+    {"when": {"inInventory": "test-dreher"}, "text": "Damit bekomme ich die Kiste auf."},
+    {"when": {"moved": "test-klinge"}, "text": "Griff und Klinge passen zusammen."},
+    {"when": {}, "text": "Ich schaue auf die Werkbank."}
+  ],
+  "progress": {"total": 3, "steps": [{"moved": "test-klinge"}, {"requires": "test-auf"}, {"requires": "test-fertig"}]},
+  "map": [
+    {"name": "Werkstatt", "scene": "test-raum", "image": "assets/karte-raum.png", "blocked": "Da komme ich nicht hin."},
+    {"name": "Hof", "scene": "test-hof", "image": "assets/karte-hof.png", "blocked": "Da komme ich nicht hin."}
+  ],
+  "words": [{"en": "screwdriver", "de": "Schraubendreher"}]
+}
+```
+
+<!-- scene_geometry.json -->
+```json
+{
+  "schemaVersion": 2, "chapter": "test-werkstatt",
+  "scenes": [
+    {"id": "test-raum", "background": "assets/raum.png", "size": [400, 200],
+      "perspective": [{"y": 100, "pxPerCm": 0.5}, {"y": 200, "pxPerCm": 1}],
+      "walkable": [[[0, 100], [400, 100], [400, 200], [0, 200]]], "obstacles": [],
+      "surfaces": [{"id": "test-bank", "pxPerCm": 0.8, "polygon": [[100, 60], [180, 60], [180, 95], [100, 95]]}],
+      "entries": [{"id": "test-start", "at": [20, 150]}], "foreground": [],
+      "placements": [
+        {"object": "test-klinge", "image": "assets/klinge.png", "at": [140, 80], "widthCm": 20, "surface": "test-bank", "flat": true,
+          "hotspot": [[130, 70], [150, 70], [150, 85], [130, 85]], "marker": [140, 60], "stand": [140, 120]},
+        {"object": "test-kiste", "hotspot": [[300, 50], [360, 50], [360, 95], [300, 95]], "marker": [330, 40], "stand": [330, 130],
+          "states": [{"id": "offen", "image": "assets/kiste-offen.png", "box": [300, 40, 60, 55]}]},
+        {"object": "test-chefin", "at": [230, 130], "facing": "left", "blocks": [[215, 125], [245, 125], [245, 135], [215, 135]],
+          "hotspot": [[215, 40], [245, 40], [245, 130], [215, 130]], "marker": [230, 35], "stand": [190, 140]}
+      ]},
+    {"id": "test-hof", "background": "assets/hof.png", "size": [400, 200], "label": true,
+      "perspective": [{"y": 100, "pxPerCm": 0.5}, {"y": 200, "pxPerCm": 1}],
+      "walkable": [[[0, 100], [400, 100], [400, 200], [0, 200]]], "obstacles": [], "surfaces": [],
+      "entries": [{"id": "test-tor", "at": [380, 150]}], "foreground": [],
+      "placements": [{"object": "test-zurueck", "hotspot": [[370, 40], [400, 40], [400, 130]], "marker": [385, 35], "stand": [380, 140]}]}
+  ]
+}
+```
+
+<!-- character.json -->
+```json
+{
+  "schemaVersion": 2, "id": "test-held", "name": "Held", "heightCm": 150, "portrait": "assets/portrait.png",
+  "body": {"height": 100, "foot": [50, 100],
+    "parts": [{"image": "assets/koerper.png", "box": [0, 0, 100, 100], "pivot": [50, 50], "swing": 0}]}
+}
+```

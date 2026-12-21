@@ -1,0 +1,46 @@
+import {readFileSync,statSync} from 'node:fs'
+import {expect,test} from 'vitest'
+import {assemble} from '../../../../packages/schema/v2.ts'
+import {resolveCommand,start,visibleTargets,type Command,type State} from '../../../../packages/adventure-core/index.ts'
+import {solve} from '../../../../packages/adventure-core/solver.ts'
+const base='content/chapters/zap-koffer/',read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
+const c=assemble(read(base+'chapter_logic.json'),read(base+'scene_geometry.json'),
+ ['alex','carlos'].map(n=>read('content/characters/'+n+'/character.json')),p=>statSync(base+p).size>0,()=>true).chapter
+const talk:Command={verb:'reden',target:'alex'},paper:Command={verb:'nehmen',target:'zettel'},
+ bag:Command={verb:'nehmen',target:'koffer'},match:Command={verb:'benutzen',target:'zettel',with:'koffer'},
+ give:Command={verb:'geben',target:'zettel',with:'alex'}
+const go=(s:State,cmd:Command)=>resolveCommand(s,c,cmd)
+const said=(s:State,cmd:Command)=>{const r=go(s,cmd);return r.ok?r.events.flatMap(e=>e.type==='say'?[e.dialogue]:[]):r.reason}
+const after=(...list:Command[])=>list.reduce((s,cmd)=>go(s,cmd).state,start(c))
+const open=(s:State)=>visibleTargets(s,c).some(t=>t.id==='zum-auto')
+
+test('Kapitel ist lösbar, kein erreichbarer Stand ist eine Sackgasse',()=>
+ expect(solve(c)).toMatchObject({complete:true,deadEnds:0}))
+test('Reden wirkt in allen fünf Lagen passend',()=>{
+ expect(said(after(),talk)).toEqual(['frage'])
+ expect(said(after(paper,match),talk)).toEqual(['weiter'])
+ expect(said(after(talk,bag),talk)).toEqual(['wem'])
+ const ready=after(talk,paper,bag,match)
+ expect(said(ready,talk)).toEqual(['ende']);expect(open(go(ready,talk).state)).toBe(true)
+ expect(said(go(ready,talk).state,talk)).toEqual(['losgehen'])
+})
+test('frühere Sackgasse: erst vergleichen, dann reden',()=>
+ expect(open(after(paper,match,talk,bag,talk))).toBe(true))
+test('Vergleichen klappt mit Koffer im Raum und im Inventar, in beiden Richtungen',()=>{
+ const other:Command={verb:'benutzen',target:'koffer',with:'zettel'}
+ for(const s of [after(paper),after(talk,paper,bag)])for(const cmd of [match,other])expect(said(s,cmd)).toEqual(['paar'])
+})
+test('Zettel geben wirkt wie Reden, vorher behält Carlos ihn',()=>{
+ expect(open(after(talk,paper,bag,match,give))).toBe(true)
+ const early=after(talk,paper,match),r=go(early,give)
+ expect(r.ok).toBe(false);expect(r.state.locations.zettel).toBe('inventory')
+})
+test('jede Reihenfolge der vier Schritte führt zum Parkplatz',()=>{
+ const orders=(list:Command[]):Command[][]=>list.length<2?[list]:list.flatMap((x,i)=>orders(list.filter((_,j)=>j!==i)).map(o=>[x,...o]))
+ for(const order of orders([talk,paper,bag,match])){
+  // Zu frühe Schritte werden abgelehnt. Danach holt ein Kind das Fehlende einfach nach.
+  const s=after(...order,...order,...order,talk)
+  expect(open(s),order.map(o=>'verb' in o?o.verb+' '+o.target:'').join(', ')).toBe(true)
+ }
+})
+test('Koffer vor dem ersten Gespräch bleibt stehen',()=>expect(said(after(),bag)).toContain('erst Mama'))

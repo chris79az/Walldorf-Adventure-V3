@@ -13,7 +13,7 @@ header button,footer button{height:8cqw;flex-direction:column;gap:.2cqw}
 .room{background:#5b4530;position:relative;overflow:hidden;border-block:1px solid #8898aa}
 #stage{display:block;width:100%;touch-action:manipulation}
 #zones g{cursor:pointer;outline:none}
-.hit{fill:transparent;stroke-width:4}
+.hit{fill:transparent;stroke-width:calc(4px*var(--unit,1))}
 #zones g:active .hit,#zones g:focus-visible .hit,.reveal .hit{stroke:#ffdb58;fill:#ffd81920}
 @media(hover:hover){#zones g:hover .hit{stroke:#ffdb58}}
 #zones text{font:32px AdventureUI;fill:white;stroke:#031121;stroke-width:9;paint-order:stroke;text-anchor:middle;visibility:hidden;pointer-events:none}
@@ -84,3 +84,21 @@ header button i,footer button i,#score i{width:21px;height:21px}
 #line{height:13.6cqw;min-height:0;max-height:none;cursor:pointer}
 #line div{max-height:100%}
 #line span{text-wrap:wrap}
+.plate{font:33px AdventureUI;text-anchor:middle;fill:#fff4d8}
+.place span{background-size:cover;background-position:center}
+#tray.words{grid-template-columns:1fr 1fr;align-content:center;gap:.8cqw 2cqw;font-size:3.3cqw}
+#tray.words p{grid-column:auto;margin:0;line-height:1.35}
+#tray.answers{grid-template-columns:1fr 1fr;height:auto;min-height:25cqw;gap:1.6cqw}
+#tray.answers button{height:auto;min-height:44px;padding:1.4cqw 2cqw;flex-direction:row;white-space:normal}
+#tray p{margin:0}
+dialog h2{margin:.2em 0 .5em;color:#ffd545;font-size:21px}
+dialog p{margin:.4em 0}
+/* Alle Bedienelemente bleiben an jedem Ort sichtbar: Bei wenig Höhe gibt die Szene nach. */
+@media(max-width:799px){
+ main{width:min(100%,60dvh);height:100dvh;min-height:560px;display:flex;flex-direction:column}
+ header,.menu,footer,.speech{flex:none}
+ .room{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;background:#06121e}
+ #stage{flex:0 1 auto;min-height:0;width:100%}
+ #tray{height:clamp(17cqw,14.5dvh - 24px,31cqw)}
+}
+@media(min-width:800px){#stage{max-height:calc(80dvh - 112px)}.room{background:#06121e}}

@@ -1,7 +1,7 @@
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
-**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, zunächst bis zum frühen Safari-Test
+**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A gebaut, Abnahme auf dem iPhone offen
 **Grundlage:** Branch `feature/03-originaloberflaeche`, Commit `b362bdf`
 
 **Lastenheft (Teil A):** Was soll die Umgebung können? Das legt Christoph fest.
@@ -116,14 +116,14 @@ Beispiel für einen Gegenstand (vereinfacht):
 
 ```json
 // chapter_logic.json
-{ "id": "adapter", "name": "Adapter", "type": "item", "start": "parkplatz",
+{ "id": "adapter", "name": "Adapter", "type": "item", "start": "parkplatz", "icon": "assets/adapter.webp",
   "answers": { "ansehen": "Zwei Kontakte. Der passt bestimmt irgendwo rein." } }
 ```
 
 ```json
 // scene_geometry.json
-{ "object": "adapter", "surface": "asphalt", "at": [213, 726], "sizeCm": 15,
-  "stand": [315, 837], "marker": [205, 670], "image": "assets/adapter.webp" }
+{ "object": "adapter", "image": "assets/adapter.webp", "at": [208, 746], "widthCm": 38.5, "surface": "asphalt",
+  "hotspot": [[143, 690], [269, 690], [269, 756], [143, 756]], "marker": [203, 663], "stand": [330, 800] }
 ```
 
 **Grafiken ohne feste Szene**
@@ -352,10 +352,13 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 - [ ] Pflichtenheft (Teil B) passt
 - [ ] Neue Regel bei Mama (B4) passt
 - [x] LOS für Paket 03A, Schritt 1 und 2 (Minimalgerüst und früher Safari-Test)
-- [ ] Weiterbau nach bestandenem Safari-Test
+- [x] Weiterbau, LOS vom 21.12.2026
+- [ ] Abnahme 03A auf dem iPhone in Safari
 
 ---
 
 # Änderungen
+
+**Umsetzung 03A:** Feldnamen im Beispiel an das Schema angepasst. Der Adapter ist im freigegebenen Bild gut 38 cm groß, das wird bei den Größenregeln in 03B entschieden.
 
 **Entwurf 2:** B4 vollständig mit allen Ständen und als reine Datenänderung, Grafiken ohne feste Szene und Bildprüfung in B2, Abgrenzung der Standardantworten in B5, ID-Prüfung mit erfundenen Testdaten in B1, Schnittstellen-Doku und Bewertung in B7, früher Safari-Test in B3.

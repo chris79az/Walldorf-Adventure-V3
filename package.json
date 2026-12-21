@@ -13,7 +13,8 @@
     "ui:build": "vite build packages/web-client",
     "ui:dev": "vite packages/web-client",
     "ui:smoke": "playwright test -c tools/ui.config.ts",
-    "ui:preview": "vite preview packages/web-client"
+    "ui:preview": "vite preview packages/web-client",
+    "build": "node tools/export.mts --bilder && vite build packages/web-client"
   },
   "dependencies": {
     "zod": "4.6.7"

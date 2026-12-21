@@ -7,7 +7,8 @@ test('Spiel startet, Aktionen sichtbar, Ziel antwortet',async({page})=>{
  await expect(page.locator('footer')).toBeInViewport({ratio:.99})
  const top=()=>page.locator('#actions').evaluate(e=>e.getBoundingClientRect().top),open=await top()
  for(const b of await page.locator('header button').all()){
-  await b.click();await expect(page.locator('#line span')).toHaveText('Das kommt im nächsten Schritt.')
+  await b.click();await expect(page.locator('dialog')).toBeVisible()
+  await page.locator('dialog button').last().click();await expect(page.locator('dialog')).toBeHidden()
  }
  await page.locator('#line').click()
  await expect(page.locator('#line')).toBeHidden()

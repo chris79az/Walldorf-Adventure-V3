@@ -1,0 +1,24 @@
+# Bildprüfung
+
+Geprüft am 21.12.2026 von Claude für Paket 03A. Regel siehe [Pflichtenheft B2](LASTEN_PFLICHTENHEFT.md). Offene Punkte entscheidet Christoph.
+
+## Bilder im öffentlichen Repo · `content/chapters/zap-koffer/assets`
+
+| Bild | Herkunft | Auffälligkeit |
+|---|---|---|
+| `kantine.webp` | von Codex auf `feature/03-originaloberflaeche` eingecheckt | Schriftzug „SAP-KANTINE“, Mama als gezeichnete Figur |
+| `parkplatz.webp` | aus Codex' Parkplatzbild, Adapter entfernt | **Mercedes-Stern** auf Heck und Felgen |
+| `heck-offen.webp` | Ausschnitt aus Codex' Bild mit offener Klappe | **Mercedes-Stern** |
+| `saeule-strom.webp` | aus Codex' Parkplatzbild zusammengesetzt | keine |
+| `koffer.webp`, `adapter.webp` | aus Codex' Bildern freigestellt | keine |
+| `zettel.webp`, `zettel-theke.webp` | von Claude neu gezeichnet, weil im alten Ausschnitt ein Fadenkreuz lag | keine |
+| `karte-*.webp` | Ausschnitte aus Codex' Bildern | Parkplatz mit **Mercedes-Stern** |
+| `docs/design/SAP-Kantine-V3.png` | freigegebener Entwurf | „SAP“, Carlos und Mama gezeichnet |
+
+## Nicht im Repo, nur beim Bauen übernommen
+
+GUI-Grafiken und Schrift (`tools/import-ui.mjs`) sowie Laufbild und Porträts von Carlos und Mama (`content/characters/import.mjs`) stammen aus dem ersten Repo.
+
+## Offen für Christoph
+
+- [ ] Dürfen Mercedes-Stern und der Name SAP öffentlich bleiben? Beides lag schon vor 03A im Repo, für den Test ist es kein Hindernis.

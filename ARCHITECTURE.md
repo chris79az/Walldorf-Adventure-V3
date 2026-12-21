@@ -71,7 +71,9 @@ Ein Lernanlass wird mit dem Spielzug gesichert und je berechtigtem Profil separa
 ### Lernpflicht und Umfang
 „Kurz üben“ erzeugt pro teilnehmendem Profil fünf feste Wort-IDs und einen gespeicherten Antwortstand. Je Position genau ein Versuch. Keine leeren Antworten oder Überspringen. Bei Fehler 0 XP und richtige Lösung anzeigen. Der auslösende Zug bleibt gespeichert. Fortsetzung nach fünf Antworten unabhängig vom Ergebnis. Teamregel bei Verbindungsabbruch vor der späteren Multiplayer-Erweiterung klären. Fotoimport für Schulwörter liegt außerhalb von V3.
 
-## Bestehendes Ein-Datei-Format (Schema 1) · Referenz für die Umstellung
+## Laufzeitmodell des Kerns (Schema 1)
+
+Autoren verwenden Schema 2 nach [KAPITEL_FORMAT.md](docs/KAPITEL_FORMAT.md). Dieses Modell entsteht beim Laden automatisch. Das frühere Kapitel `zap-test` liegt jetzt mit erfundenen IDs in `tests/fixtures/test-kern`, Pfade und Befehle in diesem Abschnitt beschreiben den Stand vor 03A.
 Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Tests und alle Kapitel und schreibt das öffentliche Schema nach `dist/chapter.schema.json`. GitHub Actions stellt es als Artefakt kapitel-schema bereit. Bei der Integration ist die Prüfung im PR gegen staging maßgeblich.
 
 1. [Beispiel](content/chapters/zap-test/chapter.json) mit assets in eigenen Unterordner kopieren. Ordnername und id müssen gleich sein. IDs beginnen mit einem Kleinbuchstaben, danach sind auch Ziffern und Bindestriche erlaubt.
@@ -133,7 +135,13 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
 
-**Noch offen in 03A.** Parkplatz, Gegenstände, Inventar, Karte, Hinweise, Fortschritt, Objektzustände, Dialogauswahl, Speichern und die übrigen Leistungen des Pflichtenhefts. Vorlage für die Umstellung ist `content/chapters/zap-koffer/chapter.v1.json`. Die ID-Prüfung erfasst bisher nur `packages`, das Testkapitel `zap-test` liegt noch in Schema 1 vor.
+**Objektzustände.** Die Logik legt mit `when` fest, wann ein Zustand gilt. Die Geometrie liefert dazu Bild, Trefferfläche und Zeichen. `current` wählt alle drei gemeinsam.
+
+**Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Passt er nicht zur Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
+
+**Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in [BILDER.md](docs/BILDER.md).
+
+**Offen.** Abnahme auf dem iPhone in Safari. Danach 03B.
 
 **Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI und Figuren. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 

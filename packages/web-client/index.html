@@ -27,9 +27,9 @@
 <header>
  <img src="/ui-art/gui/logo.webp" alt="Walldorf Adventure">
  <div id="score"><i class="ref-icon" data-art="star"></i> 0 XP <div id="progress"></div></div>
- <button type="button"><i class="ref-icon" data-art="team"></i>Solo</button>
- <button type="button"><i class="ref-icon" data-art="inventory"></i><span id="title"></span></button>
- <button type="button" aria-label="Einstellungen"><i class="ref-icon" data-art="settings"></i></button>
+ <button type="button" id="solo"><i class="ref-icon" data-art="team"></i>Solo</button>
+ <button type="button" id="chapter"><i class="ref-icon" data-art="inventory"></i><span id="title"></span></button>
+ <button type="button" id="settings" aria-label="Einstellungen"><i class="ref-icon" data-art="settings"></i></button>
 </header>
 <section class="room">
  <svg id="stage" aria-label="Szene" role="group">
@@ -50,8 +50,10 @@
  <div class="sentence"><span>Aktuelle Aktion:</span><span id="intention"></span><span id="place"></span></div>
  <div id="actions"></div>
  <nav id="tabs"></nav>
+ <div id="tray"></div>
 </section>
 <footer></footer>
 </main>
+<dialog></dialog>
 <script type="module" src="./app.ts"></script>
 </body></html>

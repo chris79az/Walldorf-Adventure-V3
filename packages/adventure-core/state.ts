@@ -45,7 +45,7 @@ export function restore(raw:string,c:Chapter):State {
   if (!room?.points.some(p=>p.id===s.point)) throw Error('Ungültiger Standort')
   if (Object.keys(s.locations).length!==c.items.length ||
       c.items.some(i=>!Object.hasOwn(s.locations,i.id) ||
-        !['inventory','consumed'].includes(s.locations[i.id]!) &&
+        !['inventory','consumed','none'].includes(s.locations[i.id]!) &&
         !c.scenes.some(r=>r.id===s.locations[i.id] && r.targets.some(t=>t.id===i.id))))
     throw Error('Ungültige Objektorte')
   if (new Set(s.flags).size!==s.flags.length || s.flags.some(f=>!c.flags.includes(f)) ||

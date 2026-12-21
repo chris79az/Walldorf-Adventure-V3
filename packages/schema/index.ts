@@ -64,7 +64,7 @@ export function validate(input:unknown, exists:(path:string)=>boolean, draft=fal
   const units = unique(c.units,'Unit')
   const dialogues = unique(c.dialogues.map(d=>d.id),'Dialog')
   const items = unique(c.items.map(i=>i.id),'Gegenstand')
-  const places = new Set(['inventory','consumed'])
+  const places = new Set(['inventory','consumed','none'])
   for (const room of rooms) {
     check(!places.has(room),'Reservierter Raum: '+room)
     places.add(room)
