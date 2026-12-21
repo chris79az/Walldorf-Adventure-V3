@@ -1,0 +1,51 @@
+# Architektur und Bestandsprüfung
+
+## Befund aus dem ersten Repository
+Stichtag 21.12.2026. Nur chris79az/walldorf-adventure. [main](https://github.com/chris79az/walldorf-adventure/blob/main/wrangler.jsonc) enthält keine D1-Bindung. Für ZAP ist der Inhalt aus [PR 81](https://github.com/chris79az/walldorf-adventure/pull/81) am Commit b684803ff83108ba20eab53f53dc22f587377bac maßgeblich für diese Inventur, kein freigegebener Produktivstand.
+
+[ZAP-Konfiguration](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/wrangler.zap-koffer.jsonc) und [Testkonfiguration](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/wrangler.jsonc) binden ROOMS an die SQLite-Klasse AdventureRoom. Der [Worker](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/worker.mjs) definiert die Tabellen über this.ctx.storage.sql. **Kein direkt übernehmbares D1-Schema in diesen Quellen.** Geprüft wurden Konfiguration und Tabellendefinitionen. Live-Daten, Cloudflare-Konto und Exportfähigkeit wurden nicht geprüft. Keine Daten verändert.
+
+| Altbestand / Schlüssel | Übernahmeentscheidung für V3 |
+|---|---|
+| players / code | Namen als Anzeige. Alte Kennung über geprüfte Zuordnung auf family_id und player_id abbilden. Unklare Profile zur manuellen Klärung zurückstellen. |
+| school / player + word | en, de, book, unit, source, added und removed erhalten. Buch und Unit sind Spalten. Eigene IDs für Wörter und Unit-Zuordnungen einführen. Gelöschte Wörter nicht reaktivieren. |
+| school_files / player | Hash und Zeitpunkt als Importnachweis behandeln. Kein Lernfortschritt. |
+| answers / id | Spieler, Wort, Ergebnis, Eingabe, Level und Zeit nur nach geprüfter Zuordnung importieren. Eindeutiger Herkunftsschlüssel je Quelle und Datensatz. |
+| progress / player + word | seen, ok, bad, box, last, due erhalten. Nicht zusätzlich aus bereits verbuchten Antworten aufaddieren. |
+| saves / player + episode | Altes game-Format nicht als V3-Snapshot laden. V3 beginnt mit neuem Abenteuerstand. Altdaten unverändert lassen. |
+| Elternzugang | Im Worker als Secret PARENT_PIN_HASH referenziert. Keine PIN-Tabelle übernehmen. V3 erhält getrennte Einrichtung je Familie. |
+
+### Migrationsprüfung in 04
+Zuerst isolierter Test mit synthetischen Profilen. Vor Echtdatenübernahme autorisierten Export und Sicherung prüfen. Kein Schreibzugriff auf die Quelle. Profilzuordnung, verwaiste Schlüssel, Löschmarkierungen, Unit-Summen, Antworten und Lernzähler je Profil vergleichen. Zweiter Import muss ohne Duplikate bleiben. Bei Abweichung abbrechen, Testziel verwerfen und Ursache klären. Keine automatische Übernahme persönlicher Daten.
+
+## Inhalte und Design
+- [Manifest](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/environments.json) führt signal, ecuador, doener, pause, demo-fundbuero, demo-sap-zap, pruef-koffer, pruef-kiste und zap-koffer. Signal und Ecuador bleiben spätere Geschichten. Nur ZAP ist Referenzkapitel. Andere Inhalte bleiben erhalten.
+- [ZAP-Koffer](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/public/levels/zap-koffer/level.mjs) führt von der SAP-Kantine über den Ladeparkplatz zum ZAP. Vertauschte Koffer, Adapter, Heckklappe und London-Anruf bilden die Handlung. Carlos, Mama Alex und Schwester Chani sind die zentralen Figuren. Opa gehört zum weiteren Figurenbestand. Texte und Hinweise vor Übernahme mit den Bildern abgleichen.
+- 18 referenzierte WebP-Dateien unter public/levels/zap-koffer/ am Prüfstand als Binärdateien abgerufen. Räume kantine, parkplatz, zap. Finale abschluss. Weitere Bilder training, demo, zettel, lampe, adapter, tuete, frei, heck, fund, details, anruf, dunkel, hell, glocke. Dateinachweis ersetzt keine Freistellungs-, Rechte- oder Sichtprüfung. Familienfiguren nur in freigegebenen Ansichten übernehmen.
+- [Schulwortdatei](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/public/schulwoerter/carlos.txt) enthält 445 nicht auskommentierte Paare mit 445 verschiedenen englischen Schlüsseln nach Trimmen und Kleinschreibung. Units 1–8 jeweils 58, 57, 59, 55, 61, 53, 73, 26 plus 3 unregelmäßige Verben. Dies ist der Dateibestand, keine Live-Zählung. Zulässige Mehrwortformen vor der Auswahl für Einzelwortübungen getrennt prüfen. Alte Satzaufgaben ausschließen.
+- [Verbindlicher GUI-Originalentwurf](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/docs/design/Walldorf-Adventure-freigegebener-Originalentwurf.webp), Blob c242a5d1003c5a7097fe96744a0bd878d322ce37. Vor jeder GUI-Änderung öffnen und beide Geräteansichten vergleichen. Keine Neugestaltung. Dauerhafte kleine goldene Ziel-Icons sind die ausdrücklich freigegebene Ergänzung.
+
+## Modulverträge
+| Bereich | Vertrag |
+|---|---|
+| packages/schema | Zod ist die Quelle für Typen und exportiertes JSON-Schema. Struktur, IDs, Referenzen, Medien, Koordinaten und Übergänge prüfen. |
+| packages/adventure-core | Reines TypeScript. resolveCommand(state, chapter, command) liefert Folgezustand und Ereignisse. Gleiche Eingabe ergibt gleiches Ergebnis. Kein DOM, Netz, Zufall oder Zugriff auf die Uhr. Solver verwendet dieselben Regeln. |
+| packages/web-client | Vite, HTML/CSS, SVG. Übersetzt Touch und Maus in Befehle und zeichnet Zustand und Ereignisse. Kein eigener Rätselstand. |
+| packages/vocab-core | Bewertet zugelassene Varianten, erzeugt eindeutige Optionen und Lernresultate. Keine Schreibrechte am Abenteuerstand. |
+| packages/backend | Cloudflare Worker authentifiziert und prüft Mitgliedschaft. Ein Durable Object je Sitzung serialisiert Spielzüge und speichert den gültigen Snapshot dauerhaft. D1 ist das geplante Ziel für Familien, Profile, Wörter, Units, Versuche und Lernstatistik. |
+
+### Inhaltsschnittstelle
+content/chapters/<id>/chapter.json und assets/ mit backgrounds, characters und objects. Gemeinsame Ressourcen in content/characters, content/assets und content/vocabulary. Schema wird in 01 implementiert.
+
+- Kopf mit schemaVersion, id, revision, title, startScene und Abschlussbedingung. Szenen definieren Bild, Ausgänge, Kartenziele, Wege, Fußpunkte, Figuren, Ziele und Sichtbedingungen.
+- Ein Ziel enthält ID, Namen, Polygon und Anker für das goldene Icon. Beide folgen der Transformation bewegter Figuren. SVG viewBox 0 0 1000 1000. Pointer über die inverse Bildschirmtransformation umrechnen. Sortierung nach Fußlinie mit stabiler ID bei Gleichstand.
+- Jeder Gegenstand hat genau einen Ort, etwa Szene, Inventar, Figur oder verbraucht. Darstellung und aktive Ziele leiten sich daraus ab. Regeln verbinden Verb, erstes und optional zweites Ziel mit Bedingungen und Effekten. Erlaubt sind Datenoperationen wie Ort wechseln, Flag setzen, Dialog auslösen und Lernanlass melden. Keine eingebetteten Skripte. Fehlende Ziele und mehrdeutige Regeln ablehnen.
+- Beispielszenario für den Testentwurf: Nehmen des Zettels in der Kantine verschiebt ihn ins Inventar. Ansehen liefert einen Hinweis. Benutzen mit einem passenden Ziel am Parkplatz setzt genau ein Flag. Wiederholen darf keinen zweiten Gegenstand erzeugen. Das ist eine Testvariante, keine Änderung der vollständigen Geschichte.
+- Snapshot enthält Formatversion, Kapitel-ID und Revision, Raum, Objektorte, Flags, Dialogstand, Abschluss und fortlaufende Zugnummer. Unbekannte Versionen kontrolliert ablehnen, niemals still zurücksetzen.
+
+## Familiengeräte und Sitzungen
+Eltern ordnen das Gerät über einen zeitlich begrenzten, einmalig einlösbaren Link zu. Danach bleibt eine widerrufbare Gerätesitzung per sicherem HttpOnly-Cookie erhalten. Nach Löschung oder Widerruf neu koppeln. Die Namensauswahl zeigt nur Familienprofile, bei gleichen Namen mit unterscheidbaren Symbolen. Interne ID statt Name verwenden. Kein Kinder-Code. Die Auswahl auf einem gemeinsam genutzten Gerät beweist nicht die Identität des Kindes. Elternfunktionen separat per PIN mit Versuchslimit schützen.
+
+Solo und Team laufen online über denselben Speicherpfad. Alle im selben Raum, Inventar gemeinsam. Der Client sendet Aktions-ID, erwartete Revision, Verb und Ziele. Server prüft Profil und Sitzung, verwirft veraltete Züge mit aktuellem Stand und beantwortet Wiederholungen ohne erneute Wirkung. Erst speichern, dann an alle verteilen. Nach Verbindungsabbruch Snapshot neu beziehen. Keine zweite maßgebliche Kopie in D1.
+
+Ein Lernanlass wird mit dem Spielzug gesichert und je berechtigtem Profil separat zugestellt. Versuch und XP je Sitzung, Anlass und Profil einmalig verbuchen. Bei Übertragungsfehler erneut zustellen, bereits gewertete Antworten nicht erneut zählen. Kein Zurückrollen des Spielzugs bei Lernfehlern. Elternstatistiken bleiben profilgebunden.
