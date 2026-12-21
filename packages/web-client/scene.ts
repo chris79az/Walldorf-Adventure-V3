@@ -75,7 +75,7 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
  }
  return {
   // Zeigt genau die gerade sichtbaren Objekte. Was fehlt, verschwindet samt Schatten, Zeichen und Hindernis.
-  show(items:Visible[],pick:(id:string)=>void,hover:(name:string)=>void){
+  show(items:Visible[],pick:(id:string)=>void,hover:(id:string)=>void){
    clear(under);clear(zones);clear(depth);layers=[...front];before=-1
    for(const it of items){
     const p=it.placement
@@ -98,14 +98,14 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
    layers.sort((a,b)=>a.y-b.y);for(const l of layers)depth.appendChild(l.el)
    for(const it of items){
     const mx=it.marker[0]/unit,label=node('text',{x:Math.max(90-mx,Math.min(0,w/unit-90-mx)),y:it.marker[1]/unit<70?52:-38});label.textContent=it.name
-    const g=node('g',{role:'button',tabindex:0,'aria-label':it.name},
+    const g=node('g',{role:'button',tabindex:0,'aria-label':it.name,'data-object':it.placement.object},
      node('polygon',{class:'hit',points:it.hotspot.join(' ')}),
      node('g',{transform:`translate(${it.marker[0]} ${it.marker[1]}) scale(${unit})`},
       node('circle',{r:45,fill:'transparent'}),node('use',{href:'#aim'}),label))
     const id=it.placement.object
     g.addEventListener('click',e=>{e.stopPropagation();pick(id)})
     g.addEventListener('keydown',e=>{if(e.key==='Enter')pick(id)})
-    g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover(it.name)})
+    g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover(id)})
     g.addEventListener('pointerleave',()=>hover(''))
     zones.appendChild(g)
    }

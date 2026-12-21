@@ -2,6 +2,7 @@ import {restore,start,type State} from '../adventure-core/index.ts'
 import type {Loaded} from '../schema/v2.ts'
 type Previous=NonNullable<Loaded['logic']['previous']>[number]
 export const storeKey=(id:string)=>'walldorf.v3.'+id
+export const learnKey='walldorf.v3-lernen' // gilt für alle Kapitel
 
 // Übernimmt Raum, Zustände und Gegenstände eines älteren Stands. Das Original wird nie verändert.
 export function convert(raw:string,from:Previous,c:Loaded['chapter']):State{

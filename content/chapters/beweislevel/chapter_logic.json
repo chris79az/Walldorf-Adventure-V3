@@ -312,14 +312,14 @@
       "target": "koffer-gelb",
       "requires": "dunkel-gesehen",
       "blocked": "Chanis Koffer brauche ich gerade nicht. Erst sehe ich in Opas Kofferraum nach der Tüte.",
-      "effects": [{"type": "move", "item": "koffer-gelb", "location": "inventory"}, {"type": "say", "dialogue": "nimm-koffer"}]
+      "effects": [{"type": "move", "item": "koffer-gelb", "location": "inventory"}, {"type": "say", "dialogue": "nimm-koffer"}, {"type": "word", "en": "suitcase"}]
     },
     {
       "verb": "nehmen",
       "target": "glocke",
       "requires": "dunkel-gesehen",
       "blocked": "Mamas Glocke brauche ich gerade nicht. Erst sehe ich in Opas Kofferraum nach der Tüte.",
-      "effects": [{"type": "move", "item": "glocke", "location": "inventory"}, {"type": "say", "dialogue": "nimm-glocke"}]
+      "effects": [{"type": "move", "item": "glocke", "location": "inventory"}, {"type": "say", "dialogue": "nimm-glocke"}, {"type": "word", "en": "bell"}]
     },
     {
       "verb": "nehmen",
@@ -442,15 +442,15 @@
     {"name": "Vorplatz", "scene": "vorplatz", "image": "assets/privat/vorplatz.webp", "blocked": "Auf dem Vorplatz bin ich schon."}
   ],
   "words": [
-    {"en": "flashlight", "de": "Taschenlampe"},
-    {"en": "trunk", "de": "Kofferraum"},
+    {"en": "torch", "de": "Taschenlampe"},
+    {"en": "boot", "de": "Kofferraum"},
     {"en": "bag", "de": "Tüte"},
     {"en": "suitcase", "de": "Koffer"},
     {"en": "bell", "de": "Glocke"},
     {"en": "shelf", "de": "Regal"},
     {"en": "light", "de": "Licht"},
     {"en": "dark", "de": "dunkel"},
-    {"en": "jump rope", "de": "Springseil"},
+    {"en": "rope", "de": "Seil"},
     {"en": "grandpa", "de": "Opa"}
   ]
 }

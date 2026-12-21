@@ -9,7 +9,7 @@
   "intro": "anfang",
   "previous": [{"key": "walldorf.v3.sap.2", "chapter": "sap-kantine", "revision": 2}],
   "flags": ["gefragt", "zugeordnet", "bereit", "strom", "offen", "gefunden"],
-  "units": [],
+  "units": ["in-der-kantine"],
   "scenes": [
     {
       "id": "kantine",
@@ -167,7 +167,8 @@
       "effects": [
         {"type": "move", "item": "zettel", "location": "consumed"},
         {"type": "flag", "flag": "bereit"},
-        {"type": "say", "dialogue": "ende"}
+        {"type": "say", "dialogue": "ende"},
+        {"type": "practice", "unit": "in-der-kantine"}
       ]
     },
     {
@@ -192,7 +193,8 @@
       "effects": [
         {"type": "move", "item": "zettel", "location": "consumed"},
         {"type": "flag", "flag": "bereit"},
-        {"type": "say", "dialogue": "ende"}
+        {"type": "say", "dialogue": "ende"},
+        {"type": "practice", "unit": "in-der-kantine"}
       ]
     },
     {"verb": "drücken", "target": "kaffee", "effects": [{"type": "say", "dialogue": "espresso"}]},
@@ -206,7 +208,7 @@
       "target": "koffer",
       "requires": "gefragt",
       "blocked": "Ich frage lieber erst Mama, bevor ich mit fremdem Gepäck verschwinde.",
-      "effects": [{"type": "move", "item": "koffer", "location": "inventory"}, {"type": "say", "dialogue": "tragen"}]
+      "effects": [{"type": "move", "item": "koffer", "location": "inventory"}, {"type": "say", "dialogue": "tragen"}, {"type": "word", "en": "suitcase"}]
     },
     {
       "verb": "benutzen",
@@ -247,7 +249,7 @@
     {
       "verb": "öffnen",
       "target": "heck",
-      "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "auf"}],
+      "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "auf"}, {"type": "word", "en": "boot"}],
       "requires": "strom",
       "unless": "offen",
       "blocked": "Verriegelt. Erst den Adapter an der Ladesäule einsetzen."
@@ -311,10 +313,14 @@
     {"name": "ZAP-Studio", "image": "assets/karte-zap-zu.webp", "blocked": "Das ZAP kommt später dran."}
   ],
   "words": [
-    {"en": "suitcase", "de": "Koffer"},
-    {"en": "ticket", "de": "Zettel"},
-    {"en": "table", "de": "Tisch"},
-    {"en": "chair", "de": "Stuhl"},
-    {"en": "coffee", "de": "Kaffee"}
+    {"en": "suitcase", "de": "Koffer", "unit": "in-der-kantine"},
+    {"en": "ticket", "de": "Zettel", "unit": "in-der-kantine"},
+    {"en": "table", "de": "Tisch", "unit": "in-der-kantine"},
+    {"en": "chair", "de": "Stuhl", "unit": "in-der-kantine"},
+    {"en": "coffee", "de": "Kaffee", "unit": "in-der-kantine"},
+    {"en": "boot", "de": "Kofferraum"},
+    {"en": "car", "de": "Auto"},
+    {"en": "bag", "de": "Tasche"},
+    {"en": "plug", "de": "Stecker"}
   ]
 }
