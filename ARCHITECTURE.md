@@ -39,7 +39,7 @@ content/chapters/<id>/chapter.json und assets/ mit backgrounds, characters und o
 
 - Kopf mit schemaVersion, id, revision, title, startScene und Abschlussbedingung. Szenen definieren Bild, Ausgänge, Kartenziele, Wege, Fußpunkte, Figuren, Ziele und Sichtbedingungen.
 - Ein Ziel enthält ID, Namen, Polygon und Anker für das goldene Icon. Beide folgen der Transformation bewegter Figuren. SVG viewBox 0 0 1000 1000. Pointer über die inverse Bildschirmtransformation umrechnen. Sortierung nach Fußlinie mit stabiler ID bei Gleichstand.
-- Jeder Gegenstand hat genau einen Ort, etwa Szene, Inventar, Figur oder verbraucht. Darstellung und aktive Ziele leiten sich daraus ab. Regeln verbinden Verb, erstes und optional zweites Ziel mit Bedingungen und Effekten. Erlaubt sind Datenoperationen wie Ort wechseln, Flag setzen, Dialog auslösen und Lernanlass melden. Keine eingebetteten Skripte. Fehlende Ziele und mehrdeutige Regeln ablehnen.
+- Jeder Gegenstand hat genau einen Ort, etwa Szene, Inventar, Figur oder verbraucht. Darstellung und aktive Ziele leiten sich daraus ab. Regeln verbinden Verb, erstes und optional zweites Ziel mit Bedingungen und Effekten. Erlaubt sind Datenoperationen wie Ort wechseln, Flag setzen, Dialog auslösen und Lernanlass melden. Keine eingebetteten Skripte. Fehlende Ziele und identische Befehlsbedingungen ablehnen.
 - Beispielszenario für den Testentwurf: Nehmen des Zettels in der Kantine verschiebt ihn ins Inventar. Ansehen liefert einen Hinweis. Benutzen mit einem passenden Ziel am Parkplatz setzt genau ein Flag. Wiederholen darf keinen zweiten Gegenstand erzeugen. Das ist eine Testvariante, keine Änderung der vollständigen Geschichte.
 - Snapshot enthält Formatversion, Kapitel-ID und Revision, Raum, Objektorte, Flags, Dialogstand, Abschluss und fortlaufende Zugnummer. Unbekannte Versionen kontrolliert ablehnen, niemals still zurücksetzen.
 
@@ -58,14 +58,33 @@ Node 24 verwenden. Mit `npm ci` installieren. `npm run check` prüft Typen, Test
 
 1. [Beispiel](content/chapters/zap-test/chapter.json) mit assets in eigenen Unterordner kopieren. Ordnername und id müssen gleich sein. IDs beginnen mit einem Kleinbuchstaben, danach sind auch Ziffern und Bindestriche erlaubt.
 2. Start, Räume, Standpunkte und Zielpolygone definieren. Ziele haben kapitelweit eindeutige IDs. Jeder Ausgang benennt ein lokales Ziel sowie Zielraum und dortigen Einstiegspunkt. Die SVGs sind Geometriedaten für den Test. Keine Demo.
-3. Gegenstand und zugehöriges Ziel teilen ihre ID. Startort ist Raum-ID, inventory oder consumed. Regeln wählen verb und target, optional with und requires. Pro Befehl eine Regel. effects enthält ausschließlich move, say, flag, clear oder practice. Beispiel: nehmen + zettel verschiebt nach inventory. benutzen + zettel + leser prüft den Zettel. Die Bestätigung setzt fertig und verweist auf unit-1.
+3. Gegenstand und zugehöriges Ziel teilen ihre ID. Startort ist Raum-ID, inventory oder consumed. Regeln wählen verb und target, optional with und Bedingungen. Mehrere Regeln werden in Dateireihenfolge geprüft. effects enthält ausschließlich move, say, flag, clear oder practice. Beispiel: nehmen + zettel verschiebt nach inventory. benutzen + zettel + leser prüft den Zettel. Die Bestätigung setzt fertig und verweist auf unit-1.
 4. `npm run schema` prüft die Kapitel und exportiert das JSON-Schema. Die Strukturprüfung allein erkennt keine fehlenden Medien oder Querverweise. Dafür ist der zweite Prüfschritt im selben Befehl erforderlich. Die Lösbarkeit gehört in Paket 02.
 
-Schema 1, Testkapitel Revision 2. requires verlangt ein gesetztes Flag, unless ein ungesetztes. blocked liefert den Sperrgrund. clear entfernt ein Flag. Dialoge mit choices bieten Antwort-IDs mit Text und Effekten. say kann zum nächsten Dialog verzweigen. Das optionale after mit flag und dialogue ersetzt bei gesetztem Flag die Antwort. Maßgeblich ist der Zustand an der Stelle des Effekts. Pro Schritt darf sich jeder Objektort und jedes Flag nur einmal ändern. Leere Antwort-Effekte beenden das Gespräch. Gehen nutzt Punkte, Ziele und Ausgänge ohne gesonderte Regel. Geben erfordert einen Empfänger und verbucht die Übergabe als consumed. Ein Gegenstand liegt genau an einem Ort. Bei einer Ablage in einem Raum muss es dort ein entsprechendes Ziel geben.
+Schema 1, Testkapitel Revision 2. requires, unless und inInventory erlauben Listen oder eine einzelne ID. blocked liefert den Sperrgrund. clear entfernt ein Flag. Dialoge mit choices bieten Antwort-IDs mit Text und Effekten. say kann zum nächsten Dialog verzweigen. Das optionale after mit flag und dialogue ersetzt bei gesetztem Flag die Antwort. Maßgeblich ist der Zustand an der Stelle des Effekts. Pro Schritt darf sich jeder Objektort und jedes Flag nur einmal ändern. Leere Antwort-Effekte beenden das Gespräch. Gehen nutzt Punkte, Ziele und Ausgänge ohne gesonderte Regel. Geben erfordert einen Empfänger und verbucht die Übergabe als consumed. Ein Gegenstand liegt genau an einem Ort. Bei einer Ablage in einem Raum muss es dort ein entsprechendes Ziel geben.
 
+
+### Regeln, Kombinationen und Kurzantworten
+
+Alle Einträge in requires müssen gesetzt sein, alle in unless fehlen, alle in inInventory im Inventar liegen. Leere Listen schränken nichts ein. Die erste vollständig passende Regel gewinnt. Spezifische Fälle gehören vor die allgemeine Antwort. Der Validator erkennt unbekannte IDs, widersprüchliche Flags und identische Bedingungsmengen auch bei vertauschter Listenreihenfolge.
+
+Beispiel für einen Dialogausschnitt mit vier Phasen. Die verwendeten IDs müssen im jeweiligen Kapitel definiert sein.
+
+```json
+[
+  {"verb":"reden","target":"chani","requires":["rueckgabe"],"effects":[{"type":"say","dialogue":"danke"}]},
+  {"verb":"reden","target":"chani","requires":["laufband","abgegeben"],"unless":["rueckgabe","fertig"],"inInventory":["zettel"],"effects":[{"type":"say","dialogue":"bereit"}]},
+  {"verb":"reden","target":"chani","requires":["laufband"],"effects":[{"type":"say","dialogue":"licht"}]},
+  {"verb":"reden","target":"chani","effects":[{"type":"say","dialogue":"frage"}]}
+]
+```
+
+Benutzen vergleicht beide Reihenfolgen innerhalb derselben Regelreihenfolge. Der angegebene zweite Szenenpartner ist der bevorzugte Laufpunkt. Geben bleibt gerichtet. Bei direkter und kombinierter Nutzung desselben Objekts wählt ein normaler Tipp die verfügbare direkte Aktion. Für die Kombination übergibt der Aufrufer `{pick: id, combine: true}`. Unter Gehen wird ein Inventartipp bereits in select und auch bei direkter Befehlsübergabe zu Ansehen.
+
+Für ein Szenenziel oder einen Gegenstand genügt etwa `"answers": {"drücken": "Der Sandsack gewinnt."}`. Ein passender Regelablauf oder expliziter Sperrgrund hat Vorrang. Ohne Regel gilt die Zielantwort vor dem Standardtext. Für wiederholte Ablehnungen übergibt der Client als viertes Argument von resolveCommand einen lokalen Variantenindex. Ohne Angabe dient die Zugnummer der Textauswahl. Der Text beeinflusst weder Spielfortschritt noch Lösbarkeit.
 
 ### Befehl und Spielstand
-Der Einstieg liegt in [packages/adventure-core/index.ts](packages/adventure-core/index.ts). Nur geprüfte Kapitel an start und resolveCommand übergeben. select hält Verb und erste Auswahl lokal. Ein vollständiger Befehl hat verb, target und optional with. Ein offener Dialog akzeptiert nur answer mit Antwort-ID oder cancel. Ungültige Aktionen liefern den unveränderten Stand, einen Grund und keine Ereignisse.
+Der Einstieg liegt in [packages/adventure-core/index.ts](packages/adventure-core/index.ts). Nur geprüfte Kapitel an start und resolveCommand übergeben. select hält Verb und erste Auswahl lokal. Ein vollständiger Befehl hat verb, target und optional with. Ein offener Dialog akzeptiert nur answer mit Antwort-ID oder cancel. Eine Ablehnung behält den Stand und enthält einen Grund. Bei sichtbaren Zielen enthält events zuerst walk zum abweichenden Standpunkt und danach reply mit dem Text. Die Bewegung gilt nur für die Darstellung. Bei Inventar oder gleichem Standpunkt entfällt walk. Ungültige Spielstände, verborgene Ziele oder unzulässige Dialogeingaben liefern keine Darstellungsereignisse.
 
 Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereignisse für Laufweg, Eingang, Übergabe, Text, Übung und Abschluss werden als Daten ausgegeben. practice meldet den Anlass an die spätere Lernintegration. Erst nach fünf Antworten darf diese den nächsten Spielabschnitt zeigen. Die Auswertung selbst gehört zu 04.
 

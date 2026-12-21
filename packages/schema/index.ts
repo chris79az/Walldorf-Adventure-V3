@@ -5,8 +5,10 @@ const label = z.string().regex(/\S/)
 const media = z.string().regex(/^assets\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:webp|svg|png)$/)
 const coord = z.number().min(0).max(1000)
 const point = z.tuple([coord, coord])
+const verb = z.enum(['gehen','reden','ansehen','nehmen','benutzen','geben','öffnen','schließen','drücken'])
+const answers = z.partialRecord(verb,label).optional()
 const target = z.strictObject({
-  id, name: label, polygon: z.array(point).min(3), anchor: point,
+  id, answers, name: label, polygon: z.array(point).min(3), anchor: point,
   waypoint: id, visibleIf: id.optional(), image: media.optional()
 })
 const scene = z.strictObject({
@@ -22,16 +24,21 @@ const effect = z.discriminatedUnion('type', [
     after:z.strictObject({flag:id,dialogue:id}).optional()}),
   z.strictObject({type:z.literal('practice'), unit:id})
 ])
-const guard = { requires:id.optional(), unless:id.optional(), blocked:label.optional() }
+// Keep chapter v1's single-flag spelling as a shorthand.
+const condition = z.union([id,z.array(id)]).optional()
+export function ids(value:string | string[] | undefined):string[] {
+  return typeof value==='string' ? [value] : value ?? []
+}
+const guard = { requires:condition, unless:condition, inInventory:condition, blocked:label.optional() }
 const choice = z.strictObject({id, text:label, effects:z.array(effect)})
 export const chapter = z.strictObject({
   schemaVersion:z.literal(1), id, title:label, revision:z.int().positive(),
   startScene:id, finishFlag:id, flags:z.array(id), units:z.array(id),
   scenes:z.array(scene).min(1),
-  items:z.array(z.strictObject({id, location:id, image:media})),
+  items:z.array(z.strictObject({id, answers, location:id, image:media})),
   dialogues:z.array(z.strictObject({id, text:label, choices:z.array(choice).min(1).optional()})),
   rules:z.array(z.strictObject({
-    verb:z.enum(['gehen','reden','ansehen','nehmen','benutzen','geben','öffnen','schließen','drücken']),
+    verb,
     target:id, with:id.optional(), ...guard, effects:z.array(effect).min(1)
   })).min(1)
 })
@@ -92,8 +99,13 @@ export function validate(input:unknown, exists:(path:string)=>boolean): Chapter 
       check(c.scenes.some(s=>s.id===item.location && s.targets.some(t=>t.id===item.id)),
         'Startziel fehlt: '+item.id)
   }
-  // One route per exact command. Guards decide whether that route is available.
-  unique(c.rules.map(r=>[r.verb,r.target,r.with].join('/')),'Befehl')
+  // Different guards may overlap. Only an identical guard is redundant.
+  unique(c.rules.map(r=>{
+    const pair = r.with ? [r.target,r.with] : [r.target]
+    if (r.verb==='benutzen') pair.sort()
+    const conditions=[r.requires,r.unless,r.inInventory].map(v=>[...new Set(ids(v))].sort())
+    return JSON.stringify([r.verb,pair,conditions])
+  }),'Befehl')
   let hasFinish = false
   function effects(list:z.infer<typeof effect>[]) {
     check(list.filter(e=>e.type==='say').length<=1,'Mehrere Dialoge in einem Schritt')
@@ -138,14 +150,13 @@ export function validate(input:unknown, exists:(path:string)=>boolean): Chapter 
   for (const r of c.rules) {
     for (const key of [r.target,r.with]) if (key)
       check(targets.has(key)||items.has(key),'Ziel fehlt: '+key)
-    if (r.requires) flag(r.requires)
-    if (r.unless) flag(r.unless)
-    check(!r.requires || r.requires!==r.unless,'Widersprüchliche Bedingung')
+    const required=ids(r.requires), absent=ids(r.unless)
+    for (const f of [...required,...absent]) flag(f)
+    for (const item of ids(r.inInventory)) check(items.has(item),'Gegenstand fehlt: '+item)
+    check(!required.some(f=>absent.includes(f)),'Widersprüchliche Bedingung')
     check(r.verb!=='gehen','Gehen wird über Wegpunkte und Ausgänge definiert')
     if (r.with) {
       check(['geben','benutzen'].includes(r.verb) && r.target!==r.with,'Ungültiges Zielpaar')
-      check(!c.rules.some(x=>x.target===r.target && x.verb===r.verb && !x.with),
-        'Direkte und kombinierte Aktion gleichzeitig')
     }
     if (r.verb==='geben' || r.verb==='nehmen') {
       check(items.has(r.target),'Gegenstand fehlt: '+r.target)

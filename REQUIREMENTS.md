@@ -41,17 +41,22 @@ Dunkelblau und Gold nach verlinktem Original in ARCHITECTURE.md. Identisches qua
 
 | Verb | Erwartetes Verhalten |
 |---|---|
-| Gehen | Boden, erreichbaren Standpunkt oder Ausgang ansteuern. |
+| Gehen | Boden, erreichbaren Standpunkt oder Ausgang ansteuern. Ein Tipp auf einen Inventargegenstand bedeutet bei Gehen automatisch Ansehen. |
 | Reden | Gespräch mit der richtigen Figur beginnen. |
 | Ansehen | Szene oder Inventar beschreiben, ohne den Gegenstand zu verbrauchen. |
 | Nehmen | Einen erreichbaren Gegenstand einmal ins Inventar übernehmen. |
-| Benutzen | Direkt anwenden oder passend zum Gegenstand ein zweites Ziel verlangen. |
+| Benutzen | Direkt anwenden oder ein zweites Ziel auswählen. A mit B und B mit A führen zur gleichen Aktion. Bei Geben bleibt die Richtung maßgeblich. |
 | Geben | Empfänger auswählen, Übergabe prüfen und Besitz genau einmal ändern. |
 | Öffnen | Zugänglichen Behälter öffnen, Sperrgrund bei verriegeltem Ziel erklären. |
 | Schließen | Geöffnetes Ziel schließen, Inhalt entsprechend ausblenden. |
 | Drücken | Taste oder Schalter betätigen und die sichtbare Wirkung zeigen. |
 
 Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Eingaben dürfen keine unbeabsichtigten Effekte erzeugen.
+
+- Mehrere Regeln für denselben Befehl stehen in Kapitelreihenfolge. Die erste vollständig passende Regel gewinnt. Vier verschiedene Gesprächsphasen müssen allein über gesetzte Flags, fehlende Flags und Inventarbesitz formulierbar sein.
+- Bei einer Ablehnung am sichtbaren Ziel zuerst zum Standpunkt laufen, dann Carlos antworten lassen. Steht er dort schon oder betrifft die Aktion nur das Inventar, direkt antworten. Kein Weg zu verdeckten oder entfernten Zielen. Ablehnungen verändern weder Rätselstand noch Inventar oder Zugnummer.
+- Für einzelne Ziele und Verben können Autoren kurze Antworten ohne eigene Regel angeben. Sonst stehen mehrere Standardtexte zur Verfügung. Beim wiederholten Versuch die lokale Variantenwahl weiterschalten.
+- Andere ausdrücklich gewählte Verben bleiben beim Inventarklick erhalten. Unterstützt ein Gegenstand direkte und kombinierte Nutzung, muss beides zugänglich sein.
 
 ## Lernen, Familie und Eltern
 Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwörter per Foto einzulesen ist erst nach V3 vorgesehen. Vorhandene Wörter bleiben erhalten. Gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
