@@ -12,12 +12,6 @@ header button,footer button{height:8cqw;flex-direction:column;gap:.2cqw}
 #progress{height:3.2cqw;font-size:2.55cqw;border-radius:3cqw;background:linear-gradient(90deg,#326781 var(--progress),#061222 var(--progress))}
 .room{background:#5b4530;position:relative;overflow:hidden;border-block:1px solid #8898aa}
 #stage{display:block;width:100%;touch-action:manipulation}
-#zones g{cursor:pointer;outline:none}
-.hit{fill:transparent;stroke-width:calc(4px*var(--unit,1))}
-#zones g:active .hit,#zones g:focus-visible .hit,.reveal .hit{stroke:#ffdb58;fill:#ffd81920}
-@media(hover:hover){#zones g:hover .hit{stroke:#ffdb58}}
-#zones text{font:32px AdventureUI;fill:white;stroke:#031121;stroke-width:9;paint-order:stroke;text-anchor:middle;visibility:hidden;pointer-events:none}
-.reveal text{visibility:visible!important}
 .speech{display:flex;align-items:center;gap:.7cqw;padding:.3cqw 2.3cqw 1.6cqw;background:linear-gradient(#b59983,#927560)}
 #line{flex:1;height:11cqw;justify-content:start;padding:.6cqw 1cqw;border-color:#ffc742;border-radius:2.6cqw;gap:1.3cqw}
 #portrait{flex:none;width:8.6cqw;height:8.6cqw;overflow:hidden;border:1px solid gold;border-radius:50%}
@@ -84,7 +78,6 @@ header button i,footer button i,#score i{width:21px;height:21px}
 #line{height:13.6cqw;min-height:0;max-height:none;cursor:pointer}
 #line div{max-height:100%}
 #line span{text-wrap:wrap}
-.plate{font:33px AdventureUI;text-anchor:middle;fill:#fff4d8}
 .place span{background-size:cover;background-position:center}
 #tray.words{grid-template-columns:1fr 1fr;align-content:center;gap:.8cqw 2cqw;font-size:3.3cqw}
 #tray.words p{grid-column:auto;margin:0;line-height:1.35}

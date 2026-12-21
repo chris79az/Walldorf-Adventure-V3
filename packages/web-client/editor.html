@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="robots" content="noindex">
+ <title>Szenen-Editor</title>
+ <link rel="stylesheet" href="/font.css">
+ <link rel="stylesheet" href="./scene.css">
+ <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+<main>
+<header>
+ <select id="chapter" aria-label="Kapitel"></select>
+ <select id="scene" aria-label="Szene"></select>
+ <button type="button" id="open">Öffnen</button>
+ <input type="file" id="files" multiple accept=".json,application/json,image/webp,image/png,image/svg+xml" hidden>
+</header>
+<div id="view"><svg id="stage" role="group"></svg></div>
+<p id="line" role="status"></p>
+<section id="work">
+ <nav id="modes"></nav>
+ <div id="panel"></div>
+ <div id="nudge" aria-label="Punkt fein verschieben"></div>
+</section>
+<footer>
+ <button type="button" id="undo">Zurück</button>
+ <button type="button" id="zoom">Zoom 1×</button>
+ <button type="button" id="preview">Vorschau</button>
+ <button type="button" id="check">Prüfen</button>
+ <button type="button" id="save" class="main">Speichern</button>
+</footer>
+</main>
+<dialog></dialog>
+<noscript>Der Editor braucht JavaScript.</noscript>
+<script type="module" src="./editor.ts"></script>
+</body></html>

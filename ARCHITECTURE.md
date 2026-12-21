@@ -135,7 +135,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 
-**Stand.** 03A und 03B gebaut. Es folgt 03C.
+**Stand.** 03A, 03B und 03C gebaut. Es folgt die unabhängige Testszene.
 
 **Lokaler Aufbau** mit Node 24. Ein autorisierter Checkout von `chris79az/walldorf-adventure` am Stand `b684803ff83108ba20eab53f53dc22f587377bac` liefert GUI, Figuren und einzelne Inventarbilder unter `assets/privat`. Beides bleibt durch `.gitignore` außerhalb des öffentlichen Repos.
 
@@ -146,7 +146,7 @@ node content/import.mjs /pfad/zum/ersten-repo
 npm run ui:dev
 ```
 
-**Hotspots** lassen sich weiter mit `tools/hotspot-editor.html` zeichnen. Der Umbau zum Geometrie-Editor ist 03C.
+**Editor.** `npm run ui:dev`, dann `/editor.html`, oder auf der Testadresse unter `/editor`. Bedienung in [EDITOR.md](docs/EDITOR.md). `packages/editor/model.ts` rechnet, `packages/web-client/editor.ts` bedient. Gezeichnet wird mit `scene.ts` wie im Spiel, geprüft mit `packages/check`. Der Editor schreibt nur `scene_geometry.json` in fester Schreibweise. Er ersetzt den früheren Hotspot-Helfer.
 
 ## Zielbild für Paket 03
 Die vier Bedienelemente übersetzen Eingaben in die neun bestehenden Kernbefehle. Nehmen, Ansehen und Reden sind direkte Aktionen. Gehen erfolgt automatisch oder durch Bodentipp. Benutzen berücksichtigt Ziel, Zustand und deklarierte Interaktionen. Eine geschlossene Klappe geöffnet, eine offene geschlossen und eine Taste gedrückt. Die Kombination aus Inventarauswahl und Ziel ergibt je nach Regel Geben oder Benutzen. Geben ist gerichtet. Ein falscher Versuch erzeugt eine passende Antwort ohne automatische Rätsellösung. Die Spiellogik bleibt im Kern. Die Oberfläche zeigt den beabsichtigten Befehl.

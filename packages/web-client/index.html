@@ -6,6 +6,7 @@
  <meta name="robots" content="noindex">
  <title>Walldorf Adventure</title>
  <link rel="stylesheet" href="/original.css">
+ <link rel="stylesheet" href="./scene.css">
  <link rel="stylesheet" href="./app.css">
  <script>
  // Meldet Startfehler sichtbar, statt eine leere Seite zu zeigen.
@@ -32,14 +33,7 @@
  <button type="button" id="settings" aria-label="Einstellungen"><i class="ref-icon" data-art="settings"></i></button>
 </header>
 <section class="room">
- <svg id="stage" aria-label="Szene" role="group">
-  <defs id="symbols">
-   <g id="aim" fill="none" stroke-linecap="round">
-    <g id="rings"><circle r="19"/><circle r="8"/><path d="M0 -25V-15 M0 25V15 M-25 0H-15 M25 0H15"/></g>
-    <use href="#rings" stroke="#080d15" stroke-width="10"/><use href="#rings" stroke="#ffd327" stroke-width="4"/>
-   </g>
-  </defs>
- </svg>
+ <svg id="stage" aria-label="Szene" role="group"></svg>
  <div class="speech">
   <div id="line" aria-live="polite"><img id="portrait" alt=""><div><b></b><span></span></div></div>
   <button type="button" id="talk" aria-label="Sprechblase"><i class="ref-icon" data-art="speech"></i></button>

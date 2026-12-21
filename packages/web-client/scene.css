@@ -1,0 +1,7 @@
+#zones g{cursor:pointer;outline:none}
+.hit{fill:transparent;stroke-width:calc(4px*var(--unit,1))}
+#zones g:active .hit,#zones g:focus-visible .hit,.reveal .hit{stroke:#ffdb58;fill:#ffd81920}
+@media(hover:hover){#zones g:hover .hit{stroke:#ffdb58}}
+#zones text{font:32px AdventureUI;fill:white;stroke:#031121;stroke-width:9;paint-order:stroke;text-anchor:middle;visibility:hidden;pointer-events:none}
+.reveal text{visibility:visible!important}
+.plate{font:33px AdventureUI;text-anchor:middle;fill:#fff4d8}

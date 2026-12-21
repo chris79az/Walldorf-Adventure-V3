@@ -13,3 +13,4 @@ for(const path of new Set([...css.match(/ui-art\/gui\/[\w./-]+\.webp/g),'ui-art/
  copyFileSync(join(base,path),join(out,path))
 }
 writeFileSync(join(out,'original.css'),css)
+writeFileSync(join(out,'font.css'),css.match(/@font-face\s*\{[^}]*\}/)[0])

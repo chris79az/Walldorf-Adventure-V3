@@ -10,6 +10,12 @@ const root='../../content/'
 export const chapters=Object.keys(logic).map(p=>p.split('/').at(-2)!)
 export const characterImage=(id:string,path:string)=>media[root+'characters/'+id+'/'+path]
 export const chapterImage=(id:string,path:string)=>media[root+'chapters/'+id+'/'+path]
+export const figures=Object.values(cast)
+// Rohdaten für den Editor, ohne Prüfung. Immer als Kopie.
+export const raw=(id:string)=>structuredClone({logic:logic[root+'chapters/'+id+'/chapter_logic.json'],
+ geometry:geometry[root+'chapters/'+id+'/scene_geometry.json']})
+export const chapterImages=(id:string)=>Object.keys(media).filter(p=>p.startsWith(root+'chapters/'+id+'/'))
+ .map(p=>p.slice((root+'chapters/'+id+'/').length))
 export function load(id:string):Loaded{
  const dir=root+'chapters/'+id+'/'
  if(!logic[dir+'chapter_logic.json'])throw Error('Kapitel nicht gefunden: '+id)

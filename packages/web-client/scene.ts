@@ -16,7 +16,7 @@ export type Visible={
  image?:string; overlay?:{url:string;box:readonly number[]}; figure?:{who:Character;images:Images}
 }
 
-function person(who:Character,images:Images){
+export function person(who:Character,images:Images){
  const body=who.body!
  const limbs=body.parts.map(p=>node('g',{},node('image',
   {href:images(p.image),x:p.box[0],y:p.box[1],width:p.box[2],height:p.box[3]})))
@@ -35,7 +35,9 @@ function person(who:Character,images:Images){
 // Zeichnet eine beliebige Szene ausschließlich aus Geometrie, Bildern und Figurendaten.
 export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,background:string,player:Character,images:Images){
  const [w,h]=geo.size,unit=w/950 // Zeichen und Schrift bleiben bei jeder Bildgröße gleich groß.
- let ground={walkable:geo.walkable,obstacles:geo.obstacles},route=planner(ground),blocked='[]'
+ let ground={walkable:geo.walkable,obstacles:geo.obstacles},blocked='[]'
+ let way:ReturnType<typeof planner>|undefined // erst beim ersten Laufen berechnet
+ const route=(a:Point,b:Point)=>(way??=planner(ground))(a,b)
  const picture=()=>node('image',{href:background,width:w,height:h,preserveAspectRatio:'none'})
  const under=node('g',{'pointer-events':'none'}),depth=node('g'),zones=node('g',{id:'zones'}),defs=node('defs')
  const goal=node('g',{'pointer-events':'none',visibility:'hidden'},
@@ -49,7 +51,11 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
   return {y:f.base,el}
  })
  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('aria-label',name);svg.style.aspectRatio=w+' / '+h;svg.style.setProperty('--unit',String(unit))
- while(svg.lastChild&&(svg.lastChild as Element).id!=='symbols')svg.removeChild(svg.lastChild)
+ clear(svg)
+ // Goldenes, schwarz umrandetes Zeichen für jedes Ziel
+ const rings=node('g',{id:'rings'},node('circle',{r:19}),node('circle',{r:8}),node('path',{d:'M0 -25V-15 M0 25V15 M-25 0H-15 M25 0H15'}))
+ defs.appendChild(node('g',{id:'aim',fill:'none','stroke-linecap':'round'},rings,
+  node('use',{href:'#rings',stroke:'#080d15','stroke-width':10}),node('use',{href:'#rings',stroke:'#ffd327','stroke-width':4})))
  for(const n of [defs,picture(),under,goal,depth])svg.appendChild(n)
  if(geo.label){
   const t=node('text',{x:0,y:12,class:'plate'});t.textContent=name.toUpperCase()
@@ -104,7 +110,7 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
     zones.appendChild(g)
    }
    const blocks=items.flatMap(it=>it.placement.blocks?[it.placement.blocks]:[]),key=JSON.stringify(blocks)
-   if(key!==blocked){blocked=key;ground={walkable:geo.walkable,obstacles:[...geo.obstacles,...blocks]};route=planner(ground)}
+   if(key!==blocked){blocked=key;ground={walkable:geo.walkable,obstacles:[...geo.obstacles,...blocks]};way=undefined}
    draw()
   },
   reveal(on:boolean){zones.classList.toggle('reveal',on)},
