@@ -65,6 +65,11 @@ test('nach dem Lesen des Anhängers stimmt jede weitere Antwort',()=>{
  expect(said(read,use('tasche'))).toEqual(['durchsucht'])
  expect(said(after(talk,paper,match),match)).toEqual(['paar-klar'])
 })
+test('Mama schickt niemanden mehr zum Einladen, wenn der Koffer schon im Auto ist',()=>{
+ const back:Command={verb:'gehen',target:'zurueck'}
+ expect(said(onwards(atCar(),back),talk)).toEqual(['losgehen'])
+ expect(said(onwards(atCar(),use('koffer','heck'),back),talk)).toEqual(['schon-drin'])
+})
 test('eine Klappe mit eingeladenem Koffer bleibt offen',()=>
  expect(onwards(atCar(),use('koffer','heck'),{verb:'schließen',target:'heck'}).flags).toContain('offen'))
 test('jeder Spielstand der vorigen Fassung geht richtig weiter',()=>{

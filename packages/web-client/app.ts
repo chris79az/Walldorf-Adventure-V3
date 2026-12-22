@@ -106,15 +106,16 @@ function dismiss(){
  else if(state.finished&&!ended&&!exercise())finale()
  else silence()
 }
-function say(text:string,speaker=player.id){
- const who=characters[speaker]!,url=who.portrait&&characterImage(speaker,who.portrait),line=el('#line')
- line.style.visibility='visible'
- el('#line b').textContent=who.name.toUpperCase()
+// Kurzes Aufleuchten, damit auch ein wiederholter Satz als Antwort erkennbar ist
+function blink(n:HTMLElement){n.classList.remove('new');void n.offsetWidth;n.classList.add('new')}
+function say(text:string,speaker=player.id,tip=false){
+ const who=characters[speaker]!,url=!tip&&who.portrait&&characterImage(speaker,who.portrait),line=el('#line')
+ line.style.visibility='visible';line.classList.toggle('hint',tip)
+ el('#line b').textContent=tip?'HINWEIS':who.name.toUpperCase()
  el('#line span').textContent=text
  el('#portrait').style.display=url?'':'none'
  if(url)el('#portrait').setAttribute('src',url)
- // Kurzes Aufleuchten, damit auch ein wiederholter Satz als Antwort erkennbar ist
- line.classList.remove('new');void line.offsetWidth;line.classList.add('new')
+ blink(line)
  mark()
 }
 function speak(id:string){const d=logic.dialogues.find(d=>d.id===id)!;say(d.text,d.speaker)}
@@ -133,8 +134,13 @@ function chapters(){
  const add=panel('Kapitel','Jedes Kapitel merkt sich seinen Stand. XP zählen für alle zusammen.')
  for(const c of series)add(c.title+(c.id===logic.id?' · hier bist du':''),()=>c.id===logic.id?modal.close():go(c.id))
 }
-// Während eines Gesprächs oder einer Wortfrage erinnert der Knopf an die offene Frage. Ein Hinweis passte nicht zu den Antworten darunter.
-const hint=()=>state.dialogue!==null||exercise()?.kind==='word'?void busy():tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
+const advice=()=>logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.'
+// Der Knopf zeigt den Hinweis als eigene Blase, die bei jedem Druck neu erscheint.
+// Während eines Gesprächs oder einer Wortfrage erinnert er an die offene Frage. Ein Hinweis passte nicht zu den Antworten darunter.
+function hint(){
+ if(state.dialogue!==null||exercise()?.kind==='word'){busy();return blink(el('#tray'))}
+ waiting=[];say(advice(),player.id,true)
+}
 
 function sentence(id=''){
  el('#intention').textContent=cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
@@ -417,7 +423,7 @@ void ready(state.room).then(()=>{
  document.documentElement.dataset.ready='1'
  el('#boot').remove()
  started=true
- if(stored.fresh||!state.turn)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue);else hint()
+ if(stored.fresh||!state.turn)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue);else tell(advice())
  const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
  if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()

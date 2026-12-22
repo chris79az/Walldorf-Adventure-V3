@@ -105,6 +105,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
   - Das Auto ist nicht abgeschlossen, das sagt Mama. Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht. Mama sagt am Ende, wo ihr eigener Koffer ist.
   - Fortschritt bis 11. Spielstände der Fassung 3 gehen ohne Verlust weiter, geprüft mit allen Lagen in `tests/staende-3.json`.
 - [x] 22.12.2026: „Geschafft!“ bei 8/9. Ursache war ein neuer Schritt ohne Übernahme alter Spielstände.
+- [x] 22.12.2026: Ist der Koffer schon im Auto, schickt Mama Carlos in der Kantine nicht mehr zum Einladen.
 - Bewusst gelassen: Der Prüfer meldet, dass Mama und das Auto sich überdecken. Sie steht davor, ein Tipp auf sie trifft immer sie.
 - [x] 22.12.2026: Texte nach dem Ende, Ablehnungen bei Mama, Koffer und Adapter, Hinweise in Ich-Form, Fortschritt sinkt nicht mehr beim Schließen der Klappe, Carlos steht nicht mehr auf dem Koffer.
 - [x] 22.12.2026: ZAP-Studio von der Karte genommen, bis es gebaut ist. Dann `map`, Schlusstext und `total` zusammen anpassen.

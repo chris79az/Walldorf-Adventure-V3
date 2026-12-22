@@ -159,6 +159,7 @@
       "text": "Gut gesehen, Carlos! Den Zettel behalte ich. Lade den Koffer schon mal ins Auto, es ist offen. Wir bringen ihn ins ZAP."
     },
     {"id": "zettel-zeigen", "speaker": "alex", "text": "Ein Abholzettel? Schau doch mal, ob er zu dem Koffer mit dem gelben Band passt."},
+    {"id": "schon-drin", "speaker": "alex", "text": "Der Koffer ist schon im Auto? Super! Geh ruhig vor, ich komme gleich nach."},
     {"id": "losgehen", "speaker": "alex", "text": "Geh schon mal zum Auto, es ist offen. Ich komme gleich nach."},
     {"id": "parkplatz-da", "speaker": "carlos", "text": "Mamas EQB. Der drängelt sogar im Stehen."},
     {"id": "kantine-da", "speaker": "carlos", "text": "Zurück in der Kantine. Die Karte bringt mich zum Auto."},
@@ -201,6 +202,7 @@
     {"id": "paar-klar", "speaker": "carlos", "text": "Auf beiden steht eine Sieben. Zettel und Koffer gehören zusammen."}
   ],
   "rules": [
+    {"verb": "reden", "target": "alex", "requires": "eingeladen", "effects": [{"type": "say", "dialogue": "schon-drin"}]},
     {"verb": "reden", "target": "alex", "requires": "bereit", "effects": [{"type": "say", "dialogue": "losgehen"}]},
     {
       "verb": "reden",

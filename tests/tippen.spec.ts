@@ -83,6 +83,28 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect(p.errors).toEqual([])
  })
 
+ for(const motion of ['reduce','no-preference'] as const)test('Hinweise-Knopf reagiert bei jedem Druck sichtbar · Bewegung '+motion,async({page})=>{
+  await page.emulateMedia({reducedMotion:motion})
+  const p=new Player(page,c),talking=e.states.find(s=>s.dialogue!==null&&!s.finished)
+  for(const s of [e.states.find(s=>s.turn>0&&s.dialogue===null&&!s.finished)!,...talking?[talking]:[],e.states.find(s=>s.finished)!]){
+   await p.open(s);await p.closeWindow();await page.waitForTimeout(700)
+   // Zählt, was wirklich auf dem Bildschirm aufblendet. Derselbe Satz ohne Aufblenden sah aus wie keine Reaktion.
+   await page.evaluate(()=>{const w=window as unknown as {seen:string[]};w.seen=[];document.addEventListener('animationstart',a=>w.seen.push(a.animationName+' '+(a.target as Element).id))})
+   for(let n=1;n<4;n++){
+    await p.tap('footer button','Hinweise');await page.waitForTimeout(700)
+    const seen=await page.evaluate(()=>(window as unknown as {seen:string[]}).seen.filter(x=>x.startsWith('appear')))
+    if(s.dialogue===null){
+     expect(seen.filter(x=>x==='appear line')).toHaveLength(n)
+     await expect(page.locator('#line b')).toHaveText('HINWEIS');await expect(page.locator('#line span')).toHaveText(c.logic.hints.find(h=>applies(h.when,s,c.logic))!.text)
+    }else{
+     expect(seen.filter(x=>x==='appear tray')).toHaveLength(n)
+     await expect(page.locator('#line span')).toHaveText(c.logic.dialogues.find(d=>d.id===s.dialogue)!.text)
+    }
+    await p.sane('Hinweis')
+   }
+  }
+ })
+
  test('alle Texte passen auf kleine und große Handys',async({page})=>{
   test.skip(!styled,'Braucht die Schrift aus dem ersten Repo')
   const p=new Player(page,c),texts=[...new Set([...c.logic.dialogues.map(d=>d.text),...c.logic.hints.map(h=>h.text),
