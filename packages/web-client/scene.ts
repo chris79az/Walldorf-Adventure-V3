@@ -113,7 +113,21 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
    if(key!==blocked){blocked=key;ground={walkable:geo.walkable,obstacles:[...geo.obstacles,...blocks]};way=undefined}
    draw()
   },
-  reveal(on:boolean){zones.classList.toggle('reveal',on)},
+  // Namen eng stehender Dinge rücken übereinander, statt sich zu verdecken.
+  reveal(on:boolean){
+   zones.classList.toggle('reveal',on)
+   if(!on)return
+   const placed:DOMRect[]=[]
+   for(const t of zones.querySelectorAll('text')){
+    t.removeAttribute('dy')
+    const r=t.getBoundingClientRect(),high=t.getBBox().height
+    let k=0
+    const at=()=>new DOMRect(r.x,r.y-k*r.height,r.width,r.height)
+    while(k<5&&placed.some(o=>{const a=at();return a.left<o.right&&o.left<a.right&&a.top<o.bottom-1&&o.top<a.bottom-1}))k++
+    if(k)t.setAttribute('dy',String(-k*high))
+    placed.push(at())
+   }
+  },
   place(p:Point){++ticket;hide();[x,y]=p;draw()},
   stop(){++ticket;hide();draw()},
   // Freies Laufen zeigt den tatsächlichen Zielpunkt, auch wenn neben den Boden getippt wurde.

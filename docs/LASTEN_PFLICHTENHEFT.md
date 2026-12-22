@@ -59,7 +59,7 @@ Ansehen, Nehmen, Reden, Benutzen, Kombinieren, Geben, Öffnen, Schließen, Drüc
 - Automatischer Vergleich von Stil oder Beleuchtung
 - Zahlenschlösser und Minispiele
 - Tragehaltungen oder zusätzliche Posen, es bleibt bei der vorhandenen Laufbewegung
-- Vokabeltrainer mit Auswertung, Profile, Datenbank und Elternbereich (Paket 04 und 05)
+- Profile, Datenbank und Elternbereich (Paket 04 Teil 2 und 05). Der Vokabeltrainer gehört zu Paket 04 Teil 1.
 - Weitere Räume des ersten Kapitels (Paket 05)
 - Multiplayer (nach dem ersten Release)
 - Ein eigenes Repo für die Umgebung (frühestens nach der Abnahme)
@@ -168,7 +168,7 @@ Die Bilder, die schon im Repo liegen, werden in 03A einmal nachgeprüft.
 | P7 | Bild, Hotspot und Fadenkreuz wechseln immer gemeinsam mit dem Zustand. Aufgenommene Gegenstände verschwinden samt Schatten. | L4, L7 |
 | P8 | Hinweise, Fortschritt, Karte, Sprecher und Wortliste kommen aus der Kapiteldatei. | L1, L4 |
 | P9 | Die Gegenstände werden aus vorhandenen Bildern freigestellt. | L4 |
-| P10 | „Kurz üben“ wird ausgelöst und angezeigt, noch ohne Wörter und Auswertung. | L4 |
+| P10 | „Kurz üben“ wird ausgelöst und angezeigt. Wörter und Auswertung kamen am 22.12.2026 mit Paket 04 Teil 1 dazu. | L4 |
 | P11 | Vorhandene Browser-Spielstände werden übernommen. Ist das nicht möglich, bleibt das Original erhalten. | L4 |
 | P12 | Bekannte Sackgassen des vorhandenen Kapitels werden in der Kapiteldatei behoben. | L9 |
 | P13 | Die untere Leiste ist an jedem Ort vollständig erreichbar. | L12 |

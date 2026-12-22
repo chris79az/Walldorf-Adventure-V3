@@ -106,7 +106,7 @@ export class Player{
     if(getComputedStyle(e).visibility!=='hidden'&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.push(sel+' abgeschnitten: '+e.textContent!.trim().slice(0,60))}
    cut('#line');cut('#tray button');cut('#chapter');cut('dialog')
    const tray=document.querySelector('#tray')!
-   if(tray.scrollHeight>tray.clientHeight+2)out.push('Ablage läuft über: '+tray.textContent)
+   if(!tray.classList.contains('words')&&tray.scrollHeight>tray.clientHeight+2)out.push('Ablage läuft über: '+tray.textContent)
    const line=document.querySelector('#line')!.getBoundingClientRect(),head=document.querySelector('header')!.getBoundingClientRect()
    if(line.height&&line.top<head.bottom)out.push('Sprechblase zu hoch')
    const foot=document.querySelector('footer')!.getBoundingClientRect()

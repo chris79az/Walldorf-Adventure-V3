@@ -93,6 +93,8 @@ Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktio
 - Drei Antworten, ein Versuch. Falsch zeigt die richtige Lösung, dann geht es weiter.
 - Nie mitten im Gespräch und nicht bei zwei Aktionen direkt hintereinander.
 - Neuladen gibt keinen zweiten Versuch und überspringt nichts.
+- Neue Fragen sind kurz gesperrt, damit ein Doppeltipp nicht versehentlich antwortet.
+- Britisches Englisch wie im Schulbuch. Das deutsche Wort muss ohne Zusammenhang eindeutig sein.
 
 **Punkte:** Wortfrage richtig 30 XP, „Kurz üben“ 10 XP je richtigem Wort. Falsch 0 XP, nie Abzüge. Für jedes Wort zählt je Art nur der erste Versuch am Tag, auch nach einem Neustart. Am nächsten Tag gibt es wieder Punkte.
 

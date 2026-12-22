@@ -48,8 +48,8 @@ Vorhandenen Helfer auf Geometrie beschränken. Import, Platzierung und Export oh
 ## 04 · Vokabeltrainer und dauerhafte Speicherung
 **Geteilt, LOS für Teil 1 am 22.12.2026.** Jeder Teil braucht ein eigenes LOS.
 
-- **Teil 1 · Vokabeln:** „Kurz üben“ mit fünf Wörtern, Wortfragen im Spielfluss und XP. Lernstand vorerst nur im Browser. Kommt mit Christophs Zustimmung vor dem wiederholten Nachweis aus 03.
-- **Teil 2 · Profile und Datenbank:** Namensauswahl, Lernstand je Kind auf dem Server, Übernahme alter Daten. Erst Testdaten, für echte Daten ein eigenes LOS.
+- **Teil 1 · Vokabeln:** „Kurz üben“ mit fünf Wörtern, Wortfragen im Spielfluss und XP. Lernstand vorerst nur im Browser. Kommt mit Christophs Zustimmung vor dem wiederholten Nachweis aus 03. Gebaut am 22.12.2026, Abnahme auf dem iPhone offen.
+- **Teil 2 · Profile und Datenbank:** Namensauswahl, Lernstand je Kind auf dem Server, Übernahme alter Daten. Erst Testdaten, für echte Daten ein eigenes LOS. Entwurf: [PLAN_PROFILE_DATENBANK.md](docs/PLAN_PROFILE_DATENBANK.md).
 
 Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Profilauswahl, Doppeltipp, Netzverlust und Fortsetzung im Einzelspielerbetrieb prüfen.
 

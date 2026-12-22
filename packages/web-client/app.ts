@@ -130,8 +130,8 @@ const exitTo=(room?:string)=>room===undefined?undefined:logic.scenes.find(s=>s.i
  .find(e=>e.to===room&&visibleTargets(state,chapter).some(t=>t.id===e.object))
 // Nach einer Antwort kurz gesperrt, damit ein Doppeltipp nicht gleich das Nächste auslöst.
 let calm=0
-function hush(n:HTMLElement){
- n.classList.add('still');clearTimeout(calm);calm=window.setTimeout(()=>{for(const x of document.querySelectorAll('.still'))x.classList.remove('still')},400)
+function hush(n:HTMLElement,ms=400){
+ n.classList.add('still');clearTimeout(calm);calm=window.setTimeout(()=>{for(const x of document.querySelectorAll('.still'))x.classList.remove('still')},ms)
 }
 function tray(){
  const area=el('#tray'),before=area.textContent,asked=area.classList.contains('answers');area.replaceChildren();area.className=''
@@ -171,7 +171,7 @@ function tray(){
  area.style.setProperty('--cols',String(Math.max(3,Math.min(5,area.childElementCount))))
  const answers=area.classList.contains('answers')
  el('.menu').classList.toggle('asking',answers)
- if((answers||asked)&&before!==area.textContent)hush(el('.menu'))
+ if((answers||asked)&&before!==area.textContent)hush(el('.menu'),area.classList.contains('quiz')?900:400)
 }
 function controls(){
  sentence()
@@ -202,6 +202,7 @@ function paint(){
 
 // Eine offene Wortfrage oder Übung kommt zuerst. Die Aktion davor zählt längst.
 function busy(){
+ if(state.dialogue!==null){speak(state.dialogue);return true}
  const e=exercise()
  if(e?.kind==='word')tell('Erst noch das Wort: '+asking(currentQuestion(learned,logic.id)!.de))
  else if(e)practice()
@@ -310,7 +311,7 @@ function panel(title:string,text:string,close='Schließen'){
  const b=button(modal,close,()=>modal.close())
  if(!modal.open)modal.showModal()
  hush(modal)
- return (label:string,click:()=>void)=>{modal.insertBefore(button(modal,label,click),b)}
+ return (label:string,click:()=>void,last=false)=>{const x=button(modal,label,click);if(!last)modal.insertBefore(x,b)}
 }
 const saved=()=>panel('Spielstand',(!learnSafe?'XP und gelernte Wörter gelten nur, bis du das Spiel schließt. ':'')+(safe?'Dein Stand wird nach jedem Schritt in diesem Browser gespeichert. ':'Dieser Stand wird nicht gespeichert. ')
  +'Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP')
@@ -325,14 +326,15 @@ function settings(){
  add(reduced?'Laufbewegung einschalten':'Laufbewegung ausschalten',()=>{reduced=!reduced;modal.close()})
  add('Spiel neu starten',()=>{
   const ask=panel('Neu starten?','Dein Stand in diesem Kapitel wird gelöscht. XP und gelernte Wörter bleiben.','Abbrechen')
-  ask('Ja, neu starten',()=>void restart())
+  // Ganz unten und kurz gesperrt, damit ein doppelter Tipp nie den Spielstand löscht.
+  ask('Ja, neu starten',()=>void restart(),true);hush(modal,1000)
  })
 }
 
 stage.addEventListener('click',e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse()),[w,h]=geo.size
  if(p.x<0||p.y<0||p.x>w||p.y>h)return
- ++job;dismiss();void scene.roam([p.x,p.y],reduced)
+ ++job;dismiss();sentence();void scene.roam([p.x,p.y],reduced)
 })
 let timer=0
 function reveal(){
@@ -370,7 +372,7 @@ void ready(state.room).then(()=>{
  document.documentElement.dataset.ready='1'
  el('#boot').remove()
  started=true
- if(stored.fresh)begin(unknown);else hint()
+ if(stored.fresh)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue);else hint()
  const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
  if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()

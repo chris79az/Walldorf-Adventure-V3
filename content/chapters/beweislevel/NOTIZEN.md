@@ -32,7 +32,7 @@ Bei der Durchsicht danach gefunden:
 
 ## Hinweise des Prüfers
 
-Vier gelbe: Je eine Regel für Mama und Chani und zwei Texte (Alex, Chani) kommen nie vor. Sie sind für die Zeit nach dem Ende gedacht, dann ist das Kapitel aber schon beendet.
+Seit dem 22.12.2026 grün. Die vier gelben Hinweise betrafen Texte für die Zeit nach dem Ende. Sie erscheinen jetzt, weil man sich nach dem Abschluss weiter umsehen kann.
 
 ## Bilder
 
