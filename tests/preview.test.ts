@@ -23,3 +23,10 @@ test('fremde Ziele und Schadcode werden nie übernommen',async()=>{
   expect((await enter('test-geheim',bad)).headers.get('location'),bad).toMatch(/^\/(?![/\\])(?!zugang)/)
  expect(await (await get('/?a="><script>')).text()).not.toContain('"><script>')
 })
+test('offen geschaltet: Spiel ohne Passwort, weiterhin ohne Suchmaschinen',async()=>{
+ const open=(offen:string,path='/')=>worker.fetch(new Request('https://test.example'+path),{...env,OFFEN:offen}) as Promise<Response>
+ const r=await open('ja','/?kapitel=test-hof')
+ expect(r.status).toBe(200);expect(await r.text()).toBe('Spiel');expect(r.headers.get('x-robots-tag')).toBe('noindex')
+ expect((await open('ja','/zugang')).headers.get('location')).toBe('/')
+ for(const wert of ['nein',''])expect((await open(wert)).status).toBe(401)
+})

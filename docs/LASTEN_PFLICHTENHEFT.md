@@ -304,7 +304,7 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 ## B9 Testadresse
 
 - Neuer Cloudflare-Worker `walldorf-claude-03a`, vorhandene Worker bleiben unverändert
-- Nur mit Passwort erreichbar, nicht öffentlich. Das Passwort liegt nur als Secret in Cloudflare.
+- Seit dem 22.12.2026 ohne Passwort, auf Christophs Anweisung. Jeder mit dem Link kommt hinein, Suchmaschinen sollen die Seite nicht aufnehmen. Mit `OFFEN` in `tools/preview/wrangler.jsonc` lässt sich der Schutz wieder einschalten.
 - Enthält nur das Spiel, keine Datenbank und keine echten Daten
 - Wird schon für den frühen Safari-Test genutzt, nicht erst zur Abnahme
 

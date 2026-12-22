@@ -38,10 +38,10 @@ Die Elternansicht mit PIN bleibt in Paket 05.
 - Der jetzige Lernstand im Browser (`walldorf.v3-lernen`) wird beim ersten Anmelden dem gewählten Namen gutgeschrieben, einmalig.
 - Zwei Geräte gleichzeitig: Antworten werden zusammengezählt. Beim Abenteuerstand gilt der neuere, vorher fragt das Spiel nach.
 - Echte Namen, Wörter und Daten kommen nie ins öffentliche Repo, auch nicht in Tests.
-- Die Namenswahl ist kein Schutz: Wer die Adresse und das Passwort kennt, kann jeden Namen wählen. So ist es entschieden.
+- Die Namenswahl ist kein Schutz: Wer die Adresse kennt, kann jeden Namen wählen. So ist es entschieden. Die Testadresse ist seit dem 22.12.2026 ohne Passwort offen. Vor echten Daten der Kinder muss das neu entschieden werden.
 
 ## Fragen an Christoph vor Schritt 1
 
 1. Welche Namen sollen zur Auswahl stehen?
 2. Bekommt jedes Kind die gleichen Schulwörter oder eine eigene Liste?
-3. Bleibt das Testpasswort vor dem Spiel, auch wenn die Freunde mitspielen?
+3. Soll das Spiel mit echten Lernständen der Kinder ohne Passwort offen bleiben?
