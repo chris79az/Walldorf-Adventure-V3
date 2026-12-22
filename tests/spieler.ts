@@ -133,7 +133,8 @@ export class Player{
    if(q.kind==='practice'){
     const last=q.answers.length+1===q.questions.length
     await this.tap('dialog button',last?'Weiterspielen':'Nächstes Wort')
-    if(last)await expect(this.page.locator('dialog')).toBeHidden()
+    // Danach verspricht kein „weiter“ mehr einen Text, der längst da war.
+    if(last){await expect(this.page.locator('dialog')).toBeHidden();await expect(this.page.locator('#line')).not.toHaveClass(/more/)}
    }
   }
  }

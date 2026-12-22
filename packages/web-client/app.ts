@@ -298,7 +298,7 @@ const price=()=>{const xp=worth(learned,logic.id,Date.now());return xp?xp+'\u00a
 const asking=(de:string)=>'Was heißt „'+de+'“ auf Englisch?'
 const verdict=(r:{ok:boolean;xp:number;already:boolean;question:{de:string;en:string}})=>
  (r.ok?'Richtig! ':'Leider nicht. ')+'„'+r.question.de+'“ heißt „'+r.question.en+'“.'
- +(r.xp?' +'+r.xp+' XP':r.ok&&r.already?' XP gibt es dafür morgen wieder.':'')
+ +(r.xp?' +'+r.xp+' XP':r.ok&&r.already?' Das Wort war heute schon dran, deshalb ohne XP.':'')
 // Ein Versuch. Hat ein anderer Tab die Frage schon beantwortet, zählt sie hier nicht noch einmal.
 function attempted(text:string,en:string){
  recall()
@@ -312,6 +312,7 @@ function guess(text:string,en:string){
  proceed()
 }
 function practice(){
+ waiting=waiting.filter(w=>w!==practice);mark() // geöffnet ist sie jetzt, egal auf welchem Weg
  const i=exercise(),q=currentQuestion(learned,logic.id)
  if(i?.kind!=='practice'||!q){if(modal.classList.contains('practice'))modal.close();return}
  const h=document.createElement('h2'),n=document.createElement('p'),p=document.createElement('p'),out=document.createElement('p')
@@ -322,7 +323,7 @@ function practice(){
   const r=attempted(o,q.en)
   if(!r)return practice()
   for(const x of options){x.disabled=true;if(x.textContent===q.en)x.classList.add('right');else if(x===b)x.classList.add('wrong')}
-  out.textContent=verdict(r)+(r.round!.done?' Geschafft: '+r.round!.right+' von '+r.round!.total+' richtig.':'')
+  out.textContent=verdict(r)+(r.round!.done?' Fertig: '+r.round!.right+' von '+r.round!.total+' richtig.':'')
   next.textContent=r.round!.done?'Weiterspielen':'Nächstes Wort';next.style.visibility='visible';if(r.round!.done)stop?.remove();controls()
  });b.lang='en';return b})
  modal.append(out)

@@ -26,10 +26,10 @@ Freigegeben von Christoph am 21.12.2026.
 - Die Reihenfolge beim Antippen ist egal.
 - Es klappt vor und nach dem Gespräch mit Mama.
 
-**Zettel geben**
+**Zettel oder Koffer zeigen** (Benutzen, dann Mama)
 
 - Verglichen und Koffer dabei: gleiches Ergebnis wie Reden, der Parkplatz wird frei.
-- Sonst behält Carlos den Zettel und sagt, was noch fehlt: vergleichen oder Koffer mitnehmen.
+- Sonst behält Carlos beides, und Mama sagt, was noch fehlt: vergleichen oder Koffer mitnehmen.
 
 **Abnahme:** Alle Reihenfolgen aus Reden, Zettel nehmen, Koffer nehmen und Vergleichen führen zum Parkplatz. Versucht Carlos den Koffer vor dem ersten Gespräch zu nehmen, sagt er wie bisher, dass er erst Mama fragt. Alle anderen Rätsel bleiben unverändert.
 
@@ -98,7 +98,7 @@ Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figur
 Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freigabe.
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
-- [ ] Zettel und Koffer kombinieren wird zu wenig angedeutet. Mama wiederholt bis dahin denselben Satz.
+- [x] 22.12.2026: Zettel und Koffer kombinieren wurde zu wenig angedeutet. Zeigt man Mama den Zettel, schlägt sie es jetzt vor.
 - [x] 22.12.2026: **Geschichte am Auto, Fassung 4.** Freigabe Christoph am 22.12.2026: „Zieh alles durch“. Drei Tester hatten unabhängig dieselben Lücken gefunden.
   - Der Koffer kommt mit „Benutzen“ in den offenen Kofferraum, danach ist er nicht mehr im Inventar und steht sichtbar neben der blauen Tasche. Auf die Tasche getippt gilt genauso. Danach bleibt die Klappe offen.
   - Am Anhänger der Tasche steht „Chani, ZAP, 7“. Erst danach steht Mama am Auto. Das Gespräch mit ihr beendet das Kapitel. In die Kantine geht es dann nicht mehr, denn dort ist Mama ins Bild gemalt.

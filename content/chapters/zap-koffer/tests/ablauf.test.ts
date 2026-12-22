@@ -9,7 +9,7 @@ const loaded=assemble(read(base+'chapter_logic.json'),read(base+'scene_geometry.
  ['alex','carlos'].map(n=>read('content/characters/'+n+'/character.json')),p=>p.startsWith('assets/privat/')||statSync(base+p).size>0,()=>true),c=loaded.chapter
 const talk:Command={verb:'reden',target:'alex'},paper:Command={verb:'nehmen',target:'zettel'},
  bag:Command={verb:'nehmen',target:'koffer'},match:Command={verb:'benutzen',target:'zettel',with:'koffer'},
- give:Command={verb:'geben',target:'zettel',with:'alex'}
+ give:Command={verb:'benutzen',target:'zettel',with:'alex'}
 const go=(s:State,cmd:Command)=>resolveCommand(s,c,cmd)
 const said=(s:State,cmd:Command)=>{const r=go(s,cmd);return r.ok?r.events.flatMap(e=>e.type==='say'?[e.dialogue]:[]):r.reason}
 const after=(...list:Command[])=>list.reduce((s,cmd)=>go(s,cmd).state,start(c))
@@ -31,12 +31,12 @@ test('Vergleichen klappt mit Koffer im Raum und im Inventar, in beiden Richtunge
  const other:Command={verb:'benutzen',target:'koffer',with:'zettel'}
  for(const s of [after(paper),after(talk,paper,bag)])for(const cmd of [match,other])expect(said(s,cmd)).toEqual(['paar'])
 })
-test('Zettel geben wirkt wie Reden, vorher behält Carlos ihn',()=>{
- expect(open(after(talk,paper,bag,match,give))).toBe(true)
- const early=go(after(talk,paper),give)
- expect(early.ok).toBe(false);expect(early.state.locations.zettel).toBe('inventory')
- // Verglichen, aber der Koffer steht noch da: Der Satz stimmt auch in dieser Lage.
- expect(said(after(talk,paper,match),give)).toContain('beides zusammen')
+test('Zettel oder Koffer zeigen wirkt wie Reden, vorher behält Carlos beides',()=>{
+ const show:Command={verb:'benutzen',target:'koffer',with:'alex'}
+ for(const it of [give,show])expect(open(after(talk,paper,bag,match,it))).toBe(true)
+ expect(said(after(talk,paper),give)).toEqual(['zettel-zeigen']);expect(after(talk,paper,give).locations.zettel).toBe('inventory')
+ expect(said(after(paper,match),give)).toEqual(['weiter']);expect(said(after(talk,bag),show)).toEqual(['wem'])
+ expect(open(after(paper,match,give,bag,show))).toBe(true)
 })
 test('jede Reihenfolge der vier Schritte führt zum Parkplatz',()=>{
  const orders=(list:Command[]):Command[][]=>list.length<2?[list]:list.flatMap((x,i)=>orders(list.filter((_,j)=>j!==i)).map(o=>[x,...o]))

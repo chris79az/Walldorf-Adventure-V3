@@ -75,7 +75,7 @@ Der Spieler sieht vier Knöpfe: **Nehmen, Ansehen, Reden, Benutzen**. Regeln ken
 | `nehmen`, `ansehen`, `reden` | gleichnamiger Knopf, dann Objekt |
 | `benutzen` | Benutzen, dann Objekt. Mit `with`: Gegenstand aus dem Inventar, dann zweites Ziel. |
 | `öffnen`, `schließen`, `drücken` | Benutzen, dann Objekt. Das Spiel wählt die Aktion, deren Regel gerade erlaubt ist. |
-| `geben` | Benutzen, Gegenstand aus dem Inventar, dann Figur |
+| `geben` | Benutzen, Gegenstand aus dem Inventar, dann Figur. Gibt es für das Paar nur eine Regel mit `benutzen`, gilt diese. |
 | `gehen` | Boden oder Karte. Dafür gibt es keine Regeln, sondern `exits`. |
 
 ## 4. Regeln
@@ -110,7 +110,7 @@ Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingung
 Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, höchstens eine Wortübung (`practice` oder `word`), jeder Gegenstand und jeder Zustand nur einmal.
 
 - `nehmen` muss den Gegenstand nach `inventory` legen, `geben` nach `consumed`.
-- Gibt eine Figur etwas Geliehenes gleich wieder zurück, braucht es einen zweiten Gegenstand mit gleichem Namen und Bild und `start: "none"`.
+- Soll eine Figur den Gegenstand ansehen, kurz benutzen oder ablehnen, ihn aber nicht behalten, passt `benutzen` mit der Figur in `with`. Der Spieler tippt dafür genau dasselbe.
 - `ansehen` darf nichts bewegen.
 - Neuer Gegenstand durch Kombinieren: Ausgangsteile nach `consumed`, den neuen mit `start: "none"` nach `inventory`.
 

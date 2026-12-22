@@ -54,10 +54,7 @@
       "name": "Kaffeemaschine",
       "type": "scenery",
       "scene": "kantine",
-      "answers": {
-        "ansehen": "Zwei Düsen, zwölf Knöpfe. Mama kennt alle auswendig.",
-        "reden": "Sie antwortet nur auf Italienisch."
-      }
+      "answers": {"ansehen": "Zwei Düsen, zwölf Knöpfe. Mama kennt alle auswendig.", "reden": "Sie antwortet nur auf Italienisch."}
     },
     {
       "id": "zettel",
@@ -65,7 +62,7 @@
       "type": "item",
       "start": "kantine",
       "icon": "assets/privat/zettel.webp",
-      "answers": {"ansehen": "ZAP. Schließfach sieben. Das ist doch Chanis Fitnessstudio!"}
+      "answers": {"ansehen": "ZAP. Schließfach sieben. Da trainiert doch meine Schwester Chani!"}
     },
     {
       "id": "koffer",
@@ -76,8 +73,7 @@
       "answers": {
         "ansehen": "Gelbes Klebeband? Mamas Koffer sah doch anders aus.",
         "öffnen": "Der gehört jemand anderem. Ich lasse ihn zu.",
-        "benutzen": "Damit komme ich hier nicht weiter.",
-        "geben": "Mama will ihn nicht. Ihr gehört er ja nicht."
+        "benutzen": "Damit komme ich hier nicht weiter."
       }
     },
     {"id": "zum-auto", "name": "Ladeparkplatz", "type": "exit", "scene": "kantine", "visibleIf": "bereit"},
@@ -111,7 +107,7 @@
       "icon": "assets/adapter.webp",
       "answers": {
         "ansehen": "Ein oranger Adapter. Die Kontakte passen zur Ladesäule.",
-        "benutzen": "Den muss ich erst aufheben.",
+        "benutzen": "Der gehört an die Ladesäule.",
         "geben": "Den brauche ich noch für die Ladesäule."
       }
     },
@@ -128,7 +124,7 @@
       "type": "scenery",
       "scene": "parkplatz",
       "visibleIf": "offen",
-      "answers": {"ansehen": "Eine blaue Tasche. Am Griff hängt ein Anhänger.", "nehmen": "Einfach mitnehmen? Erst schaue ich, wem sie gehört."}
+      "answers": {"ansehen": "Eine blaue Tasche. Am Griff hängt ein Anhänger.", "nehmen": "Die steht hier gut. Ich nehme sie nicht mit."}
     },
     {
       "id": "koffer-im-auto",
@@ -153,31 +149,20 @@
     }
   ],
   "dialogues": [
-    {
-      "id": "anfang",
-      "speaker": "carlos",
-      "text": "Gelbes Klebeband? Mamas Koffer sah doch anders aus. Ich frage sie mal."
-    },
-    {
-      "id": "frage",
-      "speaker": "alex",
-      "text": "Das ist nicht mein Projektorkoffer! Findest du heraus, wem er gehört?"
-    },
+    {"id": "anfang", "speaker": "carlos", "text": "Gelbes Klebeband? Mamas Koffer sah doch anders aus. Ich frage sie mal."},
+    {"id": "frage", "speaker": "alex", "text": "Das ist nicht mein Beamerkoffer! Findest du heraus, wem er gehört?"},
     {"id": "wem", "speaker": "alex", "text": "Und? Hast du schon herausgefunden, wem der Koffer gehört?"},
     {"id": "weiter", "speaker": "alex", "text": "Zettel und Koffer gehören zusammen! Mir gehört er nicht. Nimm ihn gleich mit."},
     {
       "id": "ende",
       "speaker": "alex",
-      "text": "Gut gesehen, Carlos! Den Zettel behalte ich. Der Koffer muss ins ZAP. Geh schon mal zum Auto, ich komme gleich nach."
+      "text": "Gut gesehen, Carlos! Den Zettel behalte ich. Lade den Koffer schon mal ins Auto, es ist offen. Wir bringen ihn ins ZAP."
     },
-    {"id": "losgehen", "speaker": "alex", "text": "Geh schon mal zum Auto. Ich komme gleich nach."},
+    {"id": "zettel-zeigen", "speaker": "alex", "text": "Ein Abholzettel? Schau doch mal, ob er zu dem Koffer mit dem gelben Band passt."},
+    {"id": "losgehen", "speaker": "alex", "text": "Geh schon mal zum Auto, es ist offen. Ich komme gleich nach."},
     {"id": "parkplatz-da", "speaker": "carlos", "text": "Mamas EQB. Der drängelt sogar im Stehen."},
     {"id": "kantine-da", "speaker": "carlos", "text": "Zurück in der Kantine. Die Karte bringt mich zum Auto."},
-    {
-      "id": "espresso",
-      "speaker": "carlos",
-      "text": "Ein Espresso für mich? Dann schlafe ich bis Weihnachten nicht mehr."
-    },
+    {"id": "espresso", "speaker": "carlos", "text": "Ein Espresso für mich? Dann schlafe ich bis Weihnachten nicht mehr."},
     {"id": "lesen", "speaker": "carlos", "text": "Vom ZAP, dem Fitnessstudio. Nummer sieben! Ob am Koffer auch eine Nummer steht?"},
     {"id": "nicht-mamas", "speaker": "carlos", "text": "Gelbes Klebeband. Mama gehört er also nicht."},
     {"id": "passt-wohl", "speaker": "carlos", "text": "Eine Buchse ist leer. Der orange Adapter könnte passen."},
@@ -187,12 +172,16 @@
     {"id": "aufheben", "speaker": "carlos", "text": "Zwei Kontakte. Den probiere ich an der Ladesäule."},
     {"id": "anzeige", "speaker": "carlos", "text": "Der Adapter sitzt, das Auto lädt."},
     {"id": "buchse", "speaker": "carlos", "text": "Die Buchse ist leer. Am Boden liegt etwas Oranges."},
-    {"id": "anschluss", "speaker": "carlos", "text": "Ich brauche das orange Verbindungsteil."},
+    {"id": "anschluss", "speaker": "carlos", "text": "Die Buchse ist leer. Das orange Teil am Boden könnte passen."},
     {"id": "laden", "speaker": "carlos", "text": "Der Adapter sitzt, das Auto bekommt Strom. Und hinten hat etwas geklickt!"},
     {"id": "innen", "speaker": "carlos", "text": "Platz für den Koffer ist da. Daneben steht eine blaue Tasche."},
     {"id": "voll", "speaker": "carlos", "text": "Der Koffer und die blaue Tasche. Mehr muss nicht mit."},
     {"id": "frei", "speaker": "carlos", "text": "Entriegelt. Jetzt kann ich die Heckklappe benutzen."},
-    {"id": "zu", "speaker": "carlos", "text": "Der Akku ist leer. Ohne Strom geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."},
+    {
+      "id": "zu",
+      "speaker": "carlos",
+      "text": "Der Akku ist leer. Ohne Strom geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."
+    },
     {"id": "auf", "speaker": "carlos", "text": "Sesam, öffne dich! Da passt der Koffer hinein, gleich neben die blaue Tasche."},
     {"id": "schliessen", "speaker": "carlos", "text": "Klappe zu. Zum Glück waren meine Finger schneller."},
     {"id": "bleibt-auf", "speaker": "carlos", "text": "Die lasse ich offen. Mama macht sie zu, wenn wir losfahren."},
@@ -207,7 +196,8 @@
       "speaker": "alex",
       "text": "Chanis Koffer? Dann haben wir die beiden vertauscht, und meiner steht im ZAP. Steig ein!"
     },
-    {"id": "einsteigen", "speaker": "alex", "text": "Steig ein! Chani wartet bestimmt schon auf ihren Koffer."}
+    {"id": "einsteigen", "speaker": "alex", "text": "Steig ein! Chani wartet bestimmt schon auf ihren Koffer."},
+    {"id": "gleich-los", "speaker": "carlos", "text": "Gleich geht es los. Chani wird Augen machen."}
   ],
   "rules": [
     {"verb": "reden", "target": "alex", "requires": "bereit", "effects": [{"type": "say", "dialogue": "losgehen"}]},
@@ -231,18 +221,13 @@
       "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "weiter"}]
     },
     {"verb": "reden", "target": "alex", "inInventory": "koffer", "effects": [{"type": "say", "dialogue": "wem"}]},
+    {"verb": "reden", "target": "alex", "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "frage"}]},
     {
-      "verb": "reden",
-      "target": "alex",
-      "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "frage"}]
-    },
-    {
-      "verb": "geben",
+      "verb": "benutzen",
       "target": "zettel",
       "with": "alex",
       "requires": "zugeordnet",
-      "inInventory": "koffer",
-      "blocked": "Ich zeige Mama beides zusammen. Erst muss der Koffer mit und der Zettel dazu passen.",
+      "inInventory": ["zettel", "koffer"],
       "effects": [
         {"type": "move", "item": "zettel", "location": "consumed"},
         {"type": "flag", "flag": "bereit"},
@@ -251,6 +236,30 @@
         {"type": "practice", "unit": "in-der-kantine"}
       ]
     },
+    {
+      "verb": "benutzen",
+      "target": "zettel",
+      "with": "alex",
+      "requires": "zugeordnet",
+      "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "weiter"}]
+    },
+    {"verb": "benutzen", "target": "zettel", "with": "alex", "effects": [{"type": "say", "dialogue": "zettel-zeigen"}]},
+    {"verb": "benutzen", "target": "koffer", "with": "alex", "requires": "bereit", "effects": [{"type": "say", "dialogue": "losgehen"}]},
+    {
+      "verb": "benutzen",
+      "target": "koffer",
+      "with": "alex",
+      "requires": "zugeordnet",
+      "inInventory": ["zettel", "koffer"],
+      "effects": [
+        {"type": "move", "item": "zettel", "location": "consumed"},
+        {"type": "flag", "flag": "bereit"},
+        {"type": "flag", "flag": "rueckweg"},
+        {"type": "say", "dialogue": "ende"},
+        {"type": "practice", "unit": "in-der-kantine"}
+      ]
+    },
+    {"verb": "benutzen", "target": "koffer", "with": "alex", "effects": [{"type": "say", "dialogue": "wem"}]},
     {"verb": "drücken", "target": "kaffee", "effects": [{"type": "say", "dialogue": "espresso"}]},
     {
       "verb": "nehmen",
@@ -262,7 +271,11 @@
       "target": "koffer",
       "requires": "gefragt",
       "blocked": "Ich frage lieber erst Mama, bevor ich mit fremdem Gepäck verschwinde.",
-      "effects": [{"type": "move", "item": "koffer", "location": "inventory"}, {"type": "say", "dialogue": "tragen"}, {"type": "word", "en": "suitcase"}]
+      "effects": [
+        {"type": "move", "item": "koffer", "location": "inventory"},
+        {"type": "say", "dialogue": "tragen"},
+        {"type": "word", "en": "suitcase"}
+      ]
     },
     {
       "verb": "benutzen",
@@ -280,27 +293,36 @@
     {"verb": "ansehen", "target": "saeule", "effects": [{"type": "say", "dialogue": "anzeige"}], "requires": "strom"},
     {"verb": "ansehen", "target": "saeule", "inInventory": "adapter", "effects": [{"type": "say", "dialogue": "passt-wohl"}]},
     {"verb": "ansehen", "target": "saeule", "effects": [{"type": "say", "dialogue": "buchse"}]},
-    {"verb": "benutzen", "target": "saeule", "inInventory": "adapter", "unless": "strom", "effects": [{"type": "say", "dialogue": "passt-wohl"}]},
-    {"verb": "ansehen", "target": "koffer", "requires": "gefragt", "blocked": "Gelbes Klebeband? Mamas Koffer sah doch anders aus.", "effects": [{"type": "say", "dialogue": "nicht-mamas"}]},
     {
       "verb": "benutzen",
       "target": "saeule",
-      "effects": [{"type": "say", "dialogue": "anschluss"}],
-      "unless": "strom"
+      "inInventory": "adapter",
+      "unless": "strom",
+      "effects": [{"type": "say", "dialogue": "passt-wohl"}]
     },
+    {
+      "verb": "ansehen",
+      "target": "koffer",
+      "requires": "gefragt",
+      "blocked": "Gelbes Klebeband? Mamas Koffer sah doch anders aus.",
+      "effects": [{"type": "say", "dialogue": "nicht-mamas"}]
+    },
+    {"verb": "benutzen", "target": "saeule", "effects": [{"type": "say", "dialogue": "anschluss"}], "unless": "strom"},
     {
       "verb": "benutzen",
       "target": "adapter",
-      "effects": [
-        {"type": "move", "item": "adapter", "location": "consumed"},
-        {"type": "flag", "flag": "strom"},
-        {"type": "say", "dialogue": "laden"}
-      ],
+      "effects": [{"type": "move", "item": "adapter", "location": "consumed"}, {"type": "flag", "flag": "strom"}, {"type": "say", "dialogue": "laden"}],
       "with": "saeule",
       "inInventory": "adapter",
       "blocked": "Erst den Adapter aufheben."
     },
-    {"verb": "ansehen", "target": "tasche", "requires": "gefunden", "blocked": "Eine blaue Tasche. Am Griff hängt ein Anhänger.", "effects": [{"type": "say", "dialogue": "durchsucht"}]},
+    {
+      "verb": "ansehen",
+      "target": "tasche",
+      "requires": "gefunden",
+      "blocked": "Eine blaue Tasche. Am Griff hängt ein Anhänger.",
+      "effects": [{"type": "say", "dialogue": "durchsucht"}]
+    },
     {"verb": "ansehen", "target": "heck", "effects": [{"type": "say", "dialogue": "voll"}], "requires": "eingeladen"},
     {"verb": "ansehen", "target": "heck", "effects": [{"type": "say", "dialogue": "innen"}], "requires": "offen"},
     {"verb": "ansehen", "target": "heck", "effects": [{"type": "say", "dialogue": "frei"}], "requires": "strom"},
@@ -308,7 +330,12 @@
     {
       "verb": "öffnen",
       "target": "heck",
-      "effects": [{"type": "flag", "flag": "offen"}, {"type": "flag", "flag": "geoeffnet"}, {"type": "say", "dialogue": "auf"}, {"type": "word", "en": "boot"}],
+      "effects": [
+        {"type": "flag", "flag": "offen"},
+        {"type": "flag", "flag": "geoeffnet"},
+        {"type": "say", "dialogue": "auf"},
+        {"type": "word", "en": "boot"}
+      ],
       "requires": "strom",
       "unless": "offen",
       "blocked": "Der Akku ist leer. Ohne Strom geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."
@@ -349,11 +376,7 @@
       "target": "tasche",
       "requires": "eingeladen",
       "blocked": "Gleich. Erst lade ich den Koffer ein.",
-      "effects": [
-        {"type": "flag", "flag": "gefunden"},
-        {"type": "clear", "flag": "rueckweg"},
-        {"type": "say", "dialogue": "ziel"}
-      ]
+      "effects": [{"type": "flag", "flag": "gefunden"}, {"type": "clear", "flag": "rueckweg"}, {"type": "say", "dialogue": "ziel"}]
     },
     {
       "verb": "reden",
@@ -361,12 +384,22 @@
       "unless": "fertig",
       "effects": [{"type": "flag", "flag": "fertig"}, {"type": "say", "dialogue": "mama-kommt"}]
     },
-    {"verb": "reden", "target": "mama-am-auto", "effects": [{"type": "say", "dialogue": "einsteigen"}]}
+    {"verb": "reden", "target": "mama-am-auto", "effects": [{"type": "say", "dialogue": "einsteigen"}]},
+    {
+      "verb": "ansehen",
+      "target": "eqb",
+      "requires": "fertig",
+      "blocked": "Mamas mattschwarzer EQB. Sogar die Felgen gucken arrogant.",
+      "effects": [{"type": "say", "dialogue": "gleich-los"}]
+    }
   ],
   "hints": [
     {"when": {"requires": "gefunden", "unless": "fertig"}, "text": "Mama ist da! Ich erzähle ihr, was am Anhänger steht."},
-    {"when": {"requires": "fertig"}, "text": "Der fremde Koffer gehört Chani. Mama und Carlos bringen ihn ins ZAP und holen dort Mamas Koffer ab."},
-    {"when": {"requires": "bereit", "scene": "kantine"}, "text": "Auf der Karte ist jetzt der Ladeparkplatz frei."},
+    {
+      "when": {"requires": "fertig"},
+      "text": "Der fremde Koffer gehört Chani. Mama und ich bringen ihn ins ZAP und holen dort Mamas Koffer ab."
+    },
+    {"when": {"requires": "bereit", "scene": "kantine"}, "text": "Weiter geht es am Auto. Die Karte bringt mich hin."},
     {"when": {"requires": "eingeladen"}, "text": "Im Kofferraum steht eine blaue Tasche. Ich benutze sie und schaue nach dem Anhänger."},
     {"when": {"requires": "offen"}, "text": "Der Koffer soll ins Auto. Ich benutze ihn mit der offenen Heckklappe."},
     {"when": {"requires": "strom"}, "text": "Hinten hat etwas geklickt. Ich benutze mal die Heckklappe."},

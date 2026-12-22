@@ -18,7 +18,8 @@ Beide Wege zum Adapter lassen sich mit beiden Enden verbinden. Alle vier Verbind
 - Der Schlüssel passt auch auf „Mamas Auto“. Mit dem Schlüssel im Inventar reicht „Benutzen“ auf Kofferraum oder Auto.
 - Ist der Kofferraum schon offen, holt Chani den Adapter trotzdem, wenn sie den Schlüssel bekommt.
 - Der Parkplatz wird frei, sobald Mama das Problem erzählt hat. So weiß Carlos immer, was er sucht.
-- `schluessel-zurueck` ist derselbe Autoschlüssel, nachdem Chani ihn zurückgegeben hat. Eine Regel mit `geben` muss den Gegenstand abgeben und kann ihn nicht selbst zurücklegen.
+- Bekommt Chani den Schlüssel, bleibt er im Inventar, denn sie gibt ihn sofort zurück. Deshalb steht dort `benutzen` statt `geben`.
+- Bricht der Spieler das Gespräch mit Chani mittendrin ab, fragt sie beim nächsten Mal direkt, ob er den Adapter leihen will.
 
 ## Bilder
 
@@ -38,5 +39,3 @@ Mama ist in der Kantine in den Hintergrund gemalt. Die privaten Bilder kommen er
 - [ ] Die blaue Tasche ist im Kofferraum klein und dunkel. Das goldene Zeichen hilft beim Finden.
 - [x] 22.12.2026: Das Schlussgespräch hatte nach dem Abschluss noch eine Antwort zum Antippen. Sie wäre nie erschienen, weil der Abschluss jedes Gespräch beendet. Jetzt ein Satz von Mama für alle vier Enden, dass Chani den Adapter abends wiederbekommt, steht bei „Geschafft!“.
 - „Nehmen“ auf die blaue Tasche gibt den Adapter nicht, sondern den Tipp hineinzugreifen. `nehmen` geht nur bei Gegenständen, die im Bild liegen.
-- Bewusst gelassen, Hinweis „Fragen zu dicht“: Die Stellen gibt das Drehbuch vor. Dazwischen liegt immer der Weg über die Karte, den der Prüfer nicht mitzählt.
-- Bewusst gelassen, Hinweis „Nie benutzt: chani-nachher“: Der Satz erscheint, wenn man nach dem Ende noch einmal zum Auto geht. So weit spielt der Prüfer nicht.

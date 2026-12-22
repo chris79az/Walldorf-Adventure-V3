@@ -7,7 +7,7 @@
   "startScene": "kantine",
   "finish": "fertig",
   "intro": "anfang",
-  "flags": ["hineingeschaut", "problem", "gefragt", "offen", "geholt", "chani-hilft", "uebergeben", "fertig"],
+  "flags": ["hineingeschaut", "problem", "foehn", "gefragt", "offen", "geholt", "chani-hilft", "uebergeben", "fertig"],
   "units": ["am-auto"],
   "scenes": [
     {
@@ -41,10 +41,7 @@
       "name": "Mamas Koffer",
       "type": "scenery",
       "scene": "kantine",
-      "answers": {
-        "nehmen": "Mamas Koffer? Den lasse ich lieber bei ihr stehen.",
-        "reden": "Der Koffer schweigt. Besonders höflich ist das nicht."
-      }
+      "answers": {"nehmen": "Mamas Koffer? Den lasse ich lieber bei ihr stehen.", "reden": "Der Koffer schweigt. Besonders höflich ist das nicht."}
     },
     {
       "id": "kaffee",
@@ -75,10 +72,7 @@
       "name": "Ladesäule",
       "type": "scenery",
       "scene": "parkplatz",
-      "answers": {
-        "nehmen": "Die ist festgeschraubt. Zum Glück für alle anderen Autos.",
-        "reden": "Sie summt nur. Wahrscheinlich ihr Lieblingslied."
-      }
+      "answers": {"nehmen": "Die ist festgeschraubt. Zum Glück für alle anderen Autos.", "reden": "Sie summt nur. Wahrscheinlich ihr Lieblingslied."}
     },
     {
       "id": "heck",
@@ -97,10 +91,7 @@
       "type": "scenery",
       "scene": "parkplatz",
       "visibleIf": "offen",
-      "answers": {
-        "nehmen": "Die ganze Tasche? Nein, die gehört Chani. Hineingreifen reicht.",
-        "reden": "Die Tasche hält dicht."
-      }
+      "answers": {"nehmen": "Die ganze Tasche? Nein, die gehört Chani. Hineingreifen reicht.", "reden": "Die Tasche hält dicht."}
     },
     {
       "id": "chani",
@@ -120,22 +111,7 @@
       "type": "item",
       "start": "none",
       "icon": "assets/privat/key.webp",
-      "answers": {
-        "ansehen": "Mamas Autoschlüssel. Den muss ich ihr wiederbringen.",
-        "reden": "Der spricht nur mit dem Auto."
-      }
-    },
-    {
-      "id": "schluessel-zurueck",
-      "name": "Autoschlüssel",
-      "type": "item",
-      "start": "none",
-      "icon": "assets/privat/key.webp",
-      "answers": {
-        "ansehen": "Mamas Autoschlüssel. Den muss ich ihr wiederbringen.",
-        "geben": "„Den bring lieber Mama“, sagt Chani.",
-        "reden": "Der spricht nur mit dem Auto."
-      }
+      "answers": {"ansehen": "Mamas Autoschlüssel. Den muss ich ihr wiederbringen.", "reden": "Der spricht nur mit dem Auto."}
     },
     {
       "id": "adapter",
@@ -145,23 +121,25 @@
       "icon": "assets/privat/adapter.webp",
       "answers": {
         "ansehen": "Chanis Reiseadapter. Vorne britisch, hinten deutsch.",
-        "reden": "Er kann bestimmt Deutsch und Englisch. Aber er sagt nichts.",
-        "geben": "„Behalt ihn“, sagt Chani. „Mama braucht ihn dringender.“"
+        "reden": "Er kann bestimmt Deutsch und Englisch. Aber er sagt nichts."
       }
     }
   ],
   "dialogues": [
-    {"id": "anfang", "speaker": "carlos", "text": "Mama hat mich gerufen. Irgendetwas passt hier nicht. Ich frage sie mal."},
+    {"id": "anfang", "speaker": "carlos", "text": "Ein paar Tage später. Mama hat mich wieder in die Kantine gerufen. Was ist diesmal los?"},
     {"id": "kantine-da", "speaker": "carlos", "text": "Wieder in der Kantine. Noch hat London nicht angerufen."},
     {"id": "parkplatz-da", "speaker": "carlos", "text": "Da ist Chani. Sie und das Auto gucken um die Wette. Das Auto verliert."},
-
     {
       "id": "mama-problem",
       "speaker": "alex",
-      "text": "London hat mir einen Beamer geschickt und ruft gleich an. Aber der Stecker passt nicht!",
+      "text": "London hat mir einen neuen Beamer geschickt und ruft gleich an. Aber der Stecker passt nicht!",
       "choices": [
         {"id": "warum", "text": "Warum passt er nicht?", "effects": [{"type": "say", "dialogue": "mama-britisch"}]},
-        {"id": "helfen", "text": "Kann ich helfen?", "effects": [{"type": "flag", "flag": "problem"}, {"type": "say", "dialogue": "mama-schickt"}]}
+        {
+          "id": "helfen",
+          "text": "Kann ich helfen?",
+          "effects": [{"type": "flag", "flag": "problem"}, {"type": "say", "dialogue": "mama-schickt"}]
+        }
       ]
     },
     {
@@ -169,7 +147,11 @@
       "speaker": "alex",
       "text": "Er ist britisch. So einer passt in keine deutsche Steckdose.",
       "choices": [
-        {"id": "und-jetzt", "text": "Und was machen wir jetzt?", "effects": [{"type": "flag", "flag": "problem"}, {"type": "say", "dialogue": "mama-schickt"}]}
+        {
+          "id": "und-jetzt",
+          "text": "Und was machen wir jetzt?",
+          "effects": [{"type": "flag", "flag": "problem"}, {"type": "say", "dialogue": "mama-schickt"}]
+        }
       ]
     },
     {
@@ -177,31 +159,48 @@
       "speaker": "alex",
       "text": "Ich brauche einen Adapter. Chani war gerade in London. Frag sie mal, sie wartet am Auto!",
       "choices": [
-        {"id": "los", "text": "Bin schon unterwegs!", "effects": []},
+        {"id": "los", "text": "Bin schon unterwegs!", "effects": [{"type": "say", "dialogue": "auf-zum-auto"}]},
         {"id": "mitkommen", "text": "Kommst du mit?", "effects": [{"type": "say", "dialogue": "mama-bleibt"}]}
       ]
     },
     {"id": "mama-bleibt", "speaker": "alex", "text": "Ich muss hierbleiben. London kann jeden Moment anrufen."},
     {"id": "mama-erinnert", "speaker": "alex", "text": "Frag Chani nach einem Adapter. Sie wartet draußen am Auto."},
-    {"id": "mama-schluessel", "speaker": "alex", "text": "Chanis Adapter ist im Auto? Hier ist der Schlüssel. Bring ihn mir bitte wieder mit."},
+    {
+      "id": "mama-schluessel",
+      "speaker": "alex",
+      "text": "Chanis Adapter ist im Auto? Hier ist der Schlüssel. Bring ihn mir bitte wieder mit."
+    },
     {"id": "mama-wartet", "speaker": "alex", "text": "Hol schnell den Adapter aus dem Auto. London kann jeden Moment anrufen."},
     {"id": "mama-freut-sich", "speaker": "alex", "text": "Du hast ihn? Super! Gib ihn mir, oder steck ihn gleich selbst an den Beamer."},
-    {"id": "mama-nachher", "speaker": "alex", "text": "Danke, Carlos! Der Beamer ist bereit. Und Chani bekommt ihren Adapter heute Abend wieder."},
-
-    {"id": "beamer-entdeckt", "speaker": "carlos", "text": "Ich schaue kurz hinein. Ein Beamer! Sein Stecker hat drei Stifte. So eine Steckdose haben wir nicht."},
-    {"id": "beamer-wieder", "speaker": "carlos", "text": "Der Beamer aus London. Drei Stifte am Stecker! So eine Steckdose haben wir nicht."},
+    {
+      "id": "mama-nachher",
+      "speaker": "alex",
+      "text": "Danke, Carlos! Der Beamer ist bereit. Und Chani bekommt ihren Adapter heute Abend wieder."
+    },
+    {
+      "id": "beamer-entdeckt",
+      "speaker": "carlos",
+      "text": "Ich schaue kurz hinein. Ein Beamer! Sein Stecker hat drei Stifte. So eine Steckdose haben wir nicht."
+    },
+    {
+      "id": "beamer-wieder",
+      "speaker": "carlos",
+      "text": "Der Beamer aus London. Drei Stifte am Stecker! So eine Steckdose haben wir nicht."
+    },
     {"id": "beamer-ohne-adapter", "speaker": "carlos", "text": "Ohne Adapter bekommt der Beamer keinen Strom."},
     {"id": "beamer-mit-adapter", "speaker": "carlos", "text": "Der Stecker hat drei Stifte, der Adapter drei Löcher. Das passt!"},
     {"id": "beamer-fertig", "speaker": "carlos", "text": "Der Beamer hat jetzt den Adapter. So passt er in unsere Steckdosen."},
-
     {"id": "kein-kakao", "speaker": "carlos", "text": "Es zischt und dampft. Kakao kommt trotzdem keiner."},
-
     {
       "id": "chani-hallo",
       "speaker": "chani",
       "text": "Hey, Carlos! Na, was suchst du?",
       "choices": [
-        {"id": "adapter-suchen", "text": "Einen Adapter für Mamas Beamer.", "effects": [{"type": "say", "dialogue": "chani-foehn"}]},
+        {
+          "id": "adapter-suchen",
+          "text": "Einen Adapter für Mamas Beamer.",
+          "effects": [{"type": "flag", "flag": "foehn"}, {"type": "say", "dialogue": "chani-foehn"}]
+        },
         {"id": "warten", "text": "Warum wartest du hier draußen?", "effects": [{"type": "say", "dialogue": "chani-training"}]}
       ]
     },
@@ -210,7 +209,11 @@
       "speaker": "chani",
       "text": "Mama fährt mich nach ihrem Anruf zum Training. Und was machst du hier?",
       "choices": [
-        {"id": "adapter-suchen-2", "text": "Ich suche einen Adapter für Mamas Beamer.", "effects": [{"type": "say", "dialogue": "chani-foehn"}]}
+        {
+          "id": "adapter-suchen-2",
+          "text": "Ich suche einen Adapter für Mamas Beamer.",
+          "effects": [{"type": "flag", "flag": "foehn"}, {"type": "say", "dialogue": "chani-foehn"}]
+        }
       ]
     },
     {
@@ -218,8 +221,12 @@
       "speaker": "chani",
       "text": "Ich habe einen! Den brauche ich beim Training für meinen Föhn aus London.",
       "choices": [
-        {"id": "der-orange", "text": "Den orangen von der Ladesäule?", "effects": [{"type": "say", "dialogue": "chani-lacht"}]},
-        {"id": "leihen", "text": "Leihst du ihn Mama?", "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "chani-tasche"}]}
+        {"id": "der-orange", "text": "Den von der Ladesäule?", "effects": [{"type": "say", "dialogue": "chani-lacht"}]},
+        {
+          "id": "leihen",
+          "text": "Leihst du ihn Mama?",
+          "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "chani-tasche"}]
+        }
       ]
     },
     {
@@ -227,7 +234,11 @@
       "speaker": "chani",
       "text": "Haha! Nicht der von der Ladesäule! Mein eigener Reiseadapter.",
       "choices": [
-        {"id": "leihen-2", "text": "Dürfen wir den leihen?", "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "chani-tasche"}]}
+        {
+          "id": "leihen-2",
+          "text": "Dürfen wir den leihen?",
+          "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "chani-tasche"}]
+        }
       ]
     },
     {
@@ -235,38 +246,41 @@
       "speaker": "chani",
       "text": "Klar, nimm ihn dir! Er steckt in meiner blauen Tasche im Kofferraum. Den Schlüssel hat Mama.",
       "choices": [
-        {"id": "danke", "text": "Danke! Ich frage Mama.", "effects": []},
+        {"id": "danke", "text": "Danke! Ich frage Mama.", "effects": [{"type": "say", "dialogue": "auf-zu-mama"}]},
         {"id": "selbst-brauchen", "text": "Brauchst du ihn heute nicht?", "effects": [{"type": "say", "dialogue": "chani-zuhause"}]}
       ]
     },
     {"id": "chani-zuhause", "speaker": "chani", "text": "Nein, ich föhne heute zu Hause. Da hat Mama noch einen Föhn."},
     {"id": "chani-erinnert", "speaker": "chani", "text": "Der Adapter steckt in meiner Tasche im Kofferraum. Den Schlüssel hat Mama."},
-    {"id": "chani-mit-schluessel", "speaker": "chani", "text": "Du hast den Schlüssel! Mach den Kofferraum auf. Oder gib ihn mir, dann hole ich den Adapter."},
+    {
+      "id": "chani-mit-schluessel",
+      "speaker": "chani",
+      "text": "Du hast den Schlüssel! Mach den Kofferraum auf. Oder gib ihn mir, dann hole ich den Adapter."
+    },
     {"id": "chani-holt", "speaker": "chani", "text": "Klack, offen! Hier ist der Adapter. Und den Schlüssel bekommst du auch zurück."},
     {"id": "chani-greif-zu", "speaker": "chani", "text": "Greif ruhig in meine blaue Tasche. Da steckt der Adapter drin."},
-    {"id": "chani-schon-offen", "speaker": "chani", "text": "Ist ja schon offen! Hier ist der Adapter. Und den Schlüssel bekommst du zurück."},
+    {
+      "id": "chani-schon-offen",
+      "speaker": "chani",
+      "text": "Ist ja schon offen! Hier ist der Adapter. Und den Schlüssel bekommst du zurück."
+    },
     {"id": "chani-bring", "speaker": "chani", "text": "Ab damit zu Mama! Ich packe hier noch um und mache dann zu."},
     {"id": "chani-schluessel-weg", "speaker": "chani", "text": "Den bring lieber Mama. Zumachen kann ich auch ohne Schlüssel."},
     {"id": "chani-lass-offen", "speaker": "chani", "text": "Lass ruhig offen! Ich packe noch um und mache dann zu."},
     {"id": "chani-nachher", "speaker": "chani", "text": "Und, passt er? Super! Ich packe hier noch um und mache dann zu."},
-
     {"id": "heck-zu", "speaker": "carlos", "text": "Der Kofferraum ist zu."},
     {"id": "heck-tasche-drin", "speaker": "carlos", "text": "Da drin ist Chanis Tasche. Ohne Schlüssel komme ich nicht dran."},
     {"id": "heck-mit-schluessel", "speaker": "carlos", "text": "Da drin ist Chanis Tasche. Und ich habe den Schlüssel!"},
     {"id": "heck-auf", "speaker": "carlos", "text": "Klack! Der Kofferraum ist offen. Da steht Chanis blaue Tasche."},
     {"id": "heck-innen", "speaker": "carlos", "text": "Der Kofferraum ist offen. Rechts steht Chanis blaue Tasche."},
     {"id": "heck-luft", "speaker": "carlos", "text": "Nur die blaue Tasche. Und sehr viel Luft."},
-
     {"id": "auto-reicht", "speaker": "carlos", "text": "Der Kofferraum ist offen. Mehr brauche ich vom Auto nicht."},
-
     {"id": "saeule-voll", "speaker": "carlos", "text": "Das Auto ist voll geladen. Hier habe ich heute nichts zu tun."},
     {"id": "saeule-schluessel", "speaker": "carlos", "text": "Das Auto ist voll geladen. Heute reicht der Schlüssel."},
-
     {"id": "tasche-voll", "speaker": "carlos", "text": "Chanis blaue Tasche. Da steckt der Adapter drin."},
     {"id": "tasche-rest", "speaker": "carlos", "text": "Nur noch Föhn und Sportsachen. Riecht nach Training."},
     {"id": "tasche-genug", "speaker": "carlos", "text": "Mehr brauche ich nicht. Der Rest gehört Chani."},
     {"id": "adapter-geholt", "speaker": "carlos", "text": "Hinten zwei Stifte, vorne drei Löcher. Das ist der Adapter!"},
-
     {"id": "schluessel-koffer", "speaker": "carlos", "text": "Der Koffer ist gar nicht abgeschlossen. Und der Schlüssel ist fürs Auto."},
     {"id": "schluessel-kaffee", "speaker": "carlos", "text": "Kaffee kochen mit dem Autoschlüssel? So modern ist die Maschine nicht."},
     {"id": "schluessel-saeule", "speaker": "carlos", "text": "Die Ladesäule braucht keinen Schlüssel. Der ist fürs Auto."},
@@ -276,8 +290,28 @@
     {"id": "adapter-auto", "speaker": "carlos", "text": "Das Auto braucht keinen Reiseadapter. Der Beamer schon."},
     {"id": "adapter-saeule", "speaker": "carlos", "text": "Falscher Adapter für die Ladesäule. Dieser ist für Mamas Beamer."},
     {"id": "adapter-zurueck", "speaker": "carlos", "text": "Zurücklegen? Nein, Mama braucht ihn für den Beamer."},
-
-    {"id": "ende", "speaker": "alex", "text": "Passt! Und da ist ja auch mein Schlüssel. Danke, Carlos! Jetzt kann London anrufen."}
+    {"id": "ende", "speaker": "alex", "text": "Passt! Und da ist ja auch mein Schlüssel. Danke, Carlos! Jetzt kann London anrufen."},
+    {"id": "auf-zum-auto", "speaker": "carlos", "text": "Auf zum Auto! Das geht über die Karte."},
+    {"id": "auf-zu-mama", "speaker": "carlos", "text": "Zurück zu Mama! Das geht über die Karte."},
+    {"id": "beamer-immer-noch", "speaker": "carlos", "text": "Immer noch ein Beamer. Und immer noch drei Stifte am Stecker."},
+    {
+      "id": "chani-nochmal",
+      "speaker": "chani",
+      "text": "Na, willst du meinen Adapter jetzt leihen?",
+      "choices": [
+        {
+          "id": "leihen-3",
+          "text": "Ja, für Mamas Beamer!",
+          "effects": [{"type": "flag", "flag": "gefragt"}, {"type": "say", "dialogue": "chani-tasche"}]
+        }
+      ]
+    },
+    {"id": "chani-behalt", "speaker": "chani", "text": "Behalt ihn! Mama braucht ihn dringender."},
+    {
+      "id": "ende-beides",
+      "speaker": "alex",
+      "text": "Mein Schlüssel, danke! Und da ist ja auch der Adapter. Passt! Jetzt kann London anrufen."
+    }
   ],
   "rules": [
     {"verb": "reden", "target": "alex", "requires": "fertig", "effects": [{"type": "say", "dialogue": "mama-nachher"}]},
@@ -295,11 +329,15 @@
     },
     {"verb": "reden", "target": "alex", "requires": "problem", "effects": [{"type": "say", "dialogue": "mama-erinnert"}]},
     {"verb": "reden", "target": "alex", "effects": [{"type": "say", "dialogue": "mama-problem"}]},
-
     {"verb": "ansehen", "target": "beamerkoffer", "requires": "fertig", "effects": [{"type": "say", "dialogue": "beamer-fertig"}]},
     {"verb": "ansehen", "target": "beamerkoffer", "inInventory": "adapter", "effects": [{"type": "say", "dialogue": "beamer-mit-adapter"}]},
     {"verb": "ansehen", "target": "beamerkoffer", "requires": "problem", "effects": [{"type": "say", "dialogue": "beamer-wieder"}]},
-    {"verb": "ansehen", "target": "beamerkoffer", "requires": "hineingeschaut", "effects": [{"type": "say", "dialogue": "beamer-wieder"}]},
+    {
+      "verb": "ansehen",
+      "target": "beamerkoffer",
+      "requires": "hineingeschaut",
+      "effects": [{"type": "say", "dialogue": "beamer-immer-noch"}]
+    },
     {
       "verb": "ansehen",
       "target": "beamerkoffer",
@@ -312,14 +350,18 @@
       "effects": [
         {"type": "move", "item": "adapter", "location": "consumed"},
         {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "schluessel-zurueck", "location": "consumed"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
         {"type": "word", "en": "plug"}
       ]
     },
     {"verb": "benutzen", "target": "beamerkoffer", "requires": "problem", "effects": [{"type": "say", "dialogue": "beamer-ohne-adapter"}]},
-    {"verb": "benutzen", "target": "beamerkoffer", "requires": "hineingeschaut", "effects": [{"type": "say", "dialogue": "beamer-wieder"}]},
+    {
+      "verb": "benutzen",
+      "target": "beamerkoffer",
+      "requires": "hineingeschaut",
+      "effects": [{"type": "say", "dialogue": "beamer-immer-noch"}]
+    },
     {
       "verb": "benutzen",
       "target": "beamerkoffer",
@@ -333,7 +375,6 @@
       "effects": [
         {"type": "move", "item": "adapter", "location": "consumed"},
         {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "schluessel-zurueck", "location": "consumed"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
         {"type": "word", "en": "plug"}
@@ -347,7 +388,6 @@
       "effects": [
         {"type": "move", "item": "adapter", "location": "consumed"},
         {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "schluessel-zurueck", "location": "consumed"},
         {"type": "flag", "flag": "uebergeben"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
@@ -365,25 +405,11 @@
         {"type": "move", "item": "adapter", "location": "consumed"},
         {"type": "flag", "flag": "uebergeben"},
         {"type": "flag", "flag": "fertig"},
-        {"type": "say", "dialogue": "ende"},
-        {"type": "word", "en": "plug"}
-      ]
-    },
-    {
-      "verb": "geben",
-      "target": "schluessel-zurueck",
-      "with": "alex",
-      "effects": [
-        {"type": "move", "item": "schluessel-zurueck", "location": "consumed"},
-        {"type": "move", "item": "adapter", "location": "consumed"},
-        {"type": "flag", "flag": "uebergeben"},
-        {"type": "flag", "flag": "fertig"},
-        {"type": "say", "dialogue": "ende"},
+        {"type": "say", "dialogue": "ende-beides"},
         {"type": "word", "en": "plug"}
       ]
     },
     {"verb": "drücken", "target": "kaffee", "effects": [{"type": "say", "dialogue": "kein-kakao"}]},
-
     {
       "verb": "reden",
       "target": "chani",
@@ -393,51 +419,45 @@
     {"verb": "reden", "target": "chani", "requires": "offen", "effects": [{"type": "say", "dialogue": "chani-greif-zu"}]},
     {"verb": "reden", "target": "chani", "inInventory": "schluessel", "effects": [{"type": "say", "dialogue": "chani-mit-schluessel"}]},
     {"verb": "reden", "target": "chani", "requires": "gefragt", "effects": [{"type": "say", "dialogue": "chani-erinnert"}]},
+    {"verb": "reden", "target": "chani", "requires": "foehn", "effects": [{"type": "say", "dialogue": "chani-nochmal"}]},
     {"verb": "reden", "target": "chani", "effects": [{"type": "say", "dialogue": "chani-hallo"}]},
-
     {
-      "verb": "geben",
+      "verb": "benutzen",
       "target": "schluessel",
       "with": "chani",
       "requires": "geholt",
-      "effects": [
-        {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "schluessel-zurueck", "location": "inventory"},
-        {"type": "say", "dialogue": "chani-schluessel-weg"}
-      ]
+      "effects": [{"type": "say", "dialogue": "chani-schluessel-weg"}],
+      "inInventory": "schluessel"
     },
     {
-      "verb": "geben",
+      "verb": "benutzen",
       "target": "schluessel",
       "with": "chani",
       "requires": "offen",
       "effects": [
-        {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "schluessel-zurueck", "location": "inventory"},
         {"type": "move", "item": "adapter", "location": "inventory"},
         {"type": "flag", "flag": "offen"},
         {"type": "flag", "flag": "geholt"},
         {"type": "flag", "flag": "chani-hilft"},
         {"type": "say", "dialogue": "chani-schon-offen"},
         {"type": "practice", "unit": "am-auto"}
-      ]
+      ],
+      "inInventory": "schluessel"
     },
     {
-      "verb": "geben",
+      "verb": "benutzen",
       "target": "schluessel",
       "with": "chani",
       "effects": [
-        {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "schluessel-zurueck", "location": "inventory"},
         {"type": "move", "item": "adapter", "location": "inventory"},
         {"type": "flag", "flag": "offen"},
         {"type": "flag", "flag": "geholt"},
         {"type": "flag", "flag": "chani-hilft"},
         {"type": "say", "dialogue": "chani-holt"},
         {"type": "practice", "unit": "am-auto"}
-      ]
+      ],
+      "inInventory": "schluessel"
     },
-
     {"verb": "ansehen", "target": "heck", "requires": "geholt", "effects": [{"type": "say", "dialogue": "heck-luft"}]},
     {"verb": "ansehen", "target": "heck", "requires": "offen", "effects": [{"type": "say", "dialogue": "heck-innen"}]},
     {"verb": "ansehen", "target": "heck", "inInventory": "schluessel", "effects": [{"type": "say", "dialogue": "heck-mit-schluessel"}]},
@@ -460,8 +480,13 @@
       "unless": "offen",
       "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "heck-auf"}]
     },
-    {"verb": "benutzen", "target": "schluessel", "with": "heck", "requires": "offen", "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]},
-
+    {
+      "verb": "benutzen",
+      "target": "schluessel",
+      "with": "heck",
+      "requires": "offen",
+      "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]
+    },
     {
       "verb": "öffnen",
       "target": "eqb",
@@ -479,8 +504,13 @@
       "unless": "offen",
       "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "heck-auf"}]
     },
-    {"verb": "benutzen", "target": "schluessel", "with": "eqb", "requires": "offen", "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]},
-
+    {
+      "verb": "benutzen",
+      "target": "schluessel",
+      "with": "eqb",
+      "requires": "offen",
+      "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]
+    },
     {"verb": "ansehen", "target": "tasche", "requires": "geholt", "effects": [{"type": "say", "dialogue": "tasche-rest"}]},
     {"verb": "ansehen", "target": "tasche", "effects": [{"type": "say", "dialogue": "tasche-voll"}]},
     {"verb": "benutzen", "target": "tasche", "requires": "geholt", "effects": [{"type": "say", "dialogue": "tasche-genug"}]},
@@ -494,45 +524,49 @@
         {"type": "practice", "unit": "am-auto"}
       ]
     },
-
     {"verb": "ansehen", "target": "saeule", "requires": "offen", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
     {"verb": "ansehen", "target": "saeule", "requires": "gefragt", "effects": [{"type": "say", "dialogue": "saeule-schluessel"}]},
     {"verb": "ansehen", "target": "saeule", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
     {"verb": "benutzen", "target": "saeule", "requires": "offen", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
     {"verb": "benutzen", "target": "saeule", "requires": "gefragt", "effects": [{"type": "say", "dialogue": "saeule-schluessel"}]},
     {"verb": "benutzen", "target": "saeule", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
-
     {"verb": "benutzen", "target": "schluessel", "with": "beamerkoffer", "effects": [{"type": "say", "dialogue": "schluessel-koffer"}]},
     {"verb": "benutzen", "target": "schluessel", "with": "kaffee", "effects": [{"type": "say", "dialogue": "schluessel-kaffee"}]},
     {"verb": "benutzen", "target": "schluessel", "with": "saeule", "effects": [{"type": "say", "dialogue": "schluessel-saeule"}]},
     {"verb": "benutzen", "target": "schluessel", "with": "tasche", "effects": [{"type": "say", "dialogue": "schluessel-tasche"}]},
     {"verb": "benutzen", "target": "schluessel", "with": "adapter", "effects": [{"type": "say", "dialogue": "schluessel-adapter"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "heck", "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "eqb", "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "beamerkoffer", "effects": [{"type": "say", "dialogue": "schluessel-koffer"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "kaffee", "effects": [{"type": "say", "dialogue": "schluessel-kaffee"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "saeule", "effects": [{"type": "say", "dialogue": "schluessel-saeule"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "tasche", "effects": [{"type": "say", "dialogue": "schluessel-tasche"}]},
-    {"verb": "benutzen", "target": "schluessel-zurueck", "with": "adapter", "effects": [{"type": "say", "dialogue": "schluessel-adapter"}]},
     {"verb": "benutzen", "target": "adapter", "with": "kaffee", "effects": [{"type": "say", "dialogue": "adapter-kaffee"}]},
     {"verb": "benutzen", "target": "adapter", "with": "eqb", "effects": [{"type": "say", "dialogue": "adapter-auto"}]},
     {"verb": "benutzen", "target": "adapter", "with": "saeule", "effects": [{"type": "say", "dialogue": "adapter-saeule"}]},
     {"verb": "benutzen", "target": "adapter", "with": "heck", "effects": [{"type": "say", "dialogue": "adapter-zurueck"}]},
-    {"verb": "benutzen", "target": "adapter", "with": "tasche", "effects": [{"type": "say", "dialogue": "adapter-zurueck"}]}
+    {"verb": "benutzen", "target": "adapter", "with": "tasche", "effects": [{"type": "say", "dialogue": "adapter-zurueck"}]},
+    {
+      "verb": "benutzen",
+      "target": "adapter",
+      "with": "chani",
+      "inInventory": "adapter",
+      "effects": [{"type": "say", "dialogue": "chani-behalt"}]
+    }
   ],
   "hints": [
-    {"when": {"requires": "fertig"}, "text": "Der Beamer ist bereit, London kann anrufen. Und Chani bekommt heute Abend ihren Adapter wieder."},
+    {
+      "when": {"requires": "fertig"},
+      "text": "Der Beamer ist bereit, London kann anrufen. Und Chani bekommt heute Abend ihren Adapter wieder."
+    },
     {"when": {"inInventory": "adapter", "scene": "kantine"}, "text": "Ich benutze den Adapter mit Mamas Koffer. Oder ich gebe ihn Mama."},
     {"when": {"inInventory": "adapter"}, "text": "Mama braucht den Adapter. Die Karte bringt mich zurück in die Kantine."},
     {"when": {"requires": "offen", "scene": "parkplatz"}, "text": "Der Adapter steckt in Chanis blauer Tasche. Ich benutze die Tasche."},
     {"when": {"requires": "offen"}, "text": "Der Adapter steckt noch in Chanis Tasche. Die Karte bringt mich zum Auto."},
-    {"when": {"inInventory": "schluessel", "scene": "parkplatz"}, "text": "Ich benutze den Schlüssel mit dem Kofferraum. Oder ich gebe ihn Chani."},
+    {
+      "when": {"inInventory": "schluessel", "scene": "parkplatz"},
+      "text": "Ich benutze den Schlüssel mit dem Kofferraum. Oder ich gebe ihn Chani."
+    },
     {"when": {"inInventory": "schluessel"}, "text": "Ich habe den Autoschlüssel. Die Karte bringt mich zum Auto."},
     {"when": {"requires": "gefragt", "scene": "kantine"}, "text": "Mama hat den Autoschlüssel. Ich rede mit ihr."},
     {"when": {"requires": "gefragt"}, "text": "Den Autoschlüssel hat Mama. Die Karte bringt mich in die Kantine."},
-    {"when": {"requires": "problem", "scene": "parkplatz"}, "text": "Ich rede mit Chani. Vielleicht hat sie einen Adapter."},
+    {"when": {"requires": "problem", "scene": "parkplatz"}, "text": "Ich rede mit Chani und frage nach einem Adapter."},
     {"when": {"requires": "problem"}, "text": "Chani wartet am Auto. Auf der Karte ist der Ladeparkplatz jetzt frei."},
-    {"when": {}, "text": "Mama hat mich gerufen. Ich rede mit ihr."}
+    {"when": {}, "text": "Mama braucht Hilfe. Ich rede mit ihr."}
   ],
   "solutions": [
     {"name": "Carlos holt den Adapter und steckt ihn an", "when": {"requires": "fertig", "unless": ["chani-hilft", "uebergeben"]}},
@@ -558,7 +592,7 @@
       "scene": "parkplatz",
       "image": "assets/karte-parkplatz.webp",
       "locked": "assets/karte-parkplatz-zu.webp",
-      "blocked": "Erst rede ich mit Mama. Sie hat mich ja gerufen."
+      "blocked": "Erst höre ich mir an, was Mama braucht."
     }
   ],
   "words": [
@@ -566,7 +600,6 @@
     {"en": "plug", "de": "Stecker", "when": {"requires": "problem"}},
     {"en": "table", "de": "Tisch"},
     {"en": "chair", "de": "Stuhl"},
-    {"en": "door", "de": "Tür", "unit": "am-auto"},
     {"en": "car", "de": "Auto", "unit": "am-auto", "when": {"requires": "problem"}},
     {"en": "sister", "de": "Schwester", "unit": "am-auto", "when": {"requires": "problem"}},
     {"en": "boot", "de": "Kofferraum", "unit": "am-auto", "when": {"requires": "gefragt"}},
