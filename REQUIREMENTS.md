@@ -119,6 +119,9 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Die vier Aktionen sind immer sofort bereit.
 - Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
 - Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
+- Was während „Kurz üben“ angetippt war, übersteht auch ein Neuladen im selben Tab.
+- Nach dem letzten Kapitel steht da, dass es das letzte ist.
+- Steht die Spielfigur vor einem Ziel, verdeckt sie auch dessen goldenes Zeichen. Was vor ihr liegt, behält seins.
 - Am Computer und quer gehalten passt alles ohne Rollen ins Fenster.
 
 ### Altstände

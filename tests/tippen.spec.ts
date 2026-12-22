@@ -121,6 +121,26 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect(p.errors).toEqual([])
  })
 
+ test('steht die Figur vor einem Ziel, verdeckt sie auch dessen Zeichen',async({page})=>{
+  const p=new Player(page,c)
+  let checked=0
+  for(const room of c.logic.scenes)for(const s of [e.states.find(s=>s.room===room.id&&!s.finished&&s.dialogue===null&&s.turn>0),e.states.findLast(s=>s.room===room.id&&!s.finished&&s.dialogue===null)])if(s){
+   const ids=visibleTargets(s,c.chapter).map(t=>t.id).filter(id=>c.geometry.scenes.find(g=>g.id===s.room)!.placements.some(q=>q.object===id)&&c.logic.objects.find(o=>o.id===id)!.type!=='figure')
+   for(const id of ids){
+    await p.open(s);await p.object(id);await expect(page.locator('#line')).toBeVisible();checked++
+    const wrong=await page.evaluate(()=>{
+     const a=document.querySelector('#actor')!.getBoundingClientRect(),mid=a.left+a.width/2
+     return [...document.querySelectorAll('#zones [data-object]')].filter(g=>{
+      const sign=g.querySelector<SVGElement>('.sign')!,r=sign.querySelector('use')!.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+      return sign.getAttribute('visibility')!=='hidden'&&g.querySelector('polygon')!.getBoundingClientRect().bottom<a.bottom-8&&Math.abs(x-mid)<a.width*.3&&y>a.top&&y<a.bottom
+     }).map(g=>g.getAttribute('data-object'))
+    })
+    expect(wrong,s.room+' vor '+id).toEqual([])
+   }
+  }
+  expect(checked).toBeGreaterThan(0);expect(p.errors).toEqual([])
+ })
+
  test('ein Finger genügt: knapp daneben trifft kleine Dinge, eine Person antippen heißt reden',async({page})=>{
   const p=new Player(page,c),answer=(s:State,a:Action)=>{const r=resolveCommand(s,c.chapter,a);return r.ok?r.events.flatMap(e=>e.type==='say'?[e.text]:[]).at(-1)!:r.reason}
   const seen=new Set<string>()
@@ -256,6 +276,10 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
    await p.open(drill.s);await p.command(drill.cmd,drill.s);await expect.poll(async()=>(await p.state())!.flags.join()).toBe(drill.next.flags.join())
    await expect(page.locator('#line')).toHaveClass(/more/);await p.object(after.id);await expect(page.locator('dialog.practice')).toBeVisible()
    await p.exercise();await expect(line).toHaveText(look(drill.next,after.id),{timeout:12000})
+   // Auch wenn mitten in der Übung neu geladen wird.
+   await p.open(drill.s);await p.command(drill.cmd,drill.s);await expect.poll(async()=>(await p.state())!.flags.join()).toBe(drill.next.flags.join())
+   await p.object(after.id);await expect(page.locator('dialog.practice')).toBeVisible();await p.answerWord(true)
+   await page.reload();await p.ready();await p.exercise();await expect(line).toHaveText(look(drill.next,after.id),{timeout:12000})
   }
   // Neu geladen bei offener Wortfrage: Der Satz passt zu dem, was darunter steht.
   const word=causing('word')
@@ -271,7 +295,7 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   await p.tap('dialog button','Umsehen');await p.tap('#tray .next')
   const follow=series[series.indexOf(c)+1]
   if(series.includes(c)&&follow){await expect(page.locator('#title')).toHaveText(follow.logic.title);await p.ready()}
-  else await expect(page.locator('dialog h2')).toHaveText('Geschafft!')
+  else{await expect(page.locator('dialog h2')).toHaveText('Geschafft!');if(series.includes(c))await expect(page.locator('dialog p')).toContainText('das letzte Kapitel')}
   expect(p.errors).toEqual([])
  })
 

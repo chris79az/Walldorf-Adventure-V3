@@ -90,8 +90,8 @@ export class Player{
   const pair=cmd.with?[cmd.target,cmd.with].sort((a,b)=>Number(bag.includes(b))-Number(bag.includes(a))):[cmd.target]
   for(const id of pair)await this.thing(id,bag)
  }
- // Ein Fenster, das man schließen darf, über seinen letzten Knopf zumachen.
- async closeWindow(){if(await this.page.locator('dialog[open]:not(.practice)').count())await this.tap('dialog button:last-of-type')}
+ // Fenster, die man schließen darf, über den untersten Knopf zumachen. „Zurück“ führt erst ins Fenster davor.
+ async closeWindow(){for(let i=0;i<3&&await this.page.locator('dialog[open]:not(.practice)').count();i++)await this.tap('dialog>button:last-of-type')}
  async restart(){
   await this.tap('footer button','Einstellungen');await this.tap('dialog button','Spiel neu starten');await this.tap('dialog button','Ja, neu starten')
   await expect(this.page.locator('dialog')).toBeHidden()

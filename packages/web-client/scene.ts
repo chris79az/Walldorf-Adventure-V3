@@ -66,8 +66,8 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
  }
  svg.appendChild(zones)
 
- const actor=person(player,images)
- let shown:Visible[]=[]
+ const actor=person(player,images);actor.el.id='actor'
+ let shown:Visible[]=[],signs:{at:Point;base:number;el:SVGElement}[]=[]
  // Was der Finger meint: Kleine Dinge zählen auch knapp daneben als getroffen.
  function aim(e:MouseEvent,direct?:string){
   const m=svg.getScreenCTM()
@@ -79,6 +79,9 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
  const hide=()=>{clearTimeout(fade);goal.setAttribute('visibility','hidden')}
  function draw(step=0){
   actor.pose(x,y,scaleAt(geo,y),left,step)
+  // Steht die Figur vor einem Ziel, verdeckt sie auch dessen Zeichen. Was vor ihr liegt, behält seins.
+  const tall=scaleAt(geo,y)*player.heightCm,wide=tall*.2+12*unit
+  for(const s of signs)s.el.setAttribute('visibility',s.base<y&&Math.abs(s.at[0]-x)<wide&&s.at[1]<y&&s.at[1]>y-tall-12*unit?'hidden':'visible')
   const position=layers.filter(l=>l.y<=y).length
   if(position!==before){before=position;depth.insertBefore(actor.el,layers[position]?.el??null)}
  }
@@ -86,7 +89,7 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
   aim,
   // Zeigt genau die gerade sichtbaren Objekte. Was fehlt, verschwindet samt Schatten, Zeichen und Hindernis.
   show(items:Visible[],pick:(id:string)=>void,hover:(id:string,e:PointerEvent)=>void){
-   shown=items
+   shown=items;signs=[]
    clear(under);clear(zones);clear(depth);layers=[...front];before=-1
    for(const it of items){
     const p=it.placement
@@ -109,10 +112,12 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
    layers.sort((a,b)=>a.y-b.y);for(const l of layers)depth.appendChild(l.el)
    for(const it of items){
     const mx=it.marker[0]/unit,label=node('text',{x:Math.max(90-mx,Math.min(0,w/unit-90-mx)),y:it.marker[1]/unit<70?52:-38});label.textContent=it.name
+    const sign=node('g',{class:'sign'},node('circle',{r:45,fill:'transparent'}),node('use',{href:'#aim'}))
+    signs.push({at:it.marker,base:it.placement.at?.[1]??Math.max(...it.hotspot.map(q=>q[1])),el:sign})
     const g=node('g',{role:'button',tabindex:0,'aria-label':it.name,'data-object':it.placement.object},
      node('polygon',{class:'hit',points:it.hotspot.join(' ')}),
      node('g',{transform:`translate(${it.marker[0]} ${it.marker[1]}) scale(${unit})`},
-      node('circle',{r:45,fill:'transparent'}),node('use',{href:'#aim'}),label))
+      sign,label))
     const id=it.placement.object
     g.addEventListener('click',e=>{e.stopPropagation();pick(aim(e,id)??id)})
     g.addEventListener('keydown',e=>{if(e.key==='Enter')pick(id)})

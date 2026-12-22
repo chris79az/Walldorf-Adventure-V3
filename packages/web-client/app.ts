@@ -129,9 +129,9 @@ function speak(id:string){const d=logic.dialogues.find(d=>d.id===id)!;say(d.text
 const tell=(text:string)=>{waiting=[];say(text)}
 function finale(){
  clearTimeout(closing);ended=true;waiting=[];silence()
+ const next=following(),last=!next&&series.some(c=>c.id===logic.id)
  const add=panel('Geschafft!',(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Das Kapitel ist gelöst.')
-  +' Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP','Umsehen')
- const next=following()
+  +' Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP'+(last?'. Das war bisher das letzte Kapitel.':''),'Umsehen')
  if(next)add('Weiter: '+next.title,()=>go(next.id))
  add('Von vorn spielen',()=>void restart())
  controls()
@@ -263,7 +263,7 @@ function tray(){
   }
  }
  // Nach dem Abschluss führt von überall ein Weg zurück zum Fenster mit dem nächsten Kapitel.
- if(state.finished&&ended&&tab!=='Vokabeln'){const next=following();(next?tile(area,'Weiter',next.title,()=>go(next.id)):button(area,'Weiter',finale)).classList.add('next')}
+ if(state.finished&&ended&&tab!=='Vokabeln'){const next=following();(next?tile(area,'Weiter',next.title,()=>go(next.id)):tile(area,'Abschluss','Kapitel geschafft',finale)).classList.add('next')}
  // Mehr als drei Dinge rücken zusammen, statt unten herauszufallen.
  area.style.setProperty('--cols',String(Math.max(3,Math.min(5,area.childElementCount))))
  const answers=area.classList.contains('answers')
@@ -301,18 +301,31 @@ function paint(){
 
 // Eine offene Wortfrage oder Übung kommt zuerst. Die Aktion davor zählt längst.
 // retry: Was der Spieler gerade wollte. Schiebt sich die Übung davor, geht es danach genau damit weiter.
+// Die Aktion steht auch im Tab, damit sie ein Neuladen mitten in der Übung übersteht.
+const wishKey='walldorf.v3-danach'
 let retry:(()=>void)|undefined
-function busy(wish?:()=>void){
+const forget=()=>{try{sessionStorage.removeItem(wishKey)}catch{/* nichts gemerkt */}}
+function remember(){
+ try{
+  const w=JSON.parse(sessionStorage.getItem(wishKey)??'null')
+  if(w?.chapter===logic.id&&typeof w.action?.verb==='string'&&typeof w.action.target==='string')retry=()=>void run(w.action)
+ }catch{/* dann ohne */}
+}
+function busy(wish?:()=>void,action?:Action){
  if(state.dialogue!==null){remind();return true}
  const e=exercise()
  if(e?.kind==='word')tell('Erst noch das Wort: '+asking(currentQuestion(learned,logic.id)!.de))
- else if(e){retry=wish;practice()}
+ else if(e){
+  retry=wish
+  forget();try{if(action)sessionStorage.setItem(wishKey,JSON.stringify({chapter:logic.id,action}))}catch{/* dann gilt sie nur bis zum Neuladen */}
+  practice()
+ }
  else if(over())finale()
  else return false
  return true
 }
 function pick(id:string){
- if(busy(()=>pick(id)))return
+ if(busy(()=>pick(id),verb==='benutzen'?undefined:{verb:meant(id),target:id}))return
  if(verb!=='benutzen')return void run({verb:meant(id),target:id})
  if(first===id){choose('benutzen');return tell('Mit sich selbst geht das nicht. Ich brauche etwas anderes dazu.')}
  if(first)return void run(pairAction(chapter,first,id,objects.get(id)!.type==='figure'))
@@ -321,7 +334,7 @@ function pick(id:string){
  ++job;first=id;controls();tell('Wem gebe ich das, oder womit benutze ich es?')
 }
 async function run(action:Action){
- if(busy(()=>void run(action)))return
+ if(busy(()=>void run(action),action))return
  verb='ansehen';chosen=false;first='';leaving=action.verb==='gehen';controls()
  const mine=++job,seen=visibleTargets(state,chapter)
  const focus=[action.with,action.target].find(id=>seen.some(t=>t.id===id))
@@ -424,7 +437,7 @@ modal.addEventListener('close',()=>{
  modal.className=''
  if(!started)return
  if(again&&exercise()?.kind==='practice')return practice()
- const wish=retry;retry=undefined
+ const wish=retry;retry=undefined;if(again)forget()
  if(wish)wish();else proceed()
 })
 
@@ -505,6 +518,7 @@ void ready(state.room).then(()=>{
  started=true
  if(stored.fresh||!state.turn)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue)
  else if(exercise()?.kind==='word')busy();else tell(advice())
+ if(exercise()?.kind==='practice'&&!optional())remember()
  const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
  if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()
