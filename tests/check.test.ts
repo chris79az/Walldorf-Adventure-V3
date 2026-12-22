@@ -99,6 +99,7 @@ const yellow:[string,string,(p:Parts)=>void][]=[
  ['Zweimal reden, dazwischen nur einstecken','Gespräch doppelt',({l})=>{l.flags.push('test-eins','test-zwei');l.progress.steps.push({requires:'test-eins'},{requires:'test-zwei'});l.progress.total+=2
   l.rules.unshift({verb:'reden',target:'test-chefin',requires:'test-eins',unless:'test-zwei',inInventory:'test-klinge',effects:[{type:'flag',flag:'test-zwei'},{type:'say',dialogue:'test-tipp'}]},
    {verb:'reden',target:'test-chefin',unless:'test-eins',effects:[{type:'flag',flag:'test-eins'},{type:'say',dialogue:'test-tipp'}]})}],
+ ['Person ohne eigenen Satz für Nehmen','Satz für Dinge bei einer Person',({l})=>{delete object(l,'test-chefin').answers.nehmen}],
  ['Offener Zustand reagiert nur am Rand','Reagiert nicht überall',({g})=>{const v=g.scenes[0].placements.find((p:Loose)=>p.object==='test-kiste').states[0];v.hotspot=[[300,40],[360,40],[360,50],[300,50]]}],
  ['Einstecken klappt nur mit Benutzen','Unnatürliche Aktion',({l})=>{object(l,'test-griff').start='none';delete l.solutions;l.progress.steps.push({moved:'test-griff'});l.progress.total++
   l.rules.unshift({verb:'drücken',target:'test-kiste',unless:'test-auf',effects:[{type:'move',item:'test-griff',location:'inventory'},{type:'say',dialogue:'test-nimm'}]})}],

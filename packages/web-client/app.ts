@@ -4,13 +4,17 @@ import {applies,barred,current,standId} from '../schema/v2.ts'
 import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,worth,type Learning} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords,series} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
-import {learnKey,open,storeKey} from './store.ts'
+import {lastKey,learnKey,open,storeKey} from './store.ts'
 
 const el=(s:string)=>document.querySelector<HTMLElement>(s)!
 const stage=document.querySelector<SVGSVGElement>('#stage')!
 const modal=document.querySelector('dialog')!
-const loaded=load(new URLSearchParams(location.search).get('kapitel')??home)
+// Ohne Angabe in der Adresse geht es dort weiter, wo zuletzt gespielt wurde.
+let last:string|null=null
+try{last=localStorage.getItem(lastKey)}catch{/* dann beginnt das erste Kapitel */}
+const loaded=load(new URLSearchParams(location.search).get('kapitel')??series.find(c=>c.id===last)?.id??home)
 const {logic,geometry,characters,chapter}=loaded
+if(series.some(c=>c.id===logic.id))try{localStorage.setItem(lastKey,logic.id)}catch{/* siehe oben */}
 const player=characters[logic.player]!
 const picture=(path:string)=>chapterImage(logic.id,path)!
 const objects=new Map(logic.objects.map(o=>[o.id,o]))
@@ -42,6 +46,7 @@ if(stored.fresh&&learned.runs[logic.id])learn(restartRun(learned,logic.id))
 const exercise=()=>state.dialogue===null?pending(learned,logic.id):undefined
 // chosen: Der Spieler hat den Knopf selbst gewählt. Ohne Wahl heißt eine Person antippen, mit ihr zu reden.
 let verb:Button='ansehen',chosen=false,first='',tab:Tab='Karte',attempt=0,job=0
+let leaving=false,resting=[-1,-1] // unterwegs zu einem anderen Ort; Stelle des letzten Klicks ins Bild
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const motionKey='walldorf.v3.laufbewegung'
 try{const wish=localStorage.getItem(motionKey);if(wish)reduced=wish==='aus'}catch{/* dann gilt die Einstellung des Geräts */}
@@ -94,8 +99,9 @@ async function enter(){
 
 // Textfeld. Weitere Texte warten, bis der aktuelle geschlossen wird. Ein kleines „weiter“ zeigt das an.
 let waiting:(()=>void)[]=[],closing=0,ended=false
+const over=()=>state.finished&&!ended&&!exercise()
 const mark=()=>{
- el('#line').classList.toggle('more',waiting.length>0)
+ el('#line').classList.toggle('more',waiting.length>0||over())
  const on=el('#line').style.visibility!=='hidden'
  el('#talk').classList.toggle('active',on);el('#talk').setAttribute('aria-pressed',String(on))
 }
@@ -104,7 +110,7 @@ function dismiss(){
  const next=waiting.shift()
  if(next)next()
  else if(exercise()?.kind==='practice')practice()
- else if(state.finished&&!ended&&!exercise())finale()
+ else if(over())finale()
  else silence()
 }
 // Kurzes Aufleuchten, damit auch ein wiederholter Satz als Antwort erkennbar ist
@@ -128,6 +134,7 @@ function finale(){
  const next=series[series.findIndex(c=>c.id===logic.id)+1]
  if(next&&series.some(c=>c.id===logic.id))add('Weiter: '+next.title,()=>go(next.id))
  add('Von vorn spielen',()=>void restart())
+ controls()
 }
 const go=(id:string)=>{location.search='?kapitel='+id}
 // Jedes Kapitel hat seinen eigenen Spielstand, XP und Wörter gelten für alle.
@@ -139,16 +146,25 @@ const advice=()=>logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich sc
 // Der Knopf zeigt den Hinweis als eigene Blase, die bei jedem Druck neu erscheint.
 // Während eines Gesprächs oder einer Wortfrage erinnert er an die offene Frage. Ein Hinweis passte nicht zu den Antworten darunter.
 function hint(){
- if(state.dialogue!==null||exercise()?.kind==='word'){busy();return blink(el('#tray'))}
- waiting=[];say(advice(),player.id,true)
+ if(state.dialogue!==null)return remind(true)
+ if(exercise()?.kind==='word'){busy();return blink(el('#tray'))}
+ waiting=state.finished?[finale]:[];say(advice(),player.id,true)
+}
+// Mitten im Gespräch: sagen, dass jemand auf Antwort wartet. „weiter“ zeigt die Frage noch einmal.
+function remind(tip=false){
+ const d=logic.dialogues.find(d=>d.id===state.dialogue)!
+ waiting=[()=>speak(d.id)]
+ say(d.speaker===player.id?'Erst suche ich eine der Antworten aus.':characters[d.speaker]!.name+' wartet auf meine Antwort. Ich suche eine aus.',player.id,tip)
+ blink(el('#tray'))
 }
 
 // Was ein Tipp auf dieses Ziel jetzt auslöst
 function meant(id:string):Button{return !chosen&&objects.get(id)?.type==='figure'?'reden':verb}
 function sentence(id=''){
- el('#intention').textContent=cap(meant(id))+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
+ el('#intention').textContent=!id&&!chosen?'Ansehen oder Reden …':cap(meant(id))+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
 }
-function choose(v:Button,own=true){++job;scene.stop();verb=v;chosen=own;first='';controls()}
+// Ein Knopf gilt für den nächsten Tipp. Was die Figur gerade tut, bringt sie noch zu Ende.
+function choose(v:Button,own=true){verb=v;chosen=own;first='';controls()}
 function change(t:Tab){tab=t;controls()}
 
 const exitTo=(room?:string)=>room===undefined?undefined:logic.scenes.find(s=>s.id===state.room)!.exits
@@ -182,7 +198,10 @@ function tray(){
  }else if(tab==='Karte')for(const m of logic.map){
   const here=m.scene===state.room,exit=exitTo(m.scene)
   const b=button(area,m.name,()=>{
-   if(here)tell('Hier bin ich schon.')
+   if(here){
+    if(leaving){++job;scene.stop();leaving=false;controls();tell('Dann bleibe ich doch hier.')}
+    else tell('Hier bin ich schon.')
+   }
    else if(exit)void run({verb:'gehen',target:exit.object})
    else tell(barred(m,state,logic))
   })
@@ -197,22 +216,25 @@ function tray(){
   for(const v of words){const p=document.createElement('p');p.textContent=v.en+' · '+v.de;area.append(p)}
  }else{
   const bag=inventory(state)
-  if(!bag.length)message('Gerade nichts dabei.')
+  if(!bag.length&&!(state.finished&&ended))message('Gerade nichts dabei.')
   for(const id of bag){
    const b=button(area,label(id),()=>pick(id)),img=new Image()
    img.alt='';img.src=picture(objects.get(id)!.icon!);b.prepend(img);b.classList.toggle('active',first===id)
   }
  }
+ // Nach dem Abschluss führt von überall ein Weg zurück zum Fenster mit dem nächsten Kapitel.
+ if(state.finished&&ended&&tab!=='Vokabeln')button(area,'Weiter',finale).className='next'
  // Mehr als drei Dinge rücken zusammen, statt unten herauszufallen.
  area.style.setProperty('--cols',String(Math.max(3,Math.min(5,area.childElementCount))))
  const answers=area.classList.contains('answers')
  el('.menu').classList.toggle('asking',answers)
- if((answers||asked)&&before!==area.textContent)hush(el('.menu'),area.classList.contains('quiz')?900:400)
+ // Die vier Aktionen bleiben immer bereit. Gesperrt ist nur, was unter dem Finger gewechselt hat.
+ if((answers||asked)&&before!==area.textContent)for(const n of answers?[area]:[area,el('#tabs')])hush(n,area.classList.contains('quiz')?900:400)
 }
 function controls(){
  sentence()
  for(const b of document.querySelectorAll<HTMLElement>('#actions button,#tabs button')){
-  const on=b.dataset.key===verb||b.dataset.key===tab
+  const on=b.dataset.key===(chosen?verb:'')||b.dataset.key===tab
   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
  }
  const {steps,total}=logic.progress,done=steps.filter(w=>applies(w,state,logic)).length
@@ -233,19 +255,24 @@ function paint(){
    ...(overlay?{overlay:{url:picture(overlay.image),box:overlay.box}}:{}),
    ...(who&&placement.at?{figure:{who:characters[who]!,images:(p:string)=>characterImage(who,p)!}}:{})}]
  })
- scene.show(items,pick,sentence);controls()
+ // Liegt die Maus nach einem Klick noch da, will der Spieler nichts Neues. Dann bleibt die Anzeige neutral.
+ scene.show(items,pick,(id,e)=>{if(!id||e.clientX!==resting[0]||e.clientY!==resting[1])sentence(id)});controls()
 }
 
 // Eine offene Wortfrage oder Übung kommt zuerst. Die Aktion davor zählt längst.
-function busy(){
- if(state.dialogue!==null){speak(state.dialogue);return true}
+// retry: Was der Spieler gerade wollte. Schiebt sich die Übung davor, geht es danach genau damit weiter.
+let retry:(()=>void)|undefined
+function busy(wish?:()=>void){
+ if(state.dialogue!==null){remind();return true}
  const e=exercise()
  if(e?.kind==='word')tell('Erst noch das Wort: '+asking(currentQuestion(learned,logic.id)!.de))
- else if(e)practice()
- return !!e
+ else if(e){retry=wish;practice()}
+ else if(over())finale()
+ else return false
+ return true
 }
 function pick(id:string){
- if(busy())return
+ if(busy(()=>pick(id)))return
  if(verb!=='benutzen')return void run({verb:meant(id),target:id})
  if(first===id){choose('benutzen');return tell('Mit sich selbst geht das nicht. Ich brauche etwas anderes dazu.')}
  if(first)return void run(pairAction(chapter,first,id,objects.get(id)!.type==='figure'))
@@ -254,7 +281,8 @@ function pick(id:string){
  ++job;first=id;controls();tell('Wem gebe ich das, oder womit benutze ich es?')
 }
 async function run(action:Action){
- if(busy())return
+ if(busy(()=>void run(action)))return
+ verb='ansehen';chosen=false;first='';leaving=action.verb==='gehen';controls()
  const mine=++job,seen=visibleTargets(state,chapter)
  const focus=[action.with,action.target].find(id=>seen.some(t=>t.id===id))
  el('#intention').textContent=cap(action.verb)+(action.verb==='gehen'?' · ':' ')+label(action.target)+(action.with?(action.verb==='geben'?' an ':' mit ')+label(action.with):'')
@@ -265,13 +293,15 @@ async function run(action:Action){
  // Ist inzwischen ein Fenster offen, wartet die Aktion, bis es geschlossen ist. Sie geht nicht verloren.
  while(modal.open)await new Promise(done=>modal.addEventListener('close',done,{once:true}))
  if(mine!==job)return
- verb='ansehen';chosen=false;first=''
+ leaving=false
  if(!state.finished)return commit(action)
  const end=afterwards(state,chapter,action,attempt++),moved=end.state.room!==state.room
  state=end.state;persist()
  if(moved){await enter();tab='Karte'}
  paint()
  if(end.dialogue)speak(end.dialogue);else if(end.text)tell(end.text)
+ // „Los geht's!“ soll auch wirklich weiterführen.
+ if(action.verb!=='ansehen'&&action.verb!=='gehen'){waiting=[finale];mark()}
 }
 async function reply(command:Command){++job;waiting=[];silence();await commit(command)}
 async function commit(command:Command){
@@ -301,7 +331,7 @@ function proceed(){
  if(e?.kind==='practice'){
   if(e.free||e.answers.length||el('#line').style.visibility==='hidden')practice()
   else if(!waiting.includes(practice)){waiting.push(practice);mark()}
- }else if(!e&&state.finished&&!ended)closing=window.setTimeout(()=>{if(!modal.open)finale()},1500+60*(el('#line span').textContent?.length??0))
+ }else if(!e&&state.finished&&!ended)closing=window.setTimeout(()=>{if(!modal.open)finale()},1000+45*(el('#line span').textContent?.length??0))
 }
 
 const price=()=>{const xp=worth(learned,logic.id,Date.now());return xp?xp+'\u00a0XP':'heute schon dran, ohne XP'}
@@ -351,7 +381,10 @@ modal.addEventListener('close',()=>{
  const again=modal.classList.contains('practice')
  if(again&&optional())quit()
  modal.className=''
- if(started){if(again&&exercise()?.kind==='practice')practice();else proceed()}
+ if(!started)return
+ if(again&&exercise()?.kind==='practice')return practice()
+ const wish=retry;retry=undefined
+ if(wish)wish();else proceed()
 })
 
 function panel(title:string,text:string,close='Schließen'){
@@ -383,6 +416,7 @@ function settings(){
  })
 }
 
+stage.addEventListener('click',e=>{resting=[e.clientX,e.clientY]},true)
 stage.addEventListener('click',e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse()),[w,h]=geo.size
  if(p.x<0||p.y<0||p.x>w||p.y>h)return
@@ -406,7 +440,7 @@ el('#show').onclick=reveal
 el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'&&l.textContent?.trim()?'visible':'hidden';mark()}
 document.addEventListener('keydown',e=>{
  if(modal.open)return
- if(e.key==='Escape')choose('ansehen',false)
+ if(e.key==='Escape'){++job;scene.stop();choose('ansehen',false)}
  if(e.code==='Space'&&!(e.target as Element).closest('button')){e.preventDefault();reveal()}
 })
 el('#title').textContent=logic.title;el('#chapter').classList.toggle('long',logic.title.length>12)
@@ -428,7 +462,8 @@ void ready(state.room).then(()=>{
  document.documentElement.dataset.ready='1'
  el('#boot').remove()
  started=true
- if(stored.fresh||!state.turn)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue);else tell(advice())
+ if(stored.fresh||!state.turn)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue)
+ else if(exercise()?.kind==='word')busy();else tell(advice())
  const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
  if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()

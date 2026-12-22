@@ -44,19 +44,6 @@ footer i{width:5cqw;height:5cqw}
 dialog{background:#081d2e;color:#ffe9bb;border:1px solid #ffcd39;border-radius:12px;width:min(90%,420px);font:17px/1.35 system-ui}
 dialog::backdrop{background:#00122299}
 dialog button{width:100%;padding:10px;margin-top:12px}
-@media(min-width:800px){
-main{display:grid;grid-template-columns:48fr 52fr;width:min(98%,150dvh);gap:8px;align-items:center}
-header,footer{grid-column:1/-1}
-.room,.menu,header,footer{container-type:inline-size}
-header,footer{height:10cqh;display:flex;justify-content:space-around;padding:4px;margin:0;font-size:18px}
-header img{width:140px;height:100%}
-header button,footer button{height:100%;font-size:16px;flex:1;gap:3px}
-#score{font-size:18px;width:25%}
-#progress{height:18px;font-size:16px}
-header button i,footer button i,#score i{width:21px;height:21px}
-.menu{padding:6px;gap:8px}
-#tray{height:13cqw}
-}
 #score .ref-icon{display:inline-block;background-image:url(/ui-art/gui/icons/star.webp)}
 #line{height:auto;min-height:12cqw;max-height:21cqw}
 #line div{max-height:19cqw}
@@ -104,7 +91,6 @@ header button i,footer button i,#score i{width:21px;height:21px}
 /* Knopf links über die ganze Höhe, die Wörter rechts daneben. So passen mehr Zeilen. */
 #tray.words{grid-auto-rows:auto;grid-template-columns:.62fr 1fr 1fr}
 #tray.words button{grid-row:1/span 9;position:sticky;top:0;height:calc(var(--tray) - 2px);font-size:3.6cqw;padding:0}
-@media(min-width:800px){#tray.words button{font-size:16px}}
 #tray.answers{grid-auto-rows:minmax(44px,1fr)}
 .menu.asking #tabs{display:none}
 #tray.answers{grid-template-columns:1fr 1fr;height:calc(var(--tabs) + var(--gap) + var(--tray));align-content:stretch;overflow:auto;gap:1.6cqw}
@@ -124,7 +110,6 @@ dialog p{margin:.4em 0}
  #stage{flex:0 1 auto;min-height:0;width:100%}
  .menu{--tabs:clamp(36px,5dvh,12cqw);--tray:clamp(17cqw,14.5dvh - 24px,31cqw)}
 }
-@media(min-width:800px){#stage{max-height:calc(80dvh - 112px)}.room{background:#06121e}.menu{--tray:13cqw;--gap:8px}}
 /* Erst zeigen, wenn die Bilder der Szene da sind */
 html:not([data-ready]) main{visibility:hidden;position:absolute}
 /* Langer Kapitelname: Bild daneben statt darüber, zwei Zeilen */
@@ -132,7 +117,31 @@ html:not([data-ready]) main{visibility:hidden;position:absolute}
 #chapter.long i{width:3.4cqw;height:3.4cqw}
 #chapter i{margin-top:-1px}
 .long #title{overflow:hidden;font-size:2.35cqw;line-height:1.05;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;text-align:left}
-@media(min-width:800px){#chapter.long i{width:21px;height:21px}.long #title{font-size:14px}}
+/* Computer und quer gehaltenes Handy: Das Bild bekommt den Platz, Leisten bleiben schmal, alles passt ohne Rollen. */
+@media(min-width:800px){
+ main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;width:min(98%,185dvh);height:100dvh;align-items:center}
+ header,footer{grid-column:1/-1;display:flex;justify-content:center;gap:10px;height:clamp(46px,8dvh,68px);padding:5px 0;margin:0}
+ header button,footer button{flex:0 1 210px;height:100%;flex-direction:row;gap:9px;font-size:17px;border-radius:10px}
+ header button i,footer button i,#score i,#chapter.long i{width:22px;height:22px;margin:0}
+ header img{width:auto;height:100%}
+ #score{flex:0 1 300px;font-size:17px}
+ #progress{height:17px;font-size:14px}
+ .long #title{font-size:15px}
+ #settings{flex:0 0 60px}
+ .room,.menu{container-type:inline-size}
+ .room{align-self:stretch;min-height:0;display:flex;flex-direction:column;background:#06121e}
+ #stage{flex:1 1 0;min-height:0}
+ .speech{flex:none;height:clamp(66px,15.5cqw,112px);padding-bottom:6px}
+ #line{min-height:clamp(58px,13.6cqw,98px)}
+ #line span{font-size:clamp(15px,3.35cqw,23px)}
+ #line b{font-size:clamp(12px,2.6cqw,17px)}
+ #portrait,#bulb{width:clamp(38px,8.6cqw,62px);height:clamp(38px,8.6cqw,62px)}
+ .speech button{width:clamp(44px,7cqw,54px);height:clamp(44px,8cqw,58px)}
+ .menu{--gap:8px;--tray:min(27cqw,20dvh);padding:6px}
+ #tray.words button{font-size:16px}
+}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tray .next{background:linear-gradient(#ffce56,#e59818);color:#07121b;border-color:#ffd14c}
 /* Kurz üben */
 dialog.practice .question{font-size:21px;margin:.5em 0 .2em}
 dialog button:disabled{opacity:.55;cursor:default}

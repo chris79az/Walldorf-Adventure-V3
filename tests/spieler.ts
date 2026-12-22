@@ -136,7 +136,7 @@ export class Player{
     const last=q.answers.length+1===q.questions.length
     await this.tap('dialog button',last?'Weiterspielen':'Nächstes Wort')
     // Danach verspricht kein „weiter“ mehr einen Text, der längst da war.
-    if(last){await expect(this.page.locator('dialog')).toBeHidden();await expect(this.page.locator('#line')).not.toHaveClass(/more/)}
+    if(last&&!(await this.state())?.finished){await expect(this.page.locator('dialog')).toBeHidden();await expect(this.page.locator('#line')).not.toHaveClass(/more/)}
    }
   }
  }

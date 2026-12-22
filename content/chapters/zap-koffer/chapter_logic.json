@@ -150,7 +150,11 @@
       "character": "alex",
       "scene": "parkplatz",
       "visibleIf": "eingeladen",
-      "answers": {"ansehen": "Da ist Mama ja! Sie hat es wirklich eilig."}
+      "answers": {
+        "ansehen": "Da ist Mama ja! Sie hat es wirklich eilig.",
+        "nehmen": "Mama kommt freiwillig mit. Tragen muss ich sie nicht.",
+        "benutzen": "Mama ist kein Werkzeug. Ich rede lieber mit ihr."
+      }
     }
   ],
   "dialogues": [
@@ -160,15 +164,20 @@
     {
       "id": "weiter",
       "speaker": "alex",
-      "text": "Gut gesehen! Den Zettel behalte ich. Bring den Koffer schon mal zum Auto, es ist offen. Er muss ins ZAP."
+      "text": "Gut gesehen! Um den Zettel kümmere ich mich. Bring den Koffer schon mal zum Auto, er muss ins ZAP."
     },
     {
       "id": "ende",
       "speaker": "alex",
-      "text": "Gut gesehen, Carlos! Den Zettel behalte ich. Lade den Koffer schon mal ins Auto, es ist offen. Wir bringen ihn ins ZAP."
+      "text": "Gut gesehen, Carlos! Um den Zettel kümmere ich mich. Lade den Koffer schon mal ins Auto, er muss ins ZAP."
     },
     {"id": "zettel-zeigen", "speaker": "alex", "text": "Ein Abholzettel? Schau doch mal, ob er zu dem Koffer mit dem gelben Band passt."},
-    {"id": "losgehen", "speaker": "alex", "text": "Geh schon mal zum Auto, es ist offen. Ich komme gleich nach."},
+    {
+      "id": "losgehen",
+      "speaker": "alex",
+      "text": "Das Auto ist nicht abgeschlossen. Klemmt die Klappe, braucht es Strom von der Ladesäule."
+    },
+    {"id": "losgehen-strom", "speaker": "alex", "text": "Das Auto lädt schon? Prima! Dann rein mit dem Koffer, ich komme gleich nach."},
     {"id": "parkplatz-da", "speaker": "carlos", "text": "Mamas EQB. Der drängelt sogar im Stehen."},
     {"id": "kantine-da", "speaker": "carlos", "text": "Zurück in der Kantine. Die Karte bringt mich zum Auto."},
     {"id": "espresso", "speaker": "carlos", "text": "Ein Espresso für mich? Dann schlafe ich bis Weihnachten nicht mehr."},
@@ -206,7 +215,12 @@
     {"id": "einsteigen", "speaker": "alex", "text": "Steig ein! Chani wartet bestimmt schon auf ihren Koffer."},
     {"id": "gleich-los", "speaker": "carlos", "text": "Gleich geht es los. Chani wird Augen machen."},
     {"id": "paar-klar", "speaker": "carlos", "text": "Auf beiden steht eine Sieben. Zettel und Koffer gehören zusammen."},
-    {"id": "mama-fragt", "speaker": "alex", "text": "Super, der Koffer ist drin! Weißt du inzwischen, wem er gehört?"},
+    {"id": "zettel-dazu", "speaker": "carlos", "text": "Den nehme ich mit. Zettel und Koffer gehören zusammen, das zeige ich Mama."},
+    {
+      "id": "mama-fragt",
+      "speaker": "alex",
+      "text": "Der Koffer ist drin, super! Aber wem gehört er? Schau mal, was an der blauen Tasche steht."
+    },
     {"id": "nimm-mit", "speaker": "alex", "text": "Nimm den Koffer mit und lade ihn schon mal ein. Ich komme gleich nach."},
     {"id": "los-gehts", "speaker": "carlos", "text": "Ganz schön schwer! Jetzt ab zum Auto. Das geht über die Karte."},
     {"id": "fahren", "speaker": "carlos", "text": "Selbst fahren? Das darf nur Mama."},
@@ -214,6 +228,7 @@
     {"id": "eqb-da", "speaker": "carlos", "text": "Mamas mattschwarzer EQB. Sogar die Felgen gucken arrogant."}
   ],
   "rules": [
+    {"verb": "reden", "target": "alex", "requires": ["bereit", "strom"], "effects": [{"type": "say", "dialogue": "losgehen-strom"}]},
     {"verb": "reden", "target": "alex", "requires": "bereit", "effects": [{"type": "say", "dialogue": "losgehen"}]},
     {"verb": "reden", "target": "alex", "requires": "auftrag", "effects": [{"type": "say", "dialogue": "nimm-mit"}]},
     {
@@ -295,6 +310,12 @@
     {"verb": "drücken", "target": "kaffee", "effects": [{"type": "say", "dialogue": "espresso"}]},
     {"verb": "ansehen", "target": "zettel", "requires": "zugeordnet", "effects": [{"type": "say", "dialogue": "paar-klar"}]},
     {"verb": "ansehen", "target": "zettel", "effects": [{"type": "flag", "flag": "gelesen"}, {"type": "say", "dialogue": "lesen"}]},
+    {
+      "verb": "nehmen",
+      "target": "zettel",
+      "effects": [{"type": "move", "item": "zettel", "location": "inventory"}, {"type": "say", "dialogue": "zettel-dazu"}],
+      "requires": "zugeordnet"
+    },
     {
       "verb": "nehmen",
       "target": "zettel",

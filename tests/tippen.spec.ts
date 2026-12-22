@@ -20,6 +20,9 @@ test('Kapitelwahl: jedes Kapitel behält seinen Stand, vom Abschluss geht es wei
    await expect(page.locator('#progress')).toHaveText('0/'+next.logic.progress.total)
    await p.tap('#chapter');await p.tap('dialog button',c.logic.title);await expect(page.locator('#title')).toHaveText(c.logic.title);await p.ready()
    expect((await p.state())!.finished).toBe(true)
+   // Die Adresse ohne Angabe öffnet, was zuletzt gespielt wurde.
+   await p.closeWindow();await p.tap('#chapter');await p.tap('dialog button',next.logic.title);await expect(page.locator('#title')).toHaveText(next.logic.title);await p.ready()
+   await page.goto('/');await p.ready();await expect(page.locator('#title')).toHaveText(next.logic.title)
   }
   expect(p.errors).toEqual([])
  }
@@ -131,8 +134,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
      expect(seen.filter(x=>x==='appear line')).toHaveLength(n)
      await expect(page.locator('#line b')).toHaveText('HINWEIS');await expect(page.locator('#line span')).toHaveText(c.logic.hints.find(h=>applies(h.when,s,c.logic))!.text)
     }else{
-     expect(seen.filter(x=>x==='appear tray')).toHaveLength(n)
-     await expect(page.locator('#line span')).toHaveText(c.logic.dialogues.find(d=>d.id===s.dialogue)!.text)
+     expect(seen.filter(x=>x==='appear line')).toHaveLength(n)
+     await expect(page.locator('#line b')).toHaveText('HINWEIS');await expect(page.locator('#line span')).toContainText('Antwort')
     }
     await p.sane('Hinweis')
    }
@@ -194,6 +197,65 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect([...p.errors,...other.errors]).toEqual([])
  })
 
+ test('nichts wirkt eingefroren: jeder Tipp bekommt eine Antwort und geht nicht verloren',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  const p=new Player(page,c),line=page.locator('#line span'),free=e.states.filter(s=>!s.finished&&s.dialogue===null)
+  const things=(s:State)=>visibleTargets(s,c.chapter).filter(t=>c.geometry.scenes.find(g=>g.id===s.room)!.placements.some(q=>q.object===t.id)&&c.logic.objects.find(o=>o.id===t.id)!.type!=='figure')
+  const look=(s:State,id:string)=>{const r=resolveCommand(s,c.chapter,{verb:'ansehen',target:id});return r.ok?r.events.flatMap(x=>x.type==='say'?[x.text]:[]).at(-1)!:r.reason}
+  const causing=(type:string)=>{for(const s of free)for(const r of c.logic.rules){
+   const cmd={verb:r.verb,target:r.target,...r.with?{with:r.with}:{}} as Action
+   if(['nehmen','reden'].includes(r.verb)&&visibleTargets(s,c.chapter).some(t=>t.id===r.target)){const next=resolveCommand(s,c.chapter,cmd);if(next.ok&&!next.state.finished&&next.state.dialogue===null&&next.events.some(x=>x.type===type))return {s,cmd,next:next.state}}
+  }}
+  // Mitten im Gespräch: Die Figur sagt, dass jemand wartet. Danach steht die Frage wieder da.
+  const talk=e.states.find(s=>s.dialogue!==null&&!s.finished&&things(s).length)
+  if(talk){
+   await p.open(talk);await p.object(things(talk)[0]!.id);await expect(line).toContainText('Antwort')
+   await page.locator('#line').tap();await expect(line).toHaveText(c.logic.dialogues.find(d=>d.id===talk.dialogue)!.text)
+   // Gleich nach dem Gespräch sind die vier Knöpfe bereit.
+   const at=await page.evaluate(()=>[...document.querySelectorAll('.menu button')].filter(b=>['Gespräch beenden','Nehmen'].includes(b.textContent!)).map(b=>{const r=b.getBoundingClientRect();return [b.textContent,r.x+r.width/2,r.y+r.height/2]})) as [string,number,number][]
+   for(const name of ['Gespräch beenden','Nehmen']){const [,x,y]=at.find(a=>a[0]===name)!;await p.tapAt(x,y)}
+   await expect(page.locator('#actions .active')).toHaveText('Nehmen')
+  }
+  // Wer unterwegs schon den nächsten Knopf drückt, bekommt die Antwort trotzdem, und der Knopf bleibt gewählt.
+  const s=free.find(s=>things(s).length&&s.turn>0)!,far=things(s).at(-1)!.id
+  await p.open(s);await page.locator('#line').tap();await p.object(far);await p.tap('#actions button','Reden')
+  await expect(line).toHaveText(look(s,far),{timeout:12000});await expect(page.locator('#line')).toBeVisible();await expect(page.locator('#actions .active')).toHaveText('Reden')
+  // „Kurz üben“ schiebt sich davor, danach geschieht genau das, was angetippt war.
+  const drill=causing('practice'),after=drill&&things(drill.next)[0]
+  if(drill&&after){
+   await p.open(drill.s);await p.command(drill.cmd,drill.s);await expect.poll(async()=>(await p.state())!.flags.join()).toBe(drill.next.flags.join())
+   await expect(page.locator('#line')).toHaveClass(/more/);await p.object(after.id);await expect(page.locator('dialog.practice')).toBeVisible()
+   await p.exercise();await expect(line).toHaveText(look(drill.next,after.id),{timeout:12000})
+  }
+  // Neu geladen bei offener Wortfrage: Der Satz passt zu dem, was darunter steht.
+  const word=causing('word')
+  if(word){
+   await p.open(word.s);await p.command(word.cmd,word.s);await expect(page.locator('#tray.quiz')).toBeVisible({timeout:12000})
+   await page.reload();await p.ready();await expect(line).toContainText('Erst noch das Wort')
+  }
+  // Abschluss: „weiter“ steht sofort da. Nach „Umsehen“ führt ein Knopf zurück, auch nach dem Reden.
+  const last=e.trace(e.goals[0]!).at(-1)!,before=e.states.find(s=>!s.finished&&resolveCommand(s,c.chapter,last).state.finished)!
+  await p.open(before);await p.command(last,before);await expect.poll(async()=>(await p.state())!.finished,{timeout:12000}).toBe(true);await p.exercise()
+  if(!await page.locator('dialog[open]').isVisible()){await expect(page.locator('#line')).toHaveClass(/more/);await page.locator('#line').tap()}
+  await expect(page.locator('dialog h2')).toHaveText('Geschafft!',{timeout:1000})
+  await p.tap('dialog button','Umsehen');await p.tap('#tray button','Weiter');await expect(page.locator('dialog h2')).toHaveText('Geschafft!')
+  expect(p.errors).toEqual([])
+ })
+
+ test('Computer und quer gehalten: alles im Fenster, nichts abgeschnitten',async({page})=>{
+  const p=new Player(page,c),states=[...c.logic.scenes.map(r=>e.states.findLast(s=>s.room===r.id&&!s.finished&&s.dialogue===null)),e.states.find(s=>s.dialogue!==null&&!s.finished)]
+  for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[1024,768],[844,390]] as const){
+   await page.setViewportSize({width,height})
+   for(const s of states)if(s){
+    await p.open(s);await p.sane(width+'×'+height+' · '+s.room)
+    const out=await page.evaluate(()=>['header','#stage','.speech','.menu','footer'].filter(q=>{const r=document.querySelector(q)!.getBoundingClientRect();return r.top<-1||r.left<-1||r.bottom>innerHeight+1||r.right>innerWidth+1}))
+    expect(out,width+'×'+height+' · '+s.room+' ragt hinaus').toEqual([])
+    if(s.dialogue===null&&styled){await p.tap('#tabs button','Vokabeln');expect(await page.locator('#tray').evaluate(t=>t.scrollHeight-t.clientHeight),width+'×'+height+' Wörterliste').toBeLessThan(3)}
+   }
+  }
+  expect(p.errors).toEqual([])
+ })
+
  test('neuer Tipp unterwegs ersetzt das alte Ziel',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'})
   const p=new Player(page,c);await p.open()
@@ -239,7 +301,9 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   // Ohne Neuladen aus diesem Durcheinander heraus zu Ende spielen. Ein Hänger der Oberfläche fällt so auf.
   await page.waitForTimeout(6000)
   await expect.poll(()=>page.evaluate(()=>(document.querySelector('main') as HTMLElement).inert)).toBe(false)
-  await p.closeWindow();await p.exercise();await p.closeWindow()
+  // Nach einer Übung geht es mit dem weiter, was zuletzt angetippt war. Das kann wieder etwas auslösen.
+  for(let i=0;i<3;i++){await p.closeWindow();await p.exercise();await page.waitForTimeout(3500)}
+  await p.closeWindow()
   if((await p.state())?.finished)await p.restart()
   p.height=await p.stage()
   const s=(await p.state())??begin

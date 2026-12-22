@@ -90,7 +90,7 @@ Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzel
 ### „Kurz üben“ ist Pflicht
 Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
 
-**Reihenfolge:** Der Text der Aktion bleibt stehen, „Kurz üben“ öffnet sich beim nächsten Tippen. Jede Frage zeigt vorher, was sie heute noch bringt.
+**Reihenfolge:** Der Text der Aktion bleibt stehen, „Kurz üben“ öffnet sich beim nächsten Tippen. Was der Spieler dabei antippen wollte, geschieht direkt nach der Übung. Jede Frage zeigt vorher, was sie heute noch bringt.
 
 ### Freiwillig üben
 Der Knopf „Jetzt üben“ im Reiter Vokabeln startet jederzeit fünf Wörter. Anders als „Kurz üben“ lässt sich das abbrechen. Punkte wie dort, je Wort nur der erste Versuch am Tag. Die Liste zeigt ein Wort erst, wenn es im Spiel vorkam.
@@ -106,6 +106,16 @@ Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktio
 - Britisches Englisch wie im Schulbuch. Das deutsche Wort muss ohne Zusammenhang eindeutig sein.
 
 **Punkte:** Wortfrage richtig 30 XP, „Kurz üben“ 10 XP je richtigem Wort. Falsch 0 XP, nie Abzüge. Für jedes Wort zählt je Art nur der erste Versuch am Tag, auch nach einem Neustart. Am nächsten Tag gibt es wieder Punkte.
+
+### Nichts wirkt eingefroren
+Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
+
+- Mitten im Gespräch oder bei einer Wortfrage sagt die Figur, dass erst die Antwort dran ist.
+- Ein neuer Knopf bricht nicht ab, was die Figur gerade tut. Nur ein neues Ziel ersetzt das alte.
+- Die vier Aktionen sind immer sofort bereit.
+- Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Nach „Umsehen“ führt ein sichtbarer Knopf zurück zum Abschluss und zum nächsten Kapitel.
+- Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
+- Am Computer und quer gehalten passt alles ohne Rollen ins Fenster.
 
 ### Altstände
 Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren und prüfen. Bei unklarer Zuordnung von Profil, Kapitel oder Fortschritt Christoph fragen. Bis zur Klärung Original erhalten, weder löschen noch überschreiben oder neu starten.

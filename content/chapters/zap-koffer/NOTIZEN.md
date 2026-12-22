@@ -100,6 +100,12 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [x] 22.12.2026: Zettel und Koffer kombinieren wurde zu wenig angedeutet. Zeigt man Mama den Zettel, schlägt sie es jetzt vor.
+- [x] 22.12.2026: **Funde aus fünf Testberichten, weiter Fassung 6.** Freigabe Christoph am 22.12.2026, 14:52 Uhr. Nur Texte und zwei Regeln, Spielstände bleiben gültig.
+  - Carlos fragt nicht mehr nach der Nummer am Koffer, wenn er die Sieben schon gefunden hat.
+  - Mama kümmert sich um den Zettel, statt einen zu behalten, den er nie genommen hat.
+  - Das Auto ist „nicht abgeschlossen“ statt „offen“. Klemmt die Klappe, nennt Mama die Ladesäule.
+  - Am Auto weist Mama auf die blaue Tasche hin.
+  - Eigene Sätze für Nehmen und Benutzen bei Mama am Auto.
 - [x] 22.12.2026: **Durchgang als Kind, Fassung 6.** Freigabe Christoph am 22.12.2026, 13:19 Uhr. Gefunden beim Spielen von Hand.
   - Der offene Kofferraum reagiert überall, nicht nur an der Klappe.
   - „Mamas Auto“ antwortet auf Benutzen wie die Klappe.
@@ -125,7 +131,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 - [x] 22.12.2026: ZAP-Studio von der Karte genommen, bis es gebaut ist. Dann `map`, Schlusstext und `total` zusammen anpassen.
 - [x] 22.12.2026: Zeichen neben den Abholzettel gesetzt, Mama behält den Zettel ausdrücklich, Wörter erscheinen erst mit der Geschichte.
 - [x] 22.12.2026: Fortschritt zählt bis 9 statt 12, solange der dritte Ort fehlt. „Geschafft!“ bei 9/12 sah nach einem Fehler aus. Mit dem ZAP-Studio entsprechend erhöhen.
-- [ ] **Bilder:** Nach dem Anschließen führt kein Kabel von der Ladesäule zum Auto. Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Alles drei braucht ein neues Bild.
+- [ ] **Bilder:** Nach dem Anschließen führt kein Kabel von der Ladesäule zum Auto. Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Die Ladesäule wirkt schon vor dem Anschließen voll geladen, die Rücklichter leuchten ohne Strom, und die Zahl 8412 bedeutet nichts. Der Abholzettel sieht aus wie ein blaues Tuch. Alles braucht ein neues Bild.
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 
 **Prüfbericht vom 22.12.2026, Fassung 6:** grün, 0 Fehler, 0 Hinweise, 258 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.

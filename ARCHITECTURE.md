@@ -114,7 +114,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 | `packages/schema/v2.ts` | Zod-Definition für `chapter_logic.json`, `scene_geometry.json` und `character.json`. `assemble` prüft beide Kapiteldateien gemeinsam und erzeugt das Laufzeitmodell für den unveränderten Kern. |
 | `packages/geometry/path.ts` | Wegsuche auf begehbaren Flächen um Hindernisse. Client und Prüfung nutzen dieselbe Funktion. |
 | `packages/geometry/tap.ts` | Entscheidet, welches Ziel ein Finger meint. Jedes Ziel ist mindestens 44 Bildschirmpunkte groß, kleine gewinnen vor großen. Client und Prüfung nutzen dieselbe Funktion. |
-| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. `content/start.json` nennt die Kapitel des Spiels in ihrer Reihenfolge, das erste startet. Jedes andere öffnet nur `?kapitel=<id>`. |
+| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. `content/start.json` nennt die Kapitel des Spiels in ihrer Reihenfolge, beim allerersten Mal startet das erste, danach das zuletzt gespielte (`walldorf.v3-zuletzt`). Kapitel außerhalb der Liste öffnet nur `?kapitel=<id>`. |
 | `packages/web-client/scene.ts` | Zeichnet Hintergrund, Figur, Vordergrund und Ziele nur aus Daten. |
 | `packages/web-client/app.ts` | Bedienung und Verbindung zum Kern. |
 | `packages/adventure-core/input.ts` | Übersetzt „Benutzen“ in den gemeinten Befehl. Oberfläche und Prüfer verwenden dieselbe Funktion. |
@@ -127,7 +127,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Texte und Laufziel.** Antippen des Textfelds oder Loslaufen schließt den aktuellen Text, danach folgt ein wartender. Das Textfeld hat eine feste Höhe. Die Bedienung erklärt der Client nur beim allerersten Start, der Merker liegt im Browser unter `walldorf.v3.bedienung`. Bei freiem Laufen zeigt ein goldener Punkt das tatsächliche Ziel.
 
-**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach acht Sekunden. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet jede Aktion das Fenster „Geschafft!“ mit „Von vorn spielen“.
+**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach acht Sekunden. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet sich das Fenster „Geschafft!“ von selbst oder beim nächsten Tippen. Nach „Umsehen“ führt der Knopf „Weiter“ dorthin zurück.
 
 **Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
 

@@ -85,7 +85,7 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
  return {
   aim,
   // Zeigt genau die gerade sichtbaren Objekte. Was fehlt, verschwindet samt Schatten, Zeichen und Hindernis.
-  show(items:Visible[],pick:(id:string)=>void,hover:(id:string)=>void){
+  show(items:Visible[],pick:(id:string)=>void,hover:(id:string,e:PointerEvent)=>void){
    shown=items
    clear(under);clear(zones);clear(depth);layers=[...front];before=-1
    for(const it of items){
@@ -116,8 +116,8 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
     const id=it.placement.object
     g.addEventListener('click',e=>{e.stopPropagation();pick(aim(e,id)??id)})
     g.addEventListener('keydown',e=>{if(e.key==='Enter')pick(id)})
-    g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover(id)})
-    g.addEventListener('pointerleave',()=>hover(''))
+    g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover(id,e)})
+    g.addEventListener('pointerleave',e=>hover('',e))
     zones.appendChild(g)
    }
    const blocks=items.flatMap(it=>it.placement.blocks?[it.placement.blocks]:[]),key=JSON.stringify(blocks)

@@ -299,7 +299,7 @@
     {"id": "adapter-auto", "speaker": "carlos", "text": "Das Auto braucht keinen Reiseadapter. Der Beamer schon."},
     {"id": "adapter-saeule", "speaker": "carlos", "text": "Falscher Adapter für die Ladesäule. Dieser ist für Mamas Beamer."},
     {"id": "adapter-zurueck", "speaker": "carlos", "text": "Zurücklegen? Nein, Mama braucht ihn für den Beamer."},
-    {"id": "ende", "speaker": "alex", "text": "Passt! Und da ist ja auch mein Schlüssel. Danke, Carlos! Jetzt kann London anrufen."},
+    {"id": "ende", "speaker": "alex", "text": "Der Adapter steckt am Beamer und passt! Und da ist ja auch mein Schlüssel. Danke, Carlos!"},
     {"id": "auf-zum-auto", "speaker": "carlos", "text": "Auf zum Auto! Das geht über die Karte."},
     {"id": "auf-zu-mama", "speaker": "carlos", "text": "Zurück zu Mama! Das geht über die Karte."},
     {"id": "beamer-immer-noch", "speaker": "carlos", "text": "Immer noch ein Beamer. Und immer noch drei Stifte am Stecker."},
@@ -319,7 +319,7 @@
     {
       "id": "ende-beides",
       "speaker": "alex",
-      "text": "Mein Schlüssel, danke! Und da ist ja auch der Adapter. Passt! Jetzt kann London anrufen."
+      "text": "Mein Schlüssel, danke! Und der Adapter ist auch da. Schon steckt er am Beamer und passt!"
     },
     {"id": "selbst", "speaker": "carlos", "text": "Aufschließen kann ich auch. Der Schlüssel passt zum Kofferraum."}
   ],

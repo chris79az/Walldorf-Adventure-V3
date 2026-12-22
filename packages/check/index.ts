@@ -182,6 +182,8 @@ export function check(input:Input,limit=LIMITS.states):Report{
    else if(r.generic==='standard'){
     if(a.verb==='ansehen')add('rot','Pflichttext fehlt',label(a.target),'Kein eigener Text für `ansehen`.',way(i))
     else if(a.verb==='reden'&&figures.has(a.target))add('rot','Pflichttext fehlt',label(a.target),'Kein eigener Text für `reden`.',way(i))
+    else if(!a.with&&figures.has(a.target)&&['nehmen','benutzen'].includes(a.verb))
+     add('gelb','Satz für Dinge bei einer Person',cap(a.verb)+' · '+label(a.target),'Ohne eigenen Text antwortet das Spiel mit einem Satz über Gegenstände, etwa „Das bleibt, wo es ist.“',way(i))
     else if(!a.with)generic.add(cap(a.verb)+' · '+label(a.target))
    }
   }

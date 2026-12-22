@@ -35,6 +35,7 @@ Mama ist in der Kantine in den Hintergrund gemalt. Die privaten Bilder kommen er
 
 ## Offene Punkte
 
+- [x] 22.12.2026: Mama sagt in allen Enden, dass der Adapter am Beamer steckt und passt. Freigabe Christoph am 22.12.2026, 14:52 Uhr.
 - [x] 22.12.2026: **Reden genügt.** Freigabe Christoph am 22.12.2026, 13:19 Uhr. Mama bekam den Adapter bisher nur über Benutzen, obwohl sie „Gib ihn mir“ sagte. Jetzt übergibt Carlos ihn im Gespräch. Chani bietet von selbst an, den Adapter zu holen.
 - [ ] Christoph entscheidet, ob Mercedes-Stern und der Name SAP öffentlich bleiben dürfen.
 - [ ] Ein genaues Bild eines britischen Reiseadapters müsste von Christoph oder Codex kommen.

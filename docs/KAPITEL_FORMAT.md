@@ -36,6 +36,14 @@ Zuerst das Drehbuch schreiben und freigeben lassen, dann die Dateien. Der Prüfe
 - Was man gelesen hat, gilt als bekannt, auch wenn man es nicht eingesteckt hat.
 - Eine Person sagt alles, was gerade zu sagen ist, in **einem** Gespräch. Niemand muss sie zweimal ansprechen, wenn dazwischen nichts Neues passiert ist.
 - Gehören zwei Stellen für den Spieler zusammen, etwa Auto und Kofferraum, antworten beide sinnvoll.
+- Verschwindet etwas aus dem Bild oder aus der Tasche, sagt jemand, was damit passiert. Auch dann, wenn der Spieler es nie eingesteckt hat.
+- Wer eine Frage stellt, gibt einen Hinweis, wo die Antwort zu finden ist.
+
+**Andere Reihenfolge.** Jeden Satz mit dem prüfen, was der Spieler schon weiß oder getan hat:
+
+- Fragt die Figur nach etwas, das sie längst gefunden hat?
+- Kehrt der Spieler mit einem ungelösten Problem zu einer Person zurück, hilft ihm ihr Satz dann weiter?
+- Stimmt der Satz mit dem überein, was gerade im Bild zu sehen ist?
 
 **Bild, für jeden Ort**
 
@@ -71,7 +79,7 @@ Fehlt ein passendes Bild, melden. Nicht mit einem unpassenden bauen.
 
 `visibleIf` blendet ein Objekt erst ein, wenn dieser Zustand gesetzt ist.
 
-**`answers`** sind kurze Antworten je Aktion, wenn keine Regel greift, zum Beispiel `{"ansehen": "Ein alter Hebel."}`. Jedes sichtbare Objekt braucht eine Antwort oder Regel für `ansehen`, jede Figur eine für `reden`. Ausgänge brauchen keine.
+**`answers`** sind kurze Antworten je Aktion, wenn keine Regel greift, zum Beispiel `{"ansehen": "Ein alter Hebel."}`. Jedes sichtbare Objekt braucht eine Antwort oder Regel für `ansehen`, jede Figur eine für `reden`. Bei Figuren auch eigene Sätze für `nehmen` und `benutzen` schreiben, sonst redet das Spiel über sie wie über einen Gegenstand. Ausgänge brauchen keine.
 
 Ein `item` ohne Regel für `nehmen` ist erlaubt. Dann erklärt `answers.nehmen`, warum es liegen bleibt. Steckt etwas in einer Kulisse, etwa einer Tasche oder Schublade, darf `nehmen` auch auf die Kulisse zielen und den Gegenstand ins Inventar legen.
 
@@ -89,7 +97,7 @@ Der Spieler sieht vier Knöpfe: **Nehmen, Ansehen, Reden, Benutzen**. Regeln ken
 | `geben` | Benutzen, Gegenstand aus dem Inventar, dann Figur. Gibt es für das Paar nur eine Regel mit `benutzen`, gilt diese. |
 | `gehen` | Boden oder Karte. Dafür gibt es keine Regeln, sondern `exits`. |
 
-**Antippen ohne Knopf:** Bei Gegenständen und Kulissen heißt das Ansehen, bei Personen Reden. Wer eine Person nur ansehen will, wählt vorher „Ansehen“.
+**Antippen ohne Knopf:** Bei Gegenständen und Kulissen heißt das Ansehen, bei Personen Reden. Wer eine Person nur ansehen will, wählt vorher „Ansehen“. Ein Knopf leuchtet nur, wenn ihn der Spieler selbst gewählt hat.
 
 ## 4. Regeln
 
@@ -261,6 +269,7 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 - Zwei Wortübungen folgen auf einem Lösungsweg direkt aufeinander
 - Am Ende ist die Fortschrittsanzeige nicht voll, oder sie sinkt zwischendurch
 - Unnatürliche Aktion: Ein Schritt klappt nur auf einem Umweg, der naheliegende Knopf hilft nicht weiter. Bei Personen muss Reden genügen.
+- Satz für Dinge bei einer Person: Ohne eigenen Text antwortet das Spiel bei `nehmen` oder `benutzen` wie bei einem Gegenstand
 - Gespräch doppelt: Man muss dieselbe Person zweimal ansprechen und steckt dazwischen nur etwas ein
 - Ein goldenes Zeichen verdeckt seinen Gegenstand, oder ein Ort auf der Karte hat keine Szene
 
@@ -290,7 +299,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"id": "test-dreher", "name": "Schraubendreher", "type": "item", "start": "none", "icon": "assets/dreher.png", "answers": {"ansehen": "Selbst gebaut!"}},
     {"id": "test-kiste", "name": "Kiste", "type": "scenery", "scene": "test-raum", "answers": {"ansehen": "Fest verschraubt."},
       "states": [{"id": "offen", "when": {"requires": "test-auf"}}]},
-    {"id": "test-chefin", "name": "Chefin", "type": "figure", "character": "test-held", "scene": "test-raum", "answers": {"ansehen": "Sie hat alles im Blick."}},
+    {"id": "test-chefin", "name": "Chefin", "type": "figure", "character": "test-held", "scene": "test-raum", "answers": {"ansehen": "Sie hat alles im Blick.", "nehmen": "Die Chefin geht lieber selbst.", "benutzen": "Ich frage sie lieber etwas."}},
     {"id": "test-tuer", "name": "Hof", "type": "exit", "scene": "test-raum"},
     {"id": "test-zurueck", "name": "Werkstatt", "type": "exit", "scene": "test-hof"}
   ],
