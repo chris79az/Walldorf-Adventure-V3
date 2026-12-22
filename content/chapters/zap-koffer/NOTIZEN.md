@@ -10,26 +10,27 @@ Freigegeben von Christoph am 21.12.2026.
 
 **Früherer Fehler, behoben:** Zettel nehmen → mit dem Koffer vergleichen → mit Mama reden. Danach lässt sich der Koffer nie mehr nehmen.
 
-**Regel:** Mit Mama reden zählt immer. Es gilt die erste passende Zeile von oben:
+**Regel seit Fassung 6:** Mit Mama reden zählt immer. Es gilt die erste passende Zeile von oben:
 
 | Stand | Mit Mama reden bewirkt |
 |---|---|
 | 1. Parkplatz schon frei | Mama schickt Carlos zum Auto. |
-| 2. Verglichen, Koffer und Zettel dabei | Der Parkplatz wird frei. |
-| 3. Verglichen, Koffer steht noch da | Mama sagt, dass beides zusammengehört und Carlos den Koffer mitnehmen soll. Er darf jetzt genommen werden. |
-| 4. Nicht verglichen, Koffer schon dabei | Mama fragt, ob Carlos herausgefunden hat, wem der Koffer gehört. Sie spricht **nicht** davon, dass er ihn nehmen darf. |
-| 5. Nicht verglichen, Koffer steht noch da | Mama erklärt, dass es nicht ihr Koffer ist. Er darf jetzt genommen werden. |
+| 2. Mama hat ihn schon losgeschickt, Koffer steht noch da | Sie erinnert ihn an den Koffer. |
+| 3. Verglichen, Koffer dabei | Mama behält den Zettel, der Parkplatz wird frei. |
+| 4. Verglichen, Koffer steht noch da | Mama behält den Zettel und schickt ihn mit dem Koffer zum Auto. Nimmt er den Koffer, wird der Parkplatz frei. Ein zweites Gespräch braucht es nicht. |
+| 5. Nicht verglichen, Koffer schon dabei | Mama fragt, ob Carlos herausgefunden hat, wem der Koffer gehört. Sie spricht **nicht** davon, dass er ihn nehmen darf. |
+| 6. Nicht verglichen, Koffer steht noch da | Mama erklärt, dass es nicht ihr Koffer ist. Er darf jetzt genommen werden. |
 
 **Vergleichen von Zettel und Koffer** (Koffer ansehen oder beides miteinander benutzen)
 
-- Carlos muss den Zettel dabeihaben. Der Koffer darf in der Szene stehen **oder** im Inventar liegen.
-- Die Reihenfolge beim Antippen ist egal.
+- Es genügt, den Zettel gelesen zu haben, auch wenn er noch auf der Theke liegt. Der Koffer darf in der Szene stehen **oder** im Inventar liegen.
+- Nur zum Kombinieren mit „Benutzen“ muss Carlos den Zettel dabeihaben. Die Reihenfolge beim Antippen ist egal.
 - Es klappt vor und nach dem Gespräch mit Mama.
 
 **Zettel oder Koffer zeigen** (Benutzen, dann Mama)
 
-- Verglichen und Koffer dabei: gleiches Ergebnis wie Reden, der Parkplatz wird frei.
-- Sonst behält Carlos beides, und Mama sagt, was noch fehlt: vergleichen oder Koffer mitnehmen.
+- Verglichen: gleiches Ergebnis wie Reden.
+- Sonst behält Carlos beides, und Mama sagt, was noch fehlt.
 
 **Abnahme:** Alle Reihenfolgen aus Reden, Zettel nehmen, Koffer nehmen und Vergleichen führen zum Parkplatz. Versucht Carlos den Koffer vor dem ersten Gespräch zu nehmen, sagt er wie bisher, dass er erst Mama fragt. Alle anderen Rätsel bleiben unverändert.
 
@@ -99,6 +100,14 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [x] 22.12.2026: Zettel und Koffer kombinieren wurde zu wenig angedeutet. Zeigt man Mama den Zettel, schlägt sie es jetzt vor.
+- [x] 22.12.2026: **Durchgang als Kind, Fassung 6.** Freigabe Christoph am 22.12.2026, 13:19 Uhr. Gefunden beim Spielen von Hand.
+  - Der offene Kofferraum reagiert überall, nicht nur an der Klappe.
+  - „Mamas Auto“ antwortet auf Benutzen wie die Klappe.
+  - Gelesen genügt: Der Koffer zeigt die Sieben auch, wenn der Zettel noch auf der Theke liegt.
+  - Mama schickt Carlos nach dem Vergleichen gleich los, ohne zweites Gespräch.
+  - Der Zettel nennt Chani nicht mehr. Ihren Namen findet Carlos erst am Anhänger der blauen Tasche.
+  - Der gesperrte Parkplatz sagt je nach Lage, was fehlt: erst Mama, dann der Koffer.
+  - Spielstände der Fassungen 3, 4 und 5 gehen ohne Verlust weiter.
 - [x] 22.12.2026: **Natürliche Handlungen, Fassung 5.** Freigabe Christoph am 22.12.2026, 12:14 Uhr. Die bisherigen Wege gehen zusätzlich.
   - Hat Carlos den Zettel dabei und sieht sich den Koffer an, findet er die Sieben.
   - Den Anhänger der blauen Tasche liest man mit Ansehen, vor oder nach dem Einladen.
@@ -119,4 +128,4 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 - [ ] **Bilder:** Nach dem Anschließen führt kein Kabel von der Ladesäule zum Auto. Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Alles drei braucht ein neues Bild.
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 
-**Prüfbericht vom 21.12.2026:** grün, 0 Fehler, 0 Hinweise, 94 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.
+**Prüfbericht vom 22.12.2026, Fassung 6:** grün, 0 Fehler, 0 Hinweise, 258 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.

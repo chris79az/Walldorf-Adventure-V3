@@ -221,7 +221,7 @@ Reine Ausgänge brauchen keinen Text für `ansehen`. Der Bericht listet auf, wo 
 - P17 · Erreicht die Suche ihr Limit, gilt das nicht als bestanden.
 - P18 · Speichern und Laden wird in jedem erreichbaren Zustand geprüft.
 
-**Grenzwerte**, festgelegt in 03B an den zwei fertigen Räumen: Gegenstände 3 bis 80 cm, Figuren 80 bis 210 cm, derselbe Gegenstand in zwei Szenen höchstens ein Viertel verschieden, Trefferflächen überlappen höchstens zu einem Viertel, Gegenstände sind höchstens zu 30 % verdeckt.
+**Grenzwerte**, festgelegt in 03B an den zwei fertigen Räumen: Gegenstände 3 bis 80 cm, Figuren 80 bis 210 cm, derselbe Gegenstand in zwei Szenen höchstens ein Viertel verschieden, höchstens 40 % der Tipps auf ein Ziel treffen auf dem kleinsten Handy ein anderes, ein Zustandsbild reagiert auf mindestens 60 % seiner Fläche, Gegenstände sind höchstens zu 30 % verdeckt.
 
 Ein Hintergrund mit falschem Seitenverhältnis ist nach REQUIREMENTS.md Rot, ein Zustandsbild Gelb. Alle Einzelheiten für Autoren stehen in [KAPITEL_FORMAT.md](KAPITEL_FORMAT.md).
 

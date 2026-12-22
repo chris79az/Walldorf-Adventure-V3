@@ -58,7 +58,8 @@ export const logic=z.strictObject({
   map:z.array(z.strictObject({name:text, image:media,
     locked:media.optional().describe('Bild, solange der Ort nicht erreichbar ist'),
     scene:id.optional().describe('Fehlt sie, bleibt der Ort gesperrt'),
-    blocked:text.describe('Antwort, solange der Ort nicht erreichbar ist')})),
+    blocked:z.union([text,z.array(z.strictObject({when, text})).min(1)])
+      .describe('Antwort, solange der Ort nicht erreichbar ist. Als Liste gilt der erste passende Eintrag, der letzte braucht ein leeres when.')})),
   words:z.array(z.strictObject({en:text, de:text,
     unit:id.optional().describe('Übungsbereich. Fehlt er überall, gelten alle Wörter für jede Übung.'),
     when:when.optional().describe('Ab wann das Wort in der Liste steht. Fehlt es, von Anfang an.')}))
@@ -118,6 +119,10 @@ export function applies(w:When,s:Snapshot,l:Logic):boolean {
     ids(w.inInventory).every(i=>s.locations[i]==='inventory') &&
     ids(w.moved).every(i=>s.locations[i]!==l.objects.find(o=>o.id===i)?.start)
 }
+
+// Warum ein Ort gerade gesperrt ist
+export const barred=(m:Logic['map'][number],s:Snapshot,l:Logic)=>
+  typeof m.blocked==='string' ? m.blocked : m.blocked.find(b=>applies(b.when,s,l))!.text
 
 // Bild, Trefferfläche und Zeichen wechseln immer gemeinsam mit dem Objektzustand.
 export function current(p:Placement,s:Snapshot,l:Logic) {
@@ -201,6 +206,10 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
   }
   check(l.progress.steps.length<=l.progress.total,'progress hat mehr Schritte als total')
   for (const m of l.map) {
+    if (typeof m.blocked!=='string') {
+      m.blocked.forEach((b,i)=>condition(b.when,'map '+m.name+' '+(i+1)))
+      check(!Object.keys(m.blocked.at(-1)!.when).length,'Der letzte Sperrtext braucht ein leeres when: '+m.name)
+    }
     image(m.image); image(m.locked)
     if (m.scene) check(isScene(m.scene),'Szene fehlt in map: '+m.scene)
   }

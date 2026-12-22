@@ -139,6 +139,11 @@ Widersprüche werden auf dem Papier ausgeschlossen, nicht im fertigen Kapitel. J
 3. **Gegenprüfung.** Jemand, der nicht mitgeschrieben hat, sucht nur nach Widersprüchen. Alle Funde vor der Vorlage beheben.
 4. **Freigabe.** Christoph erhält Drehbuch und ein Probebild je Ort, zusammengesetzt aus den vorhandenen Bildern. Sein Ja mit Bezug auf die Fassung kommt in Issue #1. Erst danach wird mit seinem LOS gebaut.
 5. **Nach dem Bau.** Der Prüfer testet die Technik. Zusätzlich das Kapitel im Browser durchspielen und jeden Text mit dem Bild vergleichen. Abweichungen vom Drehbuch erneut vorlegen. Offene Widersprüche in der Meldung an Christoph zuerst nennen.
+6. **Durchgang als Kind.** Von Hand spielen und jedes Bild ansehen, ohne die Lösung zu benutzen: `npm run ui:build`, `npm run spielen -- start <kapitel>`, danach Tipp für Tipp mit `npm run spielen -- "tipp X,Y"`. Ein Test, der die Lösung kennt, ersetzt das nicht. Dabei gezielt:
+   - knapp neben kleine Dinge tippen und mitten in alles Geöffnete
+   - Personen antippen, ohne vorher einen Knopf zu wählen
+   - gesperrte Orte zu früh antippen und jede Person zu früh und mehrmals ansprechen
+   - nach jedem Schritt fragen: Was würde ein Kind jetzt tun? Hilft genau das weiter?
 
 Ein grüner Prüfbericht sagt nichts darüber, ob Geschichte und Bild stimmen.
 

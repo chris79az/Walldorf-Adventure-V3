@@ -3,6 +3,7 @@ import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {explore} from '../adventure-core/solver.ts'
 import {applies,assemble,character,current,geometry,logic,scaleAt,type Loaded,type Placement,type SceneGeometry} from '../schema/v2.ts'
 import {inside,type Point} from '../geometry/path.ts'
+import {aimed,phone} from '../geometry/tap.ts'
 
 // Prüft ein Kapitel technisch. Kennt kein bestimmtes Kapitel und verändert nichts.
 export type Level='rot'|'gelb'
@@ -21,7 +22,7 @@ export type Report={
 
 // Grenzwerte, festgelegt an den ersten zwei fertigen Räumen.
 export const LIMITS={
- states:10000, overlap:.25, sign:.15, markers:40, hidden:.3, ratio:.02,
+ states:10000, overlap:.4, reacts:.6, sign:.15, markers:40, hidden:.3, ratio:.02,
  itemCm:[3,80] as const, figureCm:[80,210] as const, sameObject:.25, surface:1.5
 }
 const VERBS:Verb[]=['reden','ansehen','nehmen']
@@ -101,6 +102,13 @@ export function check(input:Input,limit=LIMITS.states):Report{
    }
   }
  }
+ // Alles, wohin ein Gespräch mit dieser Person führen kann, auch über Antworten.
+ const talks=(s:State,person:string)=>{
+  const list=[resolveCommand(s,c.chapter,{verb:'reden',target:person}).state]
+  for(let n=0;n<list.length&&n<60;n++)if(list[n]!.dialogue!==null)
+   for(const o of c.logic.dialogues.find(d=>d.id===list[n]!.dialogue)?.choices??[])list.push(resolveCommand(list[n]!,c.chapter,{answer:o.id}).state)
+  return list
+ }
  // Bringt eine Aktion weiter, muss es auch der naheliegende Knopf tun: ansehen, was man herausfindet, nehmen, was man
  // einsteckt, und benutzen, wofür man den Gegenstand schon dabeihat.
  const natural=(s:State,here:string[],bag:string[],tries:Action[],i:number)=>{
@@ -110,13 +118,25 @@ export function check(input:Input,limit=LIMITS.states):Report{
   // Was sich im Bild sichtbar ändert. Dass dabei jemand dazukommt oder ein Weg wegfällt, macht aus dem Lesen noch kein Benutzen.
   const look=(v:State)=>JSON.stringify([v.locations,visibleTargets(v,c.chapter).filter(t=>kind(t.id)!=='figure'&&(kind(t.id)!=='exit'||!here.includes(t.id))).map(t=>[t.id,c.logic.objects.find(o=>o.id===t.id)?.states?.find(x=>applies(x.when,v,c.logic))?.id])])
   const after=(a:Action|null)=>a?resolveCommand(s,c.chapter,a).state:s
+  // Zweimal dieselbe Person, dazwischen nur etwas eingesteckt: Das hätte sie gleich beim ersten Mal sagen können.
+  for(const who of here.filter(x=>kind(x)==='figure'))for(const told of talks(s,who)){
+   if(told.dialogue!==null||count(told)<=count(s)||talks(told,who).some(v=>count(v)>count(told)))continue
+   for(const t of visibleTargets(told,c.chapter)){
+    const took=resolveCommand(told,c.chapter,{verb:'nehmen',target:t.id})
+    if(took.ok&&talks(took.state,who).some(v=>count(v)>count(took.state)))
+     add('gelb','Gespräch doppelt',label(who),'Nach dem Gespräch steckt man nur „'+label(t.id)+'“ ein und muss noch einmal mit derselben Person reden. Kann sie gleich beim ersten Mal alles sagen?',way(i))
+   }
+  }
   for(const a of tries){
-   if(!['benutzen','öffnen','schließen','drücken'].includes(a.verb))continue
+   if(!['benutzen','geben','öffnen','schließen','drücken'].includes(a.verb))continue
    const next=after(a),all=[a.target,...a.with?[a.with]:[]]
    if(count(next)<=count(s))continue
    const place=all.find(scenery),got=c.logic.objects.find(o=>o.type==='item'&&s.locations[o.id]!=='inventory'&&next.locations[o.id]==='inventory')
    if(a.verb==='benutzen'&&!all.some(x=>kind(x)==='figure')&&look(next)===look(s)&&!all.some(x=>same(after({verb:'ansehen',target:x}),next)))
     add('gelb','Unnatürliche Aktion',describe(a),'Hier findet die Figur nur etwas heraus. Dann sollte auch „Ansehen“ genügen.',way(i))
+   const person=a.with&&all.find(x=>kind(x)==='figure')
+   if(person&&!talks(s,person).some(v=>same(v,next)))
+    add('gelb','Unnatürliche Aktion',describe(a),'Die Person bekommt etwas gezeigt oder gegeben. Dann sollte auch „Reden“ genügen, wenn nötig mit einer Antwort zur Auswahl.',way(i))
    if(!a.with&&place&&got&&!same(after({verb:'nehmen',target:place}),next))
     add('gelb','Unnatürliche Aktion',describe(a),'Hier bekommt man etwas zum Einstecken. Kinder tippen dafür auf „Nehmen“, das sollte genauso gehen.',way(i))
    if(a.with&&place&&bag.some(x=>all.includes(x))&&!here.filter(scenery).some(x=>same(after(useAction(s,c.chapter,x)),next)))
@@ -275,6 +295,11 @@ function share(a:Point[],b:Point[]):number{
  }
  return all?both/all:0
 }
+// 24 × 24 Punkte über die Fläche verteilt
+function grid(poly:readonly Point[]):Point[]{
+ const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y
+ return Array.from({length:576},(_,n)=>[x+w*(n%24+.5)/24,y+h*(Math.floor(n/24)+.5)/24] as Point)
+}
 const rect=(x:number,y:number,w:number,h:number):Point[]=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
 function frame(g:SceneGeometry,p:Placement):Point[]|undefined{
  if(!p.image||!p.at||!p.widthCm)return
@@ -284,13 +309,23 @@ function frame(g:SceneGeometry,p:Placement):Point[]|undefined{
 function layout(c:Loaded,s:State,here:string[],add:Add,steps:()=>string[]){
  const g=c.geometry.scenes.find(v=>v.id===s.room)!,unit=g.size[0]/950
  const list=g.placements.filter(p=>here.includes(p.object)).map(p=>({p,name:c.logic.objects.find(o=>o.id===p.object)!.name,...current(p,s,c.logic)}))
+ const spots=list.map(a=>({id:a.p.object,polygon:a.hotspot}))
  list.forEach((a,i)=>{
   for(const b of list.slice(i+1)){
    const where=g.id+' · '+[a.name,b.name].join(' und ')
-   if(Math.max(share(a.hotspot,b.hotspot),share(b.hotspot,a.hotspot))>LIMITS.overlap)
-    add('gelb','Ziele überlappen',where,'Die Trefferflächen liegen teilweise übereinander. Trifft man sicher das Richtige?',steps)
    if(Math.hypot(a.marker[0]-b.marker[0],a.marker[1]-b.marker[1])<LIMITS.markers*unit)
     add('gelb','Zeichen zu nah',where,'Die goldenen Zeichen liegen fast übereinander.',steps)
+  }
+  // Trifft ein Finger auf dem kleinsten Handy wirklich dieses Ziel? Gerechnet wird wie im Spiel.
+  const hits=grid(a.hotspot).filter(q=>inside(q,a.hotspot)),lost=new Map<string,number>()
+  for(const q of hits){const id=aimed(q,spots,phone(g.size));if(id&&id!==a.p.object)lost.set(id,(lost.get(id)??0)+1)}
+  for(const [id,n] of lost)if(n/hits.length>LIMITS.overlap)
+   add('gelb','Ziele überlappen',g.id+' · '+a.name+' und '+list.find(x=>x.p.object===id)!.name,'Tippt man auf das eine, trifft man oft das andere. Die Trefferflächen liegen übereinander oder zu eng.',steps)
+  // Ändert ein Zustand das Bild, etwa eine offene Klappe, muss die ganze neue Fläche reagieren.
+  if(a.overlay){
+   const [x,y,w,h]=a.overlay.box,all=grid(rect(x,y,w,h))
+   if(all.filter(q=>list.some(b=>inside(q,b.hotspot))).length/all.length<LIMITS.reacts)
+    add('gelb','Reagiert nicht überall',g.id+' · '+a.name,'In diesem Zustand ist mehr zu sehen, als reagiert. Die Trefferfläche sollte alles Sichtbare umfassen, auch das Innere.',steps)
   }
   const box=frame(g,a.p)
   if(!box)return

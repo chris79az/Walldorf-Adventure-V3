@@ -1,8 +1,10 @@
 import {readFileSync} from 'node:fs'
 import {expect,test} from '@playwright/test'
 import {explore} from '../packages/adventure-core/solver.ts'
-import {inventory,resolveCommand,start,type State} from '../packages/adventure-core/index.ts'
-import {applies} from '../packages/schema/v2.ts'
+import {inventory,resolveCommand,start,visibleTargets,type Action,type State} from '../packages/adventure-core/index.ts'
+import {applies,current} from '../packages/schema/v2.ts'
+import {aimed,FINGER} from '../packages/geometry/tap.ts'
+import {inside,type Point} from '../packages/geometry/path.ts'
 import {chapters,Player,styled} from './spieler.ts'
 
 const TAPS=Number(process.env.TIPPS??1500)
@@ -85,6 +87,32 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect(p.errors).toEqual([])
  })
 
+ test('ein Finger genügt: knapp daneben trifft kleine Dinge, eine Person antippen heißt reden',async({page})=>{
+  const p=new Player(page,c),answer=(s:State,a:Action)=>{const r=resolveCommand(s,c.chapter,a);return r.ok?r.events.flatMap(e=>e.type==='say'?[e.text]:[]).at(-1)!:r.reason}
+  const seen=new Set<string>()
+  for(const s of e.states.filter(s=>!s.finished&&s.dialogue===null))for(const t of visibleTargets(s,c.chapter)){
+   const o=c.logic.objects.find(o=>o.id===t.id)!,place=c.geometry.scenes.find(g=>g.id===s.room)!.placements.find(q=>q.object===t.id)
+   if(!place||seen.has(t.id))continue
+   seen.add(t.id);await p.open(s)
+   // Ein Punkt knapp außerhalb, an dem nach der gemeinsamen Regel dieses Ziel gemeint ist
+   const [k,dx,dy]=await page.evaluate(()=>{const m=document.querySelector<SVGSVGElement>('#stage')!.getScreenCTM()!;return [m.a,m.e,m.f]}) as [number,number,number]
+   const spots=c.geometry.scenes.find(g=>g.id===s.room)!.placements.filter(q=>visibleTargets(s,c.chapter).some(v=>v.id===q.object)).map(q=>({id:q.object,polygon:current(q,s,c.logic).hotspot as Point[]}))
+   const mine=spots.find(q=>q.id===t.id)!.polygon,xs=mine.map(q=>q[0]),ys=mine.map(q=>q[1]),l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys)
+   const tiny=(r-l)*k<FINGER&&(b-u)*k<FINGER,off=5/k
+   const beside=([[(l+r)/2,b+off],[l-off,(u+b)/2],[r+off,(u+b)/2],[(l+r)/2,u-off]] as Point[]).find(q=>!spots.some(v=>inside(q,v.polygon))&&aimed(q,spots,k)===t.id)
+   if(o.type==='figure'){
+    if(await page.locator('#line').isVisible())await page.locator('#line').tap()
+    await p.object(t.id);await expect(page.locator('#line span'),t.id).toHaveText(answer(s,{verb:'reden',target:t.id}))
+    await p.open(s);await p.tap('#actions button','Ansehen');await p.object(t.id);await expect(page.locator('#line span'),t.id+' selbst angesehen').toHaveText(answer(s,{verb:'ansehen',target:t.id}))
+   }else if(tiny&&beside){
+    if(await page.locator('#line').isVisible())await page.locator('#line').tap()
+    await page.locator('#line').tap({timeout:300}).catch(()=>{})
+    await p.tapAt(beside[0]*k+dx,beside[1]*k+dy);await expect(page.locator('#line span'),t.id+' knapp daneben').toHaveText(answer(s,{verb:'ansehen',target:t.id}))
+   }
+  }
+  expect(p.errors).toEqual([])
+ })
+
  for(const motion of ['reduce','no-preference'] as const)test('Hinweise-Knopf reagiert bei jedem Druck sichtbar · Bewegung '+motion,async({page})=>{
   await page.emulateMedia({reducedMotion:motion})
   const p=new Player(page,c),talking=e.states.find(s=>s.dialogue!==null&&!s.finished)
@@ -110,7 +138,7 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
  test('alle Texte passen auf kleine und große Handys',async({page})=>{
   test.skip(!styled,'Braucht die Schrift aus dem ersten Repo')
   const p=new Player(page,c),texts=[...new Set([...c.logic.dialogues.map(d=>d.text),...c.logic.hints.map(h=>h.text),
-   ...c.logic.objects.flatMap(o=>Object.values(o.answers??{})),...c.logic.rules.flatMap(r=>r.blocked??[]),...c.logic.map.map(m=>m.blocked)])]
+   ...c.logic.objects.flatMap(o=>Object.values(o.answers??{})),...c.logic.rules.flatMap(r=>r.blocked??[]),...c.logic.map.flatMap(m=>typeof m.blocked==='string'?m.blocked:m.blocked.map(b=>b.text))])]
   for(const [width,height] of [[375,553],[390,664],[430,800]] as const){
    await page.setViewportSize({width,height});await p.open()
    for(const t of texts){

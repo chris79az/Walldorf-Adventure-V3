@@ -1,6 +1,6 @@
 import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
 import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
-import {applies,current,standId} from '../schema/v2.ts'
+import {applies,barred,current,standId} from '../schema/v2.ts'
 import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,worth,type Learning} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords,series} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
@@ -40,7 +40,8 @@ recall()
 // Beginnt das Abenteuer neu, beginnen auch seine Fragen neu.
 if(stored.fresh&&learned.runs[logic.id])learn(restartRun(learned,logic.id))
 const exercise=()=>state.dialogue===null?pending(learned,logic.id):undefined
-let verb:Button='ansehen',first='',tab:Tab='Karte',attempt=0,job=0
+// chosen: Der Spieler hat den Knopf selbst gewählt. Ohne Wahl heißt eine Person antippen, mit ihr zu reden.
+let verb:Button='ansehen',chosen=false,first='',tab:Tab='Karte',attempt=0,job=0
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const motionKey='walldorf.v3.laufbewegung'
 try{const wish=localStorage.getItem(motionKey);if(wish)reduced=wish==='aus'}catch{/* dann gilt die Einstellung des Geräts */}
@@ -145,7 +146,7 @@ function hint(){
 function sentence(id=''){
  el('#intention').textContent=cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
 }
-function choose(v:Button){++job;scene.stop();verb=v;first='';controls()}
+function choose(v:Button,own=true){++job;scene.stop();verb=v;chosen=own;first='';controls()}
 function change(t:Tab){tab=t;controls()}
 
 const exitTo=(room?:string)=>room===undefined?undefined:logic.scenes.find(s=>s.id===state.room)!.exits
@@ -181,7 +182,7 @@ function tray(){
   const b=button(area,m.name,()=>{
    if(here)tell('Hier bin ich schon.')
    else if(exit)void run({verb:'gehen',target:exit.object})
-   else tell(m.blocked)
+   else tell(barred(m,state,logic))
   })
   const pic=document.createElement('span')
   pic.style.backgroundImage='url('+picture(here||exit?m.image:m.locked??m.image)+')'
@@ -243,7 +244,7 @@ function busy(){
 }
 function pick(id:string){
  if(busy())return
- if(verb!=='benutzen')return void run({verb,target:id})
+ if(verb!=='benutzen')return void run({verb:!chosen&&objects.get(id)!.type==='figure'?'reden':verb,target:id})
  if(first===id){choose('benutzen');return tell('Mit sich selbst geht das nicht. Ich brauche etwas anderes dazu.')}
  if(first)return void run(pairAction(chapter,first,id,objects.get(id)!.type==='figure'))
  const action=useAction(state,chapter,id)
@@ -262,7 +263,7 @@ async function run(action:Action){
  // Ist inzwischen ein Fenster offen, wartet die Aktion, bis es geschlossen ist. Sie geht nicht verloren.
  while(modal.open)await new Promise(done=>modal.addEventListener('close',done,{once:true}))
  if(mine!==job)return
- verb='ansehen';first=''
+ verb='ansehen';chosen=false;first=''
  if(!state.finished)return commit(action)
  const end=afterwards(state,chapter,action,attempt++),moved=end.state.room!==state.room
  state=end.state;persist()
@@ -365,7 +366,7 @@ const team=()=>panel('Multiplayer','Du spielst allein. Gemeinsam spielen kommt n
 async function restart(){
  state=start(chapter);safe=true;recall();learn(restartRun(learned,logic.id));persist();waiting=[];ended=false
  modal.close()
- ++job;await enter();verb='ansehen';first='';tab='Karte';paint();begin(false)
+ ++job;await enter();verb='ansehen';chosen=false;first='';tab='Karte';paint();begin(false)
 }
 function settings(){
  const add=panel('Einstellungen','Änderungen gelten sofort.')
@@ -383,6 +384,8 @@ function settings(){
 stage.addEventListener('click',e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse()),[w,h]=geo.size
  if(p.x<0||p.y<0||p.x>w||p.y>h)return
+ const near=scene.aim(e)
+ if(near)return pick(near)
  ++job;dismiss();sentence();void scene.roam([p.x,p.y],reduced)
 })
 let timer=0
@@ -401,7 +404,7 @@ el('#show').onclick=reveal
 el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'&&l.textContent?.trim()?'visible':'hidden';mark()}
 document.addEventListener('keydown',e=>{
  if(modal.open)return
- if(e.key==='Escape')choose('ansehen')
+ if(e.key==='Escape')choose('ansehen',false)
  if(e.code==='Space'&&!(e.target as Element).closest('button')){e.preventDefault();reveal()}
 })
 el('#title').textContent=logic.title;el('#chapter').classList.toggle('long',logic.title.length>12)

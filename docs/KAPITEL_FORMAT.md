@@ -25,13 +25,17 @@ Zuerst das Drehbuch schreiben und freigeben lassen, dann die Dateien. Der Prüfe
 - Woher weiß die Figur, was sie sagt? Behauptet sie etwas, das sie noch nicht wissen oder sehen kann?
 - Ist jeder Gegenstand frei, sobald der Spieler weiß, wofür er ihn braucht? Egal, von wem der Hinweis kam.
 - Wo ist am Ende jeder Gegenstand? Geliehenes wird zurückgegeben, Versprochenes eingelöst.
+- Verrät ein früher Satz schon die Auflösung? Namen und Zusammenhänge erst nennen, wenn der Spieler sie entdeckt.
 
 **Handlung, für jeden Schritt.** Der naheliegende Knopf muss genügen. Umständlichere Wege dürfen zusätzlich gehen.
 
 - Was man liest, entdeckt oder vergleicht: **Ansehen**.
 - Was man einsteckt: **Nehmen**, auch aus einer Tasche oder Schublade.
 - Ist der passende Gegenstand schon dabei: **Benutzen** direkt auf das Ziel, ohne ihn erst im Inventar anzutippen.
-- Was man jemandem zeigt oder erzählt: **Reden** genügt.
+- Was man jemandem zeigt, erzählt oder gibt: **Reden** genügt. Hat die Spielfigur das Gesuchte dabei, übergibt sie es im Gespräch.
+- Was man gelesen hat, gilt als bekannt, auch wenn man es nicht eingesteckt hat.
+- Eine Person sagt alles, was gerade zu sagen ist, in **einem** Gespräch. Niemand muss sie zweimal ansprechen, wenn dazwischen nichts Neues passiert ist.
+- Gehören zwei Stellen für den Spieler zusammen, etwa Auto und Kofferraum, antworten beide sinnvoll.
 
 **Bild, für jeden Ort**
 
@@ -84,6 +88,8 @@ Der Spieler sieht vier Knöpfe: **Nehmen, Ansehen, Reden, Benutzen**. Regeln ken
 | `öffnen`, `schließen`, `drücken` | Benutzen, dann Objekt. Das Spiel wählt die Aktion, deren Regel gerade erlaubt ist. |
 | `geben` | Benutzen, Gegenstand aus dem Inventar, dann Figur. Gibt es für das Paar nur eine Regel mit `benutzen`, gilt diese. |
 | `gehen` | Boden oder Karte. Dafür gibt es keine Regeln, sondern `exits`. |
+
+**Antippen ohne Knopf:** Bei Gegenständen und Kulissen heißt das Ansehen, bei Personen Reden. Wer eine Person nur ansehen will, wählt vorher „Ansehen“.
 
 ## 4. Regeln
 
@@ -166,7 +172,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - **Orte wechselt man nur über die Karte.** Ausgänge verbinden die Szenen, sind aber nie im Bild antippbar. Sie bekommen keinen Platz in der Geometrie, keine Regeln und keine Antworten. Jede Zielszene steht in `map`.
 - Einen noch gesperrten Ort macht `visibleIf` am Ausgang. In `blocked` steht, was dafür noch fehlt.
 - `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
-- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt und wirkt unfertig. Der Prüfer weist darauf hin. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
+- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ändert sich der Grund im Lauf der Geschichte, ist `blocked` eine Liste aus `when` und `text`, der erste passende gilt. Ein Ort ohne `scene` bleibt immer gesperrt und wirkt unfertig. Der Prüfer weist darauf hin. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
 - Ins Spiel kommt ein Kapitel erst mit seiner ID in `content/start.json`. Die Reihenfolge dort ist die Reihenfolge im Spiel. Nach „Geschafft!“ geht es mit dem nächsten weiter.
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
 - Nach dem Abschluss kann sich der Spieler weiter umsehen: ansehen, reden und Orte wechseln. Verändern lässt sich nichts mehr, Nehmen und Benutzen antworten dann wie Ansehen. Eigene Sätze dafür kommen aus Regeln mit `requires` auf den Abschluss.
@@ -186,7 +192,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl. Nur Zustände nennen, die bleiben, sonst sinkt der Fortschritt wieder. Und nur Schritte, die auf jedem Lösungsweg vorkommen, sonst steht bei „Geschafft!“ eine unvollständige Zahl.
 - `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach. Dafür darf am Ende eines Wegs nur genau ein Eintrag zutreffen.
 - `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich. Hat ein Bereich keine eigenen Wörter, nimmt „Kurz üben“ alle Wörter des Kapitels. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
-- `previous`: nur bei neuer Fassung eines Kapitels nötig. **Ändern sich Zustände, Gegenstände oder Schritte, steigt `revision` um eins**, und die bisherige Fassung kommt mit `key` (`walldorf.v3.<Kapitel-ID>`), `chapter` und alter `revision` in `previous`. Sonst verlieren Spieler ihren Stand.
+- `previous`: nur bei neuer Fassung eines Kapitels nötig. **Ändern sich Zustände, Gegenstände oder Schritte oder fällt ein Gespräch mit Auswahl weg, steigt `revision` um eins**, und die bisherige Fassung kommt mit `key` (`walldorf.v3.<Kapitel-ID>`), `chapter` und alter `revision` in `previous`. Sonst verlieren Spieler ihren Stand.
   - `adds` nennt der Reihe nach, wie ein alter Stand in der neuen Fassung aussieht: Trifft `when` zu, werden `flags` gesetzt, `clears` zurückgenommen und die Gegenstände in `consumed` verbraucht. `scene` versetzt die Spielfigur. Ein fertiges Kapitel muss danach die volle Punktzahl in `progress` haben.
   - Beispiel: `{"when": {"requires": "tuer-offen"}, "flags": "schluessel-benutzt"}`
 
@@ -218,6 +224,10 @@ Alle Angaben sind Bildpunkte im Hintergrund, `[x, y]` von links oben. `size` ist
 
 Überlappen sich Trefferflächen, gewinnt das Objekt, das in `placements` weiter unten steht. Der Prüfer rechnet mit der Fläche des gerade gültigen Zustands.
 
+**Kleine Dinge** trifft man auch knapp daneben. Das Spiel macht jedes Ziel auf dem Bildschirm mindestens 44 Punkte groß, also so groß wie eine Fingerkuppe. `hotspot` deshalb einfach um den sichtbaren Gegenstand legen und nicht künstlich vergrößern.
+
+**Geöffnetes reagiert überall.** Zeigt ein Zustand mehr als vorher, etwa einen offenen Kofferraum, braucht er einen eigenen `hotspot` um alles, was dann zu sehen ist, auch um das Innere.
+
 Jeder Standpunkt muss vom ersten Ankunftspunkt aus erreichbar sein, auch wenn noch alle Gegenstände im Weg stehen.
 
 ## 10. Bilder
@@ -242,17 +252,21 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 
 **🟡 Gelb, bitte ansehen**
 
-- Trefferflächen überlappen um mehr als ein Viertel, Zeichen liegen fast übereinander
+- Ziele überlappen: Auf dem kleinsten Handy trifft man statt des gemeinten Ziels oft ein anderes, oder zwei Zeichen liegen fast übereinander
+- Reagiert nicht überall: Ein Zustandsbild zeigt mehr, als sich antippen lässt
 - Gegenstand ist verdeckt oder ragt aus dem Bild
 - Größe auffällig: Gegenstände unter 3 oder über 80 cm, Figuren unter 80 oder über 210 cm, derselbe Gegenstand in zwei Szenen mehr als ein Viertel verschieden
 - Bild nicht freigestellt oder Zustandsbild mit anderem Seitenverhältnis als `box`
 - Regel, Zustand oder Dialog wird nie benutzt, oder der Hinweise-Knopf hat keine Hilfe
 - Zwei Wortübungen folgen auf einem Lösungsweg direkt aufeinander
 - Am Ende ist die Fortschrittsanzeige nicht voll, oder sie sinkt zwischendurch
-- Unnatürliche Aktion: Ein Schritt klappt nur auf einem Umweg, der naheliegende Knopf hilft nicht weiter
+- Unnatürliche Aktion: Ein Schritt klappt nur auf einem Umweg, der naheliegende Knopf hilft nicht weiter. Bei Personen muss Reden genügen.
+- Gespräch doppelt: Man muss dieselbe Person zweimal ansprechen und steckt dazwischen nur etwas ein
 - Ein goldenes Zeichen verdeckt seinen Gegenstand, oder ein Ort auf der Karte hat keine Szene
 
 **🟢 Grün** heißt technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
+
+**Danach gehört zu jedem Kapitel der Durchgang als Kind.** Wie er geht, steht in REQUIREMENTS.md unter „Vom Drehbuch zum Bau“.
 
 Zu Fehlern im Spielablauf nennt der Bericht die Schritte dorthin. Dazu listet er, wo nur eine Standardantwort erscheint. Das ist kein Fehler.
 

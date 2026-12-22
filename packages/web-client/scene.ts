@@ -1,4 +1,5 @@
 import {planner,nearest,type Point} from '../geometry/path.ts'
+import {aimed} from '../geometry/tap.ts'
 import {scaleAt,type Character,type Placement,type SceneGeometry} from '../schema/v2.ts'
 const NS='http://www.w3.org/2000/svg'
 export function node(tag:string,attrs:Record<string,string|number>={},...children:Node[]){
@@ -66,6 +67,14 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
  svg.appendChild(zones)
 
  const actor=person(player,images)
+ let shown:Visible[]=[]
+ // Was der Finger meint: Kleine Dinge zählen auch knapp daneben als getroffen.
+ function aim(e:MouseEvent,direct?:string){
+  const m=svg.getScreenCTM()
+  if(!m)return direct
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse())
+  return aimed([p.x,p.y],shown.map(i=>({id:i.placement.object,polygon:i.hotspot})),m.a,direct)
+ }
  let layers:{y:number;el:SVGElement}[]=[],x=0,y=0,left=false,ticket=0,before=-1,fade=0
  const hide=()=>{clearTimeout(fade);goal.setAttribute('visibility','hidden')}
  function draw(step=0){
@@ -74,8 +83,10 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
   if(position!==before){before=position;depth.insertBefore(actor.el,layers[position]?.el??null)}
  }
  return {
+  aim,
   // Zeigt genau die gerade sichtbaren Objekte. Was fehlt, verschwindet samt Schatten, Zeichen und Hindernis.
   show(items:Visible[],pick:(id:string)=>void,hover:(id:string)=>void){
+   shown=items
    clear(under);clear(zones);clear(depth);layers=[...front];before=-1
    for(const it of items){
     const p=it.placement
@@ -103,7 +114,7 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
      node('g',{transform:`translate(${it.marker[0]} ${it.marker[1]}) scale(${unit})`},
       node('circle',{r:45,fill:'transparent'}),node('use',{href:'#aim'}),label))
     const id=it.placement.object
-    g.addEventListener('click',e=>{e.stopPropagation();pick(id)})
+    g.addEventListener('click',e=>{e.stopPropagation();pick(aim(e,id)??id)})
     g.addEventListener('keydown',e=>{if(e.key==='Enter')pick(id)})
     g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover(id)})
     g.addEventListener('pointerleave',()=>hover(''))

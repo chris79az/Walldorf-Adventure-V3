@@ -113,12 +113,14 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 |---|---|
 | `packages/schema/v2.ts` | Zod-Definition für `chapter_logic.json`, `scene_geometry.json` und `character.json`. `assemble` prüft beide Kapiteldateien gemeinsam und erzeugt das Laufzeitmodell für den unveränderten Kern. |
 | `packages/geometry/path.ts` | Wegsuche auf begehbaren Flächen um Hindernisse. Client und Prüfung nutzen dieselbe Funktion. |
+| `packages/geometry/tap.ts` | Entscheidet, welches Ziel ein Finger meint. Jedes Ziel ist mindestens 44 Bildschirmpunkte groß, kleine gewinnen vor großen. Client und Prüfung nutzen dieselbe Funktion. |
 | `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. `content/start.json` nennt die Kapitel des Spiels in ihrer Reihenfolge, das erste startet. Jedes andere öffnet nur `?kapitel=<id>`. |
 | `packages/web-client/scene.ts` | Zeichnet Hintergrund, Figur, Vordergrund und Ziele nur aus Daten. |
 | `packages/web-client/app.ts` | Bedienung und Verbindung zum Kern. |
 | `packages/adventure-core/input.ts` | Übersetzt „Benutzen“ in den gemeinten Befehl. Oberfläche und Prüfer verwenden dieselbe Funktion. |
 | `packages/check/` | Prüfer: Aufbau, Bilder, Testspieler, Pflichttexte, Speichern, Lösungswege, Hinweise. Reine Daten hinein, Bericht heraus. |
 | `tools/pruefen.mts` | Liest Kapitel und Bildgrößen, ruft den Prüfer auf und schreibt die Berichte. |
+| `tools/spielen.mts` | Durchgang als Kind: spielt den gebauten Stand Tipp für Tipp auf Handygröße und legt die Bilder nebeneinander in `dist/spielen/folge.png`. |
 | `tools/preview/` | Zugangsschutz und Konfiguration der Testadresse. Der Name des Workers kommt beim Bereitstellen dazu. |
 
 **Geometrie.** Koordinaten sind Bildpunkte des Hintergrunds gemäß `size`. `perspective` nennt für zwei Höhen die Bildpunkte je Zentimeter, dazwischen wird linear gerechnet. `foreground` beschreibt Teile des Hintergrunds, hinter denen eine Figur verschwindet, sobald ihr Fußpunkt über `base` liegt. `stand` ist der feste Standpunkt je Objekt. Freies Laufen ändert den Spielstand nicht.

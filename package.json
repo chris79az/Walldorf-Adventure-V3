@@ -14,6 +14,7 @@
     "ui:preview": "vite preview packages/web-client",
     "build": "node tools/pruefen.mts --bauen && vite build packages/web-client",
     "pruefen": "node tools/pruefen.mts",
+    "spielen": "node tools/spielen.mts",
     "tippen": "npm run ui:build && playwright test -c tools/tippen.config.ts"
   },
   "dependencies": {

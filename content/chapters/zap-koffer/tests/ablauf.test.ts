@@ -72,9 +72,26 @@ test('die Klappe geht nie zu, solange der Koffer eingeladen werden soll oder dri
  expect(onwards(atCar(),use('heck'),{verb:'schließen',target:'heck'}).flags).toContain('offen')
  expect(go(atCar(),{verb:'schließen',target:'heck'}).state.flags).toContain('offen')
 })
+test('gelesen genügt: Der Zettel muss nicht eingesteckt sein, und Mama schickt Carlos gleich beim ersten Mal los',()=>{
+ const s=after(look('zettel'),look('koffer'));expect(said(after(look('zettel')),look('koffer'))).toEqual(['paar'])
+ expect(said(s,talk)).toEqual(['weiter'])
+ const told=onwards(s,talk);expect(open(told)).toBe(false);expect(said(told,talk)).toEqual(['nimm-mit'])
+ expect(open(onwards(told,bag))).toBe(true)
+ // Ist der Koffer schon dabei, geht es sofort los.
+ expect(open(after(talk,look('zettel'),bag,look('koffer'),talk))).toBe(true)
+})
+test('Mamas Auto reagiert beim Benutzen wie seine Klappe',()=>{
+ const there=after(talk,paper,bag,match,talk,{verb:'gehen',target:'zum-auto'})
+ expect(said(there,{verb:'öffnen',target:'eqb'})).toContain('keinen Strom')
+ const powered=onwards(there,{verb:'nehmen',target:'adapter'},use('saeule'))
+ expect(said(powered,{verb:'öffnen',target:'eqb'})).toEqual(['auf'])
+ expect(said(onwards(powered,{verb:'öffnen',target:'eqb'}),use('eqb'))).toEqual(['verstaut'])
+})
+test('kein früher Satz verrät, wem der Koffer gehört',()=>
+ expect(loaded.logic.dialogues.filter(d=>d.text.includes('Chani')).map(d=>d.id).sort()).toEqual(['durchsucht','einsteigen','gleich-los','mama-kommt','ziel']))
 test('mit dem Adapter dabei genügt Benutzen auf die Ladesäule',()=>
  expect(said(after(talk,paper,bag,match,talk,{verb:'gehen',target:'zum-auto'},{verb:'nehmen',target:'adapter'}),use('saeule'))).toEqual(['laden']))
-test.each([[3,'gefunden'],[4,'fertig']] as const)('jeder Spielstand der Fassung %i geht richtig weiter',(revision,end)=>{
+test.each([[3,'gefunden'],[4,'fertig'],[5,'fertig']] as const)('jeder Spielstand der Fassung %i geht richtig weiter',(revision,end)=>{
  const olds=read(base+'tests/staende-'+revision+'.json') as Pick<State,'room'|'flags'|'locations'>[]
  const steps=(s:Parameters<typeof applies>[1])=>loaded.logic.progress.steps.filter(w=>applies(w,s,loaded.logic)).length
  const known=new Set(explore(c).states.map(s=>JSON.stringify([s.room,[...s.flags].sort(),Object.entries(s.locations).sort()])))

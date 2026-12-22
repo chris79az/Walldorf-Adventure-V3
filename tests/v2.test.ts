@@ -2,7 +2,7 @@ import {expect,test} from 'vitest'
 import {existsSync,readdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {z} from 'zod'
-import {applies,current,files,RESERVED,scaleAt} from '../packages/schema/v2.ts'
+import {applies,barred,current,files,RESERVED,scaleAt} from '../packages/schema/v2.ts'
 import {resolveCommand,save,start,visibleTargets,type Command,type State} from '../packages/adventure-core/index.ts'
 import {solve} from '../packages/adventure-core/solver.ts'
 import {convert,open,storeKey} from '../packages/web-client/store.ts'
@@ -36,6 +36,17 @@ test('Anzeigebedingung verlangt alles Angegebene',()=>{
  expect(applies({moved:'test-klinge'},s,c.logic)).toBe(false)
  expect(applies({scene:'test-raum',inInventory:'test-griff',unless:'test-auf'},s,c.logic)).toBe(true)
  expect(applies({scene:'test-hof',inInventory:'test-griff'},s,c.logic)).toBe(false)
+})
+test('Gesperrter Ort nennt den Grund, der gerade gilt',()=>{
+ const l=logic(),m=l.map[0]!
+ m.blocked=[{when:{requires:'test-auf'},text:'Zweiter Grund.'},{when:{},text:'Erster Grund.'}]
+ const c=make(l),s=start(c.chapter),place=c.logic.map[0]!
+ expect(barred(place,s,c.logic)).toBe('Erster Grund.')
+ expect(barred(place,{...s,flags:['test-auf']},c.logic)).toBe('Zweiter Grund.')
+ expect(barred({...place,blocked:'Immer.'},s,c.logic)).toBe('Immer.')
+ // Ohne leeres `when` am Ende gäbe es Lagen ganz ohne Antwort.
+ m.blocked=[{when:{requires:'test-auf'},text:'Nur manchmal.'}]
+ expect(()=>make(l)).toThrow(/leeres when/)
 })
 test('Ausgang ohne Platz bleibt über die Karte begehbar, Rückweg funktioniert',()=>{
  const c=make(),there=play(c,[{verb:'gehen',target:'test-tuer'}])

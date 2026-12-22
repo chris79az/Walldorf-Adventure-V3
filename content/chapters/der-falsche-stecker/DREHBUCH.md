@@ -22,6 +22,8 @@ Chani hat einen: Sie hat sich in London einen Föhn gekauft und nimmt ihn mit Ad
 
 **Schlusssatz von Mama:** „Passt! Jetzt kann London anrufen. Den Adapter bekommt Chani heute Abend wieder.“
 
+**Nachtrag vom 22.12.2026, 13:19 Uhr, freigegeben von Christoph:** In 4b und 5b genügt es, mit der Person zu reden. Chani fragt, ob sie den Adapter holen soll. Mama bekommt Adapter und Schlüssel im Gespräch.
+
 **Andere Reihenfolgen**
 
 - Zuerst Mama ansprechen: Sie nennt nur das Problem und schickt Carlos zu Chani. Vom Schlüssel spricht noch niemand.

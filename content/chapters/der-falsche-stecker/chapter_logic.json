@@ -171,7 +171,6 @@
       "text": "Chanis Adapter ist im Auto? Hier ist der Schlüssel. Bring ihn mir bitte wieder mit."
     },
     {"id": "mama-wartet", "speaker": "alex", "text": "Hol schnell den Adapter aus dem Auto. London kann jeden Moment anrufen."},
-    {"id": "mama-freut-sich", "speaker": "alex", "text": "Du hast ihn? Super! Gib ihn mir, oder steck ihn gleich selbst an den Beamer."},
     {
       "id": "mama-nachher",
       "speaker": "alex",
@@ -255,15 +254,25 @@
     {
       "id": "chani-mit-schluessel",
       "speaker": "chani",
-      "text": "Du hast den Schlüssel! Mach den Kofferraum auf. Oder gib ihn mir, dann hole ich den Adapter."
+      "text": "Du hast den Schlüssel! Soll ich schnell aufmachen und den Adapter holen?",
+      "choices": [
+        {
+          "id": "mach-du",
+          "text": "Ja, bitte!",
+          "effects": [
+            {"type": "move", "item": "adapter", "location": "inventory"},
+            {"type": "flag", "flag": "offen"},
+            {"type": "flag", "flag": "geholt"},
+            {"type": "flag", "flag": "chani-hilft"},
+            {"type": "say", "dialogue": "chani-holt"},
+            {"type": "practice", "unit": "am-auto"}
+          ]
+        },
+        {"id": "mach-ich", "text": "Das mache ich selbst.", "effects": [{"type": "say", "dialogue": "selbst"}]}
+      ]
     },
     {"id": "chani-holt", "speaker": "chani", "text": "Klack, offen! Hier ist der Adapter. Und den Schlüssel bekommst du auch zurück."},
     {"id": "chani-greif-zu", "speaker": "chani", "text": "Greif ruhig in meine blaue Tasche. Da steckt der Adapter drin."},
-    {
-      "id": "chani-schon-offen",
-      "speaker": "chani",
-      "text": "Ist ja schon offen! Hier ist der Adapter. Und den Schlüssel bekommst du zurück."
-    },
     {"id": "chani-bring", "speaker": "chani", "text": "Ab damit zu Mama! Ich packe hier noch um und mache dann zu."},
     {"id": "chani-schluessel-weg", "speaker": "chani", "text": "Den bring lieber Mama. Zumachen kann ich auch ohne Schlüssel."},
     {"id": "chani-lass-offen", "speaker": "chani", "text": "Lass ruhig offen! Ich packe noch um und mache dann zu."},
@@ -311,11 +320,24 @@
       "id": "ende-beides",
       "speaker": "alex",
       "text": "Mein Schlüssel, danke! Und da ist ja auch der Adapter. Passt! Jetzt kann London anrufen."
-    }
+    },
+    {"id": "selbst", "speaker": "carlos", "text": "Aufschließen kann ich auch. Der Schlüssel passt zum Kofferraum."}
   ],
   "rules": [
     {"verb": "reden", "target": "alex", "requires": "fertig", "effects": [{"type": "say", "dialogue": "mama-nachher"}]},
-    {"verb": "reden", "target": "alex", "inInventory": "adapter", "effects": [{"type": "say", "dialogue": "mama-freut-sich"}]},
+    {
+      "verb": "reden",
+      "target": "alex",
+      "inInventory": "adapter",
+      "effects": [
+        {"type": "move", "item": "adapter", "location": "consumed"},
+        {"type": "move", "item": "schluessel", "location": "consumed"},
+        {"type": "flag", "flag": "uebergeben"},
+        {"type": "flag", "flag": "fertig"},
+        {"type": "say", "dialogue": "ende"},
+        {"type": "word", "en": "plug"}
+      ]
+    },
     {"verb": "reden", "target": "alex", "inInventory": "schluessel", "effects": [{"type": "say", "dialogue": "mama-wartet"}]},
     {
       "verb": "reden",
@@ -434,14 +456,7 @@
       "target": "schluessel",
       "with": "chani",
       "requires": "offen",
-      "effects": [
-        {"type": "move", "item": "adapter", "location": "inventory"},
-        {"type": "flag", "flag": "offen"},
-        {"type": "flag", "flag": "geholt"},
-        {"type": "flag", "flag": "chani-hilft"},
-        {"type": "say", "dialogue": "chani-schon-offen"},
-        {"type": "practice", "unit": "am-auto"}
-      ],
+      "effects": [{"type": "say", "dialogue": "chani-greif-zu"}],
       "inInventory": "schluessel"
     },
     {
@@ -564,13 +579,13 @@
       "when": {"requires": "fertig"},
       "text": "Der Beamer ist bereit, London kann anrufen. Und Chani bekommt heute Abend ihren Adapter wieder."
     },
-    {"when": {"inInventory": "adapter", "scene": "kantine"}, "text": "Ich benutze den Adapter mit Mamas Koffer. Oder ich gebe ihn Mama."},
+    {"when": {"inInventory": "adapter", "scene": "kantine"}, "text": "Mama braucht den Adapter. Ich rede mit ihr und gebe ihn ihr."},
     {"when": {"inInventory": "adapter"}, "text": "Mama braucht den Adapter. Die Karte bringt mich zurück in die Kantine."},
     {"when": {"requires": "offen", "scene": "parkplatz"}, "text": "Der Adapter steckt in Chanis blauer Tasche. Ich nehme ihn heraus."},
     {"when": {"requires": "offen"}, "text": "Der Adapter steckt noch in Chanis Tasche. Die Karte bringt mich zum Auto."},
     {
       "when": {"inInventory": "schluessel", "scene": "parkplatz"},
-      "text": "Ich benutze den Schlüssel mit dem Kofferraum. Oder ich gebe ihn Chani."
+      "text": "Ich benutze den Kofferraum, den Schlüssel habe ich ja. Oder ich rede mit Chani."
     },
     {"when": {"inInventory": "schluessel"}, "text": "Ich habe den Autoschlüssel. Die Karte bringt mich zum Auto."},
     {"when": {"requires": "gefragt", "scene": "kantine"}, "text": "Mama hat den Autoschlüssel. Ich rede mit ihr."},

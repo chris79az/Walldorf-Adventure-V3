@@ -94,6 +94,12 @@ const yellow:[string,string,(p:Parts)=>void][]=[
  ['Gegenstand muss umständlich angetippt werden','Unnatürliche Aktion',({l})=>{l.rules=l.rules.filter((r:Loose)=>!(r.verb==='benutzen'&&r.target==='test-kiste'))}],
  ['Lesen klappt nur mit Benutzen','Unnatürliche Aktion',({l})=>{l.flags.push('test-gelesen');l.progress.steps.push({requires:'test-gelesen'});l.progress.total++
   l.rules.push({verb:'benutzen',target:'test-griff',with:'test-kiste',effects:[{type:'flag',flag:'test-gelesen'},{type:'say',dialogue:'test-tipp'}]})}],
+ ['Übergeben klappt nur mit dem Gegenstand','Unnatürliche Aktion',({l})=>{l.flags.push('test-bekommen');l.progress.steps.push({requires:'test-bekommen'});l.progress.total++
+  l.rules.push({verb:'geben',target:'test-griff',with:'test-chefin',effects:[{type:'move',item:'test-griff',location:'consumed'},{type:'flag',flag:'test-bekommen'},{type:'say',dialogue:'test-tipp'}]})}],
+ ['Zweimal reden, dazwischen nur einstecken','Gespräch doppelt',({l})=>{l.flags.push('test-eins','test-zwei');l.progress.steps.push({requires:'test-eins'},{requires:'test-zwei'});l.progress.total+=2
+  l.rules.unshift({verb:'reden',target:'test-chefin',requires:'test-eins',unless:'test-zwei',inInventory:'test-klinge',effects:[{type:'flag',flag:'test-zwei'},{type:'say',dialogue:'test-tipp'}]},
+   {verb:'reden',target:'test-chefin',unless:'test-eins',effects:[{type:'flag',flag:'test-eins'},{type:'say',dialogue:'test-tipp'}]})}],
+ ['Offener Zustand reagiert nur am Rand','Reagiert nicht überall',({g})=>{const v=g.scenes[0].placements.find((p:Loose)=>p.object==='test-kiste').states[0];v.hotspot=[[300,40],[360,40],[360,50],[300,50]]}],
  ['Einstecken klappt nur mit Benutzen','Unnatürliche Aktion',({l})=>{object(l,'test-griff').start='none';delete l.solutions;l.progress.steps.push({moved:'test-griff'});l.progress.total++
   l.rules.unshift({verb:'drücken',target:'test-kiste',unless:'test-auf',effects:[{type:'move',item:'test-griff',location:'inventory'},{type:'say',dialogue:'test-nimm'}]})}],
  ['Dialog nie benutzt','Nie benutzt',({l})=>{l.dialogues.push({id:'test-rest',speaker:'test-held',text:'Rest.'})}]
