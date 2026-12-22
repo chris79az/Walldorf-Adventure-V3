@@ -1,7 +1,7 @@
 import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
 import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,current,standId} from '../schema/v2.ts'
-import {answer,currentQuestion,empty,offer,parse,pending,restartRun,XP,type Learning} from '../vocab-core/index.ts'
+import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,XP,type Learning} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
 import {learnKey,open,storeKey} from './store.ts'
@@ -15,7 +15,6 @@ const player=characters[logic.player]!
 const picture=(path:string)=>chapterImage(logic.id,path)!
 const objects=new Map(logic.objects.map(o=>[o.id,o]))
 const label=(id:string)=>objects.get(id)?.name??id
-const isExit=(id:string)=>objects.get(id)?.type==='exit'
 const cap=(s:string)=>s[0]!.toUpperCase()+s.slice(1)
 
 const buttons={nehmen:'take',ansehen:'look',reden:'talk',benutzen:'use'}
@@ -86,6 +85,7 @@ function button(parent:HTMLElement,text:string,click:()=>void,icon=''){
 async function enter(){
  el('main').inert=true
  await ready(state.room)
+ clearTimeout(timer);timer=0
  geo=geometryOf(state.room);scene=build();arrive();el('main').inert=false
 }
 
@@ -121,7 +121,7 @@ function finale(){
 const hint=()=>tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
 
 function sentence(id=''){
- el('#intention').textContent=id&&isExit(id)&&!first?'Gehen · '+label(id):cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
+ el('#intention').textContent=cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
 }
 function choose(v:Button){++job;scene.stop();verb=v;first='';controls()}
 function change(t:Tab){tab=t;controls()}
@@ -132,6 +132,14 @@ const exitTo=(room?:string)=>room===undefined?undefined:logic.scenes.find(s=>s.i
 let calm=0
 function hush(n:HTMLElement,ms=400){
  n.classList.add('still');clearTimeout(calm);calm=window.setTimeout(()=>{for(const x of document.querySelectorAll('.still'))x.classList.remove('still')},ms)
+}
+// Ein Wort steht erst in der Liste, wenn es im Spiel vorkam oder schon einmal gefragt wurde.
+const known=()=>logic.words.filter(w=>!w.when||applies(w.when,state,logic)||learned.words[w.en.toLowerCase()])
+function train(){
+ if(busy())return
+ ++job;scene.stop();recall()
+ learn(offer(learned,logic.id,{kind:'free'},{words:known(),school:schoolWords,now:Date.now()}))
+ practice()
 }
 function tray(){
  const area=el('#tray'),before=area.textContent,asked=area.classList.contains('answers');area.replaceChildren();area.className=''
@@ -156,9 +164,11 @@ function tray(){
   pic.style.backgroundImage='url('+picture(here||exit?m.image:m.locked??m.image)+')'
   b.className='place'+(here?' current':'');b.prepend(pic)
  }else if(tab==='Vokabeln'){
-  if(!logic.words.length)message('Noch keine Wörter in diesem Kapitel.')
+  const words=known()
   area.className='words'
-  for(const v of logic.words){const p=document.createElement('p');p.textContent=v.en+' · '+v.de;area.append(p)}
+  if(words.length+schoolWords.length>2)button(area,'Jetzt üben',train)
+  if(!words.length)message('Hier sammeln sich die Wörter aus der Geschichte.')
+  for(const v of words){const p=document.createElement('p');p.textContent=v.en+' · '+v.de;area.append(p)}
  }else{
   const bag=inventory(state)
   if(!bag.length)message('Noch nichts eingesteckt.')
@@ -210,7 +220,6 @@ function busy(){
 }
 function pick(id:string){
  if(busy())return
- if(isExit(id)&&!first)return void run({verb:'gehen',target:id})
  if(verb!=='benutzen')return void run({verb,target:id})
  if(first===id){choose('benutzen');return tell('Mit sich selbst geht das nicht. Ich brauche etwas anderes dazu.')}
  if(first)return void run(pairAction(chapter,first,id,objects.get(id)!.type==='figure'))
@@ -222,11 +231,10 @@ async function run(action:Action){
  if(busy())return
  const mine=++job,seen=visibleTargets(state,chapter)
  const focus=[action.with,action.target].find(id=>seen.some(t=>t.id===id))
- el('#intention').textContent=cap(action.verb)+(isExit(action.target)?' · ':' ')+label(action.target)+(action.with?(action.verb==='geben'?' an ':' mit ')+label(action.with):'')
+ el('#intention').textContent=cap(action.verb)+(action.verb==='gehen'?' · ':' ')+label(action.target)+(action.with?(action.verb==='geben'?' an ':' mit ')+label(action.with):'')
  waiting=[];el('#line').style.visibility='hidden'
- const place=geo.placements.find(p=>p.object===focus)
- const fallback=action.verb==='gehen'&&!place?geo.entries[0]!.at:undefined
- const to=place?.stand??fallback
+ // Zu einem anderen Ort geht es über die Karte. Die Figur läuft dafür zum ersten Ankunftspunkt der Szene.
+ const to=action.verb==='gehen'?geo.entries[0]!.at:geo.placements.find(p=>p.object===focus)?.stand
  if(to&&await scene.walk(to,reduced)===false||mine!==job)return
  verb='ansehen';first=''
  if(!state.finished)return commit(action)
@@ -283,9 +291,9 @@ function guess(text:string,en:string){
 }
 function practice(){
  const i=exercise(),q=currentQuestion(learned,logic.id)
- if(i?.kind!=='practice'||!q){if(modal.className==='practice')modal.close();return}
+ if(i?.kind!=='practice'||!q){if(modal.classList.contains('practice'))modal.close();return}
  const h=document.createElement('h2'),n=document.createElement('p'),p=document.createElement('p'),out=document.createElement('p')
- h.textContent='Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · je richtiges Wort '+XP.practice+' XP'
+ h.textContent=i.free?'Vokabeln üben':'Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · je richtiges Wort '+XP.practice+' XP'
  p.className='question';p.textContent=asking(q.de);out.className='verdict';out.setAttribute('role','status')
  modal.replaceChildren(h,n,p);modal.className='practice'
  const options=q.options.map(o=>{const b=button(modal,o,()=>{
@@ -293,17 +301,23 @@ function practice(){
   if(!r)return practice()
   for(const x of options){x.disabled=true;if(x.textContent===q.en)x.classList.add('right');else if(x===b)x.classList.add('wrong')}
   out.textContent=verdict(r)+(r.round!.done?' Geschafft: '+r.round!.right+' von '+r.round!.total+' richtig.':'')
-  next.textContent=r.round!.done?'Weiterspielen':'Nächstes Wort';next.style.visibility='visible';controls()
+  next.textContent=r.round!.done?'Weiterspielen':'Nächstes Wort';next.style.visibility='visible';if(r.round!.done)stop?.remove();controls()
  });b.lang='en';return b})
  modal.append(out)
  const next=button(modal,'Nächstes Wort',()=>{if(exercise()?.kind==='practice')practice();else modal.close()})
  next.style.visibility='hidden'
+ const stop=i.free?button(modal,'Aufhören',()=>{quit();modal.close()}):undefined
  if(!modal.open)modal.showModal()
  hush(modal)
 }
-// Eine Pflichtübung lässt sich nicht wegdrücken. Sonst geht es nach jedem Fenster mit dem Nächsten weiter.
-modal.addEventListener('cancel',e=>{if(modal.className==='practice')e.preventDefault()})
-modal.addEventListener('close',()=>{modal.className='';if(started)proceed()})
+// Die Übung der Geschichte ist Pflicht und lässt sich nicht wegdrücken. Freiwilliges Üben endet mit dem Fenster.
+const quit=()=>{recall();learn(leave(learned,logic.id));controls()}
+const optional=()=>{const e=exercise();return e?.kind==='practice'&&!!e.free}
+modal.addEventListener('cancel',e=>{if(modal.classList.contains('practice')&&!optional())e.preventDefault()})
+modal.addEventListener('close',()=>{
+ if(modal.classList.contains('practice')&&optional())quit()
+ modal.className='';if(started)proceed()
+})
 
 function panel(title:string,text:string,close='Schließen'){
  const h=document.createElement('h2'),p=document.createElement('p')
@@ -323,7 +337,7 @@ async function restart(){
 }
 function settings(){
  const add=panel('Einstellungen','Änderungen gelten sofort.')
- add(reduced?'Laufbewegung einschalten':'Laufbewegung ausschalten',()=>{reduced=!reduced;modal.close()})
+ add(reduced?'Laufbewegung einschalten':'Laufbewegung ausschalten',()=>{reduced=!reduced;settings()})
  add('Spiel neu starten',()=>{
   const ask=panel('Neu starten?','Dein Stand in diesem Kapitel wird gelöscht. XP und gelernte Wörter bleiben.','Abbrechen')
   // Ganz unten und kurz gesperrt, damit ein doppelter Tipp nie den Spielstand löscht.
@@ -337,8 +351,10 @@ stage.addEventListener('click',e=>{
  ++job;dismiss();sentence();void scene.roam([p.x,p.y],reduced)
 })
 let timer=0
+// Zeigt die Namen drei Sekunden lang, ein zweiter Tipp blendet sie sofort aus.
 function reveal(){
- scene.reveal(true);clearTimeout(timer);timer=window.setTimeout(()=>scene.reveal(false),3000)
+ clearTimeout(timer)
+ const on=!timer;scene.reveal(on);timer=on?window.setTimeout(()=>{timer=0;scene.reveal(false)},3000):0
 }
 for(const [v,icon] of Object.entries(buttons))button(el('#actions'),cap(v),()=>choose(v as Button),icon).dataset.key=v
 for(const [t,icon] of Object.entries(tabs))button(el('#tabs'),t,()=>change(t as Tab),icon).dataset.key=t
@@ -359,15 +375,15 @@ document.title='Walldorf Adventure · '+logic.title
 // Zuerst die Geschichte, damit das Ziel auch bei ungeduldigem Tippen sichtbar war. Die Bedienung erklärt sich einmal danach.
 function begin(explain:boolean){
  waiting=[]
- const how=()=>say('Tippe auf den Boden, dann laufe ich los. Goldene Zeichen zeigen, wo etwas zu tun ist.')
+ const how=()=>say('Tippe auf den Boden, dann laufe ich los. Goldene Zeichen zeigen, wo etwas zu tun ist. An andere Orte komme ich über die Karte.')
  if(!logic.intro)return explain?how():undefined
  if(explain)waiting.push(how)
  speak(logic.intro)
 }
 arrive();paint()
-const known='walldorf.v3.bedienung'
+const explained='walldorf.v3.bedienung'
 let unknown=true,started=false
-try{unknown=!localStorage.getItem(known);localStorage.setItem(known,'1')}catch{/* ohne Speicher jedes Mal erklären */}
+try{unknown=!localStorage.getItem(explained);localStorage.setItem(explained,'1')}catch{/* ohne Speicher jedes Mal erklären */}
 void ready(state.room).then(()=>{
  document.documentElement.dataset.ready='1'
  el('#boot').remove()

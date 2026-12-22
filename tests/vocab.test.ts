@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {answer,ask,choose,currentQuestion,empty,offer,parse,pending,restartRun,type Learning,type Word} from '../packages/vocab-core/index.ts'
+import {answer,ask,choose,currentQuestion,empty,leave,offer,parse,pending,restartRun,type Learning,type Word} from '../packages/vocab-core/index.ts'
 // Erfundene Kapitel- und Schulwörter
 const words:Word[]=[['lamp','Lampe'],['door','Tür'],['lever','Hebel'],['spring','Feder'],['yard','Hof'],['workshop','Werkstatt']].map(([en,de])=>({en:en!,de:de!}))
 const school:Word[]=[{en:'walk',de:'laufen',means:['gehen']},{en:'go',de:'gehen'},{en:'light',de:'Lampe'},{en:'cat',de:'Katze'},{en:'dog',de:'Hund'},{en:'sing',de:'singen'},{en:'jump',de:'springen'}]
@@ -126,4 +126,13 @@ test('Neustarten würfelt die Antworten am selben Tag nicht neu',()=>{
  for(let i=1;i<5;i++)expect(currentQuestion(offer(restartRun(first,C),C,what,src(NOW+i*1000)),C)).toEqual(currentQuestion(first,C))
  const days=new Set(Array.from({length:20},(_,d)=>currentQuestion(offer(empty(),C,what,src(NOW+d*DAY)),C)!.options.join()))
  expect(days.size).toBeGreaterThan(5)
+})
+test('freiwillig üben: beliebig oft, abbrechbar, sperrt nie die Übung der Geschichte',()=>{
+ let l=offer(empty(),C,{kind:'free'},src())
+ expect((pending(l,C) as {free?:boolean}).free).toBe(true);expect(offer(l,C,{kind:'free'},src())).toBe(l)
+ l=answer(l,C,right(l),NOW)!.learning;expect(parse(JSON.stringify(l))).toEqual(l)
+ l=leave(l,C);expect(pending(l,C)).toBeUndefined();expect(l.xp).toBe(10)
+ expect(pending(offer(l,C,{kind:'free'},src()),C)).toBeDefined()
+ const story=offer(l,C,{kind:'practice',unit:'test-bereich'},src())
+ expect(pending(story,C)).toBeDefined();expect(leave(story,C)).toBe(story)
 })

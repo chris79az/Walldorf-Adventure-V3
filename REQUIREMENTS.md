@@ -39,6 +39,10 @@ Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in ei
 ## Oberfläche und Verben
 Dunkelblau und Gold nach dem [freigegebenen Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png). Identisches quadratisches Spielfeld. iPhone oben Spielwelt und unten Bedienung, grundsätzlich 50:50. Laptop links Spielwelt, rechts und unten Bedienung nach Vorlage. Kompakte proportionale Symbole, Abstand, klare Beschriftung. Safe Areas, dynamische Höhe und bei Bedarf scrollbarer Inhalt. Aktionen fest sichtbar. Tabs für Inventar, Vokabeln, Karte und Orte. Karte umfasst alle Schauplätze. Keine zusätzlichen Hilfemenüs.
 
+**Orte wechselt man nur über die Karte.** Türen und Wege im Bild sind nicht antippbar. Die Karte zeigt nur Orte, die es im Kapitel gibt.
+
+**Gegenstände werden nie getragen gezeigt.** Wie in den klassischen Point-and-Click-Adventures verschwinden sie beim Nehmen aus dem Bild und liegen im Inventar.
+
 **Genau vier sichtbare Aktionen** im 2×2-Raster. Oben Nehmen und Ansehen, darunter Reden und Benutzen. Aktive Aktion gold umrandet. Aktionszeile, Dialog mit Porträt, Inventar, Karte mit Ortsbildern und Sperrstatus, Vokabeln und untere Leiste wie im Entwurf.
 
 Gehen erfolgt automatisch oder durch Bodentipp. Benutzen wählt je nach Objekt und Zustand automatisch Öffnen, Schließen, Drücken oder die direkte Nutzung. Für Kombination oder Übergabe unter Benutzen den Inventargegenstand und anschließend das Ziel antippen. Bei einer Person gilt die passende Übergaberegel. Ansehen im Inventar bleibt direkt möglich. Kein zusätzliches Verbmenü.
@@ -52,7 +56,7 @@ Die folgende Tabelle beschreibt die Engine und ihre Prüffälle. Nur die vier ob
 
 | Verb | Erwartetes Verhalten |
 |---|---|
-| Gehen | Boden, erreichbaren Standpunkt oder Ausgang ansteuern. Ein Tipp auf einen Inventargegenstand bedeutet bei Gehen automatisch Ansehen. |
+| Gehen | Boden oder erreichbaren Standpunkt ansteuern. Andere Orte nur über die Karte. Ein Tipp auf einen Inventargegenstand bedeutet bei Gehen automatisch Ansehen. |
 | Reden | Gespräch mit der richtigen Figur beginnen. |
 | Ansehen | Szene oder Inventar beschreiben, ohne den Gegenstand zu verbrauchen. |
 | Nehmen | Einen erreichbaren Gegenstand einmal ins Inventar übernehmen. |
@@ -86,6 +90,9 @@ Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzel
 ### „Kurz üben“ ist Pflicht
 Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
 
+### Freiwillig üben
+Der Knopf „Jetzt üben“ im Reiter Vokabeln startet jederzeit fünf Wörter. Anders als „Kurz üben“ lässt sich das abbrechen. Punkte wie dort, je Wort nur der erste Versuch am Tag. Die Liste zeigt ein Wort erst, wenn es im Spiel vorkam.
+
 ### Wortfragen im Spielfluss
 Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktion kommt eine einzelne Frage zu einem Wort aus der Geschichte.
 
@@ -117,9 +124,9 @@ Vor der Fertigmeldung den vorgesehenen Weg und mindestens eine naheliegende Alte
 Vor der Programmierung muss für jede Szene und jedes Rätsel nachvollziehbar sein, was ein elfjähriges Kind ohne Vorwissen erkennen und entscheiden kann.
 
 - **Einstieg und Ziel.** Was weiß die Spielfigur, was will sie erreichen und warum? Welche Information hat der Spieler tatsächlich schon erhalten?
-- **Bild und Bedienung.** Wo befinden sich Figuren, Gegenstände und Ausgänge? Standpunkte, Trefferflächen, Markierungen, Schatten und Verdeckungen festlegen. Rätselrelevante Nummern, Anhänger und andere Details in lesbaren Nahaufnahmen zeigen.
+- **Bild und Bedienung.** Wo befinden sich Figuren und Gegenstände? Standpunkte, Trefferflächen, Markierungen, Schatten und Verdeckungen festlegen. Rätselrelevante Nummern, Anhänger und andere Details in lesbaren Nahaufnahmen zeigen.
 - **Lösung und Alternativen.** Je Schritt Ausgangszustand, sichtbaren Hinweis, mögliche Eingaben, Reaktion, Inventaränderung und neuen Zustand angeben. Andere Reihenfolgen, erneutes Ansprechen, falsche Kombinationen und Rückkehr in frühere Räume berücksichtigen. Keine stummen Fehlklicks.
-- **Übergang.** Dialog, tatsächliche Voraussetzungen, Karte und sichtbarer Ausgang müssen übereinstimmen. Schickt eine Figur den Spieler irgendwohin, muss der Weg erkennbar und nutzbar sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
+- **Übergang.** Dialog, tatsächliche Voraussetzungen und Karte müssen übereinstimmen. Schickt eine Figur den Spieler irgendwohin, muss der Ort auf der Karte frei sein. Fehlt noch etwas, muss sie es vorher verständlich benennen.
 - **Lernen und Abschluss.** Auslöser, Rückmeldung und Rückkehr ins Abenteuer für jede Wortaufgabe beschreiben. Die Auflösung erklärt den Verbleib aller wichtigen Gegenstände. Abschlussbild, Fortschritt und Ergebnis müssen zum erreichten Ziel passen.
 
 ### Vom Drehbuch zum Bau

@@ -94,6 +94,8 @@ header button i,footer button i,#score i{width:21px;height:21px}
 #tray button{line-height:1;padding-bottom:.5cqw}
 #tray img{max-height:56%}
 #tray.words{grid-auto-rows:auto}
+#tray.words button{grid-column:1/-1;height:34px;min-height:34px;font-size:3.6cqw;padding:0}
+@media(min-width:800px){#tray.words button{font-size:16px}}
 #tray.answers{grid-auto-rows:minmax(44px,1fr)}
 .menu.asking #tabs{display:none}
 #tray.answers{grid-template-columns:1fr 1fr;height:calc(var(--tabs) + var(--gap) + var(--tray));align-content:stretch;overflow:auto;gap:1.6cqw}
@@ -119,8 +121,8 @@ html:not([data-ready]) main{visibility:hidden;position:absolute}
 /* Langer Kapitelname: Bild daneben statt darüber, zwei Zeilen */
 #chapter.long{flex-direction:row;gap:.6cqw;padding:0 .6cqw}
 #chapter.long i{width:3.4cqw;height:3.4cqw}
-#title{overflow:hidden}
-.long #title{font-size:2.35cqw;line-height:1.05;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;text-align:left}
+#chapter i{margin-top:-1px}
+.long #title{overflow:hidden;font-size:2.35cqw;line-height:1.05;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;text-align:left}
 @media(min-width:800px){#chapter.long i{width:21px;height:21px}.long #title{font-size:14px}}
 /* Kurz üben */
 dialog.practice .question{font-size:21px;margin:.5em 0 .2em}

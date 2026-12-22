@@ -38,8 +38,8 @@ Chani hat einen: Sie hat sich in London einen Föhn gekauft und nimmt ihn mit Ad
 | Warum genau dieser Gegenstand? | Der Adapter nimmt einen britischen Stecker auf und passt in eine deutsche Steckdose. Dafür benutzt Chani ihn auch. |
 | Woher wissen die Figuren, was sie sagen? | Mama weiß von Chanis Reise. Chani spricht über ihre eigenen Sachen. |
 | Wo ist am Ende alles? | Schlüssel bei Mama, in beiden Enden. Adapter im Beamer, abends zurück an Chani. Sie braucht ihn heute nicht: „Ich föhne heute zu Hause, da hat Mama noch einen Föhn.“ Die Tasche bleibt sichtbar im Kofferraum: „Ich packe noch um und mache dann zu.“ |
-| Ist alles zu sehen? | Mama, Beamerkoffer, Auto, offene Klappe, blaue Tasche und Eingangstür sind im Bild. Beamer und Stecker liegen im Koffer, Carlos beschreibt sie. |
-| Gibt es einen sichtbaren Weg? | Vom Parkplatz durch die Glastür rechts. Aus der Kantine nur über die Karte, wie im ZAP-Koffer. |
+| Ist alles zu sehen? | Mama, Beamerkoffer, Auto, offene Klappe, und die blaue Tasche sind im Bild. Beamer und Stecker liegen im Koffer, Carlos beschreibt sie. |
+| Wie wechselt man den Ort? | Nur über die Karte, wie im ZAP-Koffer. |
 
 **Wörter:** key Schlüssel, plug Stecker, boot Kofferraum, car Auto, bag Tasche, sister Schwester, hairdryer Föhn, table Tisch, chair Stuhl, door Tür
 

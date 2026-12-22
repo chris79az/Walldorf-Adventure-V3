@@ -269,8 +269,8 @@ function panel(){
   for(const o of missing(logic,geo).objects(s.id))press(chips,'+ '+o.name,()=>{
    if(o.type==='item'&&!s.surfaces.length)return say('Zuerst unter „Ablagen“ eine Fläche anlegen.')
    change(()=>{s.placements.push(newPlacement(s,o,!!(o.character&&cast[o.character]?.body)));object=o.id;look='';part='platz'})
-  },o.type==='exit'?'':'warn')
-  const p=placement();if(!p){note(root,'Objekt antippen, um es zu bearbeiten. Rot umrandete fehlen noch in der Szene. Ausgänge sind freiwillig, ohne Platz geht es nur über die Karte.');return}
+  },'warn')
+  const p=placement();if(!p){note(root,'Objekt antippen, um es zu bearbeiten. Rot umrandete fehlen noch in der Szene.');return}
   const o=logic.objects.find(o=>o.id===p.object)
   const parts=line(root);for(const [k,t] of [['platz','Platz'],['treffer','Trefferfläche'],['sperre','Hindernis']] as const)press(parts,t,()=>{part=k;active=-1;render()},part===k?'on':'')
   if(part==='sperre'){

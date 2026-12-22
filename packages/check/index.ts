@@ -21,7 +21,7 @@ export type Report={
 
 // Grenzwerte, festgelegt an den ersten zwei fertigen Räumen.
 export const LIMITS={
- states:10000, overlap:.25, markers:40, hidden:.3, ratio:.02,
+ states:10000, overlap:.25, sign:.15, markers:40, hidden:.3, ratio:.02,
  itemCm:[3,80] as const, figureCm:[80,210] as const, sameObject:.25, surface:1.5
 }
 const VERBS:Verb[]=['reden','ansehen','nehmen']
@@ -62,6 +62,8 @@ export function check(input:Input,limit=LIMITS.states):Report{
   add('rot','Entwurf','finish','Das Kapitel hat noch keinen Abschluss und kann nicht freigegeben werden.')
   return report(id)
  }
+
+ for(const m of c.logic.map)if(!m.scene)add('gelb','Ort ohne Szene','map · '+m.name,'Dieser Ort bleibt immer gesperrt und sieht aus, als fehle etwas. Erst zeigen, wenn es ihn gibt.')
 
  // 2. Automatischer Testspieler
  const label=(x:string)=>c.logic.objects.find(o=>o.id===x)?.name ?? c.logic.scenes.flatMap(s=>s.exits).find(e=>e.object===x)?.object ?? x
@@ -250,6 +252,10 @@ function layout(c:Loaded,s:State,here:string[],add:Add,steps:()=>string[]){
   }
   const box=frame(g,a.p)
   if(!box)return
+  // Das Zeichen zeigt auf den Gegenstand, darf ihn aber nicht zudecken.
+  const xs=a.hotspot.map(q=>q[0]),ys=a.hotspot.map(q=>q[1]),l=Math.min(...xs),t=Math.min(...ys),r=Math.max(...xs),b=Math.max(...ys),half=25*unit
+  const over=Math.max(0,Math.min(r,a.marker[0]+half)-Math.max(l,a.marker[0]-half))*Math.max(0,Math.min(b,a.marker[1]+half)-Math.max(t,a.marker[1]-half))
+  if(over/((r-l)*(b-t))>LIMITS.sign)add('gelb','Zeichen verdeckt Gegenstand',g.id+' · '+a.name,'Das goldene Zeichen liegt auf dem Gegenstand. Es sollte darüber oder daneben stehen.',steps)
   if(box.some(([x,y])=>x<0||y<0||x>g.size[0]||y>g.size[1]))add('gelb','Am Bildrand',g.id+' · '+a.name,'Der Gegenstand ragt aus dem Bild.',steps)
   for(const f of g.foreground)if(f.base>a.p.at![1]&&share(box,f.polygon)>LIMITS.hidden)
    add('gelb','Verdeckt',g.id+' · '+a.name,'Ein Teil des Vordergrunds verdeckt den Gegenstand.',steps)

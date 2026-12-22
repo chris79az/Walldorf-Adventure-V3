@@ -89,7 +89,7 @@ export function missing(l:Logic,g:Geometry){
   const s=g.scenes.find(v=>v.id===scene)
   const dropped=new Set([...l.rules.flatMap(r=>r.effects),...l.dialogues.flatMap(d=>(d.choices??[]).flatMap(c=>c.effects))]
    .flatMap(e=>e.type==='move'&&e.location===scene?[e.item]:[]))
-  return l.objects.filter(o=>((o.scene??o.start)===scene||dropped.has(o.id))&&!s?.placements.some(p=>p.object===o.id))
+  return l.objects.filter(o=>o.type!=='exit'&&((o.scene??o.start)===scene||dropped.has(o.id))&&!s?.placements.some(p=>p.object===o.id))
  }
  const entries=(scene:string)=>[...new Set(l.scenes.flatMap(s=>s.exits).filter(e=>e.to===scene).map(e=>e.entry))]
  return {scenes,objects,entries}

@@ -82,6 +82,8 @@ const yellow:[string,string,(p:Parts)=>void][]=[
  ['Hinweis fehlt','Kein Hinweis',({l})=>{l.hints.pop()}],
  ['Regel verdeckt eine andere','Nie benutzt',({l})=>{l.rules.push({...rule(l,'reden','test-chefin'),inInventory:'test-dreher'})}],
  ['Wortfragen direkt hintereinander','Fragen zu dicht',({l})=>{rule(l,'benutzen','test-dreher').effects.push({type:'word',en:'door'})}],
+ ['Ort ohne Szene auf der Karte','Ort ohne Szene',({l})=>{l.map.push({name:'Test',image:l.map[0].image,blocked:'Zu.'})}],
+ ['Zeichen auf dem Gegenstand','Zeichen verdeckt Gegenstand',({g})=>{const p=g.scenes[0].placements.find((p:any)=>p.image);p.marker=[...p.at];p.marker[1]-=5;const [x,y]=p.at;p.hotspot=[[x-20,y-30],[x+20,y-30],[x+20,y],[x-20,y]]}],
  ['Dialog nie benutzt','Nie benutzt',({l})=>{l.dialogues.push({id:'test-rest',speaker:'test-held',text:'Rest.'})}]
 ]
 test.each(yellow)('gelb: %s',(_,kind,damage)=>{

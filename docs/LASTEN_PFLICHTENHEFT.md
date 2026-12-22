@@ -139,7 +139,7 @@ Grundsatz: Was nur an einem Platz in einer Szene gilt, steht in `scene_geometry.
 | Gegenstand in einer Szene | `scene_geometry.json`, Bild je Zustand | Pflicht, sobald das Objekt in einer Szene liegen kann. |
 | Figur mit Laufbild, Porträt, Körpergröße und Fußpunkt | `content/characters/<id>/character.json` | Einmal definiert, in allen Kapiteln nutzbar. Das Kapitel nennt nur die Figuren-ID. |
 | Platz und Blickrichtung einer Figur | `scene_geometry.json` | Je Szene. |
-| Karte mit Ortsbildern, Namen, Freischaltung und Sperrgrund | `chapter_logic.json`, Bereich `map` | Ein Ort ohne Szene ist erlaubt und immer gesperrt. |
+| Karte mit Ortsbildern, Namen, Freischaltung und Sperrgrund | `chapter_logic.json`, Bereich `map` | Ein Ort ohne Szene ist immer gesperrt. Der Prüfer weist darauf hin. |
 
 `character.json` gehört zum selben Zod-Schema und wird genauso geprüft. Der Startwert `none` ist neu und gilt für alle Kapitel.
 
@@ -270,7 +270,7 @@ Das Beispiel wird bei jeder Prüfung mitgetestet, damit es nicht veraltet. Die P
 
 Nachzuweisen sind:
 
-- [ ] Raumwechsel hin und zurück, auch durch Antippen des Ausgangs
+- [x] Raumwechsel hin und zurück über die Karte
 - [x] Zwei verschiedene Lösungswege
 - [x] Gegenstand aufnehmen und kombinieren
 - [x] Sichtbarer Zustandswechsel
@@ -347,6 +347,8 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 ---
 
 # Änderungen
+
+**22.12.2026, Christoph:** Orte wechselt man nur noch über die Karte. Ausgänge im Bild sind abgeschafft und werden vom Schema abgelehnt.
 
 **22.12.2026:** Nachweis B7 zurückgenommen. Reihenfolge geändert mit Christophs LOS: Reparatur, dann Vokabeln (Paket 04, Teil 1), danach der neue Nachweis.
 

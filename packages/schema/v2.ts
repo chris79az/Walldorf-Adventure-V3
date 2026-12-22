@@ -58,7 +58,8 @@ export const logic=z.strictObject({
     scene:id.optional().describe('Fehlt sie, bleibt der Ort gesperrt'),
     blocked:text.describe('Antwort, solange der Ort nicht erreichbar ist')})),
   words:z.array(z.strictObject({en:text, de:text,
-    unit:id.optional().describe('Übungsbereich. Fehlt er überall, gelten alle Wörter für jede Übung.')}))
+    unit:id.optional().describe('Übungsbereich. Fehlt er überall, gelten alle Wörter für jede Übung.'),
+    when:when.optional().describe('Ab wann das Wort in der Liste steht. Fehlt es, von Anfang an.')}))
 })
 
 export const geometry=z.strictObject({
@@ -172,9 +173,16 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
   l.solutions?.forEach(s=>condition(s.when,'solutions '+s.name))
   l.progress.steps.forEach((w,i)=>condition(w,'progress '+(i+1)))
   unique(l.words.map(w=>w.en.toLowerCase()),'Wort'); unique(l.words.map(w=>w.de.toLowerCase()),'Bedeutung')
+  l.words.forEach(w=>{if (w.when) condition(w.when,'words '+w.en)})
   for (const w of l.words) if (w.unit) check(l.units.includes(w.unit),'Unit fehlt: '+w.unit)
-  for (const r of l.rules) if (!r.with && byObject.get(r.target)?.type==='exit')
-    errors.push('Regel auf einen Ausgang greift nie, Antippen geht immer hindurch: '+r.verb+' '+r.target)
+  // Orte wechselt man nur über die Karte. Ausgänge verbinden Szenen und sind im Bild nicht antippbar.
+  const exit=(key:string | undefined)=>!!key && byObject.get(key)?.type==='exit'
+  for (const r of l.rules) if (exit(r.target) || exit(r.with))
+    errors.push('Regel auf einen Ausgang greift nie, er ist nicht im Bild: '+r.verb+' '+r.target)
+  for (const s of g.scenes) for (const p of s.placements) if (exit(p.object))
+    errors.push('Ausgang gehört nicht ins Bild, Orte wechselt man über die Karte: '+s.id+'/'+p.object)
+  for (const s of l.scenes) for (const e of s.exits)
+    check(l.map.some(m=>m.scene===e.to),'Ort fehlt auf der Karte: '+e.to)
   for (const e of [...l.rules,...l.dialogues.flatMap(d=>d.choices ?? [])].flatMap(r=>r.effects)) {
     if (e.type==='word') {
       check(l.words.some(w=>w.en===e.en),'Wort fehlt in words: '+e.en)
@@ -199,7 +207,6 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
     check((o.type==='figure')===!!o.character,'character gehört genau zu figure: '+o.id)
     for (const v of o.states ?? []) condition(v.when,'states von '+o.id)
     const home=o.scene ?? o.start
-    // Ein Ausgang ohne Platz ist nur über die Karte erreichbar.
     if (home && isScene(home) && o.type!=='exit')
       check(g.scenes.some(s=>s.id===home && s.placements.some(p=>p.object===o.id)),
         'Platz fehlt in scene_geometry.json: '+home+'/'+o.id)
@@ -251,7 +258,7 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
         ...(o.answers ? {answers:o.answers} : {})}]
     })
     for (const o of l.objects)
-      if (o.type==='exit' && o.scene===s.id && !geo.placements.some(p=>p.object===o.id))
+      if (o.type==='exit' && o.scene===s.id)
         targets.push({id:o.id,name:o.name,polygon:[[0,0],[1,0],[0,1]],anchor:[0,0],
           waypoint:first.id, ...(o.visibleIf ? {visibleIf:o.visibleIf} : {})})
     return {id:s.id,background:geo.background,targets,

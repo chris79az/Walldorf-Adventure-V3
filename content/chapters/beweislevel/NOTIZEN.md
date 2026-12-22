@@ -27,7 +27,7 @@ Bei der Durchsicht danach gefunden:
 - Chanis Taschenlampe wird nie zurückgegeben.
 - Opa sagt, dass er beim Klingeln aufhört. Die Glocke bleibt trotzdem gesperrt, bis der Kofferraum untersucht ist.
 - Opas Auto ist ein aufgesetztes Heck vor einem fast gleichen Auto.
-- Im Fitnessraum fehlt eine sichtbare Tür nach draußen.
+- Im Fitnessraum fehlte eine sichtbare Tür nach draußen. Seit dem 22.12.2026 geht es nur noch über die Karte.
 - Die Koffer im Regal sind zu klein und fast verdeckt, die Tüte ist zu groß.
 
 ## Hinweise des Prüfers

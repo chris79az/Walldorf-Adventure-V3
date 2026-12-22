@@ -29,7 +29,8 @@ Zuerst das Drehbuch schreiben und freigeben lassen, dann die Dateien. Der Prüfe
 **Bild, für jeden Ort**
 
 - Ist alles zu sehen, wovon die Texte sprechen? Stimmen Licht, Farbe, Anzahl und Zustand?
-- Hat jeder Weg eine sichtbare Tür oder Öffnung? Sonst nur über die Karte wechseln.
+- Sagt kein Text, dass man durch eine Tür oder einen Ausgang im Bild gehen soll? Orte wechselt man nur über die Karte.
+- Verdeckt kein goldenes Zeichen das, worauf es zeigt?
 - Stimmen die Größen zu Figuren und Umgebung? Ist jeder Gegenstand auf dem Handy erkennbar und nicht verdeckt?
 - Steht jedes eingesetzte Bild glaubwürdig im Raum? Es darf nicht auf einem ähnlichen Gegenstand des Hintergrunds kleben.
 
@@ -48,7 +49,7 @@ Fehlt ein passendes Bild, melden. Nicht mit einem unpassenden bauen.
 | `item` | Gegenstand, den man einstecken kann | `start`, `icon` |
 | `figure` | Person | `scene`, `character` |
 | `scenery` | Teil der Szene, etwa Tür oder Automat | `scene` |
-| `exit` | Ausgang | `scene` |
+| `exit` | Verbindung zu einem anderen Ort, nur über die Karte | `scene` |
 
 **Wo ist ein Gegenstand?** Immer an genau einem Ort:
 
@@ -148,13 +149,15 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - Jedes Wort und jeder Bereich kommt je Durchgang nur einmal, auch wenn der Spieler die Aktion wiederholt.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
 - „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst, dazu immer ein neues Schulwort.
+- Im Reiter Vokabeln übt der Spieler mit „Jetzt üben“ freiwillig, so oft er will. Dafür ist im Kapitel nichts nötig.
 
 ## 7. Räume, Karte und Abschluss
 
 - `exits` einer Szene nennen das Ausgangs-Objekt, die Zielszene `to` und dort den Ankunftspunkt `entry`.
-- Hat ein Ausgang einen Platz in der Geometrie, geht die Figur beim Antippen hindurch, egal welche Aktion gewählt ist. Regeln auf Ausgänge sind deshalb nicht erlaubt. Einen versperrten Weg macht `visibleIf` oder ein Gegenstand davor. Ohne Platz ist er nur über die Karte erreichbar. Das ist die richtige Lösung, wenn im Bild keine Tür zu sehen ist.
+- **Orte wechselt man nur über die Karte.** Ausgänge verbinden die Szenen, sind aber nie im Bild antippbar. Sie bekommen keinen Platz in der Geometrie, keine Regeln und keine Antworten. Jede Zielszene steht in `map`.
+- Einen noch gesperrten Ort macht `visibleIf` am Ausgang. In `blocked` steht, was dafür noch fehlt.
 - `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
-- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
+- `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt und wirkt unfertig. Der Prüfer weist darauf hin. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
 - Nach dem Abschluss kann sich der Spieler weiter umsehen: ansehen, reden und Orte wechseln. Verändern lässt sich nichts mehr. Dafür eignen sich Regeln mit `requires` auf den Abschluss.
 
@@ -171,7 +174,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
 - `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl.
 - `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach.
-- `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich, ohne Zuordnung gelten alle.
+- `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich, ohne Zuordnung gelten alle. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
 - `previous`: nur bei neuer Fassung eines Kapitels nötig. Erhöht sich `revision`, passen alte Spielstände sonst nicht mehr.
 
 ## 9. Geometrie
@@ -232,6 +235,7 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 - Bild nicht freigestellt oder Zustandsbild mit anderem Seitenverhältnis als `box`
 - Regel, Zustand oder Dialog wird nie benutzt, oder der Hinweise-Knopf hat keine Hilfe
 - Zwei Wortübungen folgen auf einem Lösungsweg direkt aufeinander
+- Ein goldenes Zeichen verdeckt seinen Gegenstand, oder ein Ort auf der Karte hat keine Szene
 
 **🟢 Grün** heißt technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
 
@@ -258,7 +262,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"id": "test-kiste", "name": "Kiste", "type": "scenery", "scene": "test-raum", "answers": {"ansehen": "Fest verschraubt."},
       "states": [{"id": "offen", "when": {"requires": "test-auf"}}]},
     {"id": "test-chefin", "name": "Chefin", "type": "figure", "character": "test-held", "scene": "test-raum", "answers": {"ansehen": "Sie hat alles im Blick."}},
-    {"id": "test-tuer", "name": "Tür", "type": "exit", "scene": "test-raum"},
+    {"id": "test-tuer", "name": "Hof", "type": "exit", "scene": "test-raum"},
     {"id": "test-zurueck", "name": "Werkstatt", "type": "exit", "scene": "test-hof"}
   ],
   "dialogues": [
@@ -330,7 +334,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
       "perspective": [{"y": 100, "pxPerCm": 0.5}, {"y": 200, "pxPerCm": 1}],
       "walkable": [[[0, 100], [400, 100], [400, 200], [0, 200]]], "obstacles": [], "surfaces": [],
       "entries": [{"id": "test-tor", "at": [380, 150]}], "foreground": [],
-      "placements": [{"object": "test-zurueck", "hotspot": [[370, 40], [400, 40], [400, 130]], "marker": [385, 35], "stand": [380, 140]}]}
+      "placements": []}
   ]
 }
 ```

@@ -34,19 +34,33 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   await expect(page.locator('#xp')).toHaveText(String(xp))
  }))
 
- test('jeder Ausgang funktioniert beim Antippen, mit jeder Aktion',async({page})=>{
-  const placed=c.geometry.scenes.flatMap(g=>g.placements).filter(q=>c.logic.objects.find(o=>o.id===q.object)?.type==='exit')
-  test.skip(!placed.length,'Hier sind alle Wege nur über die Karte erreichbar')
-  const p=new Player(page,c)
+ test('jeder Ort ist über die Karte erreichbar, im Bild gibt es keine Ausgänge',async({page})=>{
+  const p=new Player(page,c),key='walldorf.v3.'+c.logic.id
   for(const r of c.logic.scenes)for(const x of r.exits){
-   if(!c.geometry.scenes.find(g=>g.id===r.id)!.placements.some(q=>q.object===x.object))continue
    const need=c.logic.objects.find(o=>o.id===x.object)!.visibleIf
    const s=e.states.find(s=>s.room===r.id&&!s.finished&&s.dialogue===null&&(!need||s.flags.includes(need)))!
-   for(const verb of ['Nehmen','Ansehen','Reden','Benutzen']){
-    await p.open(s);await p.tap('#actions button',verb);await p.object(x.object)
-    await expect.poll(async()=>(await p.state())?.room,{message:r.id+' → '+x.to+' mit '+verb}).toBe(x.to)
-   }
+   await p.open(s);expect(await page.locator(`#zones [data-object="${x.object}"]`).count()).toBe(0)
+   const spot=c.logic.map.findIndex(m=>m.scene===x.to)
+   await p.tap('#tabs button','Karte');await p.tap('#tray button',c.logic.map[spot]!.name)
+   await expect.poll(()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)!).room,key),{message:r.id+' → '+x.to}).toBe(x.to)
+   await expect(page.locator('#place')).toHaveText(`Ort ${spot+1} / ${c.logic.map.length}`)
   }
+  expect(p.errors).toEqual([])
+ })
+
+ test('freiwillig üben: starten, aufhören, weitermachen, Punkte nur einmal am Tag',async({page})=>{
+  const p=new Player(page,c),dialog=page.locator('dialog')
+  await p.open(e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0)!)
+  const train=async()=>{await p.tap('#tabs button','Vokabeln');await p.tap('#tray button','Jetzt üben');await expect(dialog).toContainText('Wort 1 von 5')}
+  await train();await p.answerWord(true);await p.tap('dialog button','Aufhören')
+  await expect(dialog).toBeHidden();await expect(page.locator('#xp')).toHaveText('10')
+  expect((await p.learned())!.runs[c.logic.id]!.queue).toEqual([])
+  await train();await page.reload();await p.ready();await expect(dialog).toContainText('Wort 1 von 5')
+  await page.keyboard.press('Escape');await expect(dialog).toBeHidden()
+  await train();await p.exercise(true);await expect(dialog).toBeHidden()
+  const l=(await p.learned())!;expect(l.xp).toBe(10*Object.values(l.words).filter(w=>w.ok).length)
+  // Die Übung der Geschichte bleibt davon unberührt.
+  expect(l.runs[c.logic.id]?.asked??[]).toEqual([])
   expect(p.errors).toEqual([])
  })
 

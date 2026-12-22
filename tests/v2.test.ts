@@ -124,7 +124,11 @@ test('Wortübungen verweisen auf vorhandene Wörter und brauchen genug davon',()
  expect(broken(l=>{l.words[0].unit='test-fremd'})).toThrow(/Unit fehlt/)
  expect(broken(l=>{l.rules.at(-2).effects.push({type:'practice',unit:'test-werkzeug'})})).toThrow(/Mehrere Wortübungen/)
 })
-test('Regeln auf Ausgänge werden abgelehnt, weil Antippen immer hindurchführt',()=>{
+test('Ausgänge stehen nie im Bild, Orte wechselt man nur über die Karte',()=>{
  const l=logic();l.rules.push({verb:'öffnen',target:'test-tuer',effects:[{type:'say',dialogue:'test-klick'}]})
  expect(()=>make(l)).toThrow(/Ausgang greift nie/)
+ const g=geometry();g.scenes[0].placements.push({object:'test-tuer',hotspot:[[10,10],[60,10],[60,60]],marker:[30,30],stand:g.scenes[0].entries[0].at})
+ expect(()=>make(logic(),g)).toThrow(/Ausgang gehört nicht ins Bild/)
+ const m=logic();m.map=m.map.filter((x:{scene?:string})=>x.scene!=='test-hof')
+ expect(()=>make(m)).toThrow(/fehlt auf der Karte/)
 })

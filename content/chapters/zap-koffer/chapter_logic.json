@@ -128,7 +128,7 @@
     {
       "id": "ende",
       "speaker": "alex",
-      "text": "Gut gesehen, Carlos! Der Koffer muss ins ZAP. Geh schon mal zum Auto, ich komme gleich nach."
+      "text": "Gut gesehen, Carlos! Den Zettel behalte ich. Der Koffer muss ins ZAP. Geh schon mal zum Auto, ich komme gleich nach."
     },
     {"id": "losgehen", "speaker": "alex", "text": "Geh schon mal zum Auto. Ich komme gleich nach."},
     {"id": "parkplatz-da", "speaker": "carlos", "text": "Mamas EQB. Der drängelt sogar im Stehen."},
@@ -272,7 +272,7 @@
     }
   ],
   "hints": [
-    {"when": {"requires": "gefunden"}, "text": "Ziel erreicht! Im ZAP geht es später weiter."},
+    {"when": {"requires": "gefunden"}, "text": "Die Spur führt ins ZAP. Fortsetzung folgt!"},
     {"when": {"requires": "bereit", "scene": "kantine"}, "text": "Auf der Karte ist jetzt der Ladeparkplatz frei."},
     {"when": {"requires": "offen"}, "text": "Im Kofferraum steht eine blaue Tasche. Benutze sie."},
     {"when": {"requires": "strom"}, "text": "Benutze die Heckklappe."},
@@ -314,18 +314,17 @@
       "image": "assets/karte-parkplatz.webp",
       "locked": "assets/karte-parkplatz-zu.webp",
       "blocked": "Ohne Mama fahre ich nirgendwohin. Erst klären wir das mit dem Koffer."
-    },
-    {"name": "ZAP-Studio", "image": "assets/karte-zap-zu.webp", "blocked": "Das ZAP kommt später dran."}
+    }
   ],
   "words": [
     {"en": "suitcase", "de": "Koffer", "unit": "in-der-kantine"},
-    {"en": "ticket", "de": "Abholzettel", "unit": "in-der-kantine"},
+    {"en": "ticket", "de": "Abholzettel", "unit": "in-der-kantine", "when": {"moved": "zettel"}},
     {"en": "table", "de": "Tisch", "unit": "in-der-kantine"},
     {"en": "chair", "de": "Stuhl", "unit": "in-der-kantine"},
     {"en": "coffee", "de": "Kaffee", "unit": "in-der-kantine"},
-    {"en": "boot", "de": "Kofferraum"},
-    {"en": "car", "de": "Auto"},
-    {"en": "bag", "de": "Tasche"},
-    {"en": "plug", "de": "Stecker"}
+    {"en": "boot", "de": "Kofferraum", "when": {"requires": "strom"}},
+    {"en": "car", "de": "Auto", "when": {"requires": "bereit"}},
+    {"en": "bag", "de": "Tasche", "when": {"requires": "gefunden"}},
+    {"en": "plug", "de": "Stecker", "when": {"moved": "adapter"}}
   ]
 }
