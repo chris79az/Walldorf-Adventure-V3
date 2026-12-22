@@ -148,8 +148,8 @@ dialog{color-scheme:dark}
 .units{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .units button{margin:0;padding:7px 6px;min-height:46px;flex-direction:column;gap:2px;background:linear-gradient(90deg,#2f6a4a var(--progress),#0c2033 var(--progress))}
 .list{max-height:max(96px,calc(100dvh - 330px));overflow:auto;margin-top:12px;border-block:1px solid #45566d}
-.list p{margin:0;padding:5px 2px;border-bottom:1px solid #1d3347;user-select:text;-webkit-user-select:text}
-.list span{display:inline-block;width:2.1em;color:#8fa3b8}
+.list p{margin:0;padding:5px 2px 5px 2.2em;text-indent:-2.1em;border-bottom:1px solid #1d3347;user-select:text;-webkit-user-select:text}
+.list span{display:inline-block;width:2.1em;text-indent:0;color:#8fa3b8}
 .list .richtig,.list .sicher{color:#7fe0a0}.list .falsch{color:#f0a0a0}
 .legend{font-size:14px;opacity:.85}
 @media(min-width:800px){dialog.library{width:min(94%,680px)}.units{grid-template-columns:repeat(4,1fr)}}

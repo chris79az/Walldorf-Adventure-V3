@@ -74,7 +74,7 @@ Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Ei
 - Andere ausdrücklich gewählte Verben bleiben beim Inventarklick erhalten. Unterstützt ein Gegenstand direkte und kombinierte Nutzung, muss beides zugänglich sein.
 
 ## Lernen, Familie und Eltern
-Nur Einzelwörter, keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwörter per Foto einzulesen ist erst nach V3 vorgesehen. Vorhandene Wörter bleiben erhalten. Gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
+Einzelwörter und feste Ausdrücke aus dem Schulbuch wie „bus stop“. Keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwörter per Foto einzulesen ist erst nach V3 vorgesehen. Vorhandene Wörter bleiben erhalten. Gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
 
 V3.0 ist im ersten Release ausschließlich im Einzelspielerbetrieb online. Kinder wählen nur ihren Spielernamen. Keine Gerätefreischaltung, kein Code, kein Link. Spiel- und Lernstand pro Profil. Multiplayer folgt später. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Die Namenswahl allein weist keine Identität nach. Keine privaten Daten in der öffentlichen Auswahl.
 

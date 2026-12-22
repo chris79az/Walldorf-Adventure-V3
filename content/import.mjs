@@ -37,22 +37,25 @@ for(const c of readdirSync(join(here,'chapters'))){
   mkdirSync(dirname(join(here,'chapters',c,to)),{recursive:true});copyFileSync(join(base,from),join(here,'chapters',c,to))
  }
 }
-// Schulwörter: nur einzelne Wörter. Die Liste liegt nie im öffentlichen Repo, dort steht nur, was an einzelnen Wörtern berichtigt wird.
-const one=t=>/^\p{L}+(?:['’-]\p{L}+)*$/u.test(t),words=[],known=new Set(),dir=join(base,'schulwoerter')
-const fix=json(join(here,'schulwoerter-korrektur.json')),drop=new Set(fix.weglassen)
+// Schulwörter: Wörter und feste Ausdrücke, keine Sätze. Die Liste liegt nie im öffentlichen Repo, dort steht nur, was an einzelnen Wörtern berichtigt wird.
+const single=t=>/^\p{L}+(?:['’-]\p{L}+)*$/u.test(t),phrase=t=>/^\p{L}+(?:['’ -]\p{L}+){0,3}$/u.test(t),words=[],known=new Set(),dir=join(base,'schulwoerter')
+const fix=json(join(here,'schulwoerter-korrektur.json')),drop=new Set(fix.weglassen),plain=t=>t.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim(),letters=t=>t.toLowerCase().replace(/[^\p{L}]/gu,'')
 let unit=''
 for(const file of existsSync(dir)?readdirSync(dir).filter(f=>f.endsWith('.txt')):[])for(const line of readFileSync(join(dir,file),'utf8').split(/\r?\n/)){
  const head=line.match(/^#\s*unit\s*:\s*(.+)$/i)
  if(head)unit=head[1].trim()
  if(line.startsWith('#')||!line.includes('='))continue
- const [left,right]=line.split('=').map(t=>t.trim()),en=left.split('/')[0].trim(),means=right.split(/[,;/]/).map(t=>t.trim()).filter(Boolean),de=means.find(one)
- // Artikel und gleich geschriebene Wörter wie „Pizza“ sind keine sinnvolle Frage.
- if(!one(en)||!de||/^(der|die|das|ein|eine)$/i.test(de)||en.toLowerCase()===de.toLowerCase()||known.has(en.toLowerCase())||drop.has(en))continue
+ const [left,right]=line.split('=').map(t=>t.trim()),raw=left.split('/')[0].trim(),en=fix.schreibweise[raw]??raw
+ const means=(fix.bedeutung[en]??right).split(/[,;/]/).map(t=>t.trim()).filter(Boolean),listed=right.split(/[,;/]/).map(t=>t.trim()).filter(Boolean)
+ // Am liebsten ein einzelnes deutsches Wort, sonst der erste Eintrag der Liste.
+ const de=fix.bedeutung[en]??listed.find(t=>single(t)&&!/^(der|die|das|ein|eine)$/i.test(t))??listed.find(t=>/\p{L}{2}/u.test(t))
+ // Gleich geschriebene Wörter wie „Pizza“ sind keine sinnvolle Frage.
+ if(!phrase(en)||!de||letters(en)===letters(de)||known.has(en.toLowerCase())||drop.has(en))continue
  known.add(en.toLowerCase())
  // Wörter, die beide richtig sein könnten, teilen ein Kennzeichen und erscheinen nie in derselben Frage.
  const apart=fix['nie-zusammen'].filter(p=>p.includes(en)).map(p=>p.join('+'))
- words.push({en,de:fix.bedeutung[en]??de,means:[...means,...apart],unit})
+ words.push({en,de,means:[...new Set([...listed,...means,...[...listed,...means].map(plain).filter(Boolean),...apart])],unit})
 }
-for(const en of [...drop,...Object.keys(fix.bedeutung),...fix['nie-zusammen'].flat()])if(existsSync(dir)&&!drop.has(en)&&!known.has(en))console.log('Korrektur ohne Wort: '+en)
+for(const en of [...drop,...Object.keys(fix.bedeutung),...fix['nie-zusammen'].flat()])if(existsSync(dir)&&!drop.has(en)&&!known.has(en.toLowerCase()))console.log('Korrektur ohne Wort: '+en)
 mkdirSync(join(here,'privat'),{recursive:true});writeFileSync(join(here,'privat/schulwoerter.json'),JSON.stringify(words))
 console.log('Bilder und '+words.length+' Schulwörter importiert')

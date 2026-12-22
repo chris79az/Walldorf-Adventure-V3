@@ -36,8 +36,9 @@ export function parse(raw:string):Learning{
 
 const id=(en:string)=>en.toLowerCase()
 const meanings=(w:Word)=>[w.de,...w.means??[]].flatMap(t=>t.split(/[,;/]/)).map(t=>t.trim().toLowerCase()).filter(Boolean)
-// Grobe Wortart am Deutschen: Nomen groß, Verben enden auf -n. Dazu, ob das englische Wort groß beginnt.
-const sort=(w:Word)=>(/^\p{Lu}/u.test(w.de)?'nomen':/\p{Ll}n$/u.test(w.de)?'verb':'sonst')+(/^\p{Lu}/u.test(w.en)?' groß':'')
+// Grobe Wortart am Deutschen: Nomen groß, Verben enden auf -n. Dazu, ob das Englische groß beginnt oder aus mehreren Wörtern besteht.
+// Sonst verrät schon die Form die Lösung.
+const sort=(w:Word)=>(/^\p{Lu}/u.test(w.de)?'nomen':/\p{Ll}n$/u.test(w.de)?'verb':'sonst')+(/^\p{Lu}/u.test(w.en)?' groß':'')+(/\s/.test(w.en)?' mehrere':'')
 const run=(l:Learning,chapter:string)=>l.runs[chapter]??{asked:[],queue:[]}
 const withRun=(l:Learning,chapter:string,r:Learning['runs'][string]):Learning=>({...l,runs:{...l.runs,[chapter]:r}})
 function shuffle<T>(list:T[],random:()=>number):T[]{
@@ -49,7 +50,9 @@ const unique=(list:Word[])=>{const seen=new Set<string>();return list.filter(w=>
 
 // Falsche Antworten kommen erst aus der eigenen Liste und haben dieselbe Wortart. Gleiche Bedeutung ist ausgeschlossen.
 export function ask(w:Word,own:Word[],other:Word[],random:()=>number):Question{
- const taken=[w],fits=(v:Word)=>!taken.some(t=>id(t.en)===id(v.en)||meanings(t).some(m=>meanings(v).includes(m)))
+ // „wait“ und „wait for“ stehen nie nebeneinander.
+ const taken=[w],within=(a:Word,b:Word)=>` ${id(b.en)} `.includes(` ${id(a.en)} `)
+ const fits=(v:Word)=>!taken.some(t=>within(t,v)||within(v,t)||meanings(t).some(m=>meanings(v).includes(m)))
  for(const same of [true,false])for(const list of [own,other])for(const v of shuffle(list,random))
   if(taken.length<CHOICES&&(sort(v)===sort(w))===same&&fits(v))taken.push(v)
  return {en:w.en,de:w.de,options:shuffle(taken.map(t=>t.en),random)}

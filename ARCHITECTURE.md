@@ -135,7 +135,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Einen Stand der vorigen Fassung übernimmt `store.ts` nach den Angaben in `previous`. Passt er zu keiner bekannten Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
 
-**Lernstand.** `walldorf.v3-lernen` gilt für alle Kapitel und enthält auch die gewählte Unit (`unit`). Units kommen aus dem Feld `unit` der Schulwörter, eine neue Unit braucht keine Programmänderung.
+**Lernstand.** `walldorf.v3-lernen` gilt für alle Kapitel und enthält auch die gewählte Unit (`unit`). Units kommen aus dem Feld `unit` der Schulwörter, eine neue Unit braucht keine Programmänderung. `content/import.mjs` übernimmt die Liste aus dem ersten Repo, `content/schulwoerter-korrektur.json` macht mehrdeutige Einträge eindeutig und hält Verwechselbares auseinander.
 
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 

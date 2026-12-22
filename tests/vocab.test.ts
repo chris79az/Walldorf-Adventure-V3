@@ -169,3 +169,12 @@ test('sicher ist ein Wort erst, wenn es an zwei Tagen richtig war',()=>{
  let l=empty();const once=(now:number)=>{l=offer(restartRun(l,C),C,{kind:'word',en:'door'},src(now));l=answer(l,C,'door',now)!.learning;return standing(l,words[1]!)}
  expect(once(NOW)).toBe('richtig');expect(once(NOW)).toBe('richtig');expect(once(NOW+DAY)).toBe('sicher')
 })
+
+test('feste Ausdrücke stehen neben anderen Ausdrücken, nie neben einem Teil von sich selbst',()=>{
+ const list:Word[]=[['wait','warten'],['wait for','warten auf'],['talk to','sprechen mit'],['go with','passen zu'],['think about','denken über'],['cat','Katze'],['bus','Bus'],['bus stop','Haltestelle'],['shop window','Schaufenster'],['flea market','Flohmarkt'],['dog','Hund']].map(([en,de])=>({en:en!,de:de!}))
+ for(let n=1;n<200;n++){
+  const long=ask(list[1]!,list,[],seeded(n)).options,noun=ask(list[7]!,list,[],seeded(n)).options,short=ask(list[0]!,list,[],seeded(n)).options
+  expect(long.every(o=>o.includes(' '))).toBe(true);expect([...noun].sort()).toEqual(['bus stop','flea market','shop window'])
+  expect(long).not.toContain('wait');expect(short).not.toContain('wait for')
+ }
+})

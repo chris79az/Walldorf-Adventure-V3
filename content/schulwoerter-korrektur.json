@@ -1,12 +1,19 @@
 {
-  "hinweis": "Die Schulwortliste ist für Übersetzungen mit Zusammenhang gemacht. Für Fragen nach einem einzelnen Wort gelten diese Ausnahmen. Die Liste selbst bleibt unverändert.",
-  "weglassen": ["after", "to", "towards", "across", "then", "well", "memory", "operator", "notice", "terrific", "grade", "spaghetti", "cousin"],
+  "hinweis": "Die Schulwortliste ist für Übersetzungen mit Zusammenhang gemacht. Für Fragen ohne Zusammenhang gelten diese Ausnahmen. Die Liste selbst bleibt unverändert.",
+  "weglassen": ["memory", "spaghetti", "cousin"],
+  "schreibweise": {"In-line skates": "in-line skates"},
   "bedeutung": {
     "special": "besonderer", "outside": "draußen", "chat": "Plauderei", "meet": "sich treffen", "prize": "Gewinn", "walk": "zu Fuß gehen",
     "put": "legen, stellen", "ride": "reiten", "call": "anrufen", "wear": "anhaben", "girlfriend": "feste Freundin", "match": "Wettkampf",
     "runner": "Läufer", "racing": "Rennsport", "usually": "normalerweise", "outlaw": "Gesetzloser", "sign": "Schild", "castle": "Burg",
     "history": "Geschichte (Schulfach)", "grocer": "Lebensmittelhändler", "assistant": "Assistent, Assistentin", "player": "Spieler, Spielerin",
-    "caller": "Anrufer, Anruferin", "coach": "Trainer, Trainerin"
+    "caller": "Anrufer, Anruferin", "coach": "Trainer, Trainerin", "after": "nach (zeitlich)", "to": "zu (Richtung)", "towards": "entgegen",
+    "across": "hinüber", "then": "damals, dann", "well": "nun, also", "operator": "Vermittlung (am Telefon)", "notice": "Hinweis, Aushang",
+    "terrific": "sagenhaft, klasse", "grade": "Klassenstufe", "test": "Klassenarbeit", "as a": "als (zum Beispiel als Nachtisch)", "a day": "pro Tag",
+    "spoon": "Löffel", "mouse": "Maus (am Computer)", "click": "anklicken", "choose": "auswählen", "worst": "schlechtester", "look around": "sich umsehen",
+    "put on": "anlegen, anziehen", "a pair of": "ein Paar (zwei Stück)", "a few": "ein paar (wenige)", "a little": "ein bisschen",
+    "be late": "verspätet sein, zu spät kommen", "no way": "absolut nicht, auf keinen Fall", "excuse": "Ausrede, Entschuldigung", "Ms": "Frau (Anrede)", "mobile phone": "Handy, Mobiltelefon",
+    "lots of": "viele, eine Menge"
   },
-  "nie-zusammen": [["make", "do"], ["bring", "take"], ["say", "tell"], ["shout", "cry"], ["piece", "play"], ["sight", "attraction"], ["hike", "walk"], ["exciting", "interesting"]]
+  "nie-zusammen": [["make", "do"], ["bring", "take"], ["say", "tell"], ["shout", "cry"], ["piece", "play"], ["sight", "attraction"], ["hike", "walk"], ["exciting", "interesting"], ["put on", "put down"], ["put on", "wear"], ["a lot", "much"], ["a lot", "lots of"], ["much", "lots of"], ["a few", "a little"], ["a few", "a pair of"], ["to", "towards"], ["needn't", "mustn't"], ["mustn't", "have to"], ["needn't", "have to"], ["talk to", "say"], ["talk to", "tell"], ["near", "around"], ["bad", "worst"], ["worse", "worst"], ["no way", "of course"], ["go camping", "camp"], ["terrific", "fantastic"], ["notice", "tip"], ["notice", "sign"], ["well", "then"], ["against", "towards"], ["over", "across"]]
 }
