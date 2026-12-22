@@ -1,12 +1,14 @@
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {expect,test} from '@playwright/test'
 import {explore} from '../packages/adventure-core/solver.ts'
 import {inventory,resolveCommand,start,visibleTargets,type Action,type State} from '../packages/adventure-core/index.ts'
 import {applies,current} from '../packages/schema/v2.ts'
 import {aimed,FINGER} from '../packages/geometry/tap.ts'
 import {inside,type Point} from '../packages/geometry/path.ts'
+import {units} from '../packages/vocab-core/index.ts'
 import {chapters,Player,styled} from './spieler.ts'
 
+const lessons=units(existsSync('content/privat/schulwoerter.json')?JSON.parse(readFileSync('content/privat/schulwoerter.json','utf8')):[])
 const TAPS=Number(process.env.TIPPS??1500)
 const series=(JSON.parse(readFileSync('content/start.json','utf8')) as {kapitel:string[]}).kapitel.map(id=>chapters.find(c=>c.logic.id===id)!)
 test('Kapitelwahl: jedes Kapitel behält seinen Stand, vom Abschluss geht es weiter',async({page})=>{
@@ -75,7 +77,7 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   // Ohne die privaten Schulwörter, etwa auf GitHub, braucht es eine Lage, in der die Geschichte schon drei Wörter kennt.
   const known=(s:State)=>c.logic.words.filter(w=>!w.when||applies(w.when,s,c.logic)).length
   await p.open(e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0&&known(s)>2)!)
-  const train=async()=>{await p.tap('#tabs button','Vokabeln');await p.tap('#tray button','Jetzt üben');await expect(dialog).toContainText(/Wort 1 von \d/)}
+  const train=async()=>{await p.tap('#tabs button','Vokabeln');await p.tap('#tray .start');await expect(dialog).toContainText(/Wort 1 von \d/)}
   await train();await p.answerWord(true);await p.tap('dialog button','Aufhören')
   await expect(dialog).toBeHidden();await expect(page.locator('#xp')).toHaveText('10')
   expect((await p.learned())!.runs[c.logic.id]!.queue).toEqual([])
@@ -87,6 +89,35 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect(l.runs[c.logic.id]?.asked??[]).toEqual([])
   // Mitten zwischen Antwort und „Nächstes Wort“ kommt der Testspieler genauso weiter wie ein Mensch.
   await train();await p.answerWord(true);await p.exercise(true);await expect(dialog).toBeHidden()
+  expect(p.errors).toEqual([])
+ })
+
+ test('Unit wählen: Übersicht, nur Wörter dieser Unit, Wahl und Lernstand bleiben',async({page})=>{
+  test.skip(!lessons.length,'Braucht die privaten Schulwörter')
+  const p=new Player(page,c),dialog=page.locator('dialog'),unit=lessons[2]!,all=unit.words.map(w=>w.en)
+  await p.open(e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0)!)
+  await p.tap('#tabs button','Vokabeln');await p.tap('#tray .choose')
+  await expect(page.locator('.units button')).toHaveCount(lessons.length+2)
+  const card=page.locator('.units button',{hasText:unit.name}).first()
+  await expect(card).toContainText('0 von '+all.length+' richtig');await card.tap()
+  await expect(page.locator('.list p')).toHaveCount(all.length);await expect(page.locator('.list .neu')).toHaveCount(all.length)
+  await p.tap('dialog button','Jetzt üben');await expect(dialog).toContainText('Wort 1 von 5 · '+unit.name)
+  const seen:string[]=[]
+  for(let n=0;n<10;n++){
+   const q=(await p.learned())!.runs[c.logic.id]!.queue[0]!;if(q.kind!=='practice')throw Error('keine Übung')
+   seen.push(q.questions[q.answers.length]!.en);await p.answerWord(n!==4)
+   if(n===4)await p.tap('dialog button','Noch fünf')
+  }
+  for(const w of seen)expect(all).toContain(w)
+  // Das falsche Wort kommt gleich in der nächsten Runde wieder.
+  expect(new Set(seen).size).toBe(9);expect(seen.slice(5)).toContain(seen[4])
+  await p.tap('dialog button','Weiterspielen');await expect(dialog).toBeHidden()
+  await page.reload();await p.ready();await p.tap('#tabs button','Vokabeln')
+  await expect(page.locator('#tray .start')).toContainText(unit.name);await expect(page.locator('#tray .choose')).toContainText('9 von '+all.length+' richtig')
+  await p.tap('#tray .choose');await card.tap();await expect(page.locator('.list .richtig')).toHaveCount(9)
+  await p.tap('dialog button','Zurück');await expect(page.locator('.units')).toBeVisible()
+  await page.locator('.units button',{hasText:'Gemischt'}).tap();await expect(dialog).toContainText('Wort 1 von 5');await p.tap('dialog button','Aufhören')
+  await expect(page.locator('#tray .start')).toContainText('Gemischt')
   expect(p.errors).toEqual([])
  })
 
@@ -152,9 +183,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
     await page.evaluate(t=>{document.querySelector('#line span')!.textContent=t},t)
     await p.sane(width+'×'+height+' · '+t)
    }
-   await p.tap('#tabs button','Vokabeln')
-   const [list,row]=await page.evaluate(()=>['#tray','#tray p'].map(s=>document.querySelector(s)!.getBoundingClientRect().top))
-   expect(row!,'erstes Wort der Liste sichtbar').toBeGreaterThanOrEqual(list!)
+   await p.tap('#tabs button','Vokabeln');await p.sane(width+'×'+height+' · Vokabeln')
+   await p.tap('#tray .choose');await p.sane(width+'×'+height+' · Units');await p.closeWindow()
   }
  })
 
@@ -238,7 +268,10 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   await p.open(before);await p.command(last,before);await expect.poll(async()=>(await p.state())!.finished,{timeout:12000}).toBe(true);await p.exercise()
   if(!await page.locator('dialog[open]').isVisible()){await expect(page.locator('#line')).toHaveClass(/more/);await page.locator('#line').tap()}
   await expect(page.locator('dialog h2')).toHaveText('Geschafft!',{timeout:1000})
-  await p.tap('dialog button','Umsehen');await p.tap('#tray button','Weiter');await expect(page.locator('dialog h2')).toHaveText('Geschafft!')
+  await p.tap('dialog button','Umsehen');await p.tap('#tray .next')
+  const follow=series[series.indexOf(c)+1]
+  if(series.includes(c)&&follow){await expect(page.locator('#title')).toHaveText(follow.logic.title);await p.ready()}
+  else await expect(page.locator('dialog h2')).toHaveText('Geschafft!')
   expect(p.errors).toEqual([])
  })
 
@@ -250,7 +283,7 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
     await p.open(s);await p.sane(width+'×'+height+' · '+s.room)
     const out=await page.evaluate(()=>['header','#stage','.speech','.menu','footer'].filter(q=>{const r=document.querySelector(q)!.getBoundingClientRect();return r.top<-1||r.left<-1||r.bottom>innerHeight+1||r.right>innerWidth+1}))
     expect(out,width+'×'+height+' · '+s.room+' ragt hinaus').toEqual([])
-    if(s.dialogue===null&&styled){await p.tap('#tabs button','Vokabeln');expect(await page.locator('#tray').evaluate(t=>t.scrollHeight-t.clientHeight),width+'×'+height+' Wörterliste').toBeLessThan(3)}
+    if(s.dialogue===null&&styled){await p.tap('#tabs button','Vokabeln');await p.sane(width+'×'+height+' · Vokabeln');await p.tap('#tray .choose');await p.sane(width+'×'+height+' · Units');await p.closeWindow()}
    }
   }
   expect(p.errors).toEqual([])

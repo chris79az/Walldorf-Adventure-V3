@@ -93,7 +93,11 @@ Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten S
 **Reihenfolge:** Der Text der Aktion bleibt stehen, „Kurz üben“ öffnet sich beim nächsten Tippen. Was der Spieler dabei antippen wollte, geschieht direkt nach der Übung. Jede Frage zeigt vorher, was sie heute noch bringt.
 
 ### Freiwillig üben
-Der Knopf „Jetzt üben“ im Reiter Vokabeln startet jederzeit fünf Wörter. Anders als „Kurz üben“ lässt sich das abbrechen. Punkte wie dort, je Wort nur der erste Versuch am Tag. Die Liste zeigt ein Wort erst, wenn es im Spiel vorkam.
+Der Knopf „Jetzt üben“ im Reiter Vokabeln startet jederzeit fünf Wörter. Anders als „Kurz üben“ lässt sich das abbrechen. Nach einer Runde gibt es sofort „Noch fünf“. Punkte wie dort, je Wort nur der erste Versuch am Tag.
+
+**Unit wählen:** „Units und Wörter“ zeigt alle Units der Schulwörter, wie viele Wörter zuletzt richtig waren und jedes Wort einzeln. Die gewählte Unit bleibt eingestellt, bis eine andere oder „Gemischt“ gewählt wird. Freiwillig üben fragt dann nur diese Unit ab, erst falsche und fällige, dann neue Wörter. „Kurz üben“ nimmt seine Schulwörter ebenfalls daraus. Falsche Antworten zur Auswahl kommen möglichst aus derselben Unit.
+
+**Stand je Wort:** neu, falsch, richtig oder sicher. Sicher heißt, an mindestens zwei verschiedenen Tagen richtig. Wörter der Geschichte stehen erst in der Liste, wenn sie im Spiel vorkamen. Schulwörter stehen immer da, sie sind zum Lernen gedacht.
 
 ### Wortfragen im Spielfluss
 Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktion kommt eine einzelne Frage zu einem Wort aus der Geschichte.
@@ -113,7 +117,7 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Mitten im Gespräch oder bei einer Wortfrage sagt die Figur, dass erst die Antwort dran ist.
 - Ein neuer Knopf bricht nicht ab, was die Figur gerade tut. Nur ein neues Ziel ersetzt das alte.
 - Die vier Aktionen sind immer sofort bereit.
-- Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Nach „Umsehen“ führt ein sichtbarer Knopf zurück zum Abschluss und zum nächsten Kapitel.
+- Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
 - Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
 - Am Computer und quer gehalten passt alles ohne Rollen ins Fenster.
 

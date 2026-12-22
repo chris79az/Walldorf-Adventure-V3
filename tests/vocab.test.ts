@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {answer,ask,choose,currentQuestion,empty,leave,offer,parse,pending,restartRun,type Learning,type Word} from '../packages/vocab-core/index.ts'
+import {answer,ask,choose,currentQuestion,empty,leave,offer,parse,pending,prefer,restartRun,standing,units,type Learning,type Word} from '../packages/vocab-core/index.ts'
 // Erfundene Kapitel- und Schulwörter
 const words:Word[]=[['lamp','Lampe'],['door','Tür'],['lever','Hebel'],['spring','Feder'],['yard','Hof'],['workshop','Werkstatt']].map(([en,de])=>({en:en!,de:de!}))
 const school:Word[]=[{en:'walk',de:'laufen',means:['gehen']},{en:'go',de:'gehen'},{en:'light',de:'Lampe'},{en:'cat',de:'Katze'},{en:'dog',de:'Hund'},{en:'sing',de:'singen'},{en:'jump',de:'springen'}]
@@ -140,4 +140,32 @@ test('freiwillig üben: beliebig oft, abbrechbar, sperrt nie die Übung der Gesc
  expect(pending(offer(l,C,{kind:'free'},src()),C)).toBeDefined()
  const story=offer(l,C,{kind:'practice',unit:'test-bereich'},src())
  expect(pending(story,C)).toBeDefined();expect(leave(story,C)).toBe(story)
+})
+
+const books:Word[]=[...Array.from({length:7},(_,i)=>({en:'alpha'+'abcdefg'[i],de:'Eins'+'abcdefg'[i],unit:'Unit A'})),...Array.from({length:4},(_,i)=>({en:'beta'+'abcd'[i],de:'Zwei'+'abcd'[i],unit:'Unit B'}))]
+test('Units: Reihenfolge des Buchs, nur Wörter der gewählten Unit, falsche zuerst wieder',()=>{
+ expect(units(books).map(u=>[u.name,u.words.length])).toEqual([['Unit A',7],['Unit B',4]])
+ const from={words,school:books,now:NOW},round=(l:Learning)=>offer(l,C,{kind:'free',unit:'Unit A'},from)
+ let l=round(empty()),i=pending(l,C)!
+ if(i.kind!=='practice')throw Error()
+ expect(i.questions).toHaveLength(5);expect(i.questions.every(q=>q.en.startsWith('alpha')&&q.options.every(o=>o.startsWith('alpha')))).toBe(true)
+ const missed=currentQuestion(l,C)!.en
+ l=answer(l,C,wrong(l),NOW)!.learning
+ while(pending(l,C))l=answer(l,C,right(l),NOW)!.learning
+ expect(standing(l,{en:missed,de:''})).toBe('falsch');expect(standing(l,books.at(-1)!)).toBe('neu')
+ l=round(l);i=pending(l,C)!
+ expect(i.kind==='practice'&&i.questions.map(q=>q.en)).toContain(missed)
+ // Eine kleine Unit ergibt eine kleine Runde.
+ const small=pending(offer(empty(),C,{kind:'free',unit:'Unit B'},from),C)!
+ expect(small.kind==='practice'&&small.questions.length).toBe(4)
+})
+test('die gewählte Unit gilt auch für „Kurz üben“, ohne Wahl kommt alles dran',()=>{
+ const from={words,school:books,now:NOW},drawn=(l:Learning)=>{const i=pending(offer(l,C,{kind:'practice',unit:''},from),C)!;return i.kind==='practice'?i.questions.map(q=>q.en).filter(en=>/alpha|beta/.test(en)):[]}
+ expect(drawn(prefer(empty(),'Unit B'))).toHaveLength(2);expect(drawn(prefer(empty(),'Unit B')).every(en=>en.startsWith('beta'))).toBe(true)
+ expect(drawn(prefer(empty(),'gibt es nicht'))).toHaveLength(2)
+ expect(prefer(prefer(empty(),'Unit B')).unit).toBeUndefined();expect(parse(JSON.stringify(prefer(empty(),'Unit B'))).unit).toBe('Unit B')
+})
+test('sicher ist ein Wort erst, wenn es an zwei Tagen richtig war',()=>{
+ let l=empty();const once=(now:number)=>{l=offer(restartRun(l,C),C,{kind:'word',en:'door'},src(now));l=answer(l,C,'door',now)!.learning;return standing(l,words[1]!)}
+ expect(once(NOW)).toBe('richtig');expect(once(NOW)).toBe('richtig');expect(once(NOW+DAY)).toBe('sicher')
 })

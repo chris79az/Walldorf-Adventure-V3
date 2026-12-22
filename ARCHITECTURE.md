@@ -127,13 +127,15 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Texte und Laufziel.** Antippen des Textfelds oder Loslaufen schließt den aktuellen Text, danach folgt ein wartender. Das Textfeld hat eine feste Höhe. Die Bedienung erklärt der Client nur beim allerersten Start, der Merker liegt im Browser unter `walldorf.v3.bedienung`. Bei freiem Laufen zeigt ein goldener Punkt das tatsächliche Ziel.
 
-**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach acht Sekunden. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet sich das Fenster „Geschafft!“ von selbst oder beim nächsten Tippen. Nach „Umsehen“ führt der Knopf „Weiter“ dorthin zurück.
+**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach acht Sekunden. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet sich das Fenster „Geschafft!“ von selbst oder beim nächsten Tippen. Nach „Umsehen“ führt der Knopf „Weiter“ direkt ins nächste Kapitel, beim letzten dorthin zurück.
 
 **Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
 
 **Objektzustände.** Die Logik legt mit `when` fest, wann ein Zustand gilt. Die Geometrie liefert dazu Bild, Trefferfläche und Zeichen. `current` wählt alle drei gemeinsam.
 
 **Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Einen Stand der vorigen Fassung übernimmt `store.ts` nach den Angaben in `previous`. Passt er zu keiner bekannten Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
+
+**Lernstand.** `walldorf.v3-lernen` gilt für alle Kapitel und enthält auch die gewählte Unit (`unit`). Units kommen aus dem Feld `unit` der Schulwörter, eine neue Unit braucht keine Programmänderung.
 
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 

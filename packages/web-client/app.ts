@@ -1,7 +1,7 @@
 import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
 import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,barred,current,standId} from '../schema/v2.ts'
-import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,worth,type Learning} from '../vocab-core/index.ts'
+import {answer,currentQuestion,empty,leave,offer,parse,pending,prefer,restartRun,standing,units,worth,type Learning,type Word} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords,series} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
 import {lastKey,learnKey,open,storeKey} from './store.ts'
@@ -131,12 +131,13 @@ function finale(){
  clearTimeout(closing);ended=true;waiting=[];silence()
  const add=panel('Geschafft!',(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Das Kapitel ist gelöst.')
   +' Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP','Umsehen')
- const next=series[series.findIndex(c=>c.id===logic.id)+1]
- if(next&&series.some(c=>c.id===logic.id))add('Weiter: '+next.title,()=>go(next.id))
+ const next=following()
+ if(next)add('Weiter: '+next.title,()=>go(next.id))
  add('Von vorn spielen',()=>void restart())
  controls()
 }
 const go=(id:string)=>{location.search='?kapitel='+id}
+const following=()=>series.some(c=>c.id===logic.id)?series[series.findIndex(c=>c.id===logic.id)+1]:undefined
 // Jedes Kapitel hat seinen eigenen Spielstand, XP und Wörter gelten für alle.
 function chapters(){
  const add=panel('Kapitel','Jedes Kapitel merkt sich seinen Stand. XP zählen für alle zusammen.')
@@ -161,6 +162,9 @@ function remind(tip=false){
 // Was ein Tipp auf dieses Ziel jetzt auslöst
 function meant(id:string):Button{return !chosen&&objects.get(id)?.type==='figure'?'reden':verb}
 function sentence(id=''){
+ // Mitten im Gespräch führt kein Knopf etwas aus. Das soll auch dastehen.
+ const talk=state.dialogue===null?undefined:logic.dialogues.find(d=>d.id===state.dialogue)!.speaker
+ if(talk){el('#intention').textContent=talk===player.id?'Antwort aussuchen':'Gespräch mit '+characters[talk]!.name;return}
  el('#intention').textContent=!id&&!chosen?'Ansehen oder Reden …':cap(meant(id))+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
 }
 // Ein Knopf gilt für den nächsten Tipp. Was die Figur gerade tut, bringt sie noch zu Ende.
@@ -176,12 +180,49 @@ function hush(n:HTMLElement,ms=400){
 }
 // Ein Wort steht erst in der Liste, wenn es im Spiel vorkam oder schon einmal gefragt wurde.
 const known=()=>logic.words.filter(w=>!w.when||applies(w.when,state,logic)||learned.words[w.en.toLowerCase()])
-function train(){
+const lessons=units(schoolWords)
+const lesson=()=>lessons.find(u=>u.name===learned.unit)?.name
+// Ohne Angabe gilt die zuletzt gewählte Unit. '' heißt gemischt, story nur die Wörter der Geschichte.
+let more:(()=>void)|undefined // noch eine Runde von derselben Sorte
+function train(unit=lesson()??'',story=false){
  if(busy())return
+ more=()=>train(unit,story)
  // Der Stand muss gespeichert sein, damit die Übung Neuladen und einen zweiten Tab übersteht.
  persist();recall()
- learn(offer(learned,logic.id,{kind:'free'},{words:known(),school:schoolWords,now:Date.now()}))
- practice()
+ if(!story)learn(prefer(learned,unit))
+ learn(offer(learned,logic.id,{kind:'free',...(unit?{unit}:{})},{words:known(),school:story?[]:schoolWords,now:Date.now()}))
+ controls();practice()
+}
+// Geschichte und Schule zusammen, jedes Wort einmal
+const everything=()=>{const story=known();return [...story,...schoolWords.filter(w=>!story.some(v=>v.en.toLowerCase()===w.en.toLowerCase()))]}
+const tally=(list:Word[])=>{const s=list.map(w=>standing(learned,w));return {all:s.length,right:s.filter(x=>x==='richtig'||x==='sicher').length,firm:s.filter(x=>x==='sicher').length}}
+function tile(parent:HTMLElement,title:string,sub:string,click:()=>void,share=0){
+ const b=button(parent,'',click),t=document.createElement('b'),s=document.createElement('small')
+ t.textContent=title;s.textContent=sub;b.append(t,s);b.style.setProperty('--progress',share*100+'%')
+ return b
+}
+// Alle Wörter nach Units. Von hier aus wählen, ansehen und üben.
+function library(){
+ recall()
+ panel('Was möchtest du üben?','');modal.classList.add('library')
+ const box=document.createElement('div');box.className='units';modal.insertBefore(box,modal.lastElementChild)
+ const add=(name:string,list:Word[],click:()=>void)=>{const t=tally(list);tile(box,name,t.right+' von '+t.all+' richtig',click,t.all?t.right/t.all:0)}
+ const story=known(),mixed=everything()
+ if(mixed.length>2)add('Gemischt',mixed,()=>train(''))
+ add('Geschichte',story,()=>shelf('Wörter der Geschichte',story))
+ for(const u of lessons)add(u.name,u.words,()=>shelf(u.name,u.words,u.name))
+}
+const signs={neu:'○',falsch:'✗',richtig:'✓',sicher:'✓✓'}
+function shelf(name:string,list:Word[],unit=''){
+ const t=tally(list),add=panel(name,!list.length?'Hier sammeln sich die Wörter aus der Geschichte.':t.right+' von '+t.all+' richtig, '+t.firm+' davon sicher.','Zurück');modal.classList.add('library')
+;(modal.lastElementChild as HTMLButtonElement).onclick=library
+ if(list.length>2)add('Jetzt üben',()=>train(unit,!unit))
+ const box=document.createElement('div');box.className='list';modal.insertBefore(box,modal.lastElementChild)
+ for(const w of list){
+  const s=standing(learned,w),p=document.createElement('p'),mark=document.createElement('span');mark.textContent=signs[s];mark.className=s;mark.setAttribute('aria-label',s)
+  p.append(mark,document.createTextNode(w.en+' · '+w.de));box.append(p)
+ }
+ if(list.length){const p=document.createElement('p');p.className='legend';p.textContent='✓ richtig  ✓✓ an zwei Tagen richtig  ✗ noch üben';modal.insertBefore(p,modal.lastElementChild)}
 }
 function tray(){
  const area=el('#tray'),before=area.textContent,asked=area.classList.contains('answers');area.replaceChildren();area.className=''
@@ -209,11 +250,10 @@ function tray(){
   pic.style.backgroundImage='url('+picture(here||exit?m.image:m.locked??m.image)+')'
   b.className='place'+(here?' current':exit||m.locked?'':' closed');b.prepend(pic)
  }else if(tab==='Vokabeln'){
-  const words=known()
-  area.className='words'
-  if(words.length+schoolWords.length>2)button(area,'Jetzt üben',train)
-  if(!words.length)message('Hier sammeln sich die Wörter aus der Geschichte.')
-  for(const v of words){const p=document.createElement('p');p.textContent=v.en+' · '+v.de;area.append(p)}
+  const all=everything(),t=tally(lessons.find(u=>u.name===learned.unit)?.words??all)
+  area.className='vocab'
+  if(all.length>2)tile(area,'Jetzt üben',lesson()??'Gemischt',()=>train()).classList.add('start')
+  tile(area,'Units und Wörter',t.right+' von '+t.all+' richtig',library).classList.add('choose')
  }else{
   const bag=inventory(state)
   if(!bag.length&&!(state.finished&&ended))message('Gerade nichts dabei.')
@@ -223,7 +263,7 @@ function tray(){
   }
  }
  // Nach dem Abschluss führt von überall ein Weg zurück zum Fenster mit dem nächsten Kapitel.
- if(state.finished&&ended&&tab!=='Vokabeln')button(area,'Weiter',finale).className='next'
+ if(state.finished&&ended&&tab!=='Vokabeln'){const next=following();(next?tile(area,'Weiter',next.title,()=>go(next.id)):button(area,'Weiter',finale)).classList.add('next')}
  // Mehr als drei Dinge rücken zusammen, statt unten herauszufallen.
  area.style.setProperty('--cols',String(Math.max(3,Math.min(5,area.childElementCount))))
  const answers=area.classList.contains('answers')
@@ -356,7 +396,7 @@ function practice(){
  const i=exercise(),q=currentQuestion(learned,logic.id)
  if(i?.kind!=='practice'||!q){if(modal.classList.contains('practice'))modal.close();return}
  const h=document.createElement('h2'),n=document.createElement('p'),p=document.createElement('p'),out=document.createElement('p')
- h.textContent=i.free?'Vokabeln üben':'Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · '+(logic.words.some(w=>w.en===q.en)?'aus der Geschichte':'Schulwort')+' · '+price()
+ h.textContent=i.free?'Vokabeln üben':'Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · '+(i.free&&i.unit||(logic.words.some(w=>w.en===q.en)?'aus der Geschichte':schoolWords.find(w=>w.en===q.en)?.unit??'Schulwort'))+' · '+price()
  p.className='question';p.textContent=asking(q.de);out.className='verdict';out.setAttribute('role','status')
  modal.replaceChildren(h,n,p);modal.className='practice'
  const options=q.options.map(o=>{const b=button(modal,o,()=>{
@@ -364,7 +404,8 @@ function practice(){
   if(!r)return practice()
   for(const x of options){x.disabled=true;if(x.textContent===q.en)x.classList.add('right');else if(x===b)x.classList.add('wrong')}
   out.textContent=verdict(r)+(r.round!.done?' Fertig: '+r.round!.right+' von '+r.round!.total+' richtig.':'')
-  next.textContent=r.round!.done?'Weiterspielen':'Nächstes Wort';next.style.visibility='visible';if(r.round!.done)stop?.remove();controls()
+  next.textContent=r.round!.done?'Weiterspielen':'Nächstes Wort';next.style.visibility='visible';controls()
+  if(r.round!.done){stop?.remove();if(i.free)button(modal,'Noch fünf',()=>more?more():train(i.unit))}
  });b.lang='en';return b})
  modal.append(out)
  const next=button(modal,'Nächstes Wort',()=>{if(exercise()?.kind==='practice')practice();else modal.close()})

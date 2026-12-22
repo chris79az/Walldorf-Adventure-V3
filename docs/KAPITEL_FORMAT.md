@@ -169,6 +169,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - **Passend zur Geschichte:** Die Wortfrage gehört zu dem, was gerade in der Hand oder im Bild ist.
 - **Nicht zu dicht:** Zwischen zwei Wortübungen liegt mindestens eine andere Aktion oder ein Ortswechsel.
 - Jedes Wort und jeder Bereich kommt je Durchgang nur einmal, auch wenn der Spieler die Aktion wiederholt.
+- Drei der fünf Wörter kommen aus dem Kapitel, zwei aus den Schulwörtern. Hat der Spieler eine Unit gewählt, kommen sie von dort.
 - „Kurz üben“ wartet, bis der Text gelesen und weggetippt ist.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
 - „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst, dazu immer ein neues Schulwort.

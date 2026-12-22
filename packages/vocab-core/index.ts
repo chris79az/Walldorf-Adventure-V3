@@ -18,6 +18,7 @@ const count=z.int().nonnegative()
 const learning=z.strictObject({
  version:z.literal(1), xp:count,
  words:z.record(z.string(),z.strictObject({seen:count,ok:count,bad:count,box:z.int().min(1).max(5),last:z.number(),due:z.number()})),
+ unit:z.string().optional(), // gewählte Unit der Schulwörter, ohne Angabe gemischt
  paid:z.record(z.string(),z.string()), // Je Wort und Art zählt am Tag nur der erste Versuch, ob richtig oder falsch.
  runs:z.record(z.string(),z.strictObject({asked:z.array(z.string()),queue:z.array(item)}))
 })
@@ -66,10 +67,23 @@ export function choose(l:Learning,own:Word[],school:Word[],now:number):Word[]{
  const fresh=(w:Word)=>!l.words[id(w.en)],known=new Set(own.map(w=>id(w.en))),a=ranked(l,own,now),b=ranked(l,school.filter(w=>!known.has(id(w.en))),now)
  return unique([...a.open.slice(0,3),...b.open.filter(w=>!fresh(w)).slice(0,1),...b.open.filter(fresh).slice(0,1),...b.open.slice(0,ROUND-3),...a.open,...b.open,...a.rest,...b.rest]).slice(0,ROUND)
 }
+// Schulwörter nach Unit, in der Reihenfolge des Buchs.
+export function units(school:Word[]):{name:string;words:Word[]}[]{
+ const list=new Map<string,Word[]>()
+ for(const w of unique(school))if(w.unit)list.set(w.unit,[...list.get(w.unit)??[],w])
+ return [...list].map(([name,words])=>({name,words}))
+}
+export const prefer=(l:Learning,unit?:string):Learning=>{const {unit:_,...rest}=l;return unit?{...rest,unit}:rest}
+// Wie gut ein Wort sitzt. „sicher“ heißt: an mindestens zwei verschiedenen Tagen richtig.
+export type Standing='neu'|'falsch'|'richtig'|'sicher'
+export function standing(l:Learning,w:Word):Standing{const s=l.words[id(w.en)];return !s?'neu':s.box<2?'falsch':s.box<3?'richtig':'sicher'}
+// Fünf Wörter nur aus einer Unit: erst falsche und fällige, dann neue, dann die am längsten nicht geübten.
+export function drill(l:Learning,list:Word[],now:number):Word[]{const r=ranked(l,list,now);return [...r.open,...r.rest].slice(0,ROUND)}
+
 // Wörter eines Übungsbereichs. Ist keinem Wort der Bereich zugeordnet, gelten alle Wörter des Kapitels.
 export const pool=(words:Word[],unit:string)=>{const own=words.filter(w=>w.unit===unit);return own.length?own:words}
 
-export type Occasion={kind:'word';en:string}|{kind:'practice';unit:string}|{kind:'free'}
+export type Occasion={kind:'word';en:string}|{kind:'practice';unit:string}|{kind:'free';unit?:string}
 export type Source={words:Word[];school:Word[];now:number}
 // Dieselbe Frage sieht den ganzen Tag gleich aus. Sonst verrät sich die Lösung beim Neustarten: Nur sie bliebe immer stehen.
 function fixed(text:string){
@@ -81,7 +95,7 @@ const day=(now:number)=>{const d=new Date(now);return [d.getFullYear(),d.getMont
 // Merkt eine Frage vor. Jeder Anlass der Geschichte kommt je Durchgang nur einmal, auch wenn die Aktion wiederholt wird.
 // Freiwillig üben geht beliebig oft, solange nichts anderes offen ist.
 export function offer(l:Learning,chapter:string,what:Occasion,s:Source):Learning{
- const r=run(l,chapter),free=what.kind==='free',unit=what.kind==='practice'?what.unit:''
+ const r=run(l,chapter),free=what.kind==='free',unit=what.kind==='word'?'':what.unit??''
  const key=what.kind==='word'?'word:'+id(what.en):free?'free':'practice:'+unit
  if(free?r.queue.length:r.asked.includes(key))return l
  let next:Item
@@ -92,10 +106,13 @@ export function offer(l:Learning,chapter:string,what:Occasion,s:Source):Learning
   next={kind:'word',question:make(w,s.words,s.school)}
  }else{
   // Ein Wort des Kapitels gilt überall mit seiner Bedeutung aus der Geschichte, auch in einem anderen Übungsbereich.
-  const own=new Set(s.words.map(w=>id(w.en))),chosen=choose(l,free?s.words:pool(s.words,unit),s.school.filter(w=>!own.has(id(w.en))),s.now)
+  // Die gewählte Unit gilt auch für die Schulwörter, die in der Geschichte vorkommen.
+  const inUnit=(name?:string)=>s.school.filter(w=>w.unit===name),mine=free?[]:inUnit(l.unit),school=mine.length?mine:s.school
+  const only=free&&unit?inUnit(unit):undefined
+  const own=new Set(only?[]:s.words.map(w=>id(w.en))),chosen=only?drill(l,only,s.now):choose(l,free?s.words:pool(s.words,unit),school.filter(w=>!own.has(id(w.en))),s.now)
   if(!chosen.length)return l
   next={kind:'practice',unit,answers:[],...(free?{free:true as const}:{}),questions:shuffle(chosen,dice(key))
-   .map(w=>own.has(id(w.en))?make(w,s.words,s.school):make(w,s.school,s.words))}
+   .map(w=>own.has(id(w.en))?make(w,s.words,s.school):make(w,s.school.filter(v=>v.unit===w.unit),[...s.school,...s.words]))}
  }
  return withRun(l,chapter,{asked:free?r.asked:[...r.asked,key],queue:[...r.queue,next]})
 }
