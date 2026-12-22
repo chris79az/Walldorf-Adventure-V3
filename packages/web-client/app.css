@@ -93,8 +93,9 @@ header button i,footer button i,#score i{width:21px;height:21px}
 #tray{height:var(--tray);grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));grid-auto-rows:100%;overflow:hidden auto}
 #tray button{line-height:1;padding-bottom:.5cqw}
 #tray img{max-height:56%}
-#tray.words{grid-auto-rows:auto}
-#tray.words button{grid-column:1/-1;height:34px;min-height:34px;font-size:3.6cqw;padding:0}
+/* Knopf links über die ganze Höhe, die Wörter rechts daneben. So passen mehr Zeilen. */
+#tray.words{grid-auto-rows:auto;grid-template-columns:.62fr 1fr 1fr}
+#tray.words button{grid-row:1/span 9;position:sticky;top:0;height:calc(var(--tray) - 2px);font-size:3.6cqw;padding:0}
 @media(min-width:800px){#tray.words button{font-size:16px}}
 #tray.answers{grid-auto-rows:minmax(44px,1fr)}
 .menu.asking #tabs{display:none}

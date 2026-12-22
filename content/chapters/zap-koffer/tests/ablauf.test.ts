@@ -32,8 +32,10 @@ test('Vergleichen klappt mit Koffer im Raum und im Inventar, in beiden Richtunge
 })
 test('Zettel geben wirkt wie Reden, vorher behält Carlos ihn',()=>{
  expect(open(after(talk,paper,bag,match,give))).toBe(true)
- const early=after(talk,paper,match),r=go(early,give)
- expect(r.ok).toBe(false);expect(r.state.locations.zettel).toBe('inventory')
+ const early=go(after(talk,paper),give)
+ expect(early.ok).toBe(false);expect(early.state.locations.zettel).toBe('inventory')
+ // Verglichen, aber der Koffer steht noch da: Der Satz stimmt auch in dieser Lage.
+ expect(said(after(talk,paper,match),give)).toContain('beides zusammen')
 })
 test('jede Reihenfolge der vier Schritte führt zum Parkplatz',()=>{
  const orders=(list:Command[]):Command[][]=>list.length<2?[list]:list.flatMap((x,i)=>orders(list.filter((_,j)=>j!==i)).map(o=>[x,...o]))

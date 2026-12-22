@@ -99,6 +99,13 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [ ] Zettel und Koffer kombinieren wird zu wenig angedeutet. Mama wiederholt bis dahin denselben Satz.
+- [ ] **Vorschlag zur Geschichte, wartet auf Christophs Freigabe.** Drei Tester fanden unabhängig dasselbe:
+  - Koffer in den offenen Kofferraum stellen wird abgelehnt, obwohl Mama ihn ins ZAP bringen will. Neu: eigener Schritt, danach ist er aus dem Inventar.
+  - Mama sagt „ich komme gleich nach“ und kommt nie. Neu: Am Ende steht sie am Auto.
+  - Die Tasche verrät nur ZAP und die Sieben, beides ist bekannt. Neu: Name „Chani“ am Anhänger.
+  - Warum öffnet ein Adapter das Auto? Neu: Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht.
+  - Mamas eigener Koffer wird nie wieder erwähnt. Neu: ein Satz, der zum ZAP führt.
+- [x] 22.12.2026: Texte nach dem Ende, Ablehnungen bei Mama, Koffer und Adapter, Hinweise in Ich-Form, Fortschritt sinkt nicht mehr beim Schließen der Klappe, Carlos steht nicht mehr auf dem Koffer.
 - [x] 22.12.2026: ZAP-Studio von der Karte genommen, bis es gebaut ist. Dann `map`, Schlusstext und `total` zusammen anpassen.
 - [x] 22.12.2026: Zeichen neben den Abholzettel gesetzt, Mama behält den Zettel ausdrücklich, Wörter erscheinen erst mit der Geschichte.
 - [x] 22.12.2026: Fortschritt zählt bis 9 statt 12, solange der dritte Ort fehlt. „Geschafft!“ bei 9/12 sah nach einem Fehler aus. Mit dem ZAP-Studio wieder auf 12 setzen.

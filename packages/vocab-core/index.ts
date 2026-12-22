@@ -105,6 +105,12 @@ export function currentQuestion(l:Learning,chapter:string):Question|undefined{
  return i?.kind==='practice'?i.questions[i.answers.length]:i?.question
 }
 
+// Was die offene Frage heute noch bringt. Nach dem ersten Versuch des Tages nichts mehr.
+export function worth(l:Learning,chapter:string,now:number):number{
+ const i=pending(l,chapter),q=currentQuestion(l,chapter)
+ return i&&q&&l.paid[i.kind+':'+id(q.en)]!==day(now)?XP[i.kind]:0
+}
+
 export type Answered={ok:boolean;question:Question;xp:number;already:boolean
  round?:{right:number;total:number;done:boolean}}
 // Ein Versuch. Das Ergebnis zählt sofort, die Frage ist damit weg.

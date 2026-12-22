@@ -1,7 +1,7 @@
 import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,type Command} from '../adventure-core/index.ts'
 import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,current,standId} from '../schema/v2.ts'
-import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,XP,type Learning} from '../vocab-core/index.ts'
+import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,worth,type Learning} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
 import {learnKey,open,storeKey} from './store.ts'
@@ -42,6 +42,8 @@ if(stored.fresh&&learned.runs[logic.id])learn(restartRun(learned,logic.id))
 const exercise=()=>state.dialogue===null?pending(learned,logic.id):undefined
 let verb:Button='ansehen',first='',tab:Tab='Karte',attempt=0,job=0
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const motionKey='walldorf.v3.laufbewegung'
+try{const wish=localStorage.getItem(motionKey);if(wish)reduced=wish==='aus'}catch{/* dann gilt die Einstellung des Geräts */}
 
 const geometryOf=(room:string)=>geometry.scenes.find(s=>s.id===room)!
 const sceneName=(room:string)=>logic.scenes.find(s=>s.id===room)!.name
@@ -95,6 +97,7 @@ const mark=()=>el('#line').classList.toggle('more',waiting.length>0)
 function dismiss(){
  const next=waiting.shift()
  if(next)next()
+ else if(exercise()?.kind==='practice')practice()
  else if(state.finished&&!ended&&!exercise())finale()
  else el('#line').style.visibility='hidden'
 }
@@ -118,7 +121,7 @@ function finale(){
   +' Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP','Umsehen')
  add('Von vorn spielen',()=>void restart())
 }
-const hint=()=>tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
+const hint=()=>exercise()?.kind==='word'?void busy():tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
 
 function sentence(id=''){
  el('#intention').textContent=cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
@@ -137,7 +140,8 @@ function hush(n:HTMLElement,ms=400){
 const known=()=>logic.words.filter(w=>!w.when||applies(w.when,state,logic)||learned.words[w.en.toLowerCase()])
 function train(){
  if(busy())return
- ++job;scene.stop();recall()
+ // Der Stand muss gespeichert sein, damit die Übung Neuladen und einen zweiten Tab übersteht.
+ persist();recall()
  learn(offer(learned,logic.id,{kind:'free'},{words:known(),school:schoolWords,now:Date.now()}))
  practice()
 }
@@ -151,7 +155,7 @@ function tray(){
   button(area,'Gespräch beenden',()=>void reply({cancel:true}))
  }else if(exercise()?.kind==='word'){
   const q=currentQuestion(learned,logic.id)!
-  area.className='answers quiz';message(asking(q.de)+' · '+XP.word+' XP')
+  area.className='answers quiz';message(asking(q.de)+' · '+price())
   for(const o of q.options)button(area,o,()=>guess(o,q.en)).lang='en'
  }else if(tab==='Karte')for(const m of logic.map){
   const here=m.scene===state.room,exit=exitTo(m.scene)
@@ -236,6 +240,9 @@ async function run(action:Action){
  // Zu einem anderen Ort geht es über die Karte. Die Figur läuft dafür zum ersten Ankunftspunkt der Szene.
  const to=action.verb==='gehen'?geo.entries[0]!.at:geo.placements.find(p=>p.object===focus)?.stand
  if(to&&await scene.walk(to,reduced)===false||mine!==job)return
+ // Ist inzwischen ein Fenster offen, wartet die Aktion, bis es geschlossen ist. Sie geht nicht verloren.
+ while(modal.open)await new Promise(done=>modal.addEventListener('close',done,{once:true}))
+ if(mine!==job)return
  verb='ansehen';first=''
  if(!state.finished)return commit(action)
  const end=afterwards(state,chapter,action,attempt++),moved=end.state.room!==state.room
@@ -268,10 +275,14 @@ async function commit(command:Command){
 function proceed(){
  clearTimeout(closing)
  const e=exercise()
- if(e?.kind==='practice')practice()
- else if(!e&&state.finished&&!ended)closing=window.setTimeout(()=>{if(!modal.open)finale()},1500+60*(el('#line span').textContent?.length??0))
+ // Vor der Übung darf der Text in Ruhe gelesen werden. Sie öffnet sich beim nächsten Tippen.
+ if(e?.kind==='practice'){
+  if(e.free||e.answers.length||el('#line').style.visibility==='hidden')practice()
+  else if(!waiting.includes(practice)){waiting.push(practice);mark()}
+ }else if(!e&&state.finished&&!ended)closing=window.setTimeout(()=>{if(!modal.open)finale()},1500+60*(el('#line span').textContent?.length??0))
 }
 
+const price=()=>{const xp=worth(learned,logic.id,Date.now());return xp?xp+'\u00a0XP':'heute schon dran, ohne XP'}
 const asking=(de:string)=>'Was heißt „'+de+'“ auf Englisch?'
 const verdict=(r:{ok:boolean;xp:number;already:boolean;question:{de:string;en:string}})=>
  (r.ok?'Richtig! ':'Leider nicht. ')+'„'+r.question.de+'“ heißt „'+r.question.en+'“.'
@@ -286,14 +297,13 @@ function attempted(text:string,en:string){
 function guess(text:string,en:string){
  const r=attempted(text,en)
  controls();if(r)tell(verdict(r))
- // Folgt gleich „Kurz üben“, bleibt die Lösung stehen, bis der Text geschlossen wird.
- if(r&&exercise()?.kind==='practice'){waiting.push(practice);mark()}else proceed()
+ proceed()
 }
 function practice(){
  const i=exercise(),q=currentQuestion(learned,logic.id)
  if(i?.kind!=='practice'||!q){if(modal.classList.contains('practice'))modal.close();return}
  const h=document.createElement('h2'),n=document.createElement('p'),p=document.createElement('p'),out=document.createElement('p')
- h.textContent=i.free?'Vokabeln üben':'Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · je richtiges Wort '+XP.practice+' XP'
+ h.textContent=i.free?'Vokabeln üben':'Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · '+(logic.words.some(w=>w.en===q.en)?'aus der Geschichte':'Schulwort')+' · '+price()
  p.className='question';p.textContent=asking(q.de);out.className='verdict';out.setAttribute('role','status')
  modal.replaceChildren(h,n,p);modal.className='practice'
  const options=q.options.map(o=>{const b=button(modal,o,()=>{
@@ -315,8 +325,10 @@ const quit=()=>{recall();learn(leave(learned,logic.id));controls()}
 const optional=()=>{const e=exercise();return e?.kind==='practice'&&!!e.free}
 modal.addEventListener('cancel',e=>{if(modal.classList.contains('practice')&&!optional())e.preventDefault()})
 modal.addEventListener('close',()=>{
- if(modal.classList.contains('practice')&&optional())quit()
- modal.className='';if(started)proceed()
+ const again=modal.classList.contains('practice')
+ if(again&&optional())quit()
+ modal.className=''
+ if(started){if(again&&exercise()?.kind==='practice')practice();else proceed()}
 })
 
 function panel(title:string,text:string,close='Schließen'){
@@ -337,7 +349,10 @@ async function restart(){
 }
 function settings(){
  const add=panel('Einstellungen','Änderungen gelten sofort.')
- add(reduced?'Laufbewegung einschalten':'Laufbewegung ausschalten',()=>{reduced=!reduced;settings()})
+ add(reduced?'Laufbewegung einschalten':'Laufbewegung ausschalten',()=>{
+  reduced=!reduced;try{localStorage.setItem(motionKey,reduced?'aus':'an')}catch{/* gilt dann bis zum Schließen */}
+  settings()
+ })
  add('Spiel neu starten',()=>{
   const ask=panel('Neu starten?','Dein Stand in diesem Kapitel wird gelöscht. XP und gelernte Wörter bleiben.','Abbrechen')
   // Ganz unten und kurz gesperrt, damit ein doppelter Tipp nie den Spielstand löscht.
@@ -388,10 +403,11 @@ void ready(state.room).then(()=>{
  document.documentElement.dataset.ready='1'
  el('#boot').remove()
  started=true
- if(stored.fresh)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue);else hint()
+ if(stored.fresh||!state.turn)begin(unknown);else if(state.dialogue!==null)speak(state.dialogue);else hint()
  const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
  if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()
+ else if(exercise()?.kind==='practice')practice()
  else proceed()
  // Die übrigen Räume im Hintergrund laden, damit der Wechsel sofort klappt.
  for(const s of logic.scenes)void ready(s.id)

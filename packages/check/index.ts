@@ -113,6 +113,8 @@ export function check(input:Input,limit=LIMITS.states):Report{
    if(hit)usedRules.add(hit.n)
    const r=resolveCommand(s,c.chapter,a),what=describe(a)
    if(r.ok){
+    const count=(v:State)=>c.logic.progress.steps.filter(w=>applies(w,v,c.logic)).length
+    if(count(r.state)<count(s))add('gelb','Fortschritt sinkt',what,'Diese Aktion nimmt dem Spieler einen Schritt wieder weg. `progress` sollte Zustände nennen, die bleiben.',way(i))
     if(!r.events.some(ev=>ev.type==='say'||ev.type==='practice'))
      add('rot','Keine Rückmeldung',what,'Die Aktion klappt, aber niemand sagt etwas dazu.',way(i))
     for(const ev of r.events)if(ev.type==='say')said.add(ev.dialogue)

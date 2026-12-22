@@ -147,6 +147,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - **Passend zur Geschichte:** Die Wortfrage gehört zu dem, was gerade in der Hand oder im Bild ist.
 - **Nicht zu dicht:** Zwischen zwei Wortübungen liegt mindestens eine andere Aktion.
 - Jedes Wort und jeder Bereich kommt je Durchgang nur einmal, auch wenn der Spieler die Aktion wiederholt.
+- „Kurz üben“ wartet, bis der Text gelesen und weggetippt ist.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
 - „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst, dazu immer ein neues Schulwort.
 - Im Reiter Vokabeln übt der Spieler mit „Jetzt üben“ freiwillig, so oft er will. Dafür ist im Kapitel nichts nötig.
@@ -172,7 +173,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 | `moved` | diese Gegenstände nicht mehr an ihrem Startort sind |
 
 - `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
-- `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl.
+- `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl. Nur Zustände nennen, die bleiben, sonst sinkt der Fortschritt wieder.
 - `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach.
 - `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich, ohne Zuordnung gelten alle. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
 - `previous`: nur bei neuer Fassung eines Kapitels nötig. Erhöht sich `revision`, passen alte Spielstände sonst nicht mehr.

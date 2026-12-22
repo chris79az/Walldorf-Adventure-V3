@@ -90,6 +90,8 @@ Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzel
 ### „Kurz üben“ ist Pflicht
 Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
 
+**Reihenfolge:** Der Text der Aktion bleibt stehen, „Kurz üben“ öffnet sich beim nächsten Tippen. Jede Frage zeigt vorher, was sie heute noch bringt.
+
 ### Freiwillig üben
 Der Knopf „Jetzt üben“ im Reiter Vokabeln startet jederzeit fünf Wörter. Anders als „Kurz üben“ lässt sich das abbrechen. Punkte wie dort, je Wort nur der erste Versuch am Tag. Die Liste zeigt ein Wort erst, wenn es im Spiel vorkam.
 
