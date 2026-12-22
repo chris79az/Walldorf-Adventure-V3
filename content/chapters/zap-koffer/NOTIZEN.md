@@ -100,7 +100,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [x] 22.12.2026: Zettel und Koffer kombinieren wurde zu wenig angedeutet. Zeigt man Mama den Zettel, schlägt sie es jetzt vor.
-- [x] 22.12.2026: **Funde aus fünf Testberichten, weiter Fassung 6.** Freigabe Christoph am 22.12.2026, 14:52 Uhr. Nur Texte und zwei Regeln, Spielstände bleiben gültig.
+- [x] 22.12.2026: **Funde aus vier Testberichten, weiter Fassung 6.** Freigabe Christoph am 22.12.2026, 14:52 Uhr. Nur Texte und zwei Regeln, Spielstände bleiben gültig.
   - Carlos fragt nicht mehr nach der Nummer am Koffer, wenn er die Sieben schon gefunden hat.
   - Mama kümmert sich um den Zettel, statt einen zu behalten, den er nie genommen hat.
   - Das Auto ist „nicht abgeschlossen“ statt „offen“. Klemmt die Klappe, nennt Mama die Ladesäule.
