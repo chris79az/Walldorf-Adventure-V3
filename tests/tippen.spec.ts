@@ -67,7 +67,9 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
 
  test('freiwillig üben: starten, aufhören, weitermachen, Punkte nur einmal am Tag',async({page})=>{
   const p=new Player(page,c),dialog=page.locator('dialog')
-  await p.open(e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0)!)
+  // Ohne die privaten Schulwörter, etwa auf GitHub, braucht es eine Lage, in der die Geschichte schon drei Wörter kennt.
+  const known=(s:State)=>c.logic.words.filter(w=>!w.when||applies(w.when,s,c.logic)).length
+  await p.open(e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0&&known(s)>2)!)
   const train=async()=>{await p.tap('#tabs button','Vokabeln');await p.tap('#tray button','Jetzt üben');await expect(dialog).toContainText(/Wort 1 von \d/)}
   await train();await p.answerWord(true);await p.tap('dialog button','Aufhören')
   await expect(dialog).toBeHidden();await expect(page.locator('#xp')).toHaveText('10')
