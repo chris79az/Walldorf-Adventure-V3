@@ -143,8 +143,10 @@ function hint(){
  waiting=[];say(advice(),player.id,true)
 }
 
+// Was ein Tipp auf dieses Ziel jetzt auslöst
+function meant(id:string):Button{return !chosen&&objects.get(id)?.type==='figure'?'reden':verb}
 function sentence(id=''){
- el('#intention').textContent=cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
+ el('#intention').textContent=cap(meant(id))+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
 }
 function choose(v:Button,own=true){++job;scene.stop();verb=v;chosen=own;first='';controls()}
 function change(t:Tab){tab=t;controls()}
@@ -244,7 +246,7 @@ function busy(){
 }
 function pick(id:string){
  if(busy())return
- if(verb!=='benutzen')return void run({verb:!chosen&&objects.get(id)!.type==='figure'?'reden':verb,target:id})
+ if(verb!=='benutzen')return void run({verb:meant(id),target:id})
  if(first===id){choose('benutzen');return tell('Mit sich selbst geht das nicht. Ich brauche etwas anderes dazu.')}
  if(first)return void run(pairAction(chapter,first,id,objects.get(id)!.type==='figure'))
  const action=useAction(state,chapter,id)

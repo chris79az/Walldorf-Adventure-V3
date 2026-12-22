@@ -102,6 +102,10 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
    const beside=([[(l+r)/2,b+off],[l-off,(u+b)/2],[r+off,(u+b)/2],[(l+r)/2,u-off]] as Point[]).find(q=>!spots.some(v=>inside(q,v.polygon))&&aimed(q,spots,k)===t.id)
    if(o.type==='figure'){
     if(await page.locator('#line').isVisible())await page.locator('#line').tap()
+    // Die Anzeige sagt vorher, was der Tipp auslöst, auch wenn nur die Maus darauf zeigt.
+    const point=(word:string)=>page.evaluate(id=>document.querySelector(`#zones [data-object="${id}"]`)!.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'})),t.id)
+     .then(()=>expect(page.locator('#intention'),t.id).toHaveText(word+' '+o.name))
+    await point('Reden');await p.tap('#actions button','Ansehen');await point('Ansehen');await p.open(s)
     await p.object(t.id);await expect(page.locator('#line span'),t.id).toHaveText(answer(s,{verb:'reden',target:t.id}))
     await p.open(s);await p.tap('#actions button','Ansehen');await p.object(t.id);await expect(page.locator('#line span'),t.id+' selbst angesehen').toHaveText(answer(s,{verb:'ansehen',target:t.id}))
    }else if(tiny&&beside){
