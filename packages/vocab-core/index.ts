@@ -91,7 +91,8 @@ export function offer(l:Learning,chapter:string,what:Occasion,s:Source):Learning
   if(!w)return l
   next={kind:'word',question:make(w,s.words,s.school)}
  }else{
-  const chosen=choose(l,free?s.words:pool(s.words,unit),s.school,s.now),own=new Set(s.words.map(w=>id(w.en)))
+  // Ein Wort des Kapitels gilt überall mit seiner Bedeutung aus der Geschichte, auch in einem anderen Übungsbereich.
+  const own=new Set(s.words.map(w=>id(w.en))),chosen=choose(l,free?s.words:pool(s.words,unit),s.school.filter(w=>!own.has(id(w.en))),s.now)
   if(!chosen.length)return l
   next={kind:'practice',unit,answers:[],...(free?{free:true as const}:{}),questions:shuffle(chosen,dice(key))
    .map(w=>own.has(id(w.en))?make(w,s.words,s.school):make(w,s.school,s.words))}

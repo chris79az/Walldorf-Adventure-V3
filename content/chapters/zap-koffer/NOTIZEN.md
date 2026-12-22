@@ -102,7 +102,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 - [x] 22.12.2026: **Geschichte am Auto, Fassung 4.** Freigabe Christoph am 22.12.2026: „Zieh alles durch“. Drei Tester hatten unabhängig dieselben Lücken gefunden.
   - Der Koffer kommt mit „Benutzen“ in den offenen Kofferraum, danach ist er nicht mehr im Inventar und steht sichtbar neben der blauen Tasche. Auf die Tasche getippt gilt genauso. Danach bleibt die Klappe offen.
   - Am Anhänger der Tasche steht „Chani, ZAP, 7“. Erst danach steht Mama am Auto. Das Gespräch mit ihr beendet das Kapitel. In die Kantine geht es dann nicht mehr, denn dort ist Mama ins Bild gemalt.
-  - Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht. Mama sagt am Ende, wo ihr eigener Koffer ist.
+  - Das Auto ist nicht abgeschlossen, das sagt Mama. Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht. Mama sagt am Ende, wo ihr eigener Koffer ist.
   - Fortschritt bis 11. Spielstände der Fassung 3 gehen ohne Verlust weiter, geprüft mit allen Lagen in `tests/staende-3.json`.
 - [x] 22.12.2026: „Geschafft!“ bei 8/9. Ursache war ein neuer Schritt ohne Übernahme alter Spielstände.
 - Bewusst gelassen: Der Prüfer meldet, dass Mama und das Auto sich überdecken. Sie steht davor, ein Tipp auf sie trifft immer sie.
@@ -110,7 +110,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 - [x] 22.12.2026: ZAP-Studio von der Karte genommen, bis es gebaut ist. Dann `map`, Schlusstext und `total` zusammen anpassen.
 - [x] 22.12.2026: Zeichen neben den Abholzettel gesetzt, Mama behält den Zettel ausdrücklich, Wörter erscheinen erst mit der Geschichte.
 - [x] 22.12.2026: Fortschritt zählt bis 9 statt 12, solange der dritte Ort fehlt. „Geschafft!“ bei 9/12 sah nach einem Fehler aus. Mit dem ZAP-Studio entsprechend erhöhen.
-- [ ] **Bilder:** Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Beides braucht ein neues Bild.
+- [ ] **Bilder:** Nach dem Anschließen führt kein Kabel von der Ladesäule zum Auto. Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Alles drei braucht ein neues Bild.
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 
 **Prüfbericht vom 21.12.2026:** grün, 0 Fehler, 0 Hinweise, 94 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.

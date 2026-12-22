@@ -130,10 +130,11 @@ function finale(){
 const go=(id:string)=>{location.search='?kapitel='+id}
 // Jedes Kapitel hat seinen eigenen Spielstand, XP und Wörter gelten für alle.
 function chapters(){
- const add=panel('Kapitel','Jedes Kapitel merkt sich seinen Stand. XP und gelernte Wörter gelten überall.')
+ const add=panel('Kapitel','Jedes Kapitel merkt sich seinen Stand. XP zählen für alle zusammen.')
  for(const c of series)add(c.title+(c.id===logic.id?' · hier bist du':''),()=>c.id===logic.id?modal.close():go(c.id))
 }
-const hint=()=>exercise()?.kind==='word'?void busy():tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
+// Während eines Gesprächs oder einer Wortfrage erinnert der Knopf an die offene Frage. Ein Hinweis passte nicht zu den Antworten darunter.
+const hint=()=>state.dialogue!==null||exercise()?.kind==='word'?void busy():tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
 
 function sentence(id=''){
  el('#intention').textContent=cap(verb)+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
@@ -178,7 +179,7 @@ function tray(){
   })
   const pic=document.createElement('span')
   pic.style.backgroundImage='url('+picture(here||exit?m.image:m.locked??m.image)+')'
-  b.className='place'+(here?' current':'');b.prepend(pic)
+  b.className='place'+(here?' current':exit||m.locked?'':' closed');b.prepend(pic)
  }else if(tab==='Vokabeln'){
   const words=known()
   area.className='words'
@@ -187,7 +188,7 @@ function tray(){
   for(const v of words){const p=document.createElement('p');p.textContent=v.en+' · '+v.de;area.append(p)}
  }else{
   const bag=inventory(state)
-  if(!bag.length)message('Noch nichts eingesteckt.')
+  if(!bag.length)message('Gerade nichts dabei.')
   for(const id of bag){
    const b=button(area,label(id),()=>pick(id)),img=new Image()
    img.alt='';img.src=picture(objects.get(id)!.icon!);b.prepend(img);b.classList.toggle('active',first===id)

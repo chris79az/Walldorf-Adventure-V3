@@ -60,6 +60,11 @@ test('am Auto: Koffer einladen, Anhänger lesen, mit Mama reden',()=>{
  expect(visibleTargets(read,c).some(t=>t.id==='zurueck')).toBe(false)
  expect(go(read,{verb:'reden',target:'mama-am-auto'}).state.finished).toBe(true)
 })
+test('nach dem Lesen des Anhängers stimmt jede weitere Antwort',()=>{
+ const read=onwards(atCar(),use('koffer','heck'),use('tasche'))
+ expect(said(read,use('tasche'))).toEqual(['durchsucht'])
+ expect(said(after(talk,paper,match),match)).toEqual(['paar-klar'])
+})
 test('eine Klappe mit eingeladenem Koffer bleibt offen',()=>
  expect(onwards(atCar(),use('koffer','heck'),{verb:'schließen',target:'heck'}).flags).toContain('offen'))
 test('jeder Spielstand der vorigen Fassung geht richtig weiter',()=>{

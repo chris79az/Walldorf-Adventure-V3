@@ -89,6 +89,11 @@ test('zwei Anlässe warten hintereinander, andere Kapitel bleiben getrennt',()=>
  l=answer(l,C,right(l),NOW)!.learning
  expect(pending(l,C)!.kind).toBe('practice')
 })
+test('ein Wort des Kapitels behält seine Bedeutung aus der Geschichte, auch neben einem gleichen Schulwort',()=>{
+ const own:Word[]=[{en:'key',de:'Schlüssel'},...['bag','car','boot'].map((en,i)=>({en,de:'Ding'+i,unit:'test-auto'}))]
+ const l=offer(empty(),C,{kind:'practice',unit:'test-auto'},{words:own,school:[{en:'key',de:'Taste'},...school],now:NOW}),i=pending(l,C)!
+ expect(i.kind==='practice'&&i.questions.map(q=>q.de)).not.toContain('Taste')
+})
 test('ein Schulplatz bleibt für Neues, so kommen mit der Zeit alle Schulwörter dran',()=>{
  const many:Word[]=Array.from({length:120},(_,i)=>({en:'word'+String.fromCharCode(97+i%26,97+Math.floor(i/26)),de:'Wort'+i}))
  let l=empty();const seen=new Set<string>()

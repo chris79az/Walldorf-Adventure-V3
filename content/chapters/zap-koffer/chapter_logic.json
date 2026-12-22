@@ -135,7 +135,7 @@
       "answers": {
         "ansehen": "Der Koffer mit dem gelben Band steht gut da.",
         "nehmen": "Der bleibt jetzt im Auto. Er muss ja ins ZAP.",
-        "benutzen": "Der gehört jemand anderem. Ich lasse ihn zu."
+        "benutzen": "Den mache ich nicht auf. Der gehört mir nicht."
       }
     },
     {
@@ -170,17 +170,17 @@
     {"id": "tragen", "speaker": "carlos", "text": "Ganz schön schwer! Was da wohl drin ist?"},
     {"id": "paar", "speaker": "carlos", "text": "Unter dem Griff steht auch eine Sieben! Das zeige ich Mama."},
     {"id": "aufheben", "speaker": "carlos", "text": "Zwei Kontakte. Den probiere ich an der Ladesäule."},
-    {"id": "anzeige", "speaker": "carlos", "text": "Der Adapter sitzt, das Auto lädt."},
+    {"id": "anzeige", "speaker": "carlos", "text": "Der Adapter sitzt fest. Der Strom fließt."},
     {"id": "buchse", "speaker": "carlos", "text": "Die Buchse ist leer. Am Boden liegt etwas Oranges."},
     {"id": "anschluss", "speaker": "carlos", "text": "Die Buchse ist leer. Das orange Teil am Boden könnte passen."},
-    {"id": "laden", "speaker": "carlos", "text": "Der Adapter sitzt, das Auto bekommt Strom. Und hinten hat etwas geklickt!"},
+    {"id": "laden", "speaker": "carlos", "text": "Der Adapter sitzt, jetzt fließt Strom! Und hinten am Auto hat etwas geklickt."},
     {"id": "innen", "speaker": "carlos", "text": "Platz für den Koffer ist da. Daneben steht eine blaue Tasche."},
     {"id": "voll", "speaker": "carlos", "text": "Der Koffer und die blaue Tasche. Mehr muss nicht mit."},
     {"id": "frei", "speaker": "carlos", "text": "Entriegelt. Jetzt kann ich die Heckklappe benutzen."},
     {
       "id": "zu",
       "speaker": "carlos",
-      "text": "Der Akku ist leer. Ohne Strom geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."
+      "text": "Das Auto hat keinen Strom, deshalb geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."
     },
     {"id": "auf", "speaker": "carlos", "text": "Sesam, öffne dich! Da passt der Koffer hinein, gleich neben die blaue Tasche."},
     {"id": "schliessen", "speaker": "carlos", "text": "Klappe zu. Zum Glück waren meine Finger schneller."},
@@ -197,7 +197,8 @@
       "text": "Chanis Koffer? Dann haben wir die beiden vertauscht, und meiner steht im ZAP. Steig ein!"
     },
     {"id": "einsteigen", "speaker": "alex", "text": "Steig ein! Chani wartet bestimmt schon auf ihren Koffer."},
-    {"id": "gleich-los", "speaker": "carlos", "text": "Gleich geht es los. Chani wird Augen machen."}
+    {"id": "gleich-los", "speaker": "carlos", "text": "Gleich geht es los. Chani wird Augen machen."},
+    {"id": "paar-klar", "speaker": "carlos", "text": "Auf beiden steht eine Sieben. Zettel und Koffer gehören zusammen."}
   ],
   "rules": [
     {"verb": "reden", "target": "alex", "requires": "bereit", "effects": [{"type": "say", "dialogue": "losgehen"}]},
@@ -281,6 +282,14 @@
       "verb": "benutzen",
       "target": "zettel",
       "with": "koffer",
+      "requires": "zugeordnet",
+      "blocked": "Ich muss den Abholzettel erst nehmen.",
+      "effects": [{"type": "say", "dialogue": "paar-klar"}]
+    },
+    {
+      "verb": "benutzen",
+      "target": "zettel",
+      "with": "koffer",
       "inInventory": "zettel",
       "blocked": "Ich muss den Abholzettel erst nehmen.",
       "effects": [{"type": "flag", "flag": "zugeordnet"}, {"type": "say", "dialogue": "paar"}]
@@ -338,7 +347,7 @@
       ],
       "requires": "strom",
       "unless": "offen",
-      "blocked": "Der Akku ist leer. Ohne Strom geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."
+      "blocked": "Das Auto hat keinen Strom, deshalb geht die Klappe nicht auf. Die Ladesäule steht gleich daneben."
     },
     {"verb": "schließen", "target": "heck", "requires": "eingeladen", "effects": [{"type": "say", "dialogue": "bleibt-auf"}]},
     {
@@ -370,6 +379,13 @@
       "target": "heck",
       "effects": [{"type": "clear", "flag": "offen"}, {"type": "say", "dialogue": "schliessen"}],
       "requires": "offen"
+    },
+    {
+      "verb": "benutzen",
+      "target": "tasche",
+      "requires": "gefunden",
+      "blocked": "Gleich. Erst lade ich den Koffer ein.",
+      "effects": [{"type": "say", "dialogue": "durchsucht"}]
     },
     {
       "verb": "benutzen",
