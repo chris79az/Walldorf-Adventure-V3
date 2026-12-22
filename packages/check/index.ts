@@ -101,6 +101,28 @@ export function check(input:Input,limit=LIMITS.states):Report{
    }
   }
  }
+ // Bringt eine Aktion weiter, muss es auch der naheliegende Knopf tun: ansehen, was man herausfindet, nehmen, was man
+ // einsteckt, und benutzen, wofür man den Gegenstand schon dabeihat.
+ const natural=(s:State,here:string[],bag:string[],tries:Action[],i:number)=>{
+  const kind=(x:string)=>c.logic.objects.find(o=>o.id===x)?.type
+  const scenery=(x:string)=>kind(x)==='scenery'
+  const same=(a:State,b:State)=>JSON.stringify([a.flags,a.locations])===JSON.stringify([b.flags,b.locations])
+  // Was sich im Bild sichtbar ändert. Dass dabei jemand dazukommt oder ein Weg wegfällt, macht aus dem Lesen noch kein Benutzen.
+  const look=(v:State)=>JSON.stringify([v.locations,visibleTargets(v,c.chapter).filter(t=>kind(t.id)!=='figure'&&(kind(t.id)!=='exit'||!here.includes(t.id))).map(t=>[t.id,c.logic.objects.find(o=>o.id===t.id)?.states?.find(x=>applies(x.when,v,c.logic))?.id])])
+  const after=(a:Action|null)=>a?resolveCommand(s,c.chapter,a).state:s
+  for(const a of tries){
+   if(!['benutzen','öffnen','schließen','drücken'].includes(a.verb))continue
+   const next=after(a),all=[a.target,...a.with?[a.with]:[]]
+   if(count(next)<=count(s))continue
+   const place=all.find(scenery),got=c.logic.objects.find(o=>o.type==='item'&&s.locations[o.id]!=='inventory'&&next.locations[o.id]==='inventory')
+   if(a.verb==='benutzen'&&!all.some(x=>kind(x)==='figure')&&look(next)===look(s)&&!all.some(x=>same(after({verb:'ansehen',target:x}),next)))
+    add('gelb','Unnatürliche Aktion',describe(a),'Hier findet die Figur nur etwas heraus. Dann sollte auch „Ansehen“ genügen.',way(i))
+   if(!a.with&&place&&got&&!same(after({verb:'nehmen',target:place}),next))
+    add('gelb','Unnatürliche Aktion',describe(a),'Hier bekommt man etwas zum Einstecken. Kinder tippen dafür auf „Nehmen“, das sollte genauso gehen.',way(i))
+   if(a.with&&place&&bag.some(x=>all.includes(x))&&!here.filter(scenery).some(x=>same(after(useAction(s,c.chapter,x)),next)))
+    add('gelb','Unnatürliche Aktion',describe(a),'Der Gegenstand ist schon dabei. Dann sollte „Benutzen“ direkt auf '+label(place)+' genügen.',way(i))
+  }
+ }
  e.states.forEach((s,i)=>{
   rooms.add(s.room)
   stored(c,s,()=>add('rot','Speichern','Testspieler','Ein Spielstand lässt sich nicht unverändert speichern und laden.',way(i)))
@@ -123,6 +145,7 @@ export function check(input:Input,limit=LIMITS.states):Report{
   const tries:Action[]=things.flatMap(target=>[...VERBS.map(verb=>({verb,target})),...[useAction(s,c.chapter,target)].flatMap(a=>a??[])])
   for(const item of bag)for(const other of things)if(other!==item)
    tries.push(pairAction(c.chapter,item,other,figures.has(other)))
+  natural(s,here.map(t=>t.id),bag,tries,i)
   for(const a of tries){
    const rules=c.chapter.rules.map((r,n)=>({r,n})).filter(({r})=>r.verb===a.verb&&
     (r.target===a.target&&r.with===a.with||a.verb==='benutzen'&&r.target===a.with&&r.with===a.target))

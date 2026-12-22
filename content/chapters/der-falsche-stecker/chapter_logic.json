@@ -91,7 +91,7 @@
       "type": "scenery",
       "scene": "parkplatz",
       "visibleIf": "offen",
-      "answers": {"nehmen": "Die ganze Tasche? Nein, die gehört Chani. Hineingreifen reicht.", "reden": "Die Tasche hält dicht."}
+      "answers": {"reden": "Die Tasche hält dicht."}
     },
     {
       "id": "chani",
@@ -524,6 +524,17 @@
         {"type": "practice", "unit": "am-auto"}
       ]
     },
+    {"verb": "nehmen", "target": "tasche", "requires": "geholt", "effects": [{"type": "say", "dialogue": "tasche-genug"}]},
+    {
+      "verb": "nehmen",
+      "target": "tasche",
+      "effects": [
+        {"type": "move", "item": "adapter", "location": "inventory"},
+        {"type": "flag", "flag": "geholt"},
+        {"type": "say", "dialogue": "adapter-geholt"},
+        {"type": "practice", "unit": "am-auto"}
+      ]
+    },
     {"verb": "ansehen", "target": "saeule", "requires": "offen", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
     {"verb": "ansehen", "target": "saeule", "requires": "gefragt", "effects": [{"type": "say", "dialogue": "saeule-schluessel"}]},
     {"verb": "ansehen", "target": "saeule", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
@@ -555,7 +566,7 @@
     },
     {"when": {"inInventory": "adapter", "scene": "kantine"}, "text": "Ich benutze den Adapter mit Mamas Koffer. Oder ich gebe ihn Mama."},
     {"when": {"inInventory": "adapter"}, "text": "Mama braucht den Adapter. Die Karte bringt mich zurück in die Kantine."},
-    {"when": {"requires": "offen", "scene": "parkplatz"}, "text": "Der Adapter steckt in Chanis blauer Tasche. Ich benutze die Tasche."},
+    {"when": {"requires": "offen", "scene": "parkplatz"}, "text": "Der Adapter steckt in Chanis blauer Tasche. Ich nehme ihn heraus."},
     {"when": {"requires": "offen"}, "text": "Der Adapter steckt noch in Chanis Tasche. Die Karte bringt mich zum Auto."},
     {
       "when": {"inInventory": "schluessel", "scene": "parkplatz"},

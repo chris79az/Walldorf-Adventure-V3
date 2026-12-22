@@ -20,7 +20,7 @@ Freigegeben von Christoph am 21.12.2026.
 | 4. Nicht verglichen, Koffer schon dabei | Mama fragt, ob Carlos herausgefunden hat, wem der Koffer gehört. Sie spricht **nicht** davon, dass er ihn nehmen darf. |
 | 5. Nicht verglichen, Koffer steht noch da | Mama erklärt, dass es nicht ihr Koffer ist. Er darf jetzt genommen werden. |
 
-**Vergleichen von Zettel und Koffer**
+**Vergleichen von Zettel und Koffer** (Koffer ansehen oder beides miteinander benutzen)
 
 - Carlos muss den Zettel dabeihaben. Der Koffer darf in der Szene stehen **oder** im Inventar liegen.
 - Die Reihenfolge beim Antippen ist egal.
@@ -99,13 +99,18 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [x] 22.12.2026: Zettel und Koffer kombinieren wurde zu wenig angedeutet. Zeigt man Mama den Zettel, schlägt sie es jetzt vor.
+- [x] 22.12.2026: **Natürliche Handlungen, Fassung 5.** Freigabe Christoph am 22.12.2026, 12:14 Uhr. Die bisherigen Wege gehen zusätzlich.
+  - Hat Carlos den Zettel dabei und sieht sich den Koffer an, findet er die Sieben.
+  - Den Anhänger der blauen Tasche liest man mit Ansehen, vor oder nach dem Einladen.
+  - „Benutzen“ auf die offene Klappe lädt den Koffer ein. Schließen lässt sie sich vorher nicht mehr. „Benutzen“ auf die Ladesäule setzt den Adapter ein.
+  - Mama kommt, sobald der Koffer im Auto ist, und fragt, wem er gehört. Mit der Antwort endet das Kapitel.
+  - Spielstände der Fassungen 3 und 4 gehen ohne Verlust weiter.
 - [x] 22.12.2026: **Geschichte am Auto, Fassung 4.** Freigabe Christoph am 22.12.2026: „Zieh alles durch“. Drei Tester hatten unabhängig dieselben Lücken gefunden.
   - Der Koffer kommt mit „Benutzen“ in den offenen Kofferraum, danach ist er nicht mehr im Inventar und steht sichtbar neben der blauen Tasche. Auf die Tasche getippt gilt genauso. Danach bleibt die Klappe offen.
-  - Am Anhänger der Tasche steht „Chani, ZAP, 7“. Erst danach steht Mama am Auto. Das Gespräch mit ihr beendet das Kapitel. In die Kantine geht es dann nicht mehr, denn dort ist Mama ins Bild gemalt.
+  - Am Anhänger der Tasche steht „Chani, ZAP, 7“. Das Gespräch mit Mama am Auto beendet das Kapitel. In die Kantine geht es dann nicht mehr, denn dort ist Mama ins Bild gemalt.
   - Das Auto ist nicht abgeschlossen, das sagt Mama. Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht. Mama sagt am Ende, wo ihr eigener Koffer ist.
   - Fortschritt bis 11. Spielstände der Fassung 3 gehen ohne Verlust weiter, geprüft mit allen Lagen in `tests/staende-3.json`.
 - [x] 22.12.2026: „Geschafft!“ bei 8/9. Ursache war ein neuer Schritt ohne Übernahme alter Spielstände.
-- [x] 22.12.2026: Ist der Koffer schon im Auto, schickt Mama Carlos in der Kantine nicht mehr zum Einladen.
 - Bewusst gelassen: Der Prüfer meldet, dass Mama und das Auto sich überdecken. Sie steht davor, ein Tipp auf sie trifft immer sie.
 - [x] 22.12.2026: Texte nach dem Ende, Ablehnungen bei Mama, Koffer und Adapter, Hinweise in Ich-Form, Fortschritt sinkt nicht mehr beim Schließen der Klappe, Carlos steht nicht mehr auf dem Koffer.
 - [x] 22.12.2026: ZAP-Studio von der Karte genommen, bis es gebaut ist. Dann `map`, Schlusstext und `total` zusammen anpassen.

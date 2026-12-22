@@ -121,6 +121,8 @@ export class Player{
   const now=q.kind==='word'?q.question:q.questions[q.answers.length]!,pick=right?now.en:now.options.find(o=>o!==now.en)!
   // „Kurz üben“ wartet, bis der Text weggetippt ist.
   if(q.kind==='practice'&&!await this.page.locator('dialog').isVisible())await this.tap('#line')
+  // Steht noch das Ergebnis der letzten Frage da, geht es wie für einen Menschen mit „Nächstes Wort“ weiter.
+  if(q.kind==='practice'&&await this.page.locator('dialog .verdict').textContent())await this.tap('dialog button','Nächstes Wort')
   await this.tap(q.kind==='word'?'#tray button':'dialog button',pick)
   await expect(this.page.locator(q.kind==='word'?'#line span':'dialog .verdict')).toContainText(right?'Richtig!':'Leider nicht.')
   return q

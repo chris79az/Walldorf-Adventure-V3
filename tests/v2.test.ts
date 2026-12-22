@@ -116,13 +116,14 @@ test('Engine, Werkzeuge und Tests kennen keine Kapitelinhalte',()=>{
 
 test('Wortübungen verweisen auf vorhandene Wörter und brauchen genug davon',()=>{
  const broken=(change:(l:ReturnType<typeof logic>)=>void)=>{const l=logic();change(l);return ()=>make(l)}
+ const asks=(l:ReturnType<typeof logic>)=>l.rules.find((r:{effects:{type:string}[]})=>r.effects.at(-1)!.type==='word').effects
  expect(broken(()=>{})).not.toThrow()
- expect(broken(l=>{l.rules.at(-2).effects.at(-1).en='banana'})).toThrow(/Wort fehlt/)
+ expect(broken(l=>{asks(l).at(-1).en='banana'})).toThrow(/Wort fehlt/)
  expect(broken(l=>{l.words.splice(0,1)})).toThrow(/fünf Wörter/)
  expect(broken(l=>{l.words.push({en:'Box',de:'Karton'})})).toThrow(/Wort doppelt/)
  expect(broken(l=>{l.words.push({en:'chest',de:'Kiste'})})).toThrow(/Bedeutung doppelt/)
  expect(broken(l=>{l.words[0].unit='test-fremd'})).toThrow(/Unit fehlt/)
- expect(broken(l=>{l.rules.at(-2).effects.push({type:'practice',unit:'test-werkzeug'})})).toThrow(/Mehrere Wortübungen/)
+ expect(broken(l=>{asks(l).push({type:'practice',unit:'test-werkzeug'})})).toThrow(/Mehrere Wortübungen/)
 })
 test('Ausgänge stehen nie im Bild, Orte wechselt man nur über die Karte',()=>{
  const l=logic();l.rules.push({verb:'öffnen',target:'test-tuer',effects:[{type:'say',dialogue:'test-klick'}]})

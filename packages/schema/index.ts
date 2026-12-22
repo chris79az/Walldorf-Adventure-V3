@@ -161,7 +161,8 @@ export function validate(input:unknown, exists:(path:string)=>boolean, draft=fal
     if (r.with) {
       check(['geben','benutzen'].includes(r.verb) && r.target!==r.with,'Ungültiges Zielpaar')
     }
-    if (r.verb==='geben' || r.verb==='nehmen') {
+    // Aus einer Kulisse wie einer Tasche nimmt man etwas heraus. Sie selbst bleibt stehen.
+    if (r.verb==='geben' || r.verb==='nehmen' && items.has(r.target)) {
       check(items.has(r.target),'Gegenstand fehlt: '+r.target)
       const location = r.verb==='nehmen' ? 'inventory' : 'consumed'
       check(r.effects.some(e=>e.type==='move' && e.item===r.target && e.location===location),

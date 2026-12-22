@@ -80,6 +80,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   const l=(await p.learned())!;expect(l.xp).toBe(10*Object.values(l.words).filter(w=>w.ok).length)
   // Die Übung der Geschichte bleibt davon unberührt.
   expect(l.runs[c.logic.id]?.asked??[]).toEqual([])
+  // Mitten zwischen Antwort und „Nächstes Wort“ kommt der Testspieler genauso weiter wie ein Mensch.
+  await train();await p.answerWord(true);await p.exercise(true);await expect(dialog).toBeHidden()
   expect(p.errors).toEqual([])
  })
 

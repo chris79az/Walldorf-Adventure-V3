@@ -26,6 +26,13 @@ Zuerst das Drehbuch schreiben und freigeben lassen, dann die Dateien. Der Prüfe
 - Ist jeder Gegenstand frei, sobald der Spieler weiß, wofür er ihn braucht? Egal, von wem der Hinweis kam.
 - Wo ist am Ende jeder Gegenstand? Geliehenes wird zurückgegeben, Versprochenes eingelöst.
 
+**Handlung, für jeden Schritt.** Der naheliegende Knopf muss genügen. Umständlichere Wege dürfen zusätzlich gehen.
+
+- Was man liest, entdeckt oder vergleicht: **Ansehen**.
+- Was man einsteckt: **Nehmen**, auch aus einer Tasche oder Schublade.
+- Ist der passende Gegenstand schon dabei: **Benutzen** direkt auf das Ziel, ohne ihn erst im Inventar anzutippen.
+- Was man jemandem zeigt oder erzählt: **Reden** genügt.
+
 **Bild, für jeden Ort**
 
 - Ist alles zu sehen, wovon die Texte sprechen? Stimmen Licht, Farbe, Anzahl und Zustand?
@@ -62,7 +69,7 @@ Fehlt ein passendes Bild, melden. Nicht mit einem unpassenden bauen.
 
 **`answers`** sind kurze Antworten je Aktion, wenn keine Regel greift, zum Beispiel `{"ansehen": "Ein alter Hebel."}`. Jedes sichtbare Objekt braucht eine Antwort oder Regel für `ansehen`, jede Figur eine für `reden`. Ausgänge brauchen keine.
 
-Ein `item` ohne Regel für `nehmen` ist erlaubt. Dann erklärt `answers.nehmen`, warum es liegen bleibt. Umgekehrt braucht jede Regel mit `nehmen` ein `item` als Ziel. Soll man etwas aus einer Kulisse holen, geht das mit `benutzen`.
+Ein `item` ohne Regel für `nehmen` ist erlaubt. Dann erklärt `answers.nehmen`, warum es liegen bleibt. Steckt etwas in einer Kulisse, etwa einer Tasche oder Schublade, darf `nehmen` auch auf die Kulisse zielen und den Gegenstand ins Inventar legen.
 
 **`states`** ändern das Aussehen. Der erste Eintrag, dessen `when` zutrifft, gilt. Ein letzter Eintrag mit `{}` gilt immer. So kann ein Objekt auch ganz aus Zustandsbildern bestehen, ohne im Hintergrund gemalt zu sein. Bild, Trefferfläche und goldenes Zeichen dazu stehen in der Geometrie.
 
@@ -109,7 +116,7 @@ Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingung
 
 Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, höchstens eine Wortübung (`practice` oder `word`), jeder Gegenstand und jeder Zustand nur einmal.
 
-- `nehmen` muss den Gegenstand nach `inventory` legen, `geben` nach `consumed`.
+- `nehmen` muss einen Gegenstand als Ziel nach `inventory` legen, `geben` nach `consumed`.
 - Soll eine Figur den Gegenstand ansehen, kurz benutzen oder ablehnen, ihn aber nicht behalten, passt `benutzen` mit der Figur in `with`. Der Spieler tippt dafür genau dasselbe.
 - `ansehen` darf nichts bewegen.
 - Neuer Gegenstand durch Kombinieren: Ausgangsteile nach `consumed`, den neuen mit `start: "none"` nach `inventory`.
@@ -180,7 +187,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach. Dafür darf am Ende eines Wegs nur genau ein Eintrag zutreffen.
 - `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich. Hat ein Bereich keine eigenen Wörter, nimmt „Kurz üben“ alle Wörter des Kapitels. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
 - `previous`: nur bei neuer Fassung eines Kapitels nötig. **Ändern sich Zustände, Gegenstände oder Schritte, steigt `revision` um eins**, und die bisherige Fassung kommt mit `key` (`walldorf.v3.<Kapitel-ID>`), `chapter` und alter `revision` in `previous`. Sonst verlieren Spieler ihren Stand.
-  - `adds` nennt der Reihe nach, was ein alter Stand in der neuen Fassung schon erledigt hat: Trifft `when` zu, werden `flags` gesetzt und die Gegenstände in `consumed` verbraucht. Ein fertiges Kapitel muss danach die volle Punktzahl in `progress` haben.
+  - `adds` nennt der Reihe nach, wie ein alter Stand in der neuen Fassung aussieht: Trifft `when` zu, werden `flags` gesetzt, `clears` zurückgenommen und die Gegenstände in `consumed` verbraucht. `scene` versetzt die Spielfigur. Ein fertiges Kapitel muss danach die volle Punktzahl in `progress` haben.
   - Beispiel: `{"when": {"requires": "tuer-offen"}, "flags": "schluessel-benutzt"}`
 
 ## 9. Geometrie
@@ -242,6 +249,7 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 - Regel, Zustand oder Dialog wird nie benutzt, oder der Hinweise-Knopf hat keine Hilfe
 - Zwei Wortübungen folgen auf einem Lösungsweg direkt aufeinander
 - Am Ende ist die Fortschrittsanzeige nicht voll, oder sie sinkt zwischendurch
+- Unnatürliche Aktion: Ein Schritt klappt nur auf einem Umweg, der naheliegende Knopf hilft nicht weiter
 - Ein goldenes Zeichen verdeckt seinen Gegenstand, oder ein Ort auf der Karte hat keine Szene
 
 **🟢 Grün** heißt technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
@@ -294,6 +302,8 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
       "effects": [{"type": "flag", "flag": "test-auf"}, {"type": "say", "dialogue": "test-klick"}]},
     {"verb": "öffnen", "target": "test-kiste", "requires": "test-auf", "blocked": "Dafür brauche ich Werkzeug.",
       "effects": [{"type": "flag", "flag": "test-fertig"}, {"type": "say", "dialogue": "test-ende"}, {"type": "word", "en": "box"}]},
+    {"verb": "benutzen", "target": "test-kiste", "inInventory": "test-dreher", "unless": "test-auf",
+      "effects": [{"type": "flag", "flag": "test-auf"}, {"type": "say", "dialogue": "test-klick"}]},
     {"verb": "reden", "target": "test-chefin", "effects": [{"type": "say", "dialogue": "test-frage"}]}
   ],
   "hints": [

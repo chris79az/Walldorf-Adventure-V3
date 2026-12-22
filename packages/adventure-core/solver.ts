@@ -28,7 +28,8 @@ function* commands(s:State,c:Chapter):Generator<Command> {
     return
   }
   const room = c.scenes.find(r=>r.id===s.room)!
-  for (const t of [...room.points,...room.targets]) yield {verb:'gehen',target:t.id}
+  // Zu Eingestecktem läuft niemand. Der Kern würde daraus heimlich ein Ansehen machen.
+  for (const t of [...room.points,...room.targets]) if (s.locations[t.id]!=='inventory') yield {verb:'gehen',target:t.id}
   for (const r of c.rules)
     yield r.with ? {verb:r.verb,target:r.target,with:r.with} : {verb:r.verb,target:r.target}
 }

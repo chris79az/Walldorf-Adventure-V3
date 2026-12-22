@@ -9,13 +9,14 @@ export const learnKey='walldorf.v3-lernen' // gilt für alle Kapitel
 export function convert(raw:string,from:Previous,l:Loaded):State{
  const c=l.chapter,old=JSON.parse(raw) as Partial<State>,fresh=start(c)
  if(old.chapter!==from.chapter||old.revision!==from.revision)throw Error('Fremder Spielstand')
- const room=c.scenes.find(r=>r.id===old.room)
+ let room=c.scenes.find(r=>r.id===old.room)
  if(!room||!old.flags||!old.locations)throw Error('Unvollständiger Spielstand')
  let flags=old.flags.filter(f=>c.flags.includes(f))
  const locations=Object.fromEntries(Object.entries(fresh.locations).map(([i,at])=>[i,old.locations![i]??at]))
- // Neue Schritte, die der alte Stand schon hinter sich hat, nennt das Kapitel selbst.
+ // Was sich für einen alten Stand geändert hat, nennt das Kapitel selbst.
  for(const a of from.adds??[])if(applies(a.when,{room:room.id,flags,locations},l.logic)){
-  flags=[...new Set([...flags,...ids(a.flags)])]
+  flags=[...new Set([...flags,...ids(a.flags)])].filter(f=>!ids(a.clears).includes(f))
+  if(a.scene)room=c.scenes.find(r=>r.id===a.scene)!
   for(const i of ids(a.consumed))locations[i]='consumed'
  }
  return restore(JSON.stringify({...fresh,turn:old.turn??0,room:room.id,point:room.points[0]!.id,flags:flags.sort(),

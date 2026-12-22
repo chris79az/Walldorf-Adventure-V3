@@ -38,4 +38,4 @@ Mama ist in der Kantine in den Hintergrund gemalt. Die privaten Bilder kommen er
 - [ ] Ein genaues Bild eines britischen Reiseadapters müsste von Christoph oder Codex kommen.
 - [ ] Die blaue Tasche ist im Kofferraum klein und dunkel. Das goldene Zeichen hilft beim Finden.
 - [x] 22.12.2026: Das Schlussgespräch hatte nach dem Abschluss noch eine Antwort zum Antippen. Sie wäre nie erschienen, weil der Abschluss jedes Gespräch beendet. Jetzt ein Satz von Mama für alle vier Enden, dass Chani den Adapter abends wiederbekommt, steht bei „Geschafft!“.
-- „Nehmen“ auf die blaue Tasche gibt den Adapter nicht, sondern den Tipp hineinzugreifen. `nehmen` geht nur bei Gegenständen, die im Bild liegen.
+- [x] 22.12.2026: „Nehmen“ auf die blaue Tasche holt den Adapter heraus, genau wie „Benutzen“.

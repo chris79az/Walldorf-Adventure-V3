@@ -49,39 +49,42 @@ test('jede Reihenfolge der vier Schritte führt zum Parkplatz',()=>{
 const use=(target:string,other?:string):Command=>({verb:'benutzen',target,...(other?{with:other}:{})})
 const atCar=()=>after(talk,paper,bag,match,talk,{verb:'gehen',target:'zum-auto'},{verb:'nehmen',target:'adapter'},use('adapter','saeule'),{verb:'öffnen',target:'heck'})
 const onwards=(s:State,...list:Command[])=>list.reduce((s,cmd)=>go(s,cmd).state,s)
-test('am Auto: Koffer einladen, Anhänger lesen, mit Mama reden',()=>{
- const s=atCar()
- expect(said(s,use('tasche'))).toContain('Erst lade ich den Koffer ein')
- // Auf die Tasche getippt gilt genauso, sie steht direkt daneben.
- for(const place of ['heck','tasche'])expect(said(s,use('koffer',place))).toEqual(['verstaut'])
- const read=onwards(s,use('koffer','heck'),use('tasche'))
- expect(read.finished).toBe(false);expect(visibleTargets(read,c).map(t=>t.id)).toContain('mama-am-auto')
- // Mama steht jetzt am Auto, also nicht mehr in der Kantine.
- expect(visibleTargets(read,c).some(t=>t.id==='zurueck')).toBe(false)
- expect(go(read,{verb:'reden',target:'mama-am-auto'}).state.finished).toBe(true)
-})
-test('nach dem Lesen des Anhängers stimmt jede weitere Antwort',()=>{
- const read=onwards(atCar(),use('koffer','heck'),use('tasche'))
- expect(said(read,use('tasche'))).toEqual(['durchsucht'])
+const look=(target:string):Command=>({verb:'ansehen',target}),mama:Command={verb:'reden',target:'mama-am-auto'}
+test('mit dem Zettel dabei zeigt schon das Ansehen des Koffers, dass beides zusammengehört',()=>{
+ for(const s of [after(paper),after(talk,paper),after(talk,paper,bag)])expect(said(s,look('koffer'))).toEqual(['paar'])
+ expect(open(after(talk,paper,bag,look('koffer'),talk))).toBe(true)
+ expect(said(after(talk),look('koffer'))).toEqual(['nicht-mamas'])
  expect(said(after(talk,paper,match),match)).toEqual(['paar-klar'])
 })
-test('Mama schickt niemanden mehr zum Einladen, wenn der Koffer schon im Auto ist',()=>{
- const back:Command={verb:'gehen',target:'zurueck'}
- expect(said(onwards(atCar(),back),talk)).toEqual(['losgehen'])
- expect(said(onwards(atCar(),use('koffer','heck'),back),talk)).toEqual(['schon-drin'])
+test('am Auto: einladen und Anhänger lesen gehen in jeder Reihenfolge, Mama kommt nach dem Einladen',()=>{
+ for(const load of [use('heck'),use('koffer','heck'),use('koffer','tasche')])for(const tag of [look('tasche'),use('tasche')]){
+  const first=onwards(atCar(),load);expect(said(atCar(),load)).toEqual(['verstaut'])
+  expect(visibleTargets(first,c).map(t=>t.id)).toContain('mama-am-auto')
+  // Mama steht jetzt am Auto, also nicht mehr in der Kantine.
+  expect(visibleTargets(first,c).some(t=>t.id==='zurueck')).toBe(false)
+  expect(said(first,mama)).toEqual(['mama-fragt']);expect(go(first,mama).state.finished).toBe(false)
+  for(const s of [onwards(first,tag),onwards(atCar(),tag,load)]){
+   expect(said(s,tag)).toEqual(['durchsucht']);expect(go(s,mama).state.finished).toBe(true)
+  }
+ }
 })
-test('eine Klappe mit eingeladenem Koffer bleibt offen',()=>
- expect(onwards(atCar(),use('koffer','heck'),{verb:'schließen',target:'heck'}).flags).toContain('offen'))
-test('jeder Spielstand der vorigen Fassung geht richtig weiter',()=>{
- const olds=read(base+'tests/staende-3.json') as Pick<State,'room'|'flags'|'locations'>[]
+test('die Klappe geht nie zu, solange der Koffer eingeladen werden soll oder drin ist',()=>{
+ expect(onwards(atCar(),use('heck'),{verb:'schließen',target:'heck'}).flags).toContain('offen')
+ expect(go(atCar(),{verb:'schließen',target:'heck'}).state.flags).toContain('offen')
+})
+test('mit dem Adapter dabei genügt Benutzen auf die Ladesäule',()=>
+ expect(said(after(talk,paper,bag,match,talk,{verb:'gehen',target:'zum-auto'},{verb:'nehmen',target:'adapter'}),use('saeule'))).toEqual(['laden']))
+test.each([[3,'gefunden'],[4,'fertig']] as const)('jeder Spielstand der Fassung %i geht richtig weiter',(revision,end)=>{
+ const olds=read(base+'tests/staende-'+revision+'.json') as Pick<State,'room'|'flags'|'locations'>[]
  const steps=(s:Parameters<typeof applies>[1])=>loaded.logic.progress.steps.filter(w=>applies(w,s,loaded.logic)).length
  const known=new Set(explore(c).states.map(s=>JSON.stringify([s.room,[...s.flags].sort(),Object.entries(s.locations).sort()])))
  expect(olds.length).toBeGreaterThan(20)
  for(const old of olds){
-  const done=old.flags.includes('gefunden'),where=JSON.stringify(old)
-  const raw=JSON.stringify({version:1,chapter:c.id,revision:3,turn:9,point:'weg',dialogue:null,finished:done,...old})
+  const done=old.flags.includes(end),where=JSON.stringify(old)
+  const raw=JSON.stringify({version:1,chapter:c.id,revision,turn:9,point:'weg',dialogue:null,finished:done,...old})
   const {state,fresh,safe}=load(k=>k===storeKey(c.id)?raw:null,loaded)
-  expect({fresh,safe,room:state.room,finished:state.finished},where).toEqual({fresh:false,safe:true,room:old.room,finished:done})
+  // Ist der Koffer eingeladen, steht Mama am Auto. Dann geht es auch dort weiter.
+  expect({fresh,safe,room:state.room,finished:state.finished},where).toEqual({fresh:false,safe:true,room:state.flags.includes('eingeladen')?'parkplatz':old.room,finished:done})
   if(done)expect(steps(state),where).toBe(loaded.logic.progress.total)
   else{
    expect(steps(state),where).toBeGreaterThanOrEqual(steps(old))

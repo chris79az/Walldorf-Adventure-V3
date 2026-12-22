@@ -60,6 +60,10 @@ test('Sackgasse mit genauen Schritten dorthin',()=>{
  expect(f.steps).toEqual(['Nehmen: Klinge','Geben: Klinge an Chefin'])
  expect(markdown(r)).toContain('2. Geben: Klinge an Chefin')
 })
+test('Nehmen darf etwas aus einer Kulisse holen, von einem Gegenstand verlangt es weiter den Besitzwechsel',()=>{
+ const take=(target:string)=>run(({l})=>{l.rules.push({verb:'nehmen',target,effects:[{type:'say',dialogue:'test-nimm'}]})}).findings.some(f=>f.text.includes('Besitzwechsel fehlt'))
+ expect([take('test-kiste'),take('test-griff')]).toEqual([false,true])
+})
 test('Suchlimit gilt nie als bestanden',()=>{
  const r=run(()=>{},5)
  expect(r.result).toBe('rot');expect(r.findings[0]!.kind).toBe('Suchlimit')
@@ -87,6 +91,11 @@ const yellow:[string,string,(p:Parts)=>void][]=[
  ['Geschafft, aber die Anzeige ist nicht voll','Fortschritt unvollständig',({l})=>{l.progress.total++}],
  ['Ort ohne Szene auf der Karte','Ort ohne Szene',({l})=>{l.map.push({name:'Test',image:l.map[0].image,blocked:'Zu.'})}],
  ['Zeichen auf dem Gegenstand','Zeichen verdeckt Gegenstand',({g})=>{const p=g.scenes[0].placements.find((p:any)=>p.image);p.marker=[...p.at];p.marker[1]-=5;const [x,y]=p.at;p.hotspot=[[x-20,y-30],[x+20,y-30],[x+20,y],[x-20,y]]}],
+ ['Gegenstand muss umständlich angetippt werden','Unnatürliche Aktion',({l})=>{l.rules=l.rules.filter((r:Loose)=>!(r.verb==='benutzen'&&r.target==='test-kiste'))}],
+ ['Lesen klappt nur mit Benutzen','Unnatürliche Aktion',({l})=>{l.flags.push('test-gelesen');l.progress.steps.push({requires:'test-gelesen'});l.progress.total++
+  l.rules.push({verb:'benutzen',target:'test-griff',with:'test-kiste',effects:[{type:'flag',flag:'test-gelesen'},{type:'say',dialogue:'test-tipp'}]})}],
+ ['Einstecken klappt nur mit Benutzen','Unnatürliche Aktion',({l})=>{object(l,'test-griff').start='none';delete l.solutions;l.progress.steps.push({moved:'test-griff'});l.progress.total++
+  l.rules.unshift({verb:'drücken',target:'test-kiste',unless:'test-auf',effects:[{type:'move',item:'test-griff',location:'inventory'},{type:'say',dialogue:'test-nimm'}]})}],
  ['Dialog nie benutzt','Nie benutzt',({l})=>{l.dialogues.push({id:'test-rest',speaker:'test-held',text:'Rest.'})}]
 ]
 test.each(yellow)('gelb: %s',(_,kind,damage)=>{
