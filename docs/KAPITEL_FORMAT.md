@@ -11,7 +11,7 @@ content/characters/<figuren-id>/
   character.json         Figur, in allen Kapiteln nutzbar
 ```
 
-**Stand:** erste Fassung aus Paket 03A, verbindlich nach 03C.
+**Stand:** 22.12.2026, verbindlich für alle Kapitel.
 
 ## Vor dem Bauen
 
@@ -159,6 +159,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - Einen noch gesperrten Ort macht `visibleIf` am Ausgang. In `blocked` steht, was dafür noch fehlt.
 - `arrival` ist der Dialog bei jeder Ankunft durch einen Raumwechsel.
 - `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt und wirkt unfertig. Der Prüfer weist darauf hin. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
+- Ins Spiel kommt ein Kapitel erst mit seiner ID in `content/start.json`. Die Reihenfolge dort ist die Reihenfolge im Spiel. Nach „Geschafft!“ geht es mit dem nächsten weiter.
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
 - Nach dem Abschluss kann sich der Spieler weiter umsehen: ansehen, reden und Orte wechseln. Verändern lässt sich nichts mehr. Dafür eignen sich Regeln mit `requires` auf den Abschluss.
 
@@ -173,10 +174,12 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 | `moved` | diese Gegenstände nicht mehr an ihrem Startort sind |
 
 - `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
-- `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl. Nur Zustände nennen, die bleiben, sonst sinkt der Fortschritt wieder.
+- `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl. Nur Zustände nennen, die bleiben, sonst sinkt der Fortschritt wieder. Und nur Schritte, die auf jedem Lösungsweg vorkommen, sonst steht bei „Geschafft!“ eine unvollständige Zahl.
 - `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach.
 - `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich, ohne Zuordnung gelten alle. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
-- `previous`: nur bei neuer Fassung eines Kapitels nötig. Erhöht sich `revision`, passen alte Spielstände sonst nicht mehr.
+- `previous`: nur bei neuer Fassung eines Kapitels nötig. **Ändern sich Zustände, Gegenstände oder Schritte, steigt `revision` um eins**, und die bisherige Fassung kommt mit `key` (`walldorf.v3.<Kapitel-ID>`), `chapter` und alter `revision` in `previous`. Sonst verlieren Spieler ihren Stand.
+  - `adds` nennt der Reihe nach, was ein alter Stand in der neuen Fassung schon erledigt hat: Trifft `when` zu, werden `flags` gesetzt und die Gegenstände in `consumed` verbraucht. Ein fertiges Kapitel muss danach die volle Punktzahl in `progress` haben.
+  - Beispiel: `{"when": {"requires": "tuer-offen"}, "flags": "schluessel-benutzt"}`
 
 ## 9. Geometrie
 
@@ -236,6 +239,7 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 - Bild nicht freigestellt oder Zustandsbild mit anderem Seitenverhältnis als `box`
 - Regel, Zustand oder Dialog wird nie benutzt, oder der Hinweise-Knopf hat keine Hilfe
 - Zwei Wortübungen folgen auf einem Lösungsweg direkt aufeinander
+- Am Ende ist die Fortschrittsanzeige nicht voll, oder sie sinkt zwischendurch
 - Ein goldenes Zeichen verdeckt seinen Gegenstand, oder ein Ort auf der Karte hat keine Szene
 
 **🟢 Grün** heißt technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
@@ -300,7 +304,7 @@ Ein Raum mit Werkbank: Griff und Klinge kombinieren, die Kiste öffnen, mit der 
     {"name": "Selbst gebaut", "when": {"moved": "test-griff"}},
     {"name": "Chefin hilft", "when": {"requires": "test-geholfen"}}
   ],
-  "progress": {"total": 3, "steps": [{"moved": "test-klinge"}, {"requires": "test-auf"}, {"requires": "test-fertig"}]},
+  "progress": {"total": 2, "steps": [{"requires": "test-auf"}, {"requires": "test-fertig"}]},
   "map": [
     {"name": "Werkstatt", "scene": "test-raum", "image": "assets/karte-raum.png", "blocked": "Da komme ich nicht hin."},
     {"name": "Hof", "scene": "test-hof", "image": "assets/karte-hof.png", "blocked": "Da komme ich nicht hin."}

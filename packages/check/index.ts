@@ -77,6 +77,7 @@ export function check(input:Input,limit=LIMITS.states):Report{
  if(!e.goals.length&&e.complete)add('rot','Nicht lösbar','Testspieler','Kein Weg führt zum Abschluss „'+c.logic.finish+'“.')
  else if(e.complete&&e.stranded.length)add('rot','Sackgasse','Testspieler','In '+e.stranded.length+' Spielständen geht es nicht mehr weiter. Kürzester Weg dorthin:',way(e.stranded[0]!))
 
+ const count=(v:State)=>c.logic.progress.steps.filter(w=>applies(w,v,c.logic)).length
  const generic=new Set<string>(),usedRules=new Set<number>(),said=new Set<string>(),rooms=new Set<string>()
  const visible=new Set<string>(),looks=new Set<string>()
  e.states.forEach((s,i)=>{
@@ -99,6 +100,8 @@ export function check(input:Input,limit=LIMITS.states):Report{
     if(n>=0)usedRules.add(n)
    }
   }
+  if(s.finished&&count(s)<c.logic.progress.total)
+   add('gelb','Fortschritt unvollständig','progress','Das Kapitel ist geschafft, die Anzeige steht aber bei '+count(s)+'/'+c.logic.progress.total+'. Das sieht nach einem Fehler aus.',way(i))
   if(s.finished||s.dialogue!==null)return
   // Alles ausprobieren, was ein Spieler hier antippen kann.
   const things=[...here.map(t=>t.id).filter(x=>c.logic.objects.find(o=>o.id===x)?.type!=='exit'),...bag]
@@ -113,7 +116,6 @@ export function check(input:Input,limit=LIMITS.states):Report{
    if(hit)usedRules.add(hit.n)
    const r=resolveCommand(s,c.chapter,a),what=describe(a)
    if(r.ok){
-    const count=(v:State)=>c.logic.progress.steps.filter(w=>applies(w,v,c.logic)).length
     if(count(r.state)<count(s))add('gelb','Fortschritt sinkt',what,'Diese Aktion nimmt dem Spieler einen Schritt wieder weg. `progress` sollte Zustände nennen, die bleiben.',way(i))
     if(!r.events.some(ev=>ev.type==='say'||ev.type==='practice'))
      add('rot','Keine Rückmeldung',what,'Die Aktion klappt, aber niemand sagt etwas dazu.',way(i))

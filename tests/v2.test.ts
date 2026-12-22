@@ -80,7 +80,7 @@ test('Spielstand: laden, unlesbaren behalten, alten übernehmen',()=>{
  const next=make(l),taken=open(k=>k==='alt'?old:null,next)
  expect(taken.fresh).toBe(false)
  expect(taken.state).toMatchObject({room:'test-raum',flags:[],locations:{'test-klinge':'inventory'}})
- expect(()=>convert(old,{...from,revision:8},next.chapter)).toThrow()
+ expect(()=>convert(old,{...from,revision:8},next)).toThrow()
 })
 
 test('Doku nennt jede Bedingung, jeden Effekt, jede Aktion und jedes reservierte Wort',()=>{

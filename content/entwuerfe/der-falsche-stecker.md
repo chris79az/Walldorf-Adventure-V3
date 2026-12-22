@@ -1,6 +1,6 @@
 # Drehbuch · Der falsche Stecker
 
-**Fassung 3 · 22.12.2026 · Entwurf, noch nicht freigegeben. Gebaut ist nichts.** Orte: SAP-Kantine und Ladeparkplatz. Dauer etwa fünf Minuten. Spielt einige Tage nach dem ZAP-Koffer, Mamas Koffer mit dem roten Anhänger ist längst wieder da.
+**Fassung 3 · 22.12.2026 · freigegeben von Christoph am 22.12.2026 („Zieh alles durch“).** Orte: SAP-Kantine und Ladeparkplatz. Dauer etwa fünf Minuten. Spielt einige Tage nach dem ZAP-Koffer, Mamas Koffer mit dem roten Anhänger ist längst wieder da.
 
 ## Geschichte
 

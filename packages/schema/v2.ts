@@ -31,7 +31,9 @@ export const logic=z.strictObject({
   startScene:id,
   finish:id.optional().describe('Zustand, der das Kapitel beendet. Fehlt er, gilt das Kapitel als Entwurf.'),
   intro:id.optional().describe('Dialog beim ersten Start'),
-  previous:z.array(z.strictObject({key:text, chapter:text, revision:z.int().positive()})).optional()
+  previous:z.array(z.strictObject({key:text, chapter:text, revision:z.int().positive(),
+    adds:z.array(z.strictObject({when, flags:list, consumed:list})).optional()
+      .describe('Was ein älterer Stand in der neuen Fassung schon erledigt hat. Gilt der Reihe nach.')})).optional()
     .describe('Ältere Spielstände im Browser, die übernommen werden dürfen'),
   flags:v1.flags, units:v1.units,
   scenes:z.array(z.strictObject({id, name:text,
@@ -172,6 +174,10 @@ export function assemble(rawLogic:unknown,rawGeometry:unknown,rawCharacters:unkn
   l.hints.forEach((h,i)=>condition(h.when,'hints '+(i+1)))
   l.solutions?.forEach(s=>condition(s.when,'solutions '+s.name))
   l.progress.steps.forEach((w,i)=>condition(w,'progress '+(i+1)))
+  for (const p of l.previous ?? []) p.adds?.forEach((a,i)=>{
+    const where='previous '+p.chapter+' '+p.revision+' adds '+(i+1)
+    condition(a.when,where); condition({requires:a.flags,moved:a.consumed},where)
+  })
   unique(l.words.map(w=>w.en.toLowerCase()),'Wort'); unique(l.words.map(w=>w.de.toLowerCase()),'Bedeutung')
   l.words.forEach(w=>{if (w.when) condition(w.when,'words '+w.en)})
   for (const w of l.words) if (w.unit) check(l.units.includes(w.unit),'Unit fehlt: '+w.unit)

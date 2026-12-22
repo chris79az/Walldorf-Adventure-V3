@@ -81,7 +81,9 @@ header button i,footer button i,#score i{width:21px;height:21px}
 #line.more{padding-bottom:3.4cqw}
 #line.more::after{content:'weiter ▾';position:absolute;right:2cqw;bottom:.5cqw;color:#ffce42;font-size:2.7cqw}
 #line.new{animation:new .35s}
-@keyframes new{from{border-color:#fff;filter:brightness(1.5)}}
+@keyframes new{from{border-color:#fff;filter:brightness(1.9);transform:translateY(-4px)}}
+#talk.active{border-color:#ffce42;box-shadow:0 0 0 1px #ffce42}
+#talk:not(.active){opacity:.65}
 @media(prefers-reduced-motion:reduce){#line.new{animation:none}}
 #line span{text-wrap:wrap}
 .place span{background-size:cover;background-position:center}

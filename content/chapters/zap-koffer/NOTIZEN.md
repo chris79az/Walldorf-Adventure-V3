@@ -99,16 +99,17 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 
 - [x] 22.12.2026: 15 Sätze berichtigt, die in bestimmten Lagen nicht zu Bild oder Spielstand passten. Grundlage war die Prüfung auf Widersprüche.
 - [ ] Zettel und Koffer kombinieren wird zu wenig angedeutet. Mama wiederholt bis dahin denselben Satz.
-- [ ] **Vorschlag zur Geschichte, wartet auf Christophs Freigabe.** Drei Tester fanden unabhängig dasselbe:
-  - Koffer in den offenen Kofferraum stellen wird abgelehnt, obwohl Mama ihn ins ZAP bringen will. Neu: eigener Schritt, danach ist er aus dem Inventar.
-  - Mama sagt „ich komme gleich nach“ und kommt nie. Neu: Am Ende steht sie am Auto.
-  - Die Tasche verrät nur ZAP und die Sieben, beides ist bekannt. Neu: Name „Chani“ am Anhänger.
-  - Warum öffnet ein Adapter das Auto? Neu: Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht.
-  - Mamas eigener Koffer wird nie wieder erwähnt. Neu: ein Satz, der zum ZAP führt.
+- [x] 22.12.2026: **Geschichte am Auto, Fassung 4.** Freigabe Christoph am 22.12.2026: „Zieh alles durch“. Drei Tester hatten unabhängig dieselben Lücken gefunden.
+  - Der Koffer kommt mit „Benutzen“ in den offenen Kofferraum, danach ist er nicht mehr im Inventar und steht sichtbar neben der blauen Tasche. Auf die Tasche getippt gilt genauso. Danach bleibt die Klappe offen.
+  - Am Anhänger der Tasche steht „Chani, ZAP, 7“. Erst danach steht Mama am Auto. Das Gespräch mit ihr beendet das Kapitel. In die Kantine geht es dann nicht mehr, denn dort ist Mama ins Bild gemalt.
+  - Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht. Mama sagt am Ende, wo ihr eigener Koffer ist.
+  - Fortschritt bis 11. Spielstände der Fassung 3 gehen ohne Verlust weiter, geprüft mit allen Lagen in `tests/staende-3.json`.
+- [x] 22.12.2026: „Geschafft!“ bei 8/9. Ursache war ein neuer Schritt ohne Übernahme alter Spielstände.
+- Bewusst gelassen: Der Prüfer meldet, dass Mama und das Auto sich überdecken. Sie steht davor, ein Tipp auf sie trifft immer sie.
 - [x] 22.12.2026: Texte nach dem Ende, Ablehnungen bei Mama, Koffer und Adapter, Hinweise in Ich-Form, Fortschritt sinkt nicht mehr beim Schließen der Klappe, Carlos steht nicht mehr auf dem Koffer.
 - [x] 22.12.2026: ZAP-Studio von der Karte genommen, bis es gebaut ist. Dann `map`, Schlusstext und `total` zusammen anpassen.
 - [x] 22.12.2026: Zeichen neben den Abholzettel gesetzt, Mama behält den Zettel ausdrücklich, Wörter erscheinen erst mit der Geschichte.
-- [x] 22.12.2026: Fortschritt zählt bis 9 statt 12, solange der dritte Ort fehlt. „Geschafft!“ bei 9/12 sah nach einem Fehler aus. Mit dem ZAP-Studio wieder auf 12 setzen.
+- [x] 22.12.2026: Fortschritt zählt bis 9 statt 12, solange der dritte Ort fehlt. „Geschafft!“ bei 9/12 sah nach einem Fehler aus. Mit dem ZAP-Studio entsprechend erhöhen.
 - [ ] **Bilder:** Der Adapter liegt nach dem Einsetzen quer in der Ladesäule, die Stifte zeigen heraus. Der ZAP-Anhänger in der blauen Tasche ist nicht zu sehen. Beides braucht ein neues Bild.
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 

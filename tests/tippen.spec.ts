@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import {expect,test} from '@playwright/test'
 import {explore} from '../packages/adventure-core/solver.ts'
 import {inventory,resolveCommand,start,type State} from '../packages/adventure-core/index.ts'
@@ -5,6 +6,22 @@ import {applies} from '../packages/schema/v2.ts'
 import {chapters,Player,styled} from './spieler.ts'
 
 const TAPS=Number(process.env.TIPPS??1500)
+const series=(JSON.parse(readFileSync('content/start.json','utf8')) as {kapitel:string[]}).kapitel.map(id=>chapters.find(c=>c.logic.id===id)!)
+test('Kapitelwahl: jedes Kapitel behält seinen Stand, vom Abschluss geht es weiter',async({page})=>{
+ for(const [i,c] of series.entries()){
+  const p=new Player(page,c),done=explore(c.chapter,50000).states.find(s=>s.finished)!,next=series[i+1]
+  await p.open(done);await expect(page.locator('dialog h2')).toHaveText('Geschafft!')
+  await expect(page.locator('dialog')).toContainText(c.logic.progress.total+'/'+c.logic.progress.total)
+  expect(await page.locator('dialog button').allTextContents()).toEqual([...next?['Weiter: '+next.logic.title]:[],'Von vorn spielen','Umsehen'])
+  if(next){
+   await p.tap('dialog button','Weiter: '+next.logic.title);await expect(page.locator('#title')).toHaveText(next.logic.title);await p.ready()
+   await expect(page.locator('#progress')).toHaveText('0/'+next.logic.progress.total)
+   await p.tap('#chapter');await p.tap('dialog button',c.logic.title);await expect(page.locator('#title')).toHaveText(c.logic.title);await p.ready()
+   expect((await p.state())!.finished).toBe(true)
+  }
+  expect(p.errors).toEqual([])
+ }
+})
 for(const c of chapters)test.describe(c.logic.id,()=>{
  const e=explore(c.chapter,50000),begin=start(c.chapter)
  const ways=[{name:'kürzester Weg',goal:e.goals[0]!},...(c.logic.solutions??[]).map(w=>({name:w.name,
@@ -144,6 +161,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   if(seed===2)await page.emulateMedia({reducedMotion:'no-preference'})
   let n=seed*7919;const random=()=>(n=(n*16807)%2147483647)/2147483647
   const p=new Player(page,c);await p.open()
+  // Ein Sprung ins nächste Kapitel gehört zum Test der Kapitelwahl, nicht hierher.
+  await page.route(u=>u.searchParams.has('kapitel')&&u.searchParams.get('kapitel')!==c.logic.id,r=>r.abort('aborted'))
   const {width,height}=page.viewportSize()!;let xp=0
   for(let i=0;i<TAPS;i++){
    // Die Hälfte trifft gezielt Bedienelemente, der Rest geht irgendwohin. Manchmal doppelt, selten Neuladen.

@@ -2,7 +2,7 @@ import {choices,inventory,resolveCommand,save,start,visibleTargets,type Action,t
 import {afterwards,pairAction,useAction} from '../adventure-core/input.ts'
 import {applies,current,standId} from '../schema/v2.ts'
 import {answer,currentQuestion,empty,leave,offer,parse,pending,restartRun,worth,type Learning} from '../vocab-core/index.ts'
-import {first as home,chapterImage,characterImage,load,schoolWords} from './load.ts'
+import {first as home,chapterImage,characterImage,load,schoolWords,series} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
 import {learnKey,open,storeKey} from './store.ts'
 
@@ -93,13 +93,18 @@ async function enter(){
 
 // Textfeld. Weitere Texte warten, bis der aktuelle geschlossen wird. Ein kleines „weiter“ zeigt das an.
 let waiting:(()=>void)[]=[],closing=0,ended=false
-const mark=()=>el('#line').classList.toggle('more',waiting.length>0)
+const mark=()=>{
+ el('#line').classList.toggle('more',waiting.length>0)
+ const on=el('#line').style.visibility!=='hidden'
+ el('#talk').classList.toggle('active',on);el('#talk').setAttribute('aria-pressed',String(on))
+}
+const silence=()=>{el('#line').style.visibility='hidden';mark()}
 function dismiss(){
  const next=waiting.shift()
  if(next)next()
  else if(exercise()?.kind==='practice')practice()
  else if(state.finished&&!ended&&!exercise())finale()
- else el('#line').style.visibility='hidden'
+ else silence()
 }
 function say(text:string,speaker=player.id){
  const who=characters[speaker]!,url=who.portrait&&characterImage(speaker,who.portrait),line=el('#line')
@@ -115,11 +120,18 @@ function say(text:string,speaker=player.id){
 function speak(id:string){const d=logic.dialogues.find(d=>d.id===id)!;say(d.text,d.speaker)}
 const tell=(text:string)=>{waiting=[];say(text)}
 function finale(){
- clearTimeout(closing);ended=true;waiting=[]
- el('#line').style.visibility='hidden'
+ clearTimeout(closing);ended=true;waiting=[];silence()
  const add=panel('Geschafft!',(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Das Kapitel ist gelöst.')
   +' Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP','Umsehen')
+ const next=series[series.findIndex(c=>c.id===logic.id)+1]
+ if(next&&series.some(c=>c.id===logic.id))add('Weiter: '+next.title,()=>go(next.id))
  add('Von vorn spielen',()=>void restart())
+}
+const go=(id:string)=>{location.search='?kapitel='+id}
+// Jedes Kapitel hat seinen eigenen Spielstand, XP und Wörter gelten für alle.
+function chapters(){
+ const add=panel('Kapitel','Jedes Kapitel merkt sich seinen Stand. XP und gelernte Wörter gelten überall.')
+ for(const c of series)add(c.title+(c.id===logic.id?' · hier bist du':''),()=>c.id===logic.id?modal.close():go(c.id))
 }
 const hint=()=>exercise()?.kind==='word'?void busy():tell(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.')
 
@@ -236,7 +248,7 @@ async function run(action:Action){
  const mine=++job,seen=visibleTargets(state,chapter)
  const focus=[action.with,action.target].find(id=>seen.some(t=>t.id===id))
  el('#intention').textContent=cap(action.verb)+(action.verb==='gehen'?' · ':' ')+label(action.target)+(action.with?(action.verb==='geben'?' an ':' mit ')+label(action.with):'')
- waiting=[];el('#line').style.visibility='hidden'
+ waiting=[];silence()
  // Zu einem anderen Ort geht es über die Karte. Die Figur läuft dafür zum ersten Ankunftspunkt der Szene.
  const to=action.verb==='gehen'?geo.entries[0]!.at:geo.placements.find(p=>p.object===focus)?.stand
  if(to&&await scene.walk(to,reduced)===false||mine!==job)return
@@ -251,7 +263,7 @@ async function run(action:Action){
  paint()
  if(end.dialogue)speak(end.dialogue);else if(end.text)tell(end.text)
 }
-async function reply(command:Command){++job;waiting=[];el('#line').style.visibility='hidden';await commit(command)}
+async function reply(command:Command){++job;waiting=[];silence();await commit(command)}
 async function commit(command:Command){
  const reachable=()=>logic.map.filter(m=>exitTo(m.scene)).length
  const before=state.room,places=reachable(),result=resolveCommand(state,chapter,command,attempt++)
@@ -375,10 +387,10 @@ for(const [v,icon] of Object.entries(buttons))button(el('#actions'),cap(v),()=>c
 for(const [t,icon] of Object.entries(tabs))button(el('#tabs'),t,()=>change(t as Tab),icon).dataset.key=t
 button(el('footer'),'Spielstand',saved,'save');button(el('footer'),'Hinweise',hint,'hint')
 button(el('footer'),'Multiplayer',team,'team');button(el('footer'),'Einstellungen',settings,'settings')
-el('#solo').onclick=team;el('#chapter').onclick=saved;el('#settings').onclick=settings
+el('#solo').onclick=team;el('#chapter').onclick=chapters;el('#settings').onclick=settings
 el('#line').onclick=dismiss
 el('#show').onclick=reveal
-el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'?'visible':'hidden'}
+el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'&&l.textContent?.trim()?'visible':'hidden';mark()}
 document.addEventListener('keydown',e=>{
  if(modal.open)return
  if(e.key==='Escape')choose('ansehen')

@@ -113,7 +113,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 |---|---|
 | `packages/schema/v2.ts` | Zod-Definition für `chapter_logic.json`, `scene_geometry.json` und `character.json`. `assemble` prüft beide Kapiteldateien gemeinsam und erzeugt das Laufzeitmodell für den unveränderten Kern. |
 | `packages/geometry/path.ts` | Wegsuche auf begehbaren Flächen um Hindernisse. Client und Prüfung nutzen dieselbe Funktion. |
-| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. Auswahl mit `?kapitel=<id>`, sonst das aus `content/start.json`. |
+| `packages/web-client/load.ts` | Findet Kapitel und Figuren über ihre Ordner. `content/start.json` nennt die Kapitel des Spiels in ihrer Reihenfolge, das erste startet. Jedes andere öffnet nur `?kapitel=<id>`. |
 | `packages/web-client/scene.ts` | Zeichnet Hintergrund, Figur, Vordergrund und Ziele nur aus Daten. |
 | `packages/web-client/app.ts` | Bedienung und Verbindung zum Kern. |
 | `packages/adventure-core/input.ts` | Übersetzt „Benutzen“ in den gemeinten Befehl. Oberfläche und Prüfer verwenden dieselbe Funktion. |
@@ -131,7 +131,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Objektzustände.** Die Logik legt mit `when` fest, wann ein Zustand gilt. Die Geometrie liefert dazu Bild, Trefferfläche und Zeichen. `current` wählt alle drei gemeinsam.
 
-**Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Passt er nicht zur Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
+**Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Einen Stand der vorigen Fassung übernimmt `store.ts` nach den Angaben in `previous`. Passt er zu keiner bekannten Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
 
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 
