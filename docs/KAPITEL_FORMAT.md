@@ -110,6 +110,7 @@ Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingung
 Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, höchstens eine Wortübung (`practice` oder `word`), jeder Gegenstand und jeder Zustand nur einmal.
 
 - `nehmen` muss den Gegenstand nach `inventory` legen, `geben` nach `consumed`.
+- Gibt eine Figur etwas Geliehenes gleich wieder zurück, braucht es einen zweiten Gegenstand mit gleichem Namen und Bild und `start: "none"`.
 - `ansehen` darf nichts bewegen.
 - Neuer Gegenstand durch Kombinieren: Ausgangsteile nach `consumed`, den neuen mit `start: "none"` nach `inventory`.
 
@@ -122,7 +123,7 @@ Die Effekte laufen der Reihe nach. **Grenzen pro Regel:** höchstens ein `say`, 
 
 Scheitert eine Regel nur an `unless`, sagt das Spiel „Das ist schon erledigt.“ Passt dieser Satz nicht, darunter eine eigene Regel für diese Lage anlegen.
 
-Bei `geben` zählt zuerst `answers.geben` des Gegenstands, dann die der Figur. Wählt der Spieler unter Benutzen einen Gegenstand aus dem Inventar, fragt das Spiel nach dem zweiten Ziel. `answers.benutzen` erscheint nur bei Objekten in der Szene.
+Bei `geben` zählt zuerst `answers.geben` des Gegenstands, dann die der Figur. `answers` spricht immer die Spielfigur. Soll die andere Person selbst antworten, braucht es eine Regel mit `say`. Wählt der Spieler unter Benutzen einen Gegenstand aus dem Inventar, fragt das Spiel nach dem zweiten Ziel. `answers.benutzen` erscheint nur bei Objekten in der Szene.
 
 ## 5. Dialoge
 
@@ -145,7 +146,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 
 - **Eindeutig:** Das deutsche Wort muss auch ohne Zusammenhang klar sein. „Zettel“ allein kann vieles heißen, „Abholzettel“ nicht.
 - **Passend zur Geschichte:** Die Wortfrage gehört zu dem, was gerade in der Hand oder im Bild ist.
-- **Nicht zu dicht:** Zwischen zwei Wortübungen liegt mindestens eine andere Aktion.
+- **Nicht zu dicht:** Zwischen zwei Wortübungen liegt mindestens eine andere Aktion oder ein Ortswechsel.
 - Jedes Wort und jeder Bereich kommt je Durchgang nur einmal, auch wenn der Spieler die Aktion wiederholt.
 - „Kurz üben“ wartet, bis der Text gelesen und weggetippt ist.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
@@ -161,7 +162,8 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - `map` listet die Orte. Erreichbar ist ein Ort, wenn aus der aktuellen Szene ein sichtbarer Ausgang dorthin führt. Sonst erscheinen `locked` und der Satz `blocked`. Ein Ort ohne `scene` bleibt immer gesperrt und wirkt unfertig. Der Prüfer weist darauf hin. Beim Antippen des Orts, an dem man schon ist, sagt die Figur „Hier bin ich schon.“
 - Ins Spiel kommt ein Kapitel erst mit seiner ID in `content/start.json`. Die Reihenfolge dort ist die Reihenfolge im Spiel. Nach „Geschafft!“ geht es mit dem nächsten weiter.
 - `finish` ist der Zustand, der das Kapitel beendet. Ohne `finish` gilt es als Entwurf.
-- Nach dem Abschluss kann sich der Spieler weiter umsehen: ansehen, reden und Orte wechseln. Verändern lässt sich nichts mehr. Dafür eignen sich Regeln mit `requires` auf den Abschluss.
+- Nach dem Abschluss kann sich der Spieler weiter umsehen: ansehen, reden und Orte wechseln. Verändern lässt sich nichts mehr, Nehmen und Benutzen antworten dann wie Ansehen. Eigene Sätze dafür kommen aus Regeln mit `requires` auf den Abschluss.
+- **Der Abschluss beendet jedes Gespräch.** Der letzte Satz ist deshalb ein Dialog ohne `choices`.
 
 ## 8. Hinweise, Fortschritt und Wörter
 
@@ -173,10 +175,10 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 | `scene` | der Spieler in dieser Szene ist |
 | `moved` | diese Gegenstände nicht mehr an ihrem Startort sind |
 
-- `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben.
+- `hints`: Der erste passende Hinweis erscheint. Der letzte sollte `{}` haben. Der Hinweis für den Abschluss steht auch im Fenster „Geschafft!“ und erzählt dort kurz, wie es ausgegangen ist.
 - `progress`: Jeder zutreffende Schritt zählt, `total` ist die Gesamtzahl. Nur Zustände nennen, die bleiben, sonst sinkt der Fortschritt wieder. Und nur Schritte, die auf jedem Lösungsweg vorkommen, sonst steht bei „Geschafft!“ eine unvollständige Zahl.
-- `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach.
-- `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich, ohne Zuordnung gelten alle. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
+- `solutions`: nur nötig, wenn das Kapitel mehrere Lösungswege haben soll. `when` beschreibt den Endstand, an dem man den Weg erkennt. Der Prüfer weist jeden Weg einzeln nach. Dafür darf am Ende eines Wegs nur genau ein Eintrag zutreffen.
+- `words`: Wortliste im Reiter Vokabeln und Vorrat für alle Fragen, immer Wort zu Wort, britisches Englisch wie im Schulbuch. Jedes Wort und jede Bedeutung nur einmal. Mindestens fünf Wörter für `practice`, drei für `word`. Mit `unit` gehört ein Wort zu einem Übungsbereich. Hat ein Bereich keine eigenen Wörter, nimmt „Kurz üben“ alle Wörter des Kapitels. Mit `when` erscheint ein Wort erst in der Liste, wenn es in der Geschichte vorkam. Das ist Pflicht für jedes Wort, das sonst eine spätere Lösung verrät.
 - `previous`: nur bei neuer Fassung eines Kapitels nötig. **Ändern sich Zustände, Gegenstände oder Schritte, steigt `revision` um eins**, und die bisherige Fassung kommt mit `key` (`walldorf.v3.<Kapitel-ID>`), `chapter` und alter `revision` in `previous`. Sonst verlieren Spieler ihren Stand.
   - `adds` nennt der Reihe nach, was ein alter Stand in der neuen Fassung schon erledigt hat: Trifft `when` zu, werden `flags` gesetzt und die Gegenstände in `consumed` verbraucht. Ein fertiges Kapitel muss danach die volle Punktzahl in `progress` haben.
   - Beispiel: `{"when": {"requires": "tuer-offen"}, "flags": "schluessel-benutzt"}`
@@ -201,7 +203,7 @@ Alle Angaben sind Bildpunkte im Hintergrund, `[x, y]` von links oben. `size` ist
 | Feld | Bedeutung |
 |---|---|
 | `hotspot`, `marker`, `stand` | Trefferfläche, goldenes Zeichen und Standpunkt der Spielfigur. Immer Pflicht. |
-| `image`, `at`, `widthCm`, `surface` | Pflicht bei Gegenständen. `at` ist die Mitte der Unterkante und muss auf der Ablagefläche liegen. `at` und `widthCm` gelten für das ganze Bild samt durchsichtigem Rand. |
+| `image`, `at`, `widthCm`, `surface` | Pflicht bei Gegenständen, möglich auch bei Kulissen, die nicht im Hintergrund gemalt sind. `at` ist die Mitte der Unterkante und muss auf der Ablagefläche liegen. `at` und `widthCm` gelten für das ganze Bild samt durchsichtigem Rand. |
 | `flat` | Liegt flach, ohne Schatten |
 | `at`, `facing` | Bei Figuren: Fußpunkt und Blickrichtung. Ohne `at` ist die Figur schon im Hintergrund gemalt. |
 | `blocks` | Bodenfläche, um die herumgelaufen wird, solange das Objekt da ist |
@@ -229,7 +231,7 @@ Der Prüfer spielt jedes Kapitel automatisch durch und schreibt einen Bericht.
 - Pflichttext fehlt: `ansehen` bei jedem Objekt außer Ausgängen, `reden` bei jeder Figur
 - Aktion geht noch nicht und `blocked` fehlt, oder eine erfolgreiche Aktion bleibt ohne Text
 - Spielstand lässt sich nicht speichern und laden
-- Kapitel ohne `finish`
+- Kapitel ohne `finish`, oder nach dem letzten Schritt käme noch eine Antwort zum Antippen
 
 **🟡 Gelb, bitte ansehen**
 

@@ -63,6 +63,10 @@ export function check(input:Input,limit=LIMITS.states):Report{
   return report(id)
  }
 
+ // Der Abschluss beendet jedes Gespräch. Antworten darunter bekäme niemand zu sehen.
+ for(const {effects} of [...c.logic.rules,...c.logic.dialogues.flatMap(d=>d.choices??[])])
+  if(effects.some(x=>x.type==='flag'&&x.flag===c.logic.finish))for(const x of effects)if(x.type==='say')for(const id of [x.dialogue,...x.after?[x.after.dialogue]:[]])
+   if(c.logic.dialogues.find(d=>d.id===id)?.choices)add('rot','Gespräch nach dem Abschluss','Dialog '+id,'Mit dem Abschluss endet jedes Gespräch, die Antworten erscheinen nie. Der letzte Satz braucht einen Dialog ohne `choices`.')
  for(const m of c.logic.map)if(!m.scene)add('gelb','Ort ohne Szene','map · '+m.name,'Dieser Ort bleibt immer gesperrt und sieht aus, als fehle etwas. Erst zeigen, wenn es ihn gibt.')
 
  // 2. Automatischer Testspieler
@@ -80,6 +84,23 @@ export function check(input:Input,limit=LIMITS.states):Report{
  const count=(v:State)=>c.logic.progress.steps.filter(w=>applies(w,v,c.logic)).length
  const generic=new Set<string>(),usedRules=new Set<number>(),said=new Set<string>(),rooms=new Set<string>()
  const visible=new Set<string>(),looks=new Set<string>()
+ // Nach dem Abschluss sieht man sich weiter um, auch an den anderen Orten.
+ const strolled=new Set<string>()
+ const stroll=(s:State)=>{
+  const key=JSON.stringify([s.room,s.flags,Object.entries(s.locations).sort()])
+  if(strolled.has(key))return
+  strolled.add(key)
+  for(const t of visibleTargets(s,c.chapter)){
+   if(c.logic.objects.find(o=>o.id===t.id)?.type==='exit'){stroll(afterwards(s,c.chapter,{verb:'gehen',target:t.id}).state);continue}
+   for(const verb of ['reden','ansehen'] as const){
+    const a=afterwards(s,c.chapter,{verb,target:t.id})
+    if(!a.dialogue)continue
+    said.add(a.dialogue)
+    const n=c.chapter.rules.findIndex(r=>r.verb===verb&&r.target===t.id&&!r.with&&allowed(r,s))
+    if(n>=0)usedRules.add(n)
+   }
+  }
+ }
  e.states.forEach((s,i)=>{
   rooms.add(s.room)
   stored(c,s,()=>add('rot','Speichern','Testspieler','Ein Spielstand lässt sich nicht unverändert speichern und laden.',way(i)))
@@ -92,14 +113,7 @@ export function check(input:Input,limit=LIMITS.states):Report{
    if(state)looks.add(t.id+'/'+state.id)
   }
   layout(c,s,here.map(t=>t.id),add,way(i))
-  if(s.finished)for(const t of here)for(const verb of ['reden','ansehen'] as const){
-   const a=afterwards(s,c.chapter,{verb,target:t.id})
-   if(a.dialogue){
-    said.add(a.dialogue)
-    const n=c.chapter.rules.findIndex(r=>r.verb===verb&&r.target===t.id&&!r.with&&allowed(r,s))
-    if(n>=0)usedRules.add(n)
-   }
-  }
+  if(s.finished)stroll(s)
   if(s.finished&&count(s)<c.logic.progress.total)
    add('gelb','Fortschritt unvollständig','progress','Das Kapitel ist geschafft, die Anzeige steht aber bei '+count(s)+'/'+c.logic.progress.total+'. Das sieht nach einem Fehler aus.',way(i))
   if(s.finished||s.dialogue!==null)return
@@ -157,8 +171,9 @@ export function check(input:Input,limit=LIMITS.states):Report{
   for(const g of [e.goals[0]!,...wanted.flatMap(w=>e.goals.find(g=>applies(w.when,e.states[g]!,c.logic))??[])]){
    let s=start(c.chapter),before='',seen=new Set<string>()
    for(const cmd of e.trace(g)){
-    const r=resolveCommand(s,c.chapter,cmd);s=r.state
-    if('verb' in cmd&&cmd.verb==='gehen')continue
+    const r=resolveCommand(s,c.chapter,cmd),moved=r.state.room!==s.room;s=r.state
+    // Umherlaufen zählt nicht als Pause, ein Ortswechsel schon.
+    if('verb' in cmd&&cmd.verb==='gehen'){if(moved)before='';continue}
     const ask=r.ok&&r.events.find(ev=>(ev.type==='word'||ev.type==='practice')&&!seen.has(JSON.stringify(ev)))
     if(ask){
      seen.add(JSON.stringify(ask))

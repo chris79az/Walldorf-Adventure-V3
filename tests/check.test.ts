@@ -43,6 +43,7 @@ const red:[string,string,(p:Parts)=>void][]=[
  ['Sperrgrund fehlt','Sperrgrund fehlt',({l})=>{delete rule(l,'öffnen','test-kiste').blocked}],
  ['stumme Aktion','Keine Rückmeldung',({l})=>{rule(l,'nehmen','test-klinge').effects.pop()}],
  ['Szene nie erreichbar','Unerreichbar',({l})=>{l.scenes[0].exits=[]}],
+ ['Antwort nach dem letzten Satz','Gespräch nach dem Abschluss',({l})=>{l.rules.push({verb:'drücken',target:'test-chefin',effects:[{type:'flag',flag:'test-fertig'},{type:'say',dialogue:'test-frage'}]})}],
  ['Objekt erscheint nie','Unerreichbar',({l})=>{l.flags.push('test-nie');object(l,'test-chefin').visibleIf='test-nie';delete l.solutions}]
 ]
 test.each(red)('rot: %s',(_,kind,damage)=>{
