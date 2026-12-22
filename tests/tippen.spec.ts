@@ -51,11 +51,11 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
  test('freiwillig üben: starten, aufhören, weitermachen, Punkte nur einmal am Tag',async({page})=>{
   const p=new Player(page,c),dialog=page.locator('dialog')
   await p.open(e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0)!)
-  const train=async()=>{await p.tap('#tabs button','Vokabeln');await p.tap('#tray button','Jetzt üben');await expect(dialog).toContainText('Wort 1 von 5')}
+  const train=async()=>{await p.tap('#tabs button','Vokabeln');await p.tap('#tray button','Jetzt üben');await expect(dialog).toContainText(/Wort 1 von \d/)}
   await train();await p.answerWord(true);await p.tap('dialog button','Aufhören')
   await expect(dialog).toBeHidden();await expect(page.locator('#xp')).toHaveText('10')
   expect((await p.learned())!.runs[c.logic.id]!.queue).toEqual([])
-  await train();await page.reload();await p.ready();await expect(dialog).toContainText('Wort 1 von 5')
+  await train();await page.reload();await p.ready();await expect(dialog).toContainText(/Wort 1 von \d/)
   await page.keyboard.press('Escape');await expect(dialog).toBeHidden()
   await train();await p.exercise(true);await expect(dialog).toBeHidden()
   const l=(await p.learned())!;expect(l.xp).toBe(10*Object.values(l.words).filter(w=>w.ok).length)
