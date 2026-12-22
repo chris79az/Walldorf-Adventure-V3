@@ -1,7 +1,7 @@
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
-**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B und 03C gebaut, Nachweis mit der Testszene nicht bestanden
+**Stand:** 21.12.2026 · Entwurf 2 · LOS für 03A durch Christoph am 21.12.2026, 03A, 03B und 03C gebaut, Nachweis im zweiten Anlauf am 22.12.2026 bestanden, Christophs Abnahme auf dem iPhone offen
 **Grundlage:** Branch `feature/03-originaloberflaeche`, Commit `b362bdf`
 
 **Lastenheft (Teil A):** Was soll die Umgebung können? Das legt Christoph fest.
@@ -278,9 +278,15 @@ Nachzuweisen sind:
 - [x] Auslöser für „Kurz üben“
 - [x] Speichern und Fortsetzen
 - [x] Sinnvolle Antworten auf falsche Aktionen
-- [ ] **Keine Änderung in `packages` oder `tools`**
+- [x] **Keine Änderung in `packages` oder `tools`**
 
 **Ergebnis der ersten Testszene:** nicht bestanden. Ausgänge ließen sich antippen, der Raum wechselte aber nur über die Karte. Das ist ein Fehler der Engine und verlangt eine Code-Änderung. Die eigenen Durchläufe hatten nur die Karte benutzt. Wiederholt wird der Nachweis mit dem nächsten echten Kapitel und einem freigegebenen Drehbuch.
+
+**Ergebnis des zweiten Anlaufs, 22.12.2026:** bestanden. Ein KI-Helfer ohne Einblick in den Code baute aus einem freigegebenen Drehbuch ein vollständiges Kapitel. Zwischen dem eingefrorenen Stand `ead6e54` und dem fertigen Kapitel `7118cac` gibt es keine Änderung in `packages`, `tools` und `tests`, alle Lösungswege liefen mit echten Tipps durch.
+
+- Rückfragen hatte der Helfer keine. Er meldete zehn unklare Stellen in der Anleitung, sie sind ergänzt. Eine Auswahl nach dem Abschluss fiel dem Prüfer nicht auf, das meldet er jetzt.
+- Danach fanden zwei Tester allgemeine Fehler der Oberfläche, die schon vorher da waren. Sie sind behoben und hatten mit dem Bau des Kapitels nichts zu tun.
+- Derselbe Entwickler hat Helfer und Prüfung beauftragt. Der Test mit einer fremden Person in Paket 06 bleibt nötig.
 
 **Bewertung**
 
@@ -303,7 +309,7 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 
 ## B9 Testadresse
 
-- Neuer Cloudflare-Worker `walldorf-claude-03a`, vorhandene Worker bleiben unverändert
+- Cloudflare-Worker `walldorf-abenteuer` seit dem 22.12.2026. `walldorf-claude-03a` bleibt als vorheriger Stand unverändert stehen, ebenso alle übrigen Worker.
 - Seit dem 22.12.2026 ohne Passwort, auf Christophs Anweisung. Jeder mit dem Link kommt hinein, Suchmaschinen sollen die Seite nicht aufnehmen. Mit `OFFEN` in `tools/preview/wrangler.jsonc` lässt sich der Schutz wieder einschalten.
 - Enthält nur das Spiel, keine Datenbank und keine echten Daten
 - Wird schon für den frühen Safari-Test genutzt, nicht erst zur Abnahme
