@@ -7,7 +7,9 @@ export const phone=([w,h]:readonly [number,number])=>Math.min(390/w,238/h)
 
 // spots in Zeichenreihenfolge, das letzte liegt oben. scale: Bildschirmpunkte je Bildpunkt.
 // direct: was die Oberfläche schon als getroffen meldet, etwa über das goldene Zeichen.
-export function aimed(tap:Point,spots:readonly Spot[],scale:number,direct?:string):string | undefined {
+// reach: Hat der Spieler schon eine Aktion gewählt, zählt auch ein Tipp neben allen Zielen, so viele Bildschirmpunkte weit.
+export const REACH=32
+export function aimed(tap:Point,spots:readonly Spot[],scale:number,direct?:string,reach=0):string | undefined {
   const list=spots.map(s=>{
     const xs=s.polygon.map(p=>p[0]),ys=s.polygon.map(p=>p[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys)
     const ex=Math.max(0,(FINGER/scale-(r-l))/2),ey=Math.max(0,(FINGER/scale-(b-t))/2)
@@ -20,5 +22,6 @@ export function aimed(tap:Point,spots:readonly Spot[],scale:number,direct?:strin
   if (top?.tiny) return top.id
   // Etwas Winziges in etwas Großem gewinnt auch knapp daneben. Neben allem anderen zählt jedes Ziel in Fingergröße.
   const close=list.filter(s=>s.near && (s.tiny || !top)).sort((a,b)=>a.gap-b.gap || a.middle-b.middle)
-  return close[0]?.id ?? top?.id
+  const next=reach?list.filter(s=>s.gap*scale<=reach).sort((a,b)=>a.gap-b.gap || a.middle-b.middle)[0]:undefined
+  return close[0]?.id ?? top?.id ?? next?.id
 }

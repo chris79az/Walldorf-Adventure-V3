@@ -254,24 +254,21 @@
     {
       "id": "chani-mit-schluessel",
       "speaker": "chani",
-      "text": "Du hast den Schlüssel! Soll ich schnell aufmachen und den Adapter holen?",
+      "text": "Du hast den Schlüssel! Soll ich dir schnell aufmachen?",
       "choices": [
         {
           "id": "mach-du",
           "text": "Ja, bitte!",
           "effects": [
-            {"type": "move", "item": "adapter", "location": "inventory"},
             {"type": "flag", "flag": "offen"},
-            {"type": "flag", "flag": "geholt"},
             {"type": "flag", "flag": "chani-hilft"},
-            {"type": "say", "dialogue": "chani-holt"},
-            {"type": "word", "en": "plug"}
+            {"type": "say", "dialogue": "chani-oeffnet"}
           ]
         },
         {"id": "mach-ich", "text": "Das mache ich selbst.", "effects": [{"type": "say", "dialogue": "selbst"}]}
       ]
     },
-    {"id": "chani-holt", "speaker": "chani", "text": "Klack, offen! Hier ist der Adapter. Und den Schlüssel bekommst du auch zurück."},
+    {"id": "chani-oeffnet", "speaker": "chani", "text": "Klack, offen! Der Adapter steckt in meiner blauen Tasche. Hol ihn dir ruhig raus."},
     {"id": "chani-greif-zu", "speaker": "chani", "text": "Greif ruhig in meine blaue Tasche. Da steckt der Adapter drin."},
     {"id": "chani-bring", "speaker": "chani", "text": "Ab damit zu Mama! Ich packe hier noch um und mache dann zu."},
     {"id": "chani-schluessel-weg", "speaker": "chani", "text": "Den bring lieber Mama. Zumachen kann ich auch ohne Schlüssel."},
@@ -316,11 +313,8 @@
       ]
     },
     {"id": "chani-behalt", "speaker": "chani", "text": "Behalt ihn! Mama braucht ihn dringender."},
-    {
-      "id": "ende-beides",
-      "speaker": "alex",
-      "text": "Mein Schlüssel, danke! Und der Adapter ist auch da. Schon steckt er am Beamer und passt!"
-    },
+    {"id": "mama-steck-an", "speaker": "alex", "text": "Da ist ja der Adapter! Steckst du ihn bitte an den Beamer? Der ist in meinem Koffer."},
+    {"id": "schluessel-gleich", "speaker": "alex", "text": "Den Schlüssel nehme ich gleich. Steck erst den Adapter an den Beamer in meinem Koffer!"},
     {"id": "selbst", "speaker": "carlos", "text": "Aufschließen kann ich auch. Der Schlüssel passt zum Kofferraum."}
   ],
   "rules": [
@@ -330,12 +324,8 @@
       "target": "alex",
       "inInventory": "adapter",
       "effects": [
-        {"type": "move", "item": "adapter", "location": "consumed"},
-        {"type": "move", "item": "schluessel", "location": "consumed"},
         {"type": "flag", "flag": "uebergeben"},
-        {"type": "flag", "flag": "fertig"},
-        {"type": "say", "dialogue": "ende"},
-        {"type": "practice", "unit": "am-auto"}
+        {"type": "say", "dialogue": "mama-steck-an"}
       ]
     },
     {"verb": "reden", "target": "alex", "inInventory": "schluessel", "effects": [{"type": "say", "dialogue": "mama-wartet"}]},
@@ -403,33 +393,22 @@
       ]
     },
     {
-      "verb": "geben",
+      "verb": "benutzen",
       "target": "adapter",
       "with": "alex",
       "inInventory": "adapter",
       "effects": [
-        {"type": "move", "item": "adapter", "location": "consumed"},
-        {"type": "move", "item": "schluessel", "location": "consumed"},
         {"type": "flag", "flag": "uebergeben"},
-        {"type": "flag", "flag": "fertig"},
-        {"type": "say", "dialogue": "ende"},
-        {"type": "practice", "unit": "am-auto"}
+        {"type": "say", "dialogue": "mama-steck-an"}
       ]
     },
     {
-      "verb": "geben",
+      "verb": "benutzen",
       "target": "schluessel",
       "with": "alex",
       "inInventory": "adapter",
       "blocked": "Den Schlüssel gebe ich ihr gleich. Erst brauche ich den Adapter.",
-      "effects": [
-        {"type": "move", "item": "schluessel", "location": "consumed"},
-        {"type": "move", "item": "adapter", "location": "consumed"},
-        {"type": "flag", "flag": "uebergeben"},
-        {"type": "flag", "flag": "fertig"},
-        {"type": "say", "dialogue": "ende-beides"},
-        {"type": "practice", "unit": "am-auto"}
-      ]
+      "effects": [{"type": "say", "dialogue": "schluessel-gleich"}]
     },
     {"verb": "drücken", "target": "kaffee", "effects": [{"type": "say", "dialogue": "kein-kakao"}]},
     {
@@ -464,12 +443,9 @@
       "target": "schluessel",
       "with": "chani",
       "effects": [
-        {"type": "move", "item": "adapter", "location": "inventory"},
         {"type": "flag", "flag": "offen"},
-        {"type": "flag", "flag": "geholt"},
         {"type": "flag", "flag": "chani-hilft"},
-        {"type": "say", "dialogue": "chani-holt"},
-        {"type": "word", "en": "plug"}
+        {"type": "say", "dialogue": "chani-oeffnet"}
       ],
       "inInventory": "schluessel"
     },
@@ -579,7 +555,7 @@
       "when": {"requires": "fertig"},
       "text": "Der Beamer ist bereit, London kann anrufen. Und Chani bekommt heute Abend ihren Adapter wieder."
     },
-    {"when": {"inInventory": "adapter", "scene": "kantine"}, "text": "Mama braucht den Adapter. Ich rede mit ihr und gebe ihn ihr."},
+    {"when": {"inInventory": "adapter", "scene": "kantine"}, "text": "Der Adapter gehört an den Beamer. Und der ist in Mamas Koffer."},
     {"when": {"inInventory": "adapter"}, "text": "Mama braucht den Adapter. Die Karte bringt mich zurück in die Kantine."},
     {"when": {"requires": "offen", "scene": "parkplatz"}, "text": "Der Adapter steckt in Chanis blauer Tasche. Ich nehme ihn heraus."},
     {"when": {"requires": "offen"}, "text": "Der Adapter steckt noch in Chanis Tasche. Die Karte bringt mich zum Auto."},
@@ -595,10 +571,8 @@
     {"when": {}, "text": "Mama braucht Hilfe. Ich rede mit ihr."}
   ],
   "solutions": [
-    {"name": "Carlos holt den Adapter und steckt ihn an", "when": {"requires": "fertig", "unless": ["chani-hilft", "uebergeben"]}},
-    {"name": "Carlos holt den Adapter und gibt ihn Mama", "when": {"requires": "uebergeben", "unless": "chani-hilft"}},
-    {"name": "Chani holt den Adapter, Carlos steckt ihn an", "when": {"requires": "chani-hilft", "unless": "uebergeben"}},
-    {"name": "Chani holt den Adapter, Carlos gibt ihn Mama", "when": {"requires": ["chani-hilft", "uebergeben"]}}
+    {"name": "Carlos schließt selbst auf", "when": {"requires": "fertig", "unless": "chani-hilft"}},
+    {"name": "Chani schließt auf", "when": {"requires": ["fertig", "chani-hilft"]}}
   ],
   "progress": {
     "total": 6,

@@ -121,6 +121,9 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Die vier Aktionen sind immer sofort bereit.
 - Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Folgt darauf „Kurz üben“, öffnet sich der Abschluss direkt nach dem fünften Wort. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
 - Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
+- Ist eine Aktion gewählt, zählt auch ein Tipp knapp neben ein Ziel. Weiter daneben fragt die Figur nach, zum Beispiel „Was soll ich nehmen?“. Stumm hinlaufen gibt es nicht.
+- „Von vorn spielen“ und „Kapitel neu starten“ fragen immer nach.
+- Ein neuer Ort erscheint erst, wenn seine Bilder da sind. Bis dahin bleibt der alte stehen, und es steht da, dass geladen wird.
 - Was während „Kurz üben“ angetippt war, übersteht auch ein Neuladen im selben Tab.
 - Nach dem letzten Kapitel steht da, dass es das letzte ist.
 - Steht die Spielfigur vor einem Ziel, verdeckt sie auch dessen goldenes Zeichen. Was vor ihr liegt, behält seins.

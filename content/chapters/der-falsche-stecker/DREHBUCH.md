@@ -16,9 +16,9 @@ Chani hat einen: Sie hat sich in London einen Föhn gekauft und nimmt ihn mit Ad
 | 2 | Mit Chani reden | Mama schickt ihn zu ihr | Sie erzählt von Föhn, Adapter und Tasche: „Nimm ihn dir ruhig raus, wenn du das Auto aufbekommst. Den Schlüssel hat Mama.“ |
 | 3 | Mama nach dem Schlüssel fragen | Chani | Mama gibt ihn sofort: „Bring ihn mir bitte wieder mit.“ **Wortfrage: key** |
 | 4a | Schlüssel mit dem Kofferraum benutzen | Die Klappe ist zu | Klappe offen, das Bild wechselt. Dann holt Carlos den Adapter selbst aus der Tasche. **Wortfrage: plug** |
-| 4b | oder Chani den Schlüssel geben | Es ist ihre Tasche | Sie öffnet, holt den Adapter heraus und gibt beides zurück. Gleiches Bild. **Wortfrage: plug** |
+| 4b | oder Chani den Schlüssel geben | Es ist ihre Tasche | Sie öffnet nur. Den Adapter holt Carlos selbst aus der Tasche. **Wortfrage: plug** |
 | 5a | Adapter mit dem Beamer benutzen | Dafür hat er ihn geholt | „Passt! Und hier ist dein Schlüssel.“ Ende. **Kurz üben** |
-| 5b | oder den Adapter Mama geben | Genauso naheliegend | Mama steckt ihn an und bekommt den Schlüssel. Gleiches Ende |
+| 5b | oder den Adapter zuerst Mama zeigen | Genauso naheliegend | Mama bittet ihn, den Adapter an den Beamer in ihrem Koffer zu stecken. Weiter mit 5a |
 
 **Schlusssatz von Mama:** „Passt! Jetzt kann London anrufen. Den Adapter bekommt Chani heute Abend wieder.“
 
@@ -26,10 +26,12 @@ Chani hat einen: Sie hat sich in London einen Föhn gekauft und nimmt ihn mit Ad
 
 **Nachtrag vom 23.12.2026, freigegeben von Christoph:** „Kurz üben“ kommt ans Ende, die Wortfrage „plug“ dafür nach vorn.
 
+**Nachtrag vom 23.12.2026, 16:02 Uhr, freigegeben von Christoph:** Das Kapitel war zu leicht, weil Chani und Mama alles erledigten. Jetzt holt Carlos den Adapter immer selbst und steckt ihn selbst an. Das ersetzt den Nachtrag vom 22.12. an dieser Stelle.
+
 **Andere Reihenfolgen**
 
 - Zuerst Mama ansprechen: Sie nennt nur das Problem und schickt Carlos zu Chani. Vom Schlüssel spricht noch niemand.
-- Schlüssel an Mama zurückgeben, Adapter fehlt noch: „Erst brauche ich den Adapter.“ Ist der Adapter dabei, gibt Carlos beides ab. Gleiches Ende.
+- Schlüssel an Mama zurückgeben, Adapter fehlt noch: „Erst brauche ich den Adapter.“ Ist der Adapter dabei: „Den Schlüssel nehme ich gleich. Steck erst den Adapter an den Beamer in meinem Koffer!“
 - Adapter an Chani geben: „Behalt ihn, Mama braucht ihn dringender.“
 - Kofferraum ohne Schlüssel: „Abgeschlossen.“ Ladesäule: „Das Auto ist voll geladen. Heute reicht der Schlüssel.“
 

@@ -54,15 +54,18 @@ try{const wish=localStorage.getItem(motionKey);if(wish)reduced=wish==='aus'}catc
 const geometryOf=(room:string)=>geometry.scenes.find(s=>s.id===room)!
 const sceneName=(room:string)=>logic.scenes.find(s=>s.id===room)!.name
 let geo=geometryOf(state.room)
-// Eine Szene erscheint erst, wenn alle ihre Bilder geladen sind. Nach acht Sekunden geht es trotzdem weiter.
-const cache=new Map<string,Promise<unknown>>()
+// Eine Szene erscheint erst, wenn alle ihre Bilder geladen sind. Nach 30 Sekunden geht es trotzdem weiter.
+// Bricht die Verbindung ab, versucht es ein Bild noch zweimal.
+const cache=new Map<string,Promise<unknown>>(),present=new Set<string>()
 const keep:HTMLImageElement[]=[]
+async function obtain(url:string,tries=3):Promise<void>{
+ const img=new Image();img.src=url
+ try{await img.decode();keep.push(img);present.add(url)}
+ catch{if(tries>1){await new Promise(done=>setTimeout(done,1000));return obtain(url,tries-1)}cache.delete(url)}
+}
 function fetchImage(url:string){
  let p=cache.get(url)
- if(!p){
-  const img=new Image();keep.push(img);img.src=url
-  p=img.decode().catch(()=>undefined);cache.set(url,p)
- }
+ if(!p){p=obtain(url);cache.set(url,p)}
  return p
 }
 const bodyImages=(id:string)=>[...characters[id]!.body?.parts.map(p=>p.image)??[],...characters[id]!.portrait?[characters[id]!.portrait!]:[]]
@@ -72,7 +75,7 @@ function images(room:string){
  return [picture(g.background),...people.flatMap(bodyImages),
   ...g.placements.flatMap(p=>[p.image,...(p.states??[]).map(s=>s.image)]).flatMap(p=>p?[picture(p)]:[])]
 }
-const ready=(room:string)=>Promise.race([Promise.all(images(room).map(fetchImage)),new Promise(done=>setTimeout(done,8000))])
+const ready=(room:string)=>Promise.race([Promise.all(images(room).map(fetchImage)),new Promise(done=>setTimeout(done,30000))])
 const build=()=>createScene(stage,geo,sceneName(geo.id),picture(geo.background),player,p=>characterImage(player.id,p)!)
 let scene=build()
 function arrive(){
@@ -92,7 +95,8 @@ function button(parent:HTMLElement,text:string,click:()=>void,icon=''){
 // Während die Bilder laden, bleibt die alte Szene stehen und nimmt keine Eingaben an.
 async function enter(){
  el('main').inert=true
- await ready(state.room)
+ const slow=setTimeout(()=>{el('#intention').textContent=sceneName(state.room)+' wird geladen …'},600)
+ await ready(state.room);clearTimeout(slow)
  clearTimeout(timer);timer=0
  geo=geometryOf(state.room);scene=build();arrive();el('main').inert=false
 }
@@ -120,8 +124,12 @@ function say(text:string,speaker=player.id,tip=false){
  line.style.visibility='visible';line.classList.toggle('hint',tip)
  el('#line b').textContent=tip?'HINWEIS':who.name.toUpperCase()
  el('#line span').textContent=text
- el('#portrait').style.display=url?'':'none'
- if(url)el('#portrait').setAttribute('src',url)
+ // Ein Porträt erscheint erst, wenn es geladen ist. Sonst stünde so lange noch das vorige da.
+ const face=el('#portrait');face.style.display=url?'':'none'
+ if(url){
+  face.style.visibility=present.has(url)?'':'hidden';face.setAttribute('src',url)
+  if(!present.has(url))void fetchImage(url).then(()=>{if(face.getAttribute('src')===url)face.style.visibility=''})
+ }
  blink(line)
  mark()
 }
@@ -133,7 +141,7 @@ function finale(){
  const add=panel('Geschafft!',(logic.hints.find(h=>applies(h.when,state,logic))?.text??'Das Kapitel ist gelöst.')
   +' Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP'+(last?'. Das war bisher das letzte Kapitel.':''),'Umsehen')
  if(next)add('Weiter: '+next.title,()=>go(next.id))
- add('Von vorn spielen',()=>void restart())
+ add('Von vorn spielen',anew)
  controls()
 }
 const go=(id:string)=>{location.search='?kapitel='+id}
@@ -168,14 +176,17 @@ function sentence(id=''){
  el('#intention').textContent=!id&&!chosen?'Ansehen oder Reden …':cap(meant(id))+' '+(first?label(first)+' mit ':'')+(id?label(id):'…')
 }
 // Ein Knopf gilt für den nächsten Tipp. Was die Figur gerade tut, bringt sie noch zu Ende.
+const wanted:Record<Button,string>={nehmen:'Was soll ich nehmen?',ansehen:'Was soll ich mir ansehen?',reden:'Mit wem soll ich reden?',benutzen:'Was soll ich benutzen?'}
 function choose(v:Button,own=true){verb=v;chosen=own;first='';controls()}
 function change(t:Tab){tab=t;controls()}
 
 const exitTo=(room?:string)=>room===undefined?undefined:logic.scenes.find(s=>s.id===state.room)!.exits
  .find(e=>e.to===room&&visibleTargets(state,chapter).some(t=>t.id===e.object))
 // Nach einer Antwort kurz gesperrt, damit ein Doppeltipp nicht gleich das Nächste auslöst.
-let calm=0
+// Beim Laden gab es noch keinen Tipp, dann ist alles sofort bereit.
+let calm=0,live=false
 function hush(n:HTMLElement,ms=400){
+ if(!live)return
  n.classList.add('still');clearTimeout(calm);calm=window.setTimeout(()=>{for(const x of document.querySelectorAll('.still'))x.classList.remove('still')},ms)
 }
 // Ein Wort steht erst in der Liste, wenn es im Spiel vorkam oder schon einmal gefragt wurde.
@@ -464,20 +475,25 @@ function settings(){
   reduced=!reduced;try{localStorage.setItem(motionKey,reduced?'aus':'an')}catch{/* gilt dann bis zum Schließen */}
   settings()
  })
- add('Spiel neu starten',()=>{
-  const ask=panel('Neu starten?','Dein Stand in diesem Kapitel wird gelöscht. XP und gelernte Wörter bleiben.','Abbrechen')
-  // Ganz unten und kurz gesperrt, damit ein doppelter Tipp nie den Spielstand löscht.
-  ask('Ja, neu starten',()=>void restart(),true);hush(modal,1000)
- })
+ add('Kapitel neu starten',anew)
+}
+function anew(){
+ const ask=panel('Kapitel neu starten?','Dein Stand in diesem Kapitel wird gelöscht. Andere Kapitel, XP und gelernte Wörter bleiben.','Abbrechen')
+ // Ganz unten und kurz gesperrt, damit ein doppelter Tipp nie den Spielstand löscht.
+ ask('Ja, neu starten',()=>void restart(),true);hush(modal,1000)
 }
 
 stage.addEventListener('click',e=>{resting=[e.clientX,e.clientY]},true)
 stage.addEventListener('click',e=>{
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM()!.inverse()),[w,h]=geo.size
  if(p.x<0||p.y<0||p.x>w||p.y>h)return
- const near=scene.aim(e)
+ // Mit gewählter Aktion meint ein Tipp knapp daneben das nächste Ziel. Weiter weg fragt die Figur nach, statt stumm hinzulaufen.
+ const near=scene.aim(e,undefined,chosen)
  if(near)return pick(near)
- ++job;dismiss();sentence();void scene.roam([p.x,p.y],reduced)
+ const ask=chosen&&!waiting.length&&!exercise()&&!over()&&state.dialogue===null
+ ++job
+ if(ask)tell(first?'Wem gebe ich das, oder womit benutze ich es?':wanted[verb]);else dismiss()
+ sentence();void scene.roam([p.x,p.y],reduced)
 })
 let timer=0
 // Zeigt die Namen drei Sekunden lang, ein zweiter Tipp blendet sie sofort aus.
@@ -525,6 +541,7 @@ void ready(state.room).then(()=>{
  else if(state.finished&&!exercise())finale()
  else if(exercise()?.kind==='practice')practice()
  else proceed()
+ live=true
  // Die übrigen Räume im Hintergrund laden, damit der Wechsel sofort klappt.
  for(const s of logic.scenes)void ready(s.id)
 })

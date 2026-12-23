@@ -29,6 +29,20 @@ test('Kapitelwahl: jedes Kapitel behält seinen Stand, vom Abschluss geht es wei
   expect(p.errors).toEqual([])
  }
 })
+// Beim ersten Versuch bricht das Bild ab, beim zweiten kommt es spät.
+test('langsame Leitung: der alte Ort bleibt stehen, bis der neue vollständig da ist',async({page})=>{
+ const c=series.find(c=>c.logic.scenes.length>1)!,p=new Player(page,c),e=explore(c.chapter,50000)
+ const s=e.states.find(s=>!s.finished&&s.dialogue===null&&c.logic.scenes.find(r=>r.id===s.room)!.exits.some(x=>visibleTargets(s,c.chapter).some(t=>t.id===x.object)))!
+ const exit=c.logic.scenes.find(r=>r.id===s.room)!.exits.find(x=>visibleTargets(s,c.chapter).some(t=>t.id===x.object))!
+ const stem=c.geometry.scenes.find(g=>g.id===exit.to)!.background.split('/').at(-1)!.split('.')[0]!
+ let tries=0
+ await page.route(u=>u.pathname.split('/').at(-1)!.startsWith(stem+'-'),async route=>{if(!tries++)return route.abort();await new Promise(done=>setTimeout(done,9000));await route.continue()})
+ const name=(id:string)=>c.logic.scenes.find(r=>r.id===id)!.name
+ await p.open(s);tries=0;await page.reload();await p.ready()
+ await p.command({verb:'gehen',target:exit.object},s)
+ await expect(page.locator('#intention')).toHaveText(name(exit.to)+' wird geladen …',{timeout:9000});await expect(page.locator('#stage')).toHaveAttribute('aria-label',name(s.room))
+ await expect(page.locator('#stage')).toHaveAttribute('aria-label',name(exit.to),{timeout:20000});expect(tries).toBeGreaterThan(1);expect(p.errors).toEqual([])
+})
 for(const c of chapters)test.describe(c.logic.id,()=>{
  const e=explore(c.chapter,50000),begin=start(c.chapter)
  const ways=[{name:'kürzester Weg',goal:e.goals[0]!},...(c.logic.solutions??[]).map(w=>({name:w.name,
@@ -52,7 +66,11 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
    await expect(page.locator('#line')).toBeVisible();await expect(page.locator('dialog')).toBeHidden()
    expect((await p.state())!.flags).toEqual(end!.flags)
    await p.restart()
-  }else await p.tap('dialog button','Von vorn spielen')
+  }else{
+   // Nie ohne Rückfrage: Abbrechen lässt alles, wie es ist.
+   await p.tap('dialog button','Von vorn spielen');await p.tap('dialog button','Abbrechen');expect((await p.state())!.finished).toBe(true)
+   await p.restart()
+  }
   await expect.poll(async()=>{const s=(await p.state())!;return {room:s.room,flags:s.flags,bag:inventory(s)}})
    .toEqual({room:begin.room,flags:[],bag:inventory(begin)})
   await expect(page.locator('#xp')).toHaveText(String(xp))
@@ -270,6 +288,18 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   const s=free.find(s=>things(s).length&&s.turn>0)!,far=things(s).at(-1)!.id
   await p.open(s);await page.locator('#line').tap();await p.object(far);await p.tap('#actions button','Reden')
   await expect(line).toHaveText(look(s,far),{timeout:12000});await expect(page.locator('#line')).toBeVisible();await expect(page.locator('#actions .active')).toHaveText('Reden')
+  // Aktion gewählt und weit neben alles getippt: Die Figur fragt nach, der Knopf bleibt gewählt.
+  await p.open(s);await page.locator('#line').tap();await p.tap('#actions button','Nehmen')
+  const empty=await page.evaluate(()=>{
+   // Nur im Bild, nicht auf dem Rand daneben.
+   const stage=document.querySelector<SVGSVGElement>('#stage')!,m=stage.getScreenCTM()!,v=stage.viewBox.baseVal,b={x:m.e,y:m.f,width:v.width*m.a,height:v.height*m.d},zones=[...document.querySelectorAll('#zones [data-object]')].map(z=>z.getBoundingClientRect()),out:number[][]=[]
+   for(let i=1;i<30;i++)for(let j=1;j<30;j++){
+    const x=b.x+b.width*i/30,y=b.y+b.height*j/30,free=Math.min(...zones.map(z=>Math.hypot(Math.max(z.left-x,0,x-z.right),Math.max(z.top-y,0,y-z.bottom))))
+    if(document.elementFromPoint(x,y)?.closest('#stage'))out.push([x,y,free])
+   }
+   return out.sort((a,b)=>b[2]!-a[2]!)[0]!
+  })
+  if(empty[2]!>34){await p.tapAt(empty[0]!,empty[1]!);await expect(line).toHaveText('Was soll ich nehmen?');await expect(page.locator('#actions .active')).toHaveText('Nehmen')}
   // „Kurz üben“ schiebt sich davor, danach geschieht genau das, was angetippt war.
   const drill=causing('practice'),after=drill&&things(drill.next)[0]
   if(drill&&after){
@@ -286,6 +316,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   if(word){
    await p.open(word.s);await p.command(word.cmd,word.s);await expect(page.locator('#tray.quiz')).toBeVisible({timeout:12000})
    await page.reload();await p.ready();await expect(line).toContainText('Erst noch das Wort')
+   // Nach dem Laden gab es keinen Doppeltipp, die Antworten reagieren sofort.
+   expect(await page.locator('.still').count()).toBe(0)
   }
   // Abschluss: „weiter“ steht sofort da. Nach „Umsehen“ führt ein Knopf zurück, auch nach dem Reden.
   const last=e.trace(e.goals[0]!).at(-1)!,before=e.states.find(s=>!s.finished&&resolveCommand(s,c.chapter,last).state.finished)!

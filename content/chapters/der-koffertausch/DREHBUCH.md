@@ -48,7 +48,7 @@ Lösung: Chani den Zettel sieben zeigen und tauschen.
 - Zettel sieben bei Chani, bevor sie ihren Koffer hat: „Erst mein Koffer, dann dein Zettel!“
 - Chani danach ansprechen, Auswahl: „Warum hast du nicht angerufen?“ → „Mein Handy ist in meiner blauen Tasche. Und die liegt in Mamas Auto.“ / „Hast du auch einen Zettel?“ → „Klar, den habe ich noch. Zeig mal deinen!“ und Carlos kann ihn gleich zeigen / „Holst du mir den Koffer herunter?“ → „Nur wenn Opa Ja sagt. Du kennst seine Regeln.“
 - Mama den Zettel zeigen: „Die Sieben? Den Zettel hatte ich heute früh in der Tasche. Einen anderen habe ich nicht.“
-- Mama ohne ihren Koffer ansprechen: „Noch kein roter Anhänger? Ich bleibe hier beim Auto.“
+- Mama ohne ihren Koffer ansprechen: „Noch kein roter Anhänger? Ich bleibe hier beim Auto.“ Auswahl: „Wo finde ich Chani?“ (bis Chani ihren Koffer hat) und „Wie sieht dein Koffer aus?“ So lässt sich der Anfang jederzeit wiederholen.
 - Koffer oben nehmen: „Zu hoch. Und wer auf Regale klettert, ist schneller unten als der Koffer.“
 - Glocke noch einmal: Opa: „Ding! I’m already here.“
 - Trainingsrad benutzen: „Damit komme ich nicht mal bis zur Tür.“

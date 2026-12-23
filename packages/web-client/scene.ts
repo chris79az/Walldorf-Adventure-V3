@@ -1,5 +1,5 @@
 import {planner,nearest,type Point} from '../geometry/path.ts'
-import {aimed} from '../geometry/tap.ts'
+import {aimed,REACH} from '../geometry/tap.ts'
 import {scaleAt,type Character,type Placement,type SceneGeometry} from '../schema/v2.ts'
 const NS='http://www.w3.org/2000/svg'
 export function node(tag:string,attrs:Record<string,string|number>={},...children:Node[]){
@@ -69,11 +69,11 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
  const actor=person(player,images);actor.el.id='actor'
  let shown:Visible[]=[],signs:{at:Point;base:number;el:SVGElement}[]=[]
  // Was der Finger meint: Kleine Dinge zählen auch knapp daneben als getroffen.
- function aim(e:MouseEvent,direct?:string){
+ function aim(e:MouseEvent,direct?:string,wide=false){
   const m=svg.getScreenCTM()
   if(!m)return direct
   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse())
-  return aimed([p.x,p.y],shown.map(i=>({id:i.placement.object,polygon:i.hotspot})),m.a,direct)
+  return aimed([p.x,p.y],shown.map(i=>({id:i.placement.object,polygon:i.hotspot})),m.a,direct,wide?REACH:0)
  }
  let layers:{y:number;el:SVGElement}[]=[],x=0,y=0,left=false,ticket=0,before=-1,fade=0
  const hide=()=>{clearTimeout(fade);goal.setAttribute('visibility','hidden')}
@@ -110,14 +110,15 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
     }
    }
    layers.sort((a,b)=>a.y-b.y);for(const l of layers)depth.appendChild(l.el)
+   const names=node('g',{class:'names'})
    for(const it of items){
     const mx=it.marker[0]/unit,label=node('text',{x:Math.max(90-mx,Math.min(0,w/unit-90-mx)),y:it.marker[1]/unit<70?52:-38});label.textContent=it.name
     const sign=node('g',{class:'sign'},node('circle',{r:45,fill:'transparent'}),node('use',{href:'#aim'}))
     signs.push({at:it.marker,base:it.placement.at?.[1]??Math.max(...it.hotspot.map(q=>q[1])),el:sign})
     const g=node('g',{role:'button',tabindex:0,'aria-label':it.name,'data-object':it.placement.object},
      node('polygon',{class:'hit',points:it.hotspot.join(' ')}),
-     node('g',{transform:`translate(${it.marker[0]} ${it.marker[1]}) scale(${unit})`},
-      sign,label))
+     node('g',{transform:`translate(${it.marker[0]} ${it.marker[1]}) scale(${unit})`},sign))
+    names.appendChild(node('g',{transform:`translate(${it.marker[0]} ${it.marker[1]}) scale(${unit})`},label))
     const id=it.placement.object
     g.addEventListener('click',e=>{e.stopPropagation();pick(aim(e,id)??id)})
     g.addEventListener('keydown',e=>{if(e.key==='Enter')pick(id)})
@@ -125,15 +126,16 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
     g.addEventListener('pointerleave',e=>hover('',e))
     zones.appendChild(g)
    }
+   zones.appendChild(names)
    const blocks=items.flatMap(it=>it.placement.blocks?[it.placement.blocks]:[]),key=JSON.stringify(blocks)
    if(key!==blocked){blocked=key;ground={walkable:geo.walkable,obstacles:[...geo.obstacles,...blocks]};way=undefined}
    draw()
   },
-  // Namen eng stehender Dinge rücken übereinander, statt sich zu verdecken.
+  // Namen liegen über allen Umrissen. Stehen Dinge eng, rücken sie übereinander und weichen fremden Zeichen aus.
   reveal(on:boolean){
    zones.classList.toggle('reveal',on)
    if(!on)return
-   const placed:DOMRect[]=[]
+   const placed:DOMRect[]=signs.map(s=>s.el.querySelector('use')!.getBoundingClientRect())
    for(const t of zones.querySelectorAll('text')){
     t.removeAttribute('dy')
     const r=t.getBoundingClientRect(),high=t.getBBox().height

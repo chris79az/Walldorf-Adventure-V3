@@ -93,7 +93,7 @@ export class Player{
  // Fenster, die man schließen darf, über den untersten Knopf zumachen. „Zurück“ führt erst ins Fenster davor.
  async closeWindow(){for(let i=0;i<3&&await this.page.locator('dialog[open]:not(.practice)').count();i++)await this.tap('dialog>button:last-of-type')}
  async restart(){
-  await this.tap('footer button','Einstellungen');await this.tap('dialog button','Spiel neu starten');await this.tap('dialog button','Ja, neu starten')
+  await this.tap('footer button','Einstellungen');await this.tap('dialog button','Kapitel neu starten');await this.tap('dialog button','Ja, neu starten')
   await expect(this.page.locator('dialog')).toBeHidden()
   await expect.poll(async()=>(await this.state())?.turn).toBe(0)
  }
