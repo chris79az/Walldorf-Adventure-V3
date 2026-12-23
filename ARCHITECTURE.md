@@ -127,7 +127,7 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Texte und Laufziel.** Antippen des Textfelds oder Loslaufen schließt den aktuellen Text, danach folgt ein wartender. Das Textfeld hat eine feste Höhe. Die Bedienung erklärt der Client nur beim allerersten Start, der Merker liegt im Browser unter `walldorf.v3.bedienung`. Bei freiem Laufen zeigt ein goldener Punkt das tatsächliche Ziel.
 
-**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach acht Sekunden. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet sich das Fenster „Geschafft!“ von selbst oder beim nächsten Tippen. Nach „Umsehen“ führt der Knopf „Weiter“ direkt ins nächste Kapitel, beim letzten dorthin zurück.
+**Laden und Ende.** Eine Szene erscheint erst, wenn ihre Bilder geladen sind, höchstens nach 30 Sekunden. Bricht ein Bild ab, versucht es das Spiel noch zweimal. Beim Raumwechsel bleibt solange die alte Szene stehen. Die übrigen Räume lädt der Client im Hintergrund. Nach dem Abschluss öffnet sich das Fenster „Geschafft!“ von selbst oder beim nächsten Tippen. Nach „Umsehen“ führt der Knopf „Weiter“ direkt ins nächste Kapitel, beim letzten dorthin zurück.
 
 **Entwurf.** Ohne `finish` lässt sich ein Kapitel laden, gilt aber als Entwurf und ist nicht freigebbar.
 
