@@ -1,9 +1,9 @@
 {
  "name": "walldorf-abenteuer",
- "main": "./worker.mjs",
+ "main": "../../packages/backend/index.ts",
  "compatibility_date": "2026-12-01",
  "workers_dev": true,
  "preview_urls": false,
- "vars": {"OFFEN": "ja"},
+ "d1_databases": [{"binding": "DB", "database_name": "walldorf-abenteuer", "database_id": "0a653f2f-0ecd-41f9-bbea-b054bd3f6f6f"}],
  "assets": {"directory": "../../packages/web-client/dist", "binding": "ASSETS", "run_worker_first": true}
 }

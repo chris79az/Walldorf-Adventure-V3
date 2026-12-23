@@ -57,6 +57,7 @@ dialog button{width:100%;padding:10px;margin-top:12px}
  .sentence{height:clamp(26px,3.8dvh,10cqw);font-size:3.25cqw}
  footer button{height:clamp(44px,6dvh,14cqw)}
 }
+[data-wait] #boot{visibility:hidden}
 #boot{margin:2rem 1rem;font:17px/1.4 system-ui;user-select:text;-webkit-user-select:text}
 #portrait{object-fit:cover}
 /* Feste Höhe, damit die Knöpfe beim Schließen und bei langen Texten nicht springen */

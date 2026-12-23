@@ -150,20 +150,34 @@ export function worth(l:Learning,chapter:string,now:number):number{
 }
 
 const same=(a:string[],b:string[])=>[...a].sort().join('')===[...b].sort().join('')
+// Eine Antwort als Eintrag. Punkte und Lernkasten ergeben sich allein aus der Reihe dieser Einträge.
+export type Entry={word:string;kind:'word'|'practice';ok:boolean;chapter:string;at:number;day:string}
+type Book=Pick<Learning,'xp'|'words'|'paid'>
+function book(l:Book,e:Entry){
+ // Vor der Fälligkeit bleibt ein richtiges Wort, wo es ist. Sonst wäre es nach vier Fragen am selben Tag „gelernt“.
+ const old=l.words[e.word],early=e.ok&&!!old&&old.due>e.at,box=early?old.box:e.ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1
+ const bill=e.kind+':'+e.word,already=l.paid[bill]===e.day,xp=e.ok&&!already?XP[e.kind]:0
+ l.xp+=xp;l.paid[bill]=e.day
+ l.words[e.word]={seen:(old?.seen??0)+1,ok:(old?.ok??0)+Number(e.ok),bad:(old?.bad??0)+Number(!e.ok),box,last:e.at,due:early?old.due:e.at+DAYS[box]!*864e5}
+ return {xp,already}
+}
+// Rechnet den Lernstand aus allen Antworten neu, etwa wenn auf zwei Geräten geübt wurde. Offene Fragen und Unit bleiben.
+export function replay(l:Learning,entries:Entry[]):Learning{
+ const next={...l,xp:0,words:{},paid:{}}
+ for(const e of [...entries].sort((a,b)=>a.at-b.at))book(next,e)
+ return next
+}
+
 export type Answered={ok:boolean;question:Question;xp:number;already:boolean
  round?:{right:number;total:number;done:boolean}}
 // Ein Versuch. Das Ergebnis zählt sofort, die Frage ist damit weg.
-export function answer(l:Learning,chapter:string,text:string,now:number):{learning:Learning;result:Answered}|undefined{
+export function answer(l:Learning,chapter:string,text:string,now:number):{learning:Learning;result:Answered;entry:Entry}|undefined{
  const r=run(l,chapter),i=r.queue[0],q=currentQuestion(l,chapter)
  if(!i||!q||!(q.letters?same(spelled(text),q.letters):q.options.includes(text)))return
- const ok=text===q.en,key=id(q.en),old=l.words[key]
- // Vor der Fälligkeit bleibt ein richtiges Wort, wo es ist. Sonst wäre es nach vier Fragen am selben Tag „gelernt“.
- const early=ok&&!!old&&old.due>now,box=early?old.box:ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1
- const bill=i.kind+':'+key,already=l.paid[bill]===day(now),xp=ok&&!already?XP[i.kind]:0
+ const ok=text===q.en,entry:Entry={word:id(q.en),kind:i.kind,ok,chapter,at:now,day:day(now)}
+ const next:Learning={...l,words:{...l.words},paid:{...l.paid}},{xp,already}=book(next,entry)
  const answers=i.kind==='practice'?[...i.answers,ok]:[],done=i.kind==='word'||answers.length===i.questions.length
- const next:Learning={...l,xp:l.xp+xp,paid:{...l.paid,[bill]:day(now)},
-  words:{...l.words,[key]:{seen:(old?.seen??0)+1,ok:(old?.ok??0)+Number(ok),bad:(old?.bad??0)+Number(!ok),box,last:now,due:early?old.due:now+DAYS[box]!*864e5}}}
- return {learning:withRun(next,chapter,{asked:r.asked,queue:done?r.queue.slice(1):[{...i,answers} as Item,...r.queue.slice(1)]}),
+ return {entry,learning:withRun(next,chapter,{asked:r.asked,queue:done?r.queue.slice(1):[{...i,answers} as Item,...r.queue.slice(1)]}),
   result:{ok,question:q,xp,already,...(i.kind==='practice'?{round:{right:answers.filter(Boolean).length,total:i.questions.length,done}}:{})}}
 }
 // Nur freiwilliges Üben lässt sich beenden. Beantwortete Wörter zählen trotzdem.

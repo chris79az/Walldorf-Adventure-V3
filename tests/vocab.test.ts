@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {answer,ask,choose,currentQuestion,empty,leave,letters,offer,parse,pending,prefer,restartRun,spelled,standing,units,type Learning,type Word} from '../packages/vocab-core/index.ts'
+import {answer,ask,choose,currentQuestion,empty,leave,letters,offer,parse,pending,prefer,replay,restartRun,spelled,standing,units,type Entry,type Learning,type Word} from '../packages/vocab-core/index.ts'
 // Erfundene Kapitel- und Schulwörter
 const words:Word[]=[['lamp','Lampe'],['door','Tür'],['lever','Hebel'],['spring','Feder'],['yard','Hof'],['workshop','Werkstatt']].map(([en,de])=>({en:en!,de:de!}))
 const school:Word[]=[{en:'walk',de:'laufen',means:['gehen']},{en:'go',de:'gehen'},{en:'light',de:'Lampe'},{en:'cat',de:'Katze'},{en:'dog',de:'Hund'},{en:'sing',de:'singen'},{en:'jump',de:'springen'}]
@@ -205,4 +205,14 @@ test('feste Ausdrücke stehen neben anderen Ausdrücken, nie neben einem Teil vo
   expect(long.every(o=>o.includes(' '))).toBe(true);expect([...noun].sort()).toEqual(['bus stop','flea market','shop window'])
   expect(long).not.toContain('wait');expect(short).not.toContain('wait for')
  }
+})
+test('aus den Einträgen entsteht genau derselbe Lernstand, auch von zwei Geräten',()=>{
+ let l=empty(),n=0;const log:Entry[]=[]
+ for(let d=0;d<12;d++)for(const what of [{kind:'practice',unit:'test-bereich'},{kind:'word',en:'door'},{kind:'free'}] as const){
+  const now=NOW+d*DAY+n*60000;l=offer(restartRun(l,C),C,what,src(now))
+  while(pending(l,C)){const r=answer(l,C,n++%4?right(l):currentQuestion(l,C)!.letters?right(l).split('').reverse().join(''):wrong(l),now+n)!;l=r.learning;log.push(r.entry)}
+ }
+ expect(l.xp).toBeGreaterThan(300);expect(replay(l,log)).toEqual(l)
+ // Die Reihenfolge der Übertragung spielt keine Rolle, offene Fragen und Unit bleiben.
+ const open=offer(prefer(l,'Unit A'),C,{kind:'free'},src(NOW+99*DAY));expect(replay(open,[...log.filter((_,i)=>i%2),...log.filter((_,i)=>!(i%2))])).toEqual(open)
 })

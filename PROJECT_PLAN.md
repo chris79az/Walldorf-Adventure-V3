@@ -49,7 +49,7 @@ Vorhandenen Helfer auf Geometrie beschränken. Import, Platzierung und Export oh
 **Geteilt, LOS für Teil 1 am 22.12.2026.** Jeder Teil braucht ein eigenes LOS.
 
 - **Teil 1 · Vokabeln:** „Kurz üben“ mit fünf Wörtern, Wortfragen im Spielfluss und XP. Lernstand vorerst nur im Browser. Kommt mit Christophs Zustimmung vor dem wiederholten Nachweis aus 03. Gebaut am 22.12.2026, Abnahme auf dem iPhone offen. Dazu Unit-Auswahl und Stand je Wort, LOS am 22.12.2026, 16:16 Uhr.
-- **Teil 2 · Profile und Datenbank:** Namensauswahl, Lernstand je Kind auf dem Server. Keine Übernahme alter Daten. Die drei offenen Fragen sind seit dem 23.12.2026 beantwortet, der Bau wartet auf das LOS. Erst Testdaten, für echte Daten ein eigenes LOS. Entwurf: [PLAN_PROFILE_DATENBANK.md](docs/PLAN_PROFILE_DATENBANK.md).
+- **Teil 2 · Profile und Datenbank, fertig:** Passwort, Namen, Lernstand und Spielstand je Kind auf dem Server. LOS und Umsetzung am 23.12.2026. Keine Übernahme alter Daten. Einzelheiten: [PLAN_PROFILE_DATENBANK.md](docs/PLAN_PROFILE_DATENBANK.md).
 - **Teil 3 · Wörter selbst legen, fertig:** Neue Wörter weiter mit drei Antworten. Beim Wiederholen legt der Spieler das Wort aus Buchstaben. LOS und Umsetzung am 23.12.2026.
 - **Teil 4 · Aussprache:** Jedes englische Wort lässt sich anhören. Christoph hat am 23.12.2026 entschieden: erst in der nächsten Version, nicht zusammen mit dem nächsten Kapitel.
 

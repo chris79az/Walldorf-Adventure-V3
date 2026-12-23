@@ -18,7 +18,8 @@ const core=(s:State)=>({room:s.room,flags:[...s.flags].sort(),locations:s.locati
 export class Player{
  errors:string[]=[]
  height=0
- constructor(readonly page:Page,readonly c:Loaded){
+ // name: Spieler vom Server. Sein Stand liegt unter eigenen Schlüsseln.
+ constructor(readonly page:Page,readonly c:Loaded,readonly name=''){
   page.on('pageerror',e=>this.errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))this.errors.push(m.text())})
  }
@@ -35,10 +36,10 @@ export class Player{
  async ready(){await expect(this.page.locator('html')).toHaveAttribute('data-ready','1');await this.page.waitForTimeout(60)}
  stage=()=>this.page.locator('#stage').evaluate(e=>Math.round(e.getBoundingClientRect().height))
  state=async():Promise<State|undefined>=>{
-  const raw=await this.page.evaluate(k=>localStorage.getItem(k),this.key+this.c.logic.id)
+  const raw=await this.page.evaluate(k=>localStorage.getItem(k),this.key+this.c.logic.id+this.name)
   return raw?restore(raw,this.c.chapter):undefined
  }
- learned=async():Promise<Learning|undefined>=>{const raw=await this.page.evaluate(()=>localStorage.getItem('walldorf.v3-lernen'));return raw?parse(raw):undefined}
+ learned=async():Promise<Learning|undefined>=>{const raw=await this.page.evaluate(k=>localStorage.getItem(k),'walldorf.v3-lernen'+this.name);return raw?parse(raw):undefined}
  async tapAt(x:number,y:number){await this.page.touchscreen.tap(x,y)}
  // Tippt nur, was dort wirklich obenauf liegt. Verdeckte Knöpfe fallen so auf.
  async tap(selector:string,text?:string){

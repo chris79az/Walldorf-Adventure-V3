@@ -1,5 +1,6 @@
 import {assemble,type Loaded} from '../schema/v2.ts'
 import type {Word} from '../vocab-core/index.ts'
+import {wordsKey} from './store.ts'
 // Kapitel und Figuren werden allein über ihre Ordner gefunden.
 type Files=Record<string,unknown>
 const logic=import.meta.glob('../../content/chapters/*/chapter_logic.json',{eager:true,import:'default'}) as Files
@@ -23,8 +24,9 @@ export const raw=(id:string)=>structuredClone({logic:logic[root+'chapters/'+id+'
  geometry:geometry[root+'chapters/'+id+'/scene_geometry.json']})
 export const chapterImages=(id:string)=>Object.keys(media).filter(p=>p.startsWith(root+'chapters/'+id+'/'))
  .map(p=>p.slice((root+'chapters/'+id+'/').length))
-// Schulwörter kommen erst beim Bauen dazu. Ohne sie reichen die Wörter des Kapitels.
-export const schoolWords=(Object.values(import.meta.glob('../../content/privat/schulwoerter.json',{eager:true,import:'default'}))[0]??[]) as Word[]
+// Schulwörter kommen aus der Datenbank, zuletzt gelesen beim Start. Sonst gilt die Liste vom Bauen, ohne beide reichen die Wörter des Kapitels.
+const fromServer=()=>{try{return (JSON.parse(localStorage.getItem(wordsKey)??'null') as {list?:Word[]}|null)?.list}catch{return undefined}}
+export const schoolWords=fromServer()??(Object.values(import.meta.glob('../../content/privat/schulwoerter.json',{eager:true,import:'default'}))[0]??[]) as Word[]
 export function load(id:string):Loaded{
  const dir=root+'chapters/'+id+'/'
  if(!logic[dir+'chapter_logic.json'])throw Error('Kapitel nicht gefunden: '+id)

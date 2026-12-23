@@ -310,8 +310,8 @@ Nach jedem Paket wird angehalten. Ohne Christophs Freigabe beginnt das nächste 
 ## B9 Testadresse
 
 - Cloudflare-Worker `walldorf-abenteuer` seit dem 22.12.2026. `walldorf-claude-03a` bleibt als vorheriger Stand unverändert stehen, ebenso alle übrigen Worker.
-- Seit dem 22.12.2026 ohne Passwort, auf Christophs Anweisung. Jeder mit dem Link kommt hinein, Suchmaschinen sollen die Seite nicht aufnehmen. Mit `OFFEN` in `tools/preview/wrangler.jsonc` lässt sich der Schutz wieder einschalten.
-- Enthält nur das Spiel, keine Datenbank und keine echten Daten
+- Seit dem 23.12.2026 wieder mit Passwort, weil jetzt Lernstände der Kinder gespeichert werden. Suchmaschinen sollen die Seite nicht aufnehmen.
+- Enthält das Spiel und die Datenbank `walldorf-abenteuer` (Cloudflare D1, Speicherort EU). Namen und Lernstände stehen nur dort, nie im Repo
 - Wird schon für den frühen Safari-Test genutzt, nicht erst zur Abnahme
 
 ## B10 Reihenfolge und Aufwand

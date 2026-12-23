@@ -4,7 +4,8 @@ import {applies,barred,current,standId} from '../schema/v2.ts'
 import {answer,currentQuestion,empty,leave,offer,parse,pending,prefer,restartRun,standing,units,worth,type Learning,type Word} from '../vocab-core/index.ts'
 import {first as home,chapterImage,characterImage,load,schoolWords,series} from './load.ts'
 import {createScene,type Visible} from './scene.ts'
-import {lastKey,learnKey,open,storeKey} from './store.ts'
+import {choose as pickPlayer,lastKey,learnKey,open,own,storeKey,who} from './store.ts'
+import {clash,listen,record,settle,status,sync,touch,touchUnit} from './sync.ts'
 
 const el=(s:string)=>document.querySelector<HTMLElement>(s)!
 const stage=document.querySelector<SVGSVGElement>('#stage')!
@@ -38,7 +39,7 @@ function recall(){
 }
 function learn(next:Learning){
  learned=next
- if(learnSafe)try{localStorage.setItem(learnKey,JSON.stringify(next))}catch{learnSafe=false}
+ if(learnSafe)try{localStorage.setItem(learnKey,JSON.stringify(next));touch(logic.id)}catch{learnSafe=false}
 }
 recall()
 // Beginnt das Abenteuer neu, beginnen auch seine Fragen neu.
@@ -82,7 +83,7 @@ function arrive(){
  const at=geo.entries.find(e=>e.id===state.point)?.at??geo.placements.find(p=>standId(p.object)===state.point)?.stand
  scene.place(at??geo.entries[0]!.at)
 }
-function persist(){if(safe)try{localStorage.setItem(storeKey(logic.id),save(state))}catch{safe=false}}
+function persist(){if(safe)try{localStorage.setItem(storeKey(logic.id),save(state));touch(logic.id)}catch{safe=false}}
 
 function button(parent:HTMLElement,text:string,click:()=>void,icon=''){
  const b=document.createElement('button')
@@ -200,7 +201,7 @@ function train(unit=lesson()??'',story=false){
  more=()=>train(unit,story)
  // Der Stand muss gespeichert sein, damit die Übung Neuladen und einen zweiten Tab übersteht.
  persist();recall()
- if(!story)learn(prefer(learned,unit))
+ if(!story&&(learned.unit??'')!==unit){learn(prefer(learned,unit));touchUnit()}
  learn(offer(learned,logic.id,{kind:'free',...(unit?{unit}:{})},{words:known(),school:story?[]:schoolWords,now:Date.now()}))
  controls();practice()
 }
@@ -407,7 +408,7 @@ const verdict=(r:{ok:boolean;xp:number;already:boolean;question:{de:string;en:st
 function attempted(text:string,en:string){
  recall()
  const r=currentQuestion(learned,logic.id)?.en===en?answer(learned,logic.id,text,Date.now()):undefined
- if(r)learn(r.learning)
+ if(r){learn(r.learning);record(r.entry)}
  return r?.result
 }
 function guess(text:string,en:string){
@@ -509,9 +510,28 @@ function panel(title:string,text:string,close='Schließen'){
  hush(modal)
  return (label:string,click:()=>void,last=false)=>{const x=button(modal,label,click);if(!last)modal.insertBefore(x,b)}
 }
-const saved=()=>panel('Spielstand',(!learnSafe?'XP und gelernte Wörter gelten nur, bis du das Spiel schließt. ':'')+(safe?'Dein Stand wird nach jedem Schritt in diesem Browser gespeichert. ':'Dieser Stand wird nicht gespeichert. ')
+const saved=()=>panel('Spielstand',(!learnSafe?'XP und gelernte Wörter gelten nur, bis du das Spiel schließt. ':'')+(!safe?'Dieser Stand wird nicht gespeichert. ':who?backup():'Dein Stand wird nach jedem Schritt in diesem Browser gespeichert. ')
  +'Fortschritt: '+el('#progress').textContent+' · '+learned.xp+' XP')
+const backup=()=>({gesichert:'Dein Stand ist gesichert und gilt auf jedem Gerät. ',unterwegs:'Dein Stand ist auf diesem Gerät gespeichert und wird gerade gesichert. '}[status() as string]
+ ??'Gerade keine Verbindung. Dein Stand ist auf diesem Gerät gespeichert und wird später gesichert. ')
 const team=()=>panel('Multiplayer','Du spielst allein. Gemeinsam spielen kommt nach der ersten Version.')
+// Wer spielt, steht oben. Dort wechselt man auch den Spieler.
+const me=()=>panel('Du spielst als '+who!.name,backup())('Spieler wechseln',async()=>{
+ await Promise.race([sync(),new Promise(done=>setTimeout(done,3000))]);pickPlayer();location.assign('/')
+})
+// Auf zwei Geräten getrennt weitergespielt: Der Spieler entscheidet, welcher Stand gilt. XP und Wörter zählen von beiden.
+let later=false
+function divided(){
+ const add=panel('Zwei Spielstände','Dieses Kapitel wurde auch auf einem anderen Gerät weitergespielt. Welcher Stand soll gelten? XP und Wörter behältst du von beiden.','Später entscheiden')
+ later=true
+ add('Diesen hier behalten',()=>{settle(logic.id,true);modal.close()})
+ add('Den vom anderen Gerät nehmen',()=>{settle(logic.id,false);location.reload()})
+}
+listen(news=>{
+ if(news.chapters.includes(logic.id))return location.reload()
+ if(news.learned){recall();controls()}
+ if(clash(logic.id)&&started&&!later&&!modal.open)divided()
+})
 async function restart(){
  state=start(chapter);safe=true;recall();learn(restartRun(learned,logic.id));persist();waiting=[];ended=false
  modal.close()
@@ -553,7 +573,8 @@ for(const [v,icon] of Object.entries(buttons))button(el('#actions'),cap(v),()=>c
 for(const [t,icon] of Object.entries(tabs))button(el('#tabs'),t,()=>change(t as Tab),icon).dataset.key=t
 button(el('footer'),'Spielstand',saved,'save');button(el('footer'),'Hinweise',hint,'hint')
 button(el('footer'),'Multiplayer',team,'team');button(el('footer'),'Einstellungen',settings,'settings')
-el('#solo').onclick=team;el('#chapter').onclick=chapters;el('#settings').onclick=settings
+el('#solo').onclick=who?me:team;if(who)el('#solo').lastChild!.textContent=who.name
+el('#chapter').onclick=chapters;el('#settings').onclick=settings
 el('#line').onclick=dismiss
 el('#show').onclick=reveal
 el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'&&l.textContent?.trim()?'visible':'hidden';mark()}
@@ -574,7 +595,7 @@ function begin(explain:boolean){
  speak(logic.intro)
 }
 arrive();paint()
-const explained='walldorf.v3.bedienung'
+const explained=own('walldorf.v3.bedienung')
 let unknown=true,started=false
 try{unknown=!localStorage.getItem(explained);localStorage.setItem(explained,'1')}catch{/* ohne Speicher jedes Mal erklären */}
 void ready(state.room).then(()=>{
@@ -585,7 +606,8 @@ void ready(state.room).then(()=>{
  else if(exercise()?.kind==='word')busy();else tell(advice())
  if(exercise()?.kind==='practice'&&!optional())remember()
  const notes=[stored.note,learnSafe?'':'Dein Lernstand lässt sich gerade nicht lesen oder speichern. Er bleibt unverändert, neue XP gelten nur bis zum Schließen.'].filter(Boolean)
- if(notes.length)panel('Spielstand',notes.join(' '))
+ if(clash(logic.id))divided()
+ else if(notes.length)panel('Spielstand',notes.join(' '))
  else if(state.finished&&!exercise())finale()
  else if(exercise()?.kind==='practice')practice()
  else proceed()

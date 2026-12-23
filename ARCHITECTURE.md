@@ -30,8 +30,8 @@ Entfällt seit dem 23.12.2026, siehe „Altstände“ in REQUIREMENTS.md. V3 sta
 | packages/schema | Zod ist die Quelle für Typen und exportiertes JSON-Schema. Struktur, IDs, Referenzen, Medien, Koordinaten und Übergänge prüfen. |
 | packages/adventure-core | Reines TypeScript. resolveCommand(state, chapter, command) liefert Folgezustand und Ereignisse. Gleiche Eingabe ergibt gleiches Ergebnis. Kein DOM, Netz, Zufall oder Zugriff auf die Uhr. Solver verwendet dieselben Regeln. |
 | packages/web-client | Vite, HTML/CSS, SVG. Übersetzt Touch und Maus in Befehle und zeichnet Zustand und Ereignisse. Kein eigener Rätselstand. |
-| packages/vocab-core | Wählt Wörter, erzeugt eindeutige Antworten, bewertet, führt Lernkasten und XP. Reine Funktionen, Uhr und Zufall kommen von außen. Keine Schreibrechte am Abenteuerstand. Der Lernstand liegt getrennt vom Spielstand im Browser (`walldorf.v3-lernen`), bis Paket 04 Teil 2 den Server anbindet. |
-| packages/backend | Cloudflare Worker authentifiziert und prüft Mitgliedschaft. Ein Durable Object je Sitzung serialisiert Spielzüge und speichert den gültigen Snapshot dauerhaft. D1 ist das geplante Ziel für Familien, Profile, Wörter, Units, Versuche und Lernstatistik. |
+| packages/vocab-core | Wählt Wörter, erzeugt eindeutige Antworten, bewertet, führt Lernkasten und XP. Reine Funktionen, Uhr und Zufall kommen von außen. Keine Schreibrechte am Abenteuerstand. Der Lernstand liegt getrennt vom Spielstand im Browser (`walldorf.v3-lernen`). `replay` rechnet ihn aus den einzelnen Antworten neu. |
+| packages/backend | Cloudflare Worker mit eigener D1-Datenbank. `gate.ts` ist der Zugang mit gemeinsamem Passwort, `api.ts` der Abgleich, `db.ts` die Tabellen. `index.ts` exportiert nur den Server, mehr erlaubt Cloudflare dort nicht. Prüft jede Eingabe, kennt keine Rätselregeln. Durable Objects erst mit Multiplayer. |
 
 ### Inhaltsschnittstelle
 ### Entwicklungsumgebung 03A–03C · Zielarchitektur
@@ -136,6 +136,17 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 **Spielstand.** Ein Schnappschuss je Kapitel unter `walldorf.v3.<kapitel-id>` im Browser, gespeichert nach jedem gültigen Zug. Einen Stand der vorigen Fassung übernimmt `store.ts` nach den Angaben in `previous`. Passt er zu keiner bekannten Fassung, bleibt er liegen und das neue Spiel wird nicht gespeichert. `previous` im Kapitel erlaubt die Übernahme älterer Stände, auch dabei bleibt das Original erhalten.
 
 **Lernstand.** `walldorf.v3-lernen` gilt für alle Kapitel und enthält auch die gewählte Unit (`unit`). Units kommen aus dem Feld `unit` der Schulwörter, eine neue Unit braucht keine Programmänderung. `content/import.mjs` übernimmt die Liste aus dem ersten Repo, `content/schulwoerter-korrektur.json` macht mehrdeutige Einträge eindeutig und hält Verwechselbares auseinander.
+
+**Spieler und Abgleich.** Auf dem Gerät hat jeder Name eigene Schlüssel, Endung `@<Kennung>` (`store.ts`). Gespielt wird immer mit dem Stand auf dem Gerät, `sync.ts` gleicht nebenher über `POST /api/stand` ab: nach jeder Änderung, beim Weglegen, beim Zurückkommen und sobald wieder Netz da ist.
+- **Antworten** sind Einträge mit eindeutiger Nummer vom Gerät. Der Server nimmt jede nur einmal an. Kommt von einem anderen Gerät etwas dazu, rechnet `replay` XP und Lernkasten aus allen Einträgen neu. XP stehen deshalb nirgends extra in der Datenbank.
+- **Spielstände** tragen eine Fassungsnummer. Der Server nimmt einen Stand nur an, wenn er auf der letzten Fassung aufbaut oder die letzte vom selben Gerät kam. Sonst fragt das Spiel, welcher Stand gelten soll. Offene Fragen des Kapitels reisen mit.
+- **Schulwörter** gehen beim Bauen als `schulwoerter.json` mit, der Server übernimmt Änderungen in die Tabelle `words`. Wörter aus anderer Quelle (`source`) bleiben dabei unberührt.
+- Ohne Server, etwa in `npm run ui:dev`, spielt man ohne Namen wie bisher.
+- Ein Neustart ganz ohne Netz geht nicht, die Seite selbst kommt aus dem Internet.
+
+**Zugang.** Das Passwort liegt nur als gesalzener Prüfwert in der Datenbank. Festgelegt wird es über `/einrichten?code=…`. Der Code steht einmalig in `meta` unter `einrichten` und ist nach Gebrauch weg. Ein neues Passwort meldet alle Geräte ab. Nach 20 falschen Versuchen ist die Anmeldung zehn Minuten gesperrt, angemeldete Geräte spielen weiter.
+
+**Lokal mit Datenbank.** `npm run server` startet das ganze Spiel auf dem eigenen Rechner mit SQLite aus Node. `tests/geraete.spec.ts` spielt damit auf zwei Geräten, ohne Netz und mit getrennten Ständen.
 
 **Wort legen.** Beim Anlegen einer Übung bekommt eine Frage das freiwillige Feld `letters` mit den gemischten Buchstaben, wenn das Wort zuletzt richtig war. Fehlt es, stehen drei Antworten da. So bleiben ältere Lernstände gültig, und Neuladen zeigt dieselbe Aufgabe. Die Oberfläche hält nur, was gerade gelegt ist.
 

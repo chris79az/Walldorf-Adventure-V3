@@ -1,6 +1,6 @@
 # Plan · Profile und Datenbank (Paket 04, Teil 2)
 
-**Stand 22.12.2026 · Nur ein Plan, nichts davon ist gebaut.** Umsetzung erst nach Christophs LOS. Grundlagen: [ARCHITECTURE.md](../ARCHITECTURE.md), [REQUIREMENTS.md](../REQUIREMENTS.md).
+**Gebaut am 23.12.2026, beide Schritte.** Wie es funktioniert, steht in [ARCHITECTURE.md](../ARCHITECTURE.md) unter „Spieler und Abgleich“ und „Zugang“.
 
 ## Was die Kinder merken
 
@@ -15,12 +15,12 @@ Eine eigene Datenbank für V3 (Cloudflare D1). Das alte Spiel und seine Daten bl
 | Tabelle | Inhalt |
 |---|---|
 | `players` | Kennung, angezeigter Name, angelegt am |
-| `words` | Englisch, Deutsch, weitere Bedeutungen, Unit, Buch, für alle Kinder gleich, entfernt am |
+| `words` | Englisch, Deutsch, weitere Bedeutungen, Unit, Quelle, für alle Kinder gleich, entfernt am |
 | `answers` | jede Antwort: Kind, Wort, richtig, Art, Kapitel, Zeitpunkt, eindeutige Nummer |
-| `progress` | je Kind und Wort: gesehen, richtig, falsch, Lernkasten, zuletzt, fällig |
+| `meta` | Prüfwert des Passworts, Fassung der Tabellen und der Wortliste |
 | `saves` | je Kind und Kapitel: Abenteuerstand und Fassung |
 
-XP werden aus `answers` berechnet und nicht getrennt gezählt. So können sie nie auseinanderlaufen. Die eindeutige Nummer verhindert, dass eine Antwort nach einem Netzfehler doppelt zählt.
+XP und Lernkasten werden aus `answers` berechnet und nicht getrennt gezählt. Eine eigene Tabelle `progress` gibt es deshalb nicht. So können sie nie auseinanderlaufen. Die eindeutige Nummer verhindert, dass eine Antwort nach einem Netzfehler doppelt zählt.
 
 ## Schritte, jeder mit eigener Prüfung
 
@@ -34,9 +34,9 @@ Die Elternansicht mit PIN bleibt in Paket 05.
 ## Regeln
 
 - Alle beginnen bei null. Es gibt keinen Lernfortschritt, der übernommen werden müsste (Christoph, 23.12.2026).
-- Zwei Geräte gleichzeitig: Antworten werden zusammengezählt. Beim Abenteuerstand gilt der neuere, vorher fragt das Spiel nach.
+- Zwei Geräte gleichzeitig: Antworten werden zusammengezählt. Beim Abenteuerstand fragt das Spiel, welcher gelten soll.
 - Echte Namen, Wörter und Daten kommen nie ins öffentliche Repo, auch nicht in Tests.
-- Die Namenswahl ist kein Schutz: Wer die Adresse kennt, kann jeden Namen wählen. So ist es entschieden. Die Testadresse ist seit dem 22.12.2026 ohne Passwort offen. Vor echten Daten der Kinder kommt ein gemeinsames Passwort davor.
+- Die Namenswahl ist kein Schutz: Wer das gemeinsame Passwort kennt, kann jeden Namen wählen. So ist es entschieden.
 
 ## Entschieden von Christoph am 23.12.2026
 

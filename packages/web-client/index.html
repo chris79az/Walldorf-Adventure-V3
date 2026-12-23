@@ -19,7 +19,8 @@
   }
   addEventListener('error',function(e){show(e.message||('Datei fehlt: '+(e.target&&(e.target.src||e.target.href))))},true)
   addEventListener('unhandledrejection',function(e){show(String(e.reason))})
-  setTimeout(function(){show('Zeitüberschreitung · '+navigator.userAgent)},15000)
+  // Wer noch seinen Namen aussucht oder kein Netz hat, darf sich Zeit lassen.
+  setTimeout(function late(){if(document.documentElement.dataset.wait)setTimeout(late,15000);else show('Zeitüberschreitung · '+navigator.userAgent)},15000)
  })()
  </script>
 </head>
@@ -50,5 +51,5 @@
 <footer></footer>
 </main>
 <dialog tabindex="-1"></dialog>
-<script type="module" src="./app.ts"></script>
+<script type="module" src="./start.ts"></script>
 </body></html>
