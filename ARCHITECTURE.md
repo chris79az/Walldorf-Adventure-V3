@@ -12,11 +12,11 @@ Stichtag 21.12.2026. Nur chris79az/walldorf-adventure. [main](https://github.com
 | school_files / player | Hash und Zeitpunkt als Importnachweis behandeln. Kein Lernfortschritt. |
 | answers / id | Spieler, Wort, Ergebnis, Eingabe, Level und Zeit nur nach geprüfter Zuordnung importieren. Eindeutiger Herkunftsschlüssel je Quelle und Datensatz. |
 | progress / player + word | seen, ok, bad, box, last, due erhalten. Nicht zusätzlich aus bereits verbuchten Antworten aufaddieren. |
-| saves / player + episode | Alte Spielstände übernehmen. Versionierten Konverter für Profil, Kapitel, Raum, Gegenstände und Fortschritt vorsehen. Konvertierten Snapshot validieren und probeweise laden. Bei Mehrdeutigkeit anhalten und Christoph fragen. Niemals das Original löschen oder überschreiben. |
+| saves / player + episode | Wird nicht übernommen, entschieden am 23.12.2026. Original weder löschen noch überschreiben. |
 | Elternzugang | Im Worker als Secret PARENT_PIN_HASH referenziert. Keine PIN-Tabelle übernehmen. V3 erhält getrennte Einrichtung je Familie. |
 
-### Migrationsprüfung in 04
-Zuerst isolierter Test mit synthetischen Profilen. Vor Echtdatenübernahme autorisierten Export und Sicherung prüfen. Kein Schreibzugriff auf die Quelle. Profilzuordnung, verwaiste Schlüssel, Löschmarkierungen, Unit-Summen, Antworten und Lernzähler je Profil vergleichen. Zweiter Import muss ohne Duplikate bleiben. Bei Abweichung abbrechen, Testziel verwerfen und Ursache klären. Keine automatische Übernahme persönlicher Daten.
+### Keine Migration
+Entfällt seit dem 23.12.2026, siehe „Altstände“ in REQUIREMENTS.md. V3 startet mit einer leeren eigenen Datenbank. Kein Zugriff auf die Daten des ersten Spiels.
 
 ## Inhalte und Design
 - [Manifest](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/environments.json) führt signal, ecuador, doener, pause, demo-fundbuero, demo-sap-zap, pruef-koffer, pruef-kiste und zap-koffer. Signal und Ecuador bleiben spätere Geschichten. Nur ZAP ist Referenzkapitel. Andere Inhalte bleiben erhalten.
@@ -97,7 +97,7 @@ Der Einstieg liegt in [packages/adventure-core/index.ts](packages/adventure-core
 
 Ein gültiger Zug liefert eine neue Zustandskopie mit erhöhter Zugnummer. Ereignisse für Laufweg, Eingang, Übergabe, Text, Übung und Abschluss werden als Daten ausgegeben. practice meldet den Anlass an die spätere Lernintegration. Erst nach fünf Antworten darf diese den nächsten Spielabschnitt zeigen. Die Auswertung selbst gehört zu 04.
 
-save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt weder die Persistenz noch die spätere Altstandskonvertierung.
+save erzeugt einen JSON-Snapshot, restore prüft Version, Kapitel, Revision, Raum, Wegpunkt, Objektorte, Flags, Dialog, Abschluss und Zugnummer. Keine automatische Rücksetzung bei Fehlern. Das Format speichert keine Eingabeentwürfe. Der Snapshot ist ein Datenaustauschformat und ersetzt nicht die Persistenz.
 
 ### Automatische Durchspielprüfung
 `npm run pruefen` spielt alle Kapitel durch, `npm run pruefen -- content/chapters/<id>` ein einzelnes. Je Kapitel entsteht ein Bericht in `dist/pruefbericht`, dazu `dist/chapter.schema.json`. Rot beendet den Befehl mit Fehler. `npm run check` führt Typprüfung, Tests und Prüfer aus.

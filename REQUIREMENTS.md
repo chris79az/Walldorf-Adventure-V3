@@ -138,7 +138,7 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Am Computer und quer gehalten passt alles ohne Rollen ins Fenster.
 
 ### Altstände
-Alte Spielstände übernehmen. Eindeutige Zuordnungen verlustfrei konvertieren und prüfen. Bei unklarer Zuordnung von Profil, Kapitel oder Fortschritt Christoph fragen. Bis zur Klärung Original erhalten, weder löschen noch überschreiben oder neu starten.
+Entfällt. Christoph am 23.12.2026: Es gibt keinen Lernfortschritt, der umziehen müsste. Alle Spieler beginnen bei null. Das alte Spiel und seine Daten bleiben unberührt.
 
 ## Verbindliche Logikprüfung für jedes Rätsel
 

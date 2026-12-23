@@ -28,14 +28,12 @@ XP werden aus `answers` berechnet und nicht getrennt gezählt. So können sie ni
 |---|---|---|---|
 | 1 | Datenbank und Schnittstelle, Prüfung aller Eingaben auf dem Server | nur erfundene Kinder | mittel |
 | 2 | Namensauswahl im Spiel, Abgleich mit dem Browser, Verhalten ohne Netz | nur erfundene Kinder | mittel |
-| 3 | Übernahme proben: alte Daten nur lesen, sichern, in eine Testkopie einspielen, Summen je Kind vergleichen | **eigenes LOS** | mittel |
-| 4 | Echte Übernahme. Bei jeder Abweichung Abbruch. Im Original wird nichts geändert oder gelöscht | **eigenes LOS** | klein |
 
 Die Elternansicht mit PIN bleibt in Paket 05.
 
 ## Regeln
 
-- Der jetzige Lernstand im Browser (`walldorf.v3-lernen`) wird beim ersten Anmelden dem gewählten Namen gutgeschrieben, einmalig.
+- Alle beginnen bei null. Es gibt keinen Lernfortschritt, der übernommen werden müsste (Christoph, 23.12.2026).
 - Zwei Geräte gleichzeitig: Antworten werden zusammengezählt. Beim Abenteuerstand gilt der neuere, vorher fragt das Spiel nach.
 - Echte Namen, Wörter und Daten kommen nie ins öffentliche Repo, auch nicht in Tests.
 - Die Namenswahl ist kein Schutz: Wer die Adresse kennt, kann jeden Namen wählen. So ist es entschieden. Die Testadresse ist seit dem 22.12.2026 ohne Passwort offen. Vor echten Daten der Kinder kommt ein gemeinsames Passwort davor.
