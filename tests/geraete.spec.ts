@@ -80,6 +80,6 @@ test('Namen aussuchen: passt auf jedes Handy, lässt sich nicht wegdrücken und 
   for(const name of ['Test 1','Test 9']){const b=page.getByRole('button',{name,exact:true});await b.scrollIntoViewIfNeeded();await expect(b).toBeInViewport({ratio:1})}
  }
  await page.keyboard.press('Escape');await page.keyboard.press('Escape');await expect(page.locator('dialog h2')).toHaveText('Wer spielt?')
- await page.waitForTimeout(16000);await expect(page.locator('#boot')).not.toContainText('konnte nicht starten')
+ await page.waitForTimeout(16000);await expect(page.locator('#boot')).not.toContainText('Zeitüberschreitung')
  await page.getByRole('button',{name:'Test 7',exact:true}).tap();await p.ready();expect(p.errors).toEqual([])
 })
