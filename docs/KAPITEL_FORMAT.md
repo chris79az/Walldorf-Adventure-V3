@@ -83,7 +83,7 @@ Fehlt ein passendes Bild, melden. Nicht mit einem unpassenden bauen.
 
 Ein `item` ohne Regel für `nehmen` ist erlaubt. Dann erklärt `answers.nehmen`, warum es liegen bleibt. Steckt etwas in einer Kulisse, etwa einer Tasche oder Schublade, darf `nehmen` auch auf die Kulisse zielen und den Gegenstand ins Inventar legen.
 
-**`states`** ändern das Aussehen. Der erste Eintrag, dessen `when` zutrifft, gilt. Ein letzter Eintrag mit `{}` gilt immer. So kann ein Objekt auch ganz aus Zustandsbildern bestehen, ohne im Hintergrund gemalt zu sein. Bild, Trefferfläche und goldenes Zeichen dazu stehen in der Geometrie.
+**`states`** ändern das Aussehen. Der erste Eintrag, dessen `when` zutrifft, gilt. Ein letzter Eintrag mit `{}` gilt immer. So kann ein Objekt auch ganz aus Zustandsbildern bestehen, ohne im Hintergrund gemalt zu sein. Wechselt eine Person oder ein Ding Platz und Haltung, zwei Objekte mit je einem `visibleIf` anlegen und beim Wechsel den einen Zustand mit `clear` zurücknehmen, den anderen mit `flag` setzen. Bild, Trefferfläche und goldenes Zeichen dazu stehen in der Geometrie.
 
 ## 3. Aktionen
 
@@ -172,6 +172,7 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - Drei der fünf Wörter kommen aus dem Kapitel, zwei aus den Schulwörtern. Hat der Spieler eine Unit gewählt, kommen sie von dort.
 - „Kurz üben“ wartet, bis der Text gelesen und weggetippt ist.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
+- „Kurz üben“ darf mit dem letzten Schritt zusammenfallen. Danach öffnet sich der Abschluss sofort.
 - „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst, dazu immer ein neues Schulwort.
 - Im Reiter Vokabeln übt der Spieler mit „Jetzt üben“ freiwillig, so oft er will. Dafür ist im Kapitel nichts nötig.
 

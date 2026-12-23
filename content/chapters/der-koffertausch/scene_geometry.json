@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "chapter": "der-koffertausch",
+  "scenes": [
+    {
+      "id": "vorplatz",
+      "background": "assets/privat/vorplatz.webp",
+      "size": [1000, 1000],
+      "label": true,
+      "perspective": [{"y": 600, "pxPerCm": 0.84}, {"y": 960, "pxPerCm": 2.2}],
+      "walkable": [[[110, 592], [320, 592], [320, 655], [990, 655], [990, 975], [10, 975], [10, 650], [110, 650]]],
+      "obstacles": [[[203, 634], [224, 634], [224, 648], [203, 648]], [[278, 634], [299, 634], [299, 648], [278, 648]]],
+      "surfaces": [],
+      "entries": [{"id": "ankunft", "at": [440, 850]}, {"id": "glastuer", "at": [165, 665]}],
+      "foreground": [
+        {"base": 644, "polygon": [[207, 570], [220, 570], [220, 644], [207, 644]]},
+        {"base": 644, "polygon": [[282, 570], [295, 570], [295, 642], [282, 642]]}
+      ],
+      "placements": [
+        {
+          "object": "eingang",
+          "hotspot": [[100, 405], [280, 405], [280, 582], [100, 582]],
+          "marker": [190, 430],
+          "stand": [165, 665]
+        },
+        {
+          "object": "auto",
+          "hotspot": [
+            [330, 540],
+            [400, 512],
+            [485, 500],
+            [530, 455],
+            [790, 455],
+            [835, 520],
+            [835, 612],
+            [780, 636],
+            [395, 636],
+            [332, 605]
+          ],
+          "marker": [470, 520],
+          "stand": [480, 700]
+        },
+        {
+          "object": "alex",
+          "at": [690, 800],
+          "facing": "left",
+          "blocks": [[650, 788], [730, 788], [730, 812], [650, 812]],
+          "hotspot": [[635, 530], [745, 530], [745, 805], [635, 805]],
+          "marker": [690, 498],
+          "stand": [570, 815]
+        }
+      ]
+    },
+    {
+      "id": "halle",
+      "background": "assets/halle.webp",
+      "size": [1000, 1000],
+      "label": true,
+      "perspective": [{"y": 560, "pxPerCm": 1.65}, {"y": 930, "pxPerCm": 2.6}],
+      "walkable": [[[10, 660], [200, 600], [365, 585], [620, 585], [660, 610], [990, 610], [990, 940], [10, 940]]],
+      "obstacles": [],
+      "surfaces": [
+        {"id": "regal-oben", "pxPerCm": 1.65, "polygon": [[376, 230], [608, 230], [608, 249], [376, 249]]},
+        {"id": "regal-mitte", "pxPerCm": 1.65, "polygon": [[376, 389], [608, 389], [608, 408], [376, 408]]},
+        {"id": "boden", "polygon": [[360, 590], [985, 615], [985, 800], [360, 800]]}
+      ],
+      "entries": [{"id": "tuer", "at": [150, 800]}],
+      "foreground": [],
+      "placements": [
+        {
+          "object": "studio",
+          "hotspot": [[655, 262], [712, 262], [712, 500], [655, 500]],
+          "marker": [684, 285],
+          "stand": [700, 640]
+        },
+        {
+          "object": "rad",
+          "hotspot": [[225, 400], [290, 345], [350, 345], [350, 562], [208, 562]],
+          "marker": [268, 425],
+          "stand": [285, 650]
+        },
+        {
+          "object": "regal",
+          "hotspot": [[356, 228], [628, 228], [628, 564], [356, 564]],
+          "marker": [540, 480],
+          "stand": [495, 625]
+        },
+        {
+          "object": "laufband",
+          "hotspot": [[660, 512], [900, 505], [905, 340], [985, 335], [995, 588], [660, 588]],
+          "marker": [945, 455],
+          "stand": [950, 650]
+        },
+        {
+          "object": "koffer-oben",
+          "image": "assets/privat/koffer-rot.webp",
+          "at": [495, 238],
+          "widthCm": 42,
+          "surface": "regal-oben",
+          "hotspot": [[458, 170], [532, 170], [532, 240], [458, 240]],
+          "marker": [495, 142],
+          "stand": [495, 625]
+        },
+        {
+          "object": "glocke",
+          "image": "assets/privat/glocke.webp",
+          "at": [440, 397],
+          "widthCm": 22,
+          "surface": "regal-mitte",
+          "hotspot": [[415, 352], [465, 352], [465, 402], [415, 402]],
+          "marker": [440, 330],
+          "stand": [440, 625]
+        },
+        {
+          "object": "chani-lauf",
+          "hotspot": [[712, 250], [862, 250], [862, 535], [712, 535]],
+          "marker": [785, 240],
+          "stand": [740, 665],
+          "states": [{"id": "laeuft", "image": "assets/chani-laeuft.webp", "box": [709, 251, 153, 285]}]
+        },
+        {
+          "object": "koffer-rot",
+          "image": "assets/privat/koffer-rot.webp",
+          "at": [400, 650],
+          "widthCm": 42,
+          "surface": "boden",
+          "hotspot": [[358, 565], [442, 565], [442, 653], [358, 653]],
+          "marker": [400, 540],
+          "stand": [310, 690]
+        },
+        {
+          "object": "koffer-gelb",
+          "image": "assets/privat/koffer-gelb.webp",
+          "at": [935, 722],
+          "widthCm": 42,
+          "surface": "boden",
+          "hotspot": [[890, 632], [980, 632], [980, 726], [890, 726]],
+          "marker": [935, 606],
+          "stand": [930, 785]
+        },
+        {
+          "object": "opa",
+          "at": [605, 718],
+          "facing": "left",
+          "blocks": [[565, 706], [645, 706], [645, 730], [565, 730]],
+          "hotspot": [[550, 360], [660, 360], [660, 722], [550, 722]],
+          "marker": [605, 346],
+          "stand": [500, 760]
+        },
+        {
+          "object": "chani",
+          "at": [835, 715],
+          "facing": "left",
+          "blocks": [[795, 703], [875, 703], [875, 727], [795, 727]],
+          "hotspot": [[785, 375], [885, 375], [885, 720], [785, 720]],
+          "marker": [835, 361],
+          "stand": [730, 785]
+        }
+      ]
+    }
+  ]
+}

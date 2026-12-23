@@ -117,7 +117,7 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Mitten im Gespräch oder bei einer Wortfrage sagt die Figur, dass erst die Antwort dran ist.
 - Ein neuer Knopf bricht nicht ab, was die Figur gerade tut. Nur ein neues Ziel ersetzt das alte.
 - Die vier Aktionen sind immer sofort bereit.
-- Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
+- Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Folgt darauf „Kurz üben“, öffnet sich der Abschluss direkt nach dem fünften Wort. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
 - Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
 - Was während „Kurz üben“ angetippt war, übersteht auch ein Neuladen im selben Tab.
 - Nach dem letzten Kapitel steht da, dass es das letzte ist.

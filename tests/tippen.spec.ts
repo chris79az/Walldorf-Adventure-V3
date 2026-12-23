@@ -290,7 +290,9 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   // Abschluss: „weiter“ steht sofort da. Nach „Umsehen“ führt ein Knopf zurück, auch nach dem Reden.
   const last=e.trace(e.goals[0]!).at(-1)!,before=e.states.find(s=>!s.finished&&resolveCommand(s,c.chapter,last).state.finished)!
   await p.open(before);await p.command(last,before);await expect.poll(async()=>(await p.state())!.finished,{timeout:12000}).toBe(true);await p.exercise()
-  if(!await page.locator('dialog[open]').isVisible()){await expect(page.locator('#line')).toHaveClass(/more/);await page.locator('#line').tap()}
+  // Nach einer Übung ganz am Ende öffnet sich der Abschluss von selbst, sonst steht „weiter“ da. Eins von beiden sofort.
+  await expect(page.locator('dialog[open],#line.more').first()).toBeVisible({timeout:1000})
+  if(!await page.locator('dialog[open]').isVisible())await page.locator('#line').tap()
   await expect(page.locator('dialog h2')).toHaveText('Geschafft!',{timeout:1000})
   await p.tap('dialog button','Umsehen');await p.tap('#tray .next')
   const follow=series[series.indexOf(c)+1]

@@ -438,7 +438,8 @@ modal.addEventListener('close',()=>{
  if(!started)return
  if(again&&exercise()?.kind==='practice')return practice()
  const wish=retry;retry=undefined;if(again)forget()
- if(wish)wish();else proceed()
+ // Nach der letzten Übung ist alles gelesen, der Abschluss kommt sofort und vor allem anderen.
+ if(again&&over())finale();else if(wish)wish();else proceed()
 })
 
 function panel(title:string,text:string,close='Schließen'){

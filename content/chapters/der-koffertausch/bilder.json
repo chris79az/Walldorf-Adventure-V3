@@ -1,0 +1,7 @@
+{
+  "assets/privat/vorplatz.webp": "sap-zap/pickup-square.webp",
+  "assets/privat/glocke.webp": "levels/zap-koffer/glocke.webp",
+  "assets/privat/koffer-gelb.webp": "levels/zap-koffer/training.webp",
+  "assets/privat/koffer-rot.webp": "levels/zap-koffer/demo.webp",
+  "assets/privat/zettel.webp": "levels/zap-koffer/zettel.webp"
+}
