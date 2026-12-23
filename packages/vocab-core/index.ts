@@ -8,7 +8,8 @@ export const ROUND=5,CHOICES=3
 // Lernkasten 1 bis 5. Falsch: sofort wieder dran. Richtig: frühestens nach so vielen Tagen.
 const DAYS=[0,0,1,3,8,30]
 
-const question=z.strictObject({en:z.string(),de:z.string(),options:z.array(z.string()).min(2)})
+// letters: gemischte Buchstaben. Dann wird das Wort gelegt statt ausgewählt.
+const question=z.strictObject({en:z.string(),de:z.string(),options:z.array(z.string()).min(2),letters:z.array(z.string()).min(3).optional()})
 const item=z.discriminatedUnion('kind',[
  z.strictObject({kind:z.literal('word'),question}),
  z.strictObject({kind:z.literal('practice'),unit:z.string(),questions:z.array(question).min(1),answers:z.array(z.boolean()),
@@ -56,6 +57,17 @@ export function ask(w:Word,own:Word[],other:Word[],random:()=>number):Question{
  for(const same of [true,false])for(const list of [own,other])for(const v of shuffle(list,random))
   if(taken.length<CHOICES&&(sort(v)===sort(w))===same&&fits(v))taken.push(v)
  return {en:w.en,de:w.de,options:shuffle(taken.map(t=>t.en),random)}
+}
+
+// Ein Wort lässt sich legen, wenn es 3 bis 12 Buchstaben hat. Leerzeichen, Bindestrich und Apostroph stehen schon da.
+export const LAY={min:3,max:12} as const
+const letter=/[A-Za-z]/
+export const spelled=(en:string)=>[...en].filter(c=>letter.test(c))
+export function letters(en:string,random:()=>number):string[]|undefined{
+ const own=spelled(en)
+ if(!/^[A-Za-z]+(?:[ '’-][A-Za-z]+)*$/.test(en)||own.length<LAY.min||own.length>LAY.max||new Set(own).size<2)return
+ // Die Buchstaben liegen nie schon in der richtigen Reihenfolge.
+ for(let mixed=shuffle(own,random);;mixed=[...mixed.slice(1),mixed[0]!])if(mixed.join('')!==own.join(''))return mixed
 }
 
 // Reihenfolge: zuletzt falsche und wieder fällige Wörter, dann neue, dann die am längsten nicht geübten.
@@ -115,7 +127,12 @@ export function offer(l:Learning,chapter:string,what:Occasion,s:Source):Learning
   const own=new Set(only?[]:s.words.map(w=>id(w.en))),chosen=only?drill(l,only,s.now):choose(l,free?s.words:pool(s.words,unit),school.filter(w=>!own.has(id(w.en))),s.now)
   if(!chosen.length)return l
   next={kind:'practice',unit,answers:[],...(free?{free:true as const}:{}),questions:shuffle(chosen,dice(key))
-   .map(w=>own.has(id(w.en))?make(w,s.words,s.school):make(w,s.school.filter(v=>v.unit===w.unit),[...s.school,...s.words]))}
+   .map(w=>{
+    const q=own.has(id(w.en))?make(w,s.words,s.school):make(w,s.school.filter(v=>v.unit===w.unit),[...s.school,...s.words])
+    // Was zuletzt richtig war, wird beim Wiederholen gelegt. Neue und zuletzt falsche Wörter kommen zur Auswahl.
+    const lay=(l.words[id(w.en)]?.box??0)>1?letters(w.en,dice(key+'|'+id(w.en)+'|legen')):undefined
+    return lay?{...q,letters:lay}:q
+   })}
  }
  return withRun(l,chapter,{asked:free?r.asked:[...r.asked,key],queue:[...r.queue,next]})
 }
@@ -132,12 +149,13 @@ export function worth(l:Learning,chapter:string,now:number):number{
  return i&&q&&l.paid[i.kind+':'+id(q.en)]!==day(now)?XP[i.kind]:0
 }
 
+const same=(a:string[],b:string[])=>[...a].sort().join('')===[...b].sort().join('')
 export type Answered={ok:boolean;question:Question;xp:number;already:boolean
  round?:{right:number;total:number;done:boolean}}
 // Ein Versuch. Das Ergebnis zählt sofort, die Frage ist damit weg.
 export function answer(l:Learning,chapter:string,text:string,now:number):{learning:Learning;result:Answered}|undefined{
  const r=run(l,chapter),i=r.queue[0],q=currentQuestion(l,chapter)
- if(!i||!q||!q.options.includes(text))return
+ if(!i||!q||!(q.letters?same(spelled(text),q.letters):q.options.includes(text)))return
  const ok=text===q.en,key=id(q.en),old=l.words[key]
  // Vor der Fälligkeit bleibt ein richtiges Wort, wo es ist. Sonst wäre es nach vier Fragen am selben Tag „gelernt“.
  const early=ok&&!!old&&old.due>now,box=early?old.box:ok?Math.min(5,Math.max(2,(old?.box??0)+1)):1

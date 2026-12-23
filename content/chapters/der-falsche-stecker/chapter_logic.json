@@ -459,7 +459,7 @@
       "target": "heck",
       "inInventory": "schluessel",
       "unless": "offen",
-      "blocked": "Abgeschlossen.",
+      "blocked": "Abgeschlossen. Dafür brauche ich den Autoschlüssel.",
       "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "heck-auf"}]
     },
     {"verb": "schließen", "target": "heck", "requires": "offen", "effects": [{"type": "say", "dialogue": "chani-lass-offen"}]},
@@ -483,7 +483,7 @@
       "target": "eqb",
       "inInventory": "schluessel",
       "unless": "offen",
-      "blocked": "Abgeschlossen. Auf ihr Auto passt Mama gut auf.",
+      "blocked": "Abgeschlossen. Dafür brauche ich Mamas Autoschlüssel.",
       "effects": [{"type": "flag", "flag": "offen"}, {"type": "say", "dialogue": "heck-auf"}]
     },
     {"verb": "öffnen", "target": "eqb", "requires": "offen", "effects": [{"type": "say", "dialogue": "auto-reicht"}]},

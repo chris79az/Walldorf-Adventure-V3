@@ -113,7 +113,7 @@ Eine Regel sagt: Wenn der Spieler `verb` auf `target` anwendet und die Bedingung
 | `unless` | keiner dieser Zustände gesetzt ist |
 | `inInventory` | alle diese Gegenstände im Inventar sind |
 
-`blocked` ist der Sperrgrund: Diesen Satz sagt die Spielfigur, wenn die Bedingungen noch nicht stimmen.
+`blocked` ist der Sperrgrund: Diesen Satz sagt die Spielfigur, wenn die Bedingungen noch nicht stimmen. Er nennt, was fehlt („Dafür brauche ich den Schlüssel.“), nicht nur, dass es nicht geht.
 
 **Kombinieren.** Bei `benutzen` mit `with` ist die Reihenfolge der beiden egal. Bei `geben` ist `target` der Gegenstand und `with` die Figur.
 

@@ -94,6 +94,14 @@ Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten S
 
 **Reihenfolge:** Der Text der Aktion bleibt stehen, „Kurz üben“ öffnet sich beim nächsten Tippen. Was der Spieler dabei antippen wollte, geschieht direkt nach der Übung. Jede Frage zeigt vorher, was sie heute noch bringt.
 
+### Wörter selbst legen
+Christophs Ja vom 23.12.2026. Gilt für „Kurz üben“ und freiwilliges Üben. Wortfragen im Spielfluss behalten drei Antworten.
+
+- Neue und zuletzt falsche Wörter kommen mit drei Antworten. War ein Wort zuletzt richtig, legt der Spieler es beim nächsten Mal aus gemischten Buchstaben.
+- Ein Tipp legt einen Buchstaben, ein Tipp auf den gelegten nimmt ihn zurück. „Prüfen“ geht erst, wenn alles gelegt ist. Vertippen kostet deshalb nichts.
+- Danach gilt dasselbe wie sonst: ein Versuch, 10 XP oder 0 XP mit der richtigen Lösung.
+- Leerzeichen, Bindestrich und Apostroph stehen schon da. Wörter mit weniger als 3 oder mehr als 12 Buchstaben behalten drei Antworten.
+
 ### Freiwillig üben
 Der Knopf „Jetzt üben“ im Reiter Vokabeln startet jederzeit fünf Wörter. Anders als „Kurz üben“ lässt sich das abbrechen. Nach einer Runde gibt es sofort „Noch fünf“. Punkte wie dort, je Wort nur der erste Versuch am Tag.
 
@@ -108,7 +116,7 @@ Zusätzlich zu „Kurz üben“, wie im ersten Spiel. Nach einer passenden Aktio
 - Drei Antworten, ein Versuch. Falsch zeigt die richtige Lösung, dann geht es weiter.
 - Nie mitten im Gespräch und nicht bei zwei Aktionen direkt hintereinander.
 - Neuladen gibt keinen zweiten Versuch und überspringt nichts.
-- Neue Fragen sind kurz gesperrt, damit ein Doppeltipp nicht versehentlich antwortet.
+- Neue Fragen sind kurz gesperrt, damit ein Doppeltipp nicht versehentlich antwortet. Solange sind die Knöpfe sichtbar blasser.
 - Britisches Englisch wie im Schulbuch. Das deutsche Wort muss ohne Zusammenhang eindeutig sein.
 
 **Punkte:** Wortfrage richtig 30 XP, „Kurz üben“ 10 XP je richtigem Wort. Falsch 0 XP, nie Abzüge. Für jedes Wort zählt je Art nur der erste Versuch am Tag, auch nach einem Neustart. Am nächsten Tag gibt es wieder Punkte.

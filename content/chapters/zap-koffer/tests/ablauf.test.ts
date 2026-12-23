@@ -57,7 +57,7 @@ test('mit dem Zettel dabei zeigt schon das Ansehen des Koffers, dass beides zusa
  expect(said(after(talk,paper,match),match)).toEqual(['paar-klar'])
 })
 test('am Auto: einladen und Anhänger lesen gehen in jeder Reihenfolge, Mama kommt nach dem Einladen',()=>{
- for(const load of [use('heck'),use('koffer','heck'),use('koffer','tasche')])for(const tag of [look('tasche'),use('tasche')]){
+ for(const load of [use('heck'),use('koffer','heck')])for(const tag of [look('tasche'),use('tasche')]){
   const first=onwards(atCar(),load);expect(said(atCar(),load)).toEqual(['verstaut'])
   expect(visibleTargets(first,c).map(t=>t.id)).toContain('mama-am-auto')
   // Mama steht jetzt am Auto, also nicht mehr in der Kantine.
@@ -67,6 +67,10 @@ test('am Auto: einladen und Anhänger lesen gehen in jeder Reihenfolge, Mama kom
    expect(said(s,tag)).toEqual(['durchsucht']);expect(go(s,mama).state.finished).toBe(true)
   }
  }
+})
+test('Koffer auf die blaue Tasche lädt nichts ein, sondern sagt, wo Platz ist',()=>{
+ const r=go(atCar(),use('koffer','tasche'))
+ expect(said(atCar(),use('koffer','tasche'))).toEqual(['neben-die-tasche']);expect(r.state.locations).toEqual(atCar().locations);expect(r.state.flags).toEqual(atCar().flags)
 })
 test('die Klappe geht nie zu, solange der Koffer eingeladen werden soll oder drin ist',()=>{
  expect(onwards(atCar(),use('heck'),{verb:'schließen',target:'heck'}).flags).toContain('offen')

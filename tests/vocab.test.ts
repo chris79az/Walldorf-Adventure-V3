@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {answer,ask,choose,currentQuestion,empty,leave,offer,parse,pending,prefer,restartRun,standing,units,type Learning,type Word} from '../packages/vocab-core/index.ts'
+import {answer,ask,choose,currentQuestion,empty,leave,letters,offer,parse,pending,prefer,restartRun,spelled,standing,units,type Learning,type Word} from '../packages/vocab-core/index.ts'
 // Erfundene Kapitel- und Schulwörter
 const words:Word[]=[['lamp','Lampe'],['door','Tür'],['lever','Hebel'],['spring','Feder'],['yard','Hof'],['workshop','Werkstatt']].map(([en,de])=>({en:en!,de:de!}))
 const school:Word[]=[{en:'walk',de:'laufen',means:['gehen']},{en:'go',de:'gehen'},{en:'light',de:'Lampe'},{en:'cat',de:'Katze'},{en:'dog',de:'Hund'},{en:'sing',de:'singen'},{en:'jump',de:'springen'}]
@@ -55,6 +55,34 @@ test('Neuladen nach Wort 2 geht bei Wort 3 mit denselben Antworten weiter',()=>{
  l=answer(l,C,right(l),NOW)!.learning;l=answer(l,C,wrong(l),NOW)!.learning
  const again=parse(JSON.stringify(l))
  expect(again).toEqual(l);expect(currentQuestion(again,C)).toEqual(third);expect(again.xp).toBe(10)
+})
+test('gelegt wird nur, was zuletzt richtig war, neue und zuletzt falsche Wörter stehen zur Auswahl',()=>{
+ const only={words:words.slice(0,5),school:[],now:NOW},practise={kind:'practice',unit:'test-bereich'} as const
+ let l=offer(empty(),C,practise,only)
+ const list=(l:Learning)=>{const i=pending(l,C)!;return i.kind==='practice'?i.questions:[]}
+ expect(list(l).every(q=>!q.letters)).toBe(true)
+ const missed=right(l);l=answer(l,C,wrong(l),NOW)!.learning;while(pending(l,C))l=answer(l,C,right(l),NOW)!.learning
+ l=offer(restartRun(l,C),C,practise,{...only,now:NOW+DAY})
+ for(const q of list(l)){
+  expect(!!q.letters).toBe(q.en!==missed)
+  if(q.letters){expect([...q.letters].sort()).toEqual(spelled(q.en).sort());expect(q.letters.join('')).not.toBe(q.en)}
+ }
+ // Neuladen ändert nichts, ein älterer Stand ohne Buchstaben bleibt gültig.
+ expect(parse(JSON.stringify(l))).toEqual(l)
+ while(!currentQuestion(l,C)!.letters)l=answer(l,C,right(l),NOW+DAY)!.learning
+ const en=right(l),turned=[...en].reverse().join('')
+ // Fremde Buchstaben und die Antworten der Auswahl zählen hier nicht. Falsch gelegt bringt nichts, richtig 10 XP.
+ expect(answer(l,C,'banana',NOW+DAY)).toBeUndefined();expect(answer(l,C,wrong(l),NOW+DAY)).toBeUndefined()
+ expect(answer(l,C,turned,NOW+DAY)!.result).toMatchObject({ok:false,xp:0});expect(answer(l,C,en,NOW+DAY)!.result).toMatchObject({ok:true,xp:10})
+ // Die einzelne Wortfrage der Geschichte bleibt bei drei Antworten.
+ expect(currentQuestion(offer(restartRun(l,C),C,{kind:'word',en},{...only,now:NOW+DAY}),C)!.letters).toBeUndefined()
+})
+test('legen lassen sich Wörter und feste Ausdrücke mit 3 bis 12 Buchstaben, nie schon fertig gemischt',()=>{
+ for(const en of ['be','Ms','congratulations','aaa','12th','café',''])expect(letters(en,seeded())).toBeUndefined()
+ for(const en of ['cat','bus stop','make-up',"don't",'see','abab'])for(let n=1;n<60;n++){
+  const mixed=letters(en,seeded(n))!
+  expect([...mixed].sort()).toEqual(spelled(en).sort());expect(mixed.join('')).not.toBe(spelled(en).join(''))
+ }
 })
 test('drei Kapitelwörter und zwei Schulwörter, falsche zuerst wieder',()=>{
  const known=new Set(words.map(w=>w.en)),first=choose(empty(),words,school,NOW)

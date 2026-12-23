@@ -5,7 +5,7 @@ import {inventory,resolveCommand,start,visibleTargets,type Action,type State} fr
 import {applies,current} from '../packages/schema/v2.ts'
 import {aimed,FINGER} from '../packages/geometry/tap.ts'
 import {inside,type Point} from '../packages/geometry/path.ts'
-import {units} from '../packages/vocab-core/index.ts'
+import {currentQuestion,spelled,units} from '../packages/vocab-core/index.ts'
 import {chapters,Player,styled} from './spieler.ts'
 
 const lessons=units(existsSync('content/privat/schulwoerter.json')?JSON.parse(readFileSync('content/privat/schulwoerter.json','utf8')):[])
@@ -107,6 +107,51 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   expect(l.runs[c.logic.id]?.asked??[]).toEqual([])
   // Mitten zwischen Antwort und „Nächstes Wort“ kommt der Testspieler genauso weiter wie ein Mensch.
   await train();await p.answerWord(true);await p.exercise(true);await expect(dialog).toBeHidden()
+  expect(p.errors).toEqual([])
+ })
+
+ test('Wort legen: zurücknehmen, falsch und richtig, passt auf jedes Handy, auch mit Tastatur',async({page})=>{
+  const p=new Player(page,c),dialog=page.locator('dialog'),slots=page.locator('dialog .slots button'),check=page.locator('dialog button',{hasText:'Prüfen'})
+  const s=e.states.find(s=>!s.finished&&s.dialogue===null&&s.turn>0)!,W=[['station','Bahnhof'],['shopping list','Einkaufszettel'],['tree','Baum'],['make-up','Schminke'],['main course','Hauptgericht']]
+  // Fünf Wörter, die gestern richtig waren. So stehen sie nach dem Mischen im Speicher.
+  const laid=(en:string,de:string)=>({en,de,options:[en,'x'],letters:spelled(en).reverse()})
+  const deal=async(free:boolean)=>{
+   await p.open(s)
+   await page.evaluate(([k,v])=>localStorage.setItem(k!,v!),['walldorf.v3-lernen',JSON.stringify({version:1,xp:0,paid:{},words:{},runs:{[c.logic.id]:{asked:[],
+    queue:[{kind:'practice',unit:'',answers:[],...(free?{free:true}:{}),questions:W.map(([en,de])=>laid(en!,de!))}]}}})])
+   await page.reload();await p.ready();if(!await dialog.isVisible())await p.tap('#line')
+   await expect(dialog).toContainText('Wort 1 von 5')
+  }
+  for(const [width,height] of [[320,568],[390,664],[844,390]] as const){
+   await page.setViewportSize({width,height});await deal(false)
+   for(let n=0;n<5;n++){
+    await expect(check).toBeDisabled()
+    const q=currentQuestion((await p.learned())!,c.logic.id)!
+    await p.lay(q,n!==1,false)
+    // Alle Felder eines Wortes stehen in einer Zeile, nichts läuft aus dem Fenster.
+    expect(await page.evaluate(()=>[...document.querySelectorAll('.slots span')].every(g=>new Set([...g.children].map(b=>Math.round(b.getBoundingClientRect().bottom))).size<3&&g.getBoundingClientRect().right<=document.querySelector('dialog')!.getBoundingClientRect().right))).toBe(true)
+    await p.sane(width+'×'+height+' · '+q.en)
+    // Ein gelegter Buchstabe geht zurück. Dann fehlt er, und geprüft wird noch nicht.
+    if(n===0){
+     const c0=(await slots.first().textContent())!
+     await slots.first().tap();await expect(slots.first()).toHaveText('');await expect(check).toBeDisabled()
+     await p.tap('dialog .letters button:not(:disabled)',c0);await expect(check).toBeEnabled()
+    }
+    // Ein Doppeltipp auf „Prüfen“ drückt die Lösung nicht weg.
+    const b=(await check.boundingBox())!;for(let i=0;i<2;i++)await p.tapAt(b.x+b.width/2,b.y+b.height/2)
+    await expect(page.locator('.verdict')).toContainText(n!==1?'Richtig!':'Leider nicht.');await expect(page.locator('.verdict')).toContainText(q.en)
+    await expect(page.locator('.slots .wrong')).toHaveCount(n!==1?0:2);await p.sane(width+'×'+height+' · '+q.en+' geprüft')
+    await p.tap('dialog button',n<4?'Nächstes Wort':'Weiterspielen')
+   }
+   expect((await p.learned())!.xp).toBe(40)
+  }
+  // Neuladen mitten im Legen: dieselbe Frage, dieselben Buchstaben, noch kein Versuch verbraucht. Dann mit der Tastatur.
+  await page.setViewportSize({width:390,height:664});await deal(true)
+  const pile=await page.locator('.letters button').allTextContents();await p.tap('.letters button');await page.reload();await p.ready()
+  expect(await page.locator('.letters button').allTextContents()).toEqual(pile)
+  await page.keyboard.type('statx');await expect(slots).toHaveText(['s','t','a','t','','',''])
+  await page.keyboard.press('Backspace');await page.keyboard.type('tion');await expect(check).toBeEnabled()
+  await page.keyboard.press('Enter');await expect(page.locator('.verdict')).toContainText('Richtig!')
   expect(p.errors).toEqual([])
  })
 
@@ -261,7 +306,9 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   await p.answerWord(true)
   expect((await p.learned())!.xp-before).toBe(40)
   await p.tap('dialog button','Weiterspielen')
-  await expect(page.locator('dialog')).toBeHidden()
+  // War das der letzte Schritt, steht sofort der Abschluss da. Sonst geht es im Bild weiter.
+  if((await p.state())!.finished)await expect(page.locator('dialog h2')).toHaveText('Geschafft!')
+  else await expect(page.locator('dialog')).toBeHidden()
   expect([...p.errors,...other.errors]).toEqual([])
  })
 

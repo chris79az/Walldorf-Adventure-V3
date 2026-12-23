@@ -33,7 +33,7 @@ Chani hat einen: Sie hat sich in London einen Föhn gekauft und nimmt ihn mit Ad
 - Zuerst Mama ansprechen: Sie nennt nur das Problem und schickt Carlos zu Chani. Vom Schlüssel spricht noch niemand.
 - Schlüssel an Mama zurückgeben, Adapter fehlt noch: „Erst brauche ich den Adapter.“ Ist der Adapter dabei: „Den Schlüssel nehme ich gleich. Steck erst den Adapter an den Beamer in meinem Koffer!“
 - Adapter an Chani geben: „Behalt ihn, Mama braucht ihn dringender.“
-- Kofferraum ohne Schlüssel: „Abgeschlossen.“ Ladesäule: „Das Auto ist voll geladen. Heute reicht der Schlüssel.“
+- Kofferraum ohne Schlüssel: „Abgeschlossen. Dafür brauche ich den Autoschlüssel.“ Ladesäule: „Das Auto ist voll geladen. Heute reicht der Schlüssel.“
 
 ## Prüffragen
 

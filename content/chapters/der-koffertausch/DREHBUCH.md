@@ -35,7 +35,7 @@ Lösung: Chani den Zettel sieben zeigen und tauschen.
 9. **Mamas Koffer nehmen.** Er steht jetzt am Boden.
 10. **Vorplatz, Mama.** „Mein Koffer! Und wie kam es zu dem Durcheinander?“ Auswahl:
     - „Ihr habt die Zettel vertauscht.“ → „Beide schwarz, beide Zettel blau. Nächstes Mal schaue ich hin. Vielleicht.“ Ende.
-    - „Opa hat sich vertan.“ → „Opa? Der vertut sich nie. Überleg noch mal.“
+    - „Opa hat sich vertan.“ → „Das glaubt Chani auch. Aber Opa schaut nur auf die Zettel. Überleg noch mal!“
     - „Chani wollte deinen Koffer.“ → „Was will Chani mit einem Beamer? Überleg noch mal.“
 11. **„Kurz üben“** ganz am Ende, danach der Abschluss.
 

@@ -201,6 +201,7 @@
     },
     {"id": "auf", "speaker": "carlos", "text": "Sesam, öffne dich! Da passt der Koffer hinein, gleich neben die blaue Tasche."},
     {"id": "bleibt-auf", "speaker": "carlos", "text": "Die lasse ich offen. Mama macht sie zu, wenn wir losfahren."},
+    {"id": "neben-die-tasche", "speaker": "carlos", "text": "In die Tasche passt er nicht. Aber daneben im Kofferraum ist noch Platz."},
     {"id": "verstaut", "speaker": "carlos", "text": "Der Koffer ist drin. Und da kommt Mama!"},
     {
       "id": "ziel",
@@ -502,12 +503,7 @@
       "target": "koffer",
       "with": "tasche",
       "inInventory": "koffer",
-      "effects": [
-        {"type": "move", "item": "koffer", "location": "consumed"},
-        {"type": "flag", "flag": "eingeladen"},
-        {"type": "clear", "flag": "rueckweg"},
-        {"type": "say", "dialogue": "verstaut"}
-      ]
+      "effects": [{"type": "say", "dialogue": "neben-die-tasche"}]
     },
     {"verb": "benutzen", "target": "tasche", "requires": "gefunden", "effects": [{"type": "say", "dialogue": "durchsucht"}]},
     {"verb": "benutzen", "target": "tasche", "effects": [{"type": "flag", "flag": "gefunden"}, {"type": "say", "dialogue": "ziel"}]},

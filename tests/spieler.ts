@@ -2,7 +2,7 @@ import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {expect,type Page} from '@playwright/test'
 import {assemble,type Loaded} from '../packages/schema/v2.ts'
 import {inventory,resolveCommand,restore,type Command,type State} from '../packages/adventure-core/index.ts'
-import {parse,type Learning} from '../packages/vocab-core/index.ts'
+import {parse,spelled,type Learning,type Question} from '../packages/vocab-core/index.ts'
 
 // Spielt jedes Kapitel nur über echte Tipps auf den Bildschirm. Kennt kein bestimmtes Kapitel.
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
@@ -123,9 +123,18 @@ export class Player{
   if(q.kind==='practice'&&!await this.page.locator('dialog').isVisible())await this.tap('#line')
   // Steht noch das Ergebnis der letzten Frage da, geht es wie für einen Menschen mit „Nächstes Wort“ weiter.
   if(q.kind==='practice'&&await this.page.locator('dialog .verdict').textContent())await this.tap('dialog button','Nächstes Wort')
-  await this.tap(q.kind==='word'?'#tray button':'dialog button',pick)
+  if(now.letters)await this.lay(now,right)
+  else await this.tap(q.kind==='word'?'#tray button':'dialog button',pick)
   await expect(this.page.locator(q.kind==='word'?'#line span':'dialog .verdict')).toContainText(right?'Richtig!':'Leider nicht.')
   return q
+ }
+ // Legt das Wort Buchstabe für Buchstabe. Falsch heißt: zwei verschiedene Buchstaben vertauscht.
+ async lay(q:Question,right:boolean,check=true){
+  const own=spelled(q.en),k=own.findIndex(c=>c!==own[0])
+  if(!right)[own[0],own[k]]=[own[k]!,own[0]!]
+  for(const c of own)await this.tap('dialog .letters button:not(:disabled)',c)
+  await expect(this.page.locator('dialog .slots button')).toHaveText(own)
+  if(check)await this.tap('dialog button:not(:disabled)','Prüfen')
  }
  async exercise(right=true){
   for(;;){

@@ -421,22 +421,70 @@ function practice(){
  if(i?.kind!=='practice'||!q){if(modal.classList.contains('practice'))modal.close();return}
  const h=document.createElement('h2'),n=document.createElement('p'),p=document.createElement('p'),out=document.createElement('p')
  h.textContent=i.free?'Vokabeln üben':'Kurz üben';n.textContent='Wort '+(i.answers.length+1)+' von '+i.questions.length+' · '+(i.free&&i.unit||(logic.words.some(w=>w.en===q.en)?'aus der Geschichte':schoolWords.find(w=>w.en===q.en)?.unit??'Schulwort'))+' · '+price()
- p.className='question';p.textContent=asking(q.de);out.className='verdict';out.setAttribute('role','status')
- modal.replaceChildren(h,n,p);modal.className='practice'
- const options=q.options.map(o=>{const b=button(modal,o,()=>{
-  const r=attempted(o,q.en)
+ p.className='question';p.textContent=q.letters?'Leg das englische Wort für „'+q.de+'“.':asking(q.de);out.className='verdict';out.setAttribute('role','status')
+ modal.replaceChildren(h,n,p);modal.className='practice';modal.onkeydown=null
+ const settle=(text:string,show:()=>void)=>{
+  const r=attempted(text,q.en)
   if(!r)return practice()
-  for(const x of options){x.disabled=true;if(x.textContent===q.en)x.classList.add('right');else if(x===b)x.classList.add('wrong')}
+  show()
   out.textContent=verdict(r)+(r.round!.done?' Fertig: '+r.round!.right+' von '+r.round!.total+' richtig.':'')
   next.textContent=r.round!.done?'Weiterspielen':'Nächstes Wort';next.style.visibility='visible';controls()
   if(r.round!.done){stop?.remove();if(i.free)button(modal,'Noch fünf',()=>more?more():train(i.unit))}
- });b.lang='en';return b})
+ }
+ if(q.letters)lay(q.en,q.letters,settle)
+ else{
+  const options=q.options.map(o=>{const b=button(modal,o,()=>settle(o,()=>{
+   for(const x of options){x.disabled=true;if(x.textContent===q.en)x.classList.add('right');else if(x===b)x.classList.add('wrong')}
+  }));b.lang='en';return b})
+ }
  modal.append(out)
  const next=button(modal,'Nächstes Wort',()=>{if(exercise()?.kind==='practice')practice();else modal.close()})
- next.style.visibility='hidden'
+ next.className='next';next.style.visibility='hidden'
+ // Beim Legen kommt das Ergebnis an die Stelle der Buchstaben, dafür ist kein Platz frei zu halten.
+ modal.classList.toggle('laying',!!q.letters)
  const stop=i.free?button(modal,'Aufhören',()=>{quit();modal.close()}):undefined
  if(!modal.open)modal.showModal()
+ if(q.letters)modal.focus()
  hush(modal)
+}
+// Wort aus Buchstaben legen. Bis „Prüfen“ lässt sich alles ändern: Ein Tipp auf einen gelegten Buchstaben nimmt ihn zurück.
+function lay(en:string,letters:string[],settle:(text:string,show:()=>void)=>void){
+ const row=document.createElement('div'),pile=document.createElement('div'),slots:HTMLButtonElement[]=[],put:(number|undefined)[]=[]
+ row.className='slots';pile.className='letters';row.lang=pile.lang='en'
+ let group=document.createElement('span');row.append(group)
+ for(const c of en)if(/[A-Za-z]/.test(c)){
+  const k=slots.length;put.push(undefined);slots.push(button(group,'',()=>{put[k]=undefined;draw()}))
+ }else{
+  const gap=document.createElement('b');gap.textContent=c;group.append(gap)
+  if(c===' '){group=document.createElement('span');row.append(group)}
+ }
+ const place=(n:number)=>{const k=put.indexOf(undefined);if(k>=0&&!put.includes(n)){put[k]=n;draw()}}
+ const tiles=letters.map((c,n)=>button(pile,c,()=>place(n)))
+ modal.append(row,pile)
+ const check=button(modal,'Prüfen',()=>{
+  let k=0
+  const text=[...en].map(c=>/[A-Za-z]/.test(c)?letters[put[k++]!]!:c).join(''),want=[...en].filter(c=>/[A-Za-z]/.test(c))
+  settle(text,()=>{
+   modal.classList.remove('laying');modal.onkeydown=null;pile.remove();check.remove()
+   slots.forEach((s,k)=>{s.disabled=true;s.classList.add(s.textContent===want[k]?'right':'wrong')})
+   // „Nächstes Wort“ rückt an die Stelle von „Prüfen“. Ein Doppeltipp soll die Lösung nicht wegdrücken.
+   hush(modal,700)
+  })
+ })
+ function draw(){
+  slots.forEach((s,k)=>{const n=put[k];s.textContent=n===undefined?'':letters[n]!;s.disabled=n===undefined;s.setAttribute('aria-label',n===undefined?'Leeres Feld '+(k+1):letters[n]!+', zurücknehmen')})
+  tiles.forEach((t,n)=>{t.disabled=put.includes(n)})
+  check.disabled=put.includes(undefined)
+  if(modal.open)modal.focus()
+ }
+ draw()
+ // Am Computer geht auch die Tastatur.
+ modal.onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||modal.classList.contains('still'))return
+  if(e.key==='Backspace'){e.preventDefault();const k=put.findLastIndex(n=>n!==undefined);if(k>=0){put[k]=undefined;draw()}}
+  else if(e.key==='Enter'&&!check.disabled){e.preventDefault();check.click()}
+  else if(/^[a-z]$/i.test(e.key)){const n=letters.findIndex((c,n)=>!put.includes(n)&&c.toLowerCase()===e.key.toLowerCase());if(n>=0)place(n)}
+ }
 }
 // Die Übung der Geschichte ist Pflicht und lässt sich nicht wegdrücken. Freiwilliges Üben endet mit dem Fenster.
 const quit=()=>{recall();learn(leave(learned,logic.id));controls()}
@@ -445,7 +493,7 @@ modal.addEventListener('cancel',e=>{if(modal.classList.contains('practice')&&!op
 modal.addEventListener('close',()=>{
  const again=modal.classList.contains('practice')
  if(again&&optional())quit()
- modal.className=''
+ modal.className='';modal.onkeydown=null
  if(!started)return
  if(again&&exercise()?.kind==='practice')return practice()
  const wish=retry;retry=undefined;if(again)forget()

@@ -122,7 +122,7 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
   - Mama kommt, sobald der Koffer im Auto ist, und fragt, wem er gehört. Mit der Antwort endet das Kapitel.
   - Spielstände der Fassungen 3 und 4 gehen ohne Verlust weiter.
 - [x] 22.12.2026: **Geschichte am Auto, Fassung 4.** Freigabe Christoph am 22.12.2026: „Zieh alles durch“. Drei Tester hatten unabhängig dieselben Lücken gefunden.
-  - Der Koffer kommt mit „Benutzen“ in den offenen Kofferraum, danach ist er nicht mehr im Inventar und steht sichtbar neben der blauen Tasche. Auf die Tasche getippt gilt genauso. Danach bleibt die Klappe offen.
+  - Der Koffer kommt mit „Benutzen“ in den offenen Kofferraum, danach ist er nicht mehr im Inventar und steht sichtbar neben der blauen Tasche. Auf die Tasche getippt sagt Carlos, dass daneben noch Platz ist. Danach bleibt die Klappe offen.
   - Am Anhänger der Tasche steht „Chani, ZAP, 7“. Das Gespräch mit Mama am Auto beendet das Kapitel. In die Kantine geht es dann nicht mehr, denn dort ist Mama ins Bild gemalt.
   - Das Auto ist nicht abgeschlossen, das sagt Mama. Ein Satz am Auto erklärt, dass die Klappe ohne Strom nicht aufgeht. Mama sagt am Ende, wo ihr eigener Koffer ist.
   - Fortschritt bis 11. Spielstände der Fassung 3 gehen ohne Verlust weiter, geprüft mit allen Lagen in `tests/staende-3.json`.

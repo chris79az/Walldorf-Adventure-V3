@@ -137,6 +137,8 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Lernstand.** `walldorf.v3-lernen` gilt für alle Kapitel und enthält auch die gewählte Unit (`unit`). Units kommen aus dem Feld `unit` der Schulwörter, eine neue Unit braucht keine Programmänderung. `content/import.mjs` übernimmt die Liste aus dem ersten Repo, `content/schulwoerter-korrektur.json` macht mehrdeutige Einträge eindeutig und hält Verwechselbares auseinander.
 
+**Wort legen.** Beim Anlegen einer Übung bekommt eine Frage das freiwillige Feld `letters` mit den gemischten Buchstaben, wenn das Wort zuletzt richtig war. Fehlt es, stehen drei Antworten da. So bleiben ältere Lernstände gültig, und Neuladen zeigt dieselbe Aufgabe. Die Oberfläche hält nur, was gerade gelegt ist.
+
 **Prüfung.** `npm run check` prüft Typen, Tests und alle Kapitel und bricht bei Sackgassen ab. Kapiteltests liegen in `content/chapters/<id>/tests`, Engine-Tests nutzen nur erfundene Daten in `tests/fixtures`. Ein Test sucht alle Kapitel-IDs in `packages`, `tools` und `tests`. Das Beispiel in der [Schnittstellen-Doku](docs/KAPITEL_FORMAT.md) wird mitgetestet. Bildnachweise stehen in den Notizen des Kapitels.
 
 **Stand.** 03A, 03B und 03C gebaut. Ein unabhängig gebautes Kapitel lief ohne Änderung an `packages` oder `tools`, siehe Pflichtenheft B7.

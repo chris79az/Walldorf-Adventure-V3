@@ -42,6 +42,7 @@ footer{padding:2cqw;grid-template-columns:repeat(4,1fr);border-top:1px solid #45
 footer button{height:max(44px,11cqw);font-size:3.35cqw}
 footer i{width:5cqw;height:5cqw}
 dialog{background:#081d2e;color:#ffe9bb;border:1px solid #ffcd39;border-radius:12px;width:min(90%,420px);font:17px/1.35 system-ui}
+dialog:focus{outline:0}
 dialog::backdrop{background:#00122299}
 dialog button{width:100%;padding:10px;margin-top:12px}
 #score .ref-icon{display:inline-block;background-image:url(/ui-art/gui/icons/star.webp)}
@@ -93,6 +94,9 @@ dialog button{width:100%;padding:10px;margin-top:12px}
 #tray.quiz p{color:#ffd545;font-size:3.9cqw;line-height:1.2;padding-top:.6cqw}
 #tray.quiz button{font-size:3.7cqw;overflow-wrap:anywhere}
 .still button{pointer-events:none}
+/* Kurz gesperrte Antworten sehen auch gesperrt aus und werden dann hell. */
+#tray.answers button,dialog button{transition:opacity .15s}
+#tray.answers.still button,dialog.still button{opacity:.45}
 #tray.answers button{height:100%;min-height:44px;padding:1.4cqw 2cqw;flex-direction:row;white-space:normal}
 #tray p{margin:0}
 dialog h2{margin:.2em 0 .5em;color:#ffd545;font-size:21px}
@@ -155,8 +159,20 @@ dialog{color-scheme:dark}
 @media(min-width:800px){dialog.library{width:min(94%,680px)}.units{grid-template-columns:repeat(4,1fr)}}
 #tray .next{background:linear-gradient(#ffce56,#e59818);color:#07121b;border-color:#ffd14c}
 /* Kurz üben */
+dialog .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin:14px 0}
+dialog .slots span{display:flex;align-items:center;gap:3px;min-width:0}
+dialog .slots b{font-size:22px;white-space:pre}
+dialog .slots button,dialog .letters button{margin:0;padding:0;font-size:22px;line-height:1}
+dialog .slots button{width:clamp(23px,7.2vw,32px);height:42px;border-radius:7px}
+dialog .slots button:disabled:not(.right,.wrong){opacity:1;background:#0004;border-style:dashed}
+dialog .letters{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+dialog .letters button{width:42px;height:44px}
+dialog.laying .verdict,dialog.laying .next{display:none}
+dialog .letters button:disabled{opacity:.18}
 dialog.practice .question{font-size:21px;margin:.5em 0 .2em}
 dialog button:disabled{opacity:.55;cursor:default}
+@media(max-height:600px){dialog.practice{padding:10px 14px}dialog.practice h2{margin:0 0 .2em;font-size:18px}dialog.practice p{margin:.2em 0}dialog.practice .question{font-size:19px;margin:.3em 0 0}dialog .slots{margin:9px 0}dialog.practice>button{margin-top:9px;padding:8px}}
+@media(max-height:500px) and (min-width:600px){dialog.practice{width:min(94%,640px)}}
 dialog button.right{opacity:1;background:#1f6b3a;border-color:#7fe0a0}
 dialog button.wrong{opacity:1;background:#7a2626;border-color:#f0a0a0}
 .verdict{min-height:4.1em;margin:.8em 0 0!important}
