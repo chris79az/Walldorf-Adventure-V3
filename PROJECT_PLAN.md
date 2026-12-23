@@ -50,6 +50,10 @@ Vorhandenen Helfer auf Geometrie beschränken. Import, Platzierung und Export oh
 
 - **Teil 1 · Vokabeln:** „Kurz üben“ mit fünf Wörtern, Wortfragen im Spielfluss und XP. Lernstand vorerst nur im Browser. Kommt mit Christophs Zustimmung vor dem wiederholten Nachweis aus 03. Gebaut am 22.12.2026, Abnahme auf dem iPhone offen. Dazu Unit-Auswahl und Stand je Wort, LOS am 22.12.2026, 16:16 Uhr.
 - **Teil 2 · Profile und Datenbank:** Namensauswahl, Lernstand je Kind auf dem Server, Übernahme alter Daten. Wartet, zuerst soll das Spiel für ein Kind rund sein. Erst Testdaten, für echte Daten ein eigenes LOS. Entwurf: [PLAN_PROFILE_DATENBANK.md](docs/PLAN_PROFILE_DATENBANK.md).
+- **Teil 3 · Wörter selbst legen:** Neue Wörter weiter mit drei Antworten. Beim Wiederholen legt der Spieler das Wort aus Buchstaben. Vorschlag vom 23.12.2026, wartet auf ein eigenes LOS.
+- **Teil 4 · Aussprache:** Jedes englische Wort lässt sich anhören. Christoph hat am 23.12.2026 entschieden: erst in der nächsten Version, nicht zusammen mit dem nächsten Kapitel.
+
+Teil 3 und 4 gehen vor Teil 2, weil Vokabeln Vorrang haben.
 
 Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Profilauswahl, Doppeltipp, Netzverlust und Fortsetzung im Einzelspielerbetrieb prüfen.
 

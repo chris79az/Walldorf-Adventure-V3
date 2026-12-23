@@ -10,7 +10,7 @@ Vor der Programmierung jedes Kapitels den gesamten Spielablauf gemäß REQUIREME
 ## Auftrag und Grenzen
 Für 03A bis 03C gilt das [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md). Claude entwickelt sie auf `claude/03a-engine`, solange ändert nur Claude den Code in V3. Codex bereitet Bilder, Texte und Geschichten vor. Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Paket 00 endet mit der Vorlage der vier Dokumente und des Datenbankbefunds. Paket 01 benötigt seine ausdrückliche Freigabe. Keine Implementierung, CI-Einrichtung, Datenänderung oder Bereitstellung im Planungsauftrag.
 
-Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle. Walldorf-Adventure-V2 und vorhandene Demos bleiben unangetastet. Keine Tiefenanalyse oder Übernahme der alten Engine. Keine privaten Daten, Zugangsdaten, PINs, Datenbankexporte oder ungeklärten Assets im öffentlichen Repository.
+Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle, für Bilder zusätzlich das private Material-Repo gemäß [BILDER.md](docs/BILDER.md). Walldorf-Adventure-V2 und vorhandene Demos bleiben unangetastet. Keine Tiefenanalyse oder Übernahme der alten Engine. Keine privaten Daten, Zugangsdaten, PINs, Datenbankexporte oder ungeklärten Assets im öffentlichen Repository.
 
 ## Arbeitsablauf
 1. [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1) prüfen, aktives Paket und Abnahmekriterien festhalten. Nur betroffene Quellen lesen.
@@ -31,7 +31,7 @@ Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle.
 - Nur Issue #1 enthält laufenden Status und Nachweise. Keine parallelen Fortschrittsdateien.
 
 ## Bilder
-**Claude zeichnet, malt und gestaltet keine Bilder.** Immer zuerst die vorhandenen Bilder und Objekte aus V3 und dem ersten Repo verwenden. Claude darf sie nur unverändert freistellen, ausschneiden oder zusammensetzen. Fehlt ein Bild oder ist es unbrauchbar, anhalten und melden. Neue Bilder kommen von Christoph oder Codex. Regeln in [BILDER.md](docs/BILDER.md), Herkunft in den Notizen des Kapitels.
+**Claude zeichnet, malt und gestaltet keine Bilder.** Immer zuerst die vorhandenen Bilder und Objekte aus V3, dem ersten Repo und dem Material-Repo verwenden. Claude darf sie nur unverändert freistellen, ausschneiden oder zusammensetzen. Fehlt ein Bild oder ist es unbrauchbar, anhalten und melden. Neue Bilder kommen von Christoph oder Codex. Regeln in [BILDER.md](docs/BILDER.md), Herkunft in den Notizen des Kapitels.
 
 ## Verbindliche Arbeitsweise für die Oberfläche
 [Freigegebenen Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png) vor jeder Änderung öffnen. Wer entwickelt, prüft gezielt die geänderten Stellen. Keine doppelten Volltests. Technische Details eigenständig entscheiden. Nur bei echter Entscheidungsnotwendigkeit eine einzelne Frage pro Nachricht stellen.
