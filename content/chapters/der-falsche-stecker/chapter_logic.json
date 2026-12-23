@@ -265,7 +265,7 @@
             {"type": "flag", "flag": "geholt"},
             {"type": "flag", "flag": "chani-hilft"},
             {"type": "say", "dialogue": "chani-holt"},
-            {"type": "practice", "unit": "am-auto"}
+            {"type": "word", "en": "plug"}
           ]
         },
         {"id": "mach-ich", "text": "Das mache ich selbst.", "effects": [{"type": "say", "dialogue": "selbst"}]}
@@ -335,7 +335,7 @@
         {"type": "flag", "flag": "uebergeben"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "word", "en": "plug"}
+        {"type": "practice", "unit": "am-auto"}
       ]
     },
     {"verb": "reden", "target": "alex", "inInventory": "schluessel", "effects": [{"type": "say", "dialogue": "mama-wartet"}]},
@@ -374,7 +374,7 @@
         {"type": "move", "item": "schluessel", "location": "consumed"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "word", "en": "plug"}
+        {"type": "practice", "unit": "am-auto"}
       ]
     },
     {"verb": "benutzen", "target": "beamerkoffer", "requires": "problem", "effects": [{"type": "say", "dialogue": "beamer-ohne-adapter"}]},
@@ -399,7 +399,7 @@
         {"type": "move", "item": "schluessel", "location": "consumed"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "word", "en": "plug"}
+        {"type": "practice", "unit": "am-auto"}
       ]
     },
     {
@@ -413,7 +413,7 @@
         {"type": "flag", "flag": "uebergeben"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "word", "en": "plug"}
+        {"type": "practice", "unit": "am-auto"}
       ]
     },
     {
@@ -428,7 +428,7 @@
         {"type": "flag", "flag": "uebergeben"},
         {"type": "flag", "flag": "fertig"},
         {"type": "say", "dialogue": "ende-beides"},
-        {"type": "word", "en": "plug"}
+        {"type": "practice", "unit": "am-auto"}
       ]
     },
     {"verb": "drücken", "target": "kaffee", "effects": [{"type": "say", "dialogue": "kein-kakao"}]},
@@ -469,7 +469,7 @@
         {"type": "flag", "flag": "geholt"},
         {"type": "flag", "flag": "chani-hilft"},
         {"type": "say", "dialogue": "chani-holt"},
-        {"type": "practice", "unit": "am-auto"}
+        {"type": "word", "en": "plug"}
       ],
       "inInventory": "schluessel"
     },
@@ -536,7 +536,7 @@
         {"type": "move", "item": "adapter", "location": "inventory"},
         {"type": "flag", "flag": "geholt"},
         {"type": "say", "dialogue": "adapter-geholt"},
-        {"type": "practice", "unit": "am-auto"}
+        {"type": "word", "en": "plug"}
       ]
     },
     {"verb": "nehmen", "target": "tasche", "requires": "geholt", "effects": [{"type": "say", "dialogue": "tasche-genug"}]},
@@ -547,7 +547,7 @@
         {"type": "move", "item": "adapter", "location": "inventory"},
         {"type": "flag", "flag": "geholt"},
         {"type": "say", "dialogue": "adapter-geholt"},
-        {"type": "practice", "unit": "am-auto"}
+        {"type": "word", "en": "plug"}
       ]
     },
     {"verb": "ansehen", "target": "saeule", "requires": "offen", "effects": [{"type": "say", "dialogue": "saeule-voll"}]},
@@ -626,10 +626,10 @@
     {"en": "plug", "de": "Stecker", "when": {"requires": "problem"}},
     {"en": "table", "de": "Tisch"},
     {"en": "chair", "de": "Stuhl"},
-    {"en": "car", "de": "Auto", "unit": "am-auto", "when": {"requires": "problem"}},
-    {"en": "sister", "de": "Schwester", "unit": "am-auto", "when": {"requires": "problem"}},
-    {"en": "boot", "de": "Kofferraum", "unit": "am-auto", "when": {"requires": "gefragt"}},
-    {"en": "bag", "de": "Tasche", "unit": "am-auto", "when": {"requires": "gefragt"}},
-    {"en": "hairdryer", "de": "Föhn", "unit": "am-auto", "when": {"requires": "gefragt"}}
+    {"en": "car", "de": "Auto", "when": {"requires": "problem"}},
+    {"en": "sister", "de": "Schwester", "when": {"requires": "problem"}},
+    {"en": "boot", "de": "Kofferraum", "when": {"requires": "gefragt"}},
+    {"en": "bag", "de": "Tasche", "when": {"requires": "gefragt"}},
+    {"en": "hairdryer", "de": "Föhn", "when": {"requires": "gefragt"}}
   ]
 }

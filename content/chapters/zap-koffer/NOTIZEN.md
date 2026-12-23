@@ -136,3 +136,4 @@ Feinschliff, hält die Entwicklungsumgebung nicht auf. Umsetzung erst nach Freig
 - [ ] Keine Großansichten. Dafür fehlen Bilder, sie müssten von Christoph oder Codex kommen.
 
 **Prüfbericht vom 22.12.2026, Fassung 6:** grün, 0 Fehler, 0 Hinweise, 258 Spielstände. Die Punkte oben kann der Prüfer nicht erkennen, sie betreffen den Sinn der Texte.
+- [x] 23.12.2026: „Kurz üben“ kommt erst ganz am Ende, wenn Mama am Auto den Koffer erkennt. In der Kantine steht dafür eine Wortfrage: „ticket“, wenn Mama den Zettel nimmt, sonst „suitcase“. Die Übung nimmt Wörter aus dem ganzen Kapitel statt nur aus der Kantine.

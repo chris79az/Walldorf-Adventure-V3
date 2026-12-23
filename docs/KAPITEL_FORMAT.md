@@ -172,7 +172,8 @@ Falsch bringt 0 XP und zeigt die richtige Lösung. Für dasselbe Wort zählt je 
 - Drei der fünf Wörter kommen aus dem Kapitel, zwei aus den Schulwörtern. Hat der Spieler eine Unit gewählt, kommen sie von dort.
 - „Kurz üben“ wartet, bis der Text gelesen und weggetippt ist.
 - Gespräche gehen vor. Die Übung kommt, sobald das Gespräch zu Ende ist.
-- „Kurz üben“ darf mit dem letzten Schritt zusammenfallen. Danach öffnet sich der Abschluss sofort.
+- „Kurz üben“ gehört an den letzten Schritt, auf jedem Weg zum Ende. Danach öffnet sich der Abschluss sofort. Für unterwegs gibt es `word`.
+- Wörter ohne `unit` nehmen an jeder Übung teil. So fragt die Übung am Ende das ganze Kapitel ab.
 - „Kurz üben“ nimmt drei Wörter aus dem Kapitel und zwei Schulwörter, falsch beantwortete zuerst, dazu immer ein neues Schulwort.
 - Im Reiter Vokabeln übt der Spieler mit „Jetzt üben“ freiwillig, so oft er will. Dafür ist im Kapitel nichts nötig.
 

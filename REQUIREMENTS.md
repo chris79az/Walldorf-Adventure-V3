@@ -90,6 +90,8 @@ Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzel
 ### „Kurz üben“ ist Pflicht
 Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
 
+**Zeitpunkt:** ganz am Ende des Kapitels, damit die Geschichte nicht stockt. Unterwegs gibt es nur einzelne Wortfragen.
+
 **Reihenfolge:** Der Text der Aktion bleibt stehen, „Kurz üben“ öffnet sich beim nächsten Tippen. Was der Spieler dabei antippen wollte, geschieht direkt nach der Übung. Jede Frage zeigt vorher, was sie heute noch bringt.
 
 ### Freiwillig üben

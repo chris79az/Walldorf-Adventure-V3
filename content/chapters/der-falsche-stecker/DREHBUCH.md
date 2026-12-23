@@ -15,14 +15,16 @@ Chani hat einen: Sie hat sich in London einen Föhn gekauft und nimmt ihn mit Ad
 | 1 | Beamerkoffer ansehen, freiwillig | Er steht neben Mama | „Ich schaue kurz hinein. Ein Beamer! Sein Stecker hat drei Stifte. So eine Steckdose haben wir nicht.“ |
 | 2 | Mit Chani reden | Mama schickt ihn zu ihr | Sie erzählt von Föhn, Adapter und Tasche: „Nimm ihn dir ruhig raus, wenn du das Auto aufbekommst. Den Schlüssel hat Mama.“ |
 | 3 | Mama nach dem Schlüssel fragen | Chani | Mama gibt ihn sofort: „Bring ihn mir bitte wieder mit.“ **Wortfrage: key** |
-| 4a | Schlüssel mit dem Kofferraum benutzen | Die Klappe ist zu | Klappe offen, das Bild wechselt. Dann holt Carlos den Adapter selbst aus der Tasche. **Kurz üben** |
-| 4b | oder Chani den Schlüssel geben | Es ist ihre Tasche | Sie öffnet, holt den Adapter heraus und gibt beides zurück. Gleiches Bild. **Kurz üben** |
-| 5a | Adapter mit dem Beamer benutzen | Dafür hat er ihn geholt | „Passt! Und hier ist dein Schlüssel.“ Ende. **Wortfrage: plug** |
+| 4a | Schlüssel mit dem Kofferraum benutzen | Die Klappe ist zu | Klappe offen, das Bild wechselt. Dann holt Carlos den Adapter selbst aus der Tasche. **Wortfrage: plug** |
+| 4b | oder Chani den Schlüssel geben | Es ist ihre Tasche | Sie öffnet, holt den Adapter heraus und gibt beides zurück. Gleiches Bild. **Wortfrage: plug** |
+| 5a | Adapter mit dem Beamer benutzen | Dafür hat er ihn geholt | „Passt! Und hier ist dein Schlüssel.“ Ende. **Kurz üben** |
 | 5b | oder den Adapter Mama geben | Genauso naheliegend | Mama steckt ihn an und bekommt den Schlüssel. Gleiches Ende |
 
 **Schlusssatz von Mama:** „Passt! Jetzt kann London anrufen. Den Adapter bekommt Chani heute Abend wieder.“
 
 **Nachtrag vom 22.12.2026, 13:19 Uhr, freigegeben von Christoph:** In 4b und 5b genügt es, mit der Person zu reden. Chani fragt, ob sie den Adapter holen soll. Mama bekommt Adapter und Schlüssel im Gespräch.
+
+**Nachtrag vom 23.12.2026, freigegeben von Christoph:** „Kurz üben“ kommt ans Ende, die Wortfrage „plug“ dafür nach vorn.
 
 **Andere Reihenfolgen**
 

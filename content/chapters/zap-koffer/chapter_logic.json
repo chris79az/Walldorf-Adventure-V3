@@ -241,7 +241,7 @@
         {"type": "flag", "flag": "bereit"},
         {"type": "flag", "flag": "rueckweg"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "practice", "unit": "in-der-kantine"}
+        {"type": "word", "en": "ticket"}
       ]
     },
     {
@@ -268,7 +268,7 @@
         {"type": "flag", "flag": "bereit"},
         {"type": "flag", "flag": "rueckweg"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "practice", "unit": "in-der-kantine"}
+        {"type": "word", "en": "ticket"}
       ]
     },
     {
@@ -303,7 +303,7 @@
         {"type": "flag", "flag": "bereit"},
         {"type": "flag", "flag": "rueckweg"},
         {"type": "say", "dialogue": "ende"},
-        {"type": "practice", "unit": "in-der-kantine"}
+        {"type": "word", "en": "ticket"}
       ]
     },
     {"verb": "benutzen", "target": "koffer", "with": "alex", "effects": [{"type": "say", "dialogue": "wem"}]},
@@ -335,7 +335,7 @@
         {"type": "flag", "flag": "bereit"},
         {"type": "flag", "flag": "rueckweg"},
         {"type": "say", "dialogue": "los-gehts"},
-        {"type": "practice", "unit": "in-der-kantine"}
+        {"type": "word", "en": "suitcase"}
       ]
     },
     {
@@ -516,7 +516,8 @@
       "verb": "reden",
       "target": "mama-am-auto",
       "unless": "fertig",
-      "effects": [{"type": "flag", "flag": "fertig"}, {"type": "say", "dialogue": "mama-kommt"}]
+      "effects": [{"type": "flag", "flag": "fertig"}, {"type": "say", "dialogue": "mama-kommt"},
+        {"type": "practice", "unit": "in-der-kantine"}]
     },
     {"verb": "reden", "target": "mama-am-auto", "effects": [{"type": "say", "dialogue": "einsteigen"}]},
     {"verb": "ansehen", "target": "eqb", "requires": "fertig", "effects": [{"type": "say", "dialogue": "gleich-los"}]},
@@ -578,11 +579,11 @@
     }
   ],
   "words": [
-    {"en": "suitcase", "de": "Koffer", "unit": "in-der-kantine"},
-    {"en": "ticket", "de": "Abholzettel", "unit": "in-der-kantine", "when": {"moved": "zettel"}},
-    {"en": "table", "de": "Tisch", "unit": "in-der-kantine"},
-    {"en": "chair", "de": "Stuhl", "unit": "in-der-kantine"},
-    {"en": "coffee", "de": "Kaffee", "unit": "in-der-kantine"},
+    {"en": "suitcase", "de": "Koffer"},
+    {"en": "ticket", "de": "Abholzettel", "when": {"moved": "zettel"}},
+    {"en": "table", "de": "Tisch"},
+    {"en": "chair", "de": "Stuhl"},
+    {"en": "coffee", "de": "Kaffee"},
     {"en": "boot", "de": "Kofferraum", "when": {"requires": "strom"}},
     {"en": "car", "de": "Auto", "when": {"requires": "bereit"}},
     {"en": "bag", "de": "Tasche", "when": {"requires": "gefunden"}},
