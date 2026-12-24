@@ -1,75 +1,31 @@
-# Walldorf Adventure V3 – Projektplan
+# Projektplan
 
-Ziel ist ein wiederverwendbares Browser-Adventure mit eigenständigem Lernbereich. ZAP-Koffer dient als Referenz. Zuständigkeiten stehen in den Arbeitsregeln. Christoph beurteilt Bedienung und Spielgefühl und entscheidet über die Freigabe. Die [Arbeitsregeln](AGENTS.md), [Abnahmetests](REQUIREMENTS.md) und [Schnittstellen](ARCHITECTURE.md) ergänzen diesen Plan. Der aktuelle Stand und alle Belege gehören ausschließlich in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1).
+Ziel ist ein wiederverwendbares Browser-Adventure mit eigenem Lernbereich. Neue Kapitel entstehen nur aus Inhalten und Bildern. Der laufende Stand und alle Nachweise stehen in [Issue #1](https://github.com/chris79az/Walldorf-Adventure-V3/issues/1). Jeder Punkt braucht vor dem Bau Christophs LOS.
 
-## Pflicht vor weiterer Programmierung · Konzept und Lösung
-Gilt ab sofort für das laufende Paket 03 und jedes weitere Kapitel. Die bisherige Reihenfolge der Pakete bleibt bestehen.
+## Fertig
 
-1. Geschichte vom Einstieg bis zur Auflösung mit Motivation, Lernmomenten und Übergängen vollständig beschreiben.
-2. Für jede Szene die Rätselschritte gemäß REQUIREMENTS.md aufschreiben. Alle Abhängigkeiten über Raumgrenzen hinweg prüfen.
-3. Den Ablauf mit Christoph aus Sicht eines elfjährigen Erstspielers durchgehen. Zunächst ohne Hilfemenü oder Lösungswissen, dann mit anderen plausiblen Reihenfolgen und Fehlversuchen. Unklare Stellen auf dem Papier korrigieren.
-4. Die konkrete Fassung und Christophs Entscheidung in Issue #1 festhalten. Bis zur Freigabe und zum ausdrücklichen LOS für die Umsetzung bleibt die Programmierung gesperrt. Die spätere Geräte- und Spielabnahme bleibt erforderlich.
+| Paket | Inhalt |
+|---|---|
+| 00–02 | Bestandsprüfung, Datenformat, Spielregeln, Lösungssuche |
+| 03 | Oberfläche nach freigegebenem Entwurf |
+| 03A–03C | Gemeinsamer Renderer, Prüfer mit Testspieler, Geometrie-Editor. Ein Kapitel eines Helfers ohne Einblick in den Code lief ohne Änderung am Programm ([Pflichtenheft B7](docs/archiv/LASTEN_PFLICHTENHEFT.md)) |
+| 04 | Vokabeln, Units, Wörter legen, Datenbank, Namen, Passwort |
+| 05, Teil | Elternbereich mit PIN |
 
-## 00 · Bestandsprüfung und Referenzanalyse
-Nur das erste Repository lesen. Alte Fehler nach beobachteter Wirkung gruppieren, Gegenproben definieren und Handbücher klassischer Adventures sowie Touch-Bedienung auswerten. Medien, Geschichten, Wortbestand, GUI-Vorlage und SQL-Struktur erfassen. Modulverträge, Namensauswahl und Online-Pflicht festlegen. Kein Altcode-Audit, keine Datenmigration.
+## Bis zum ersten Release
 
-**Freigabe** — Christoph prüft alle vier Dokumente einschließlich Datenbankbefund und Migrationsvorschlag. Erst ausdrückliche Zustimmung erlaubt Paket 01.
+1. **Neue Kapitel.** Zuerst Drehbuch und Bildabgleich, dann Freigabe, dann Bau.
+2. **Fehlende Bilder** der vorhandenen Kapitel, von Christoph oder Codex. Liste in Issue #1.
+3. **Kapitel einer fremden Person** ohne Einblick in den Code. Unklarheiten der Anleitung und nötige Änderungen am Programm gelten als Fehler. Danach mit einer anderen Person wiederholen. Ein KI-Helfer unter eigener Regie ersetzt das nicht.
+4. **Aussprache zum Anhören.** Kommt als letzte neue Funktion, so entschieden am 23.12.2026.
+5. **Gesamtabnahme.** Alle Tests vollständig, alle Kapitel auf echten Geräten, keine offenen Funktionsfehler. Christoph spielt und bewertet Verständlichkeit, Tempo, Humor und Rätsel.
+6. **Release.** Passwortschutz einschalten. Christoph gibt die Veröffentlichung ausdrücklich frei.
 
-## 01 · Fundament und Inhaltsprüfung
-TypeScript, Vite, Zod, Vitest und GitHub Actions einrichten. Modulgrenzen und Testdaten für zwei Räume anlegen. Aus dem Schema die öffentliche Kapitelbeschreibung mit Beispielen erzeugen. Prüfen auf unbekannte IDs, doppelte Ziele, fehlende Bilder, unzulässige Effekte, defekte Ausgänge und Koordinaten außerhalb des Bilds.
+## Danach
 
-**Freigabe** — Typprüfung, gültige Testszene und gezielt fehlerhafte Testdaten liefern in CI die erwarteten Ergebnisse. Keine Implementierung der Spielregeln im Kapitel.
+- Schulwörter per Foto einlesen, direkt in die Datenbank
+- Multiplayer
+- Weitere Orte: St. Leon-Rot, Ecuador
+- iPhone-App, Spielen ganz ohne Internet, weitere Statistiken
 
-## 02 · Adventure-Kern und Solver
-Zustand, neun Verben, Auswahl und Abbruch, Inventar, Kombinationen, Dialoge, Bedingungen, Effekte, Szenenwechsel, Ereignisse und Abschluss implementieren. Snapshot speichern und verlustfrei wiederherstellen. Headless-Solver verwendet die produktiven Befehle. Einen Lösungsweg zeigen und zusätzlich im endlichen Testmodell erreichbare Zustände auf Rückwege zum Ziel prüfen. Wiederholungen und alternative Reihenfolgen einschließen.
-
-**Freigabe** — Zwei-Raum-Rätsel ohne Browser lösbar. Alle Verbpaare aus positivem und negativem Test bestanden. Absichtlich eingebaute Sackgasse erkannt. Suchgrenzen offen ausweisen. Ein abgebrochener Suchlauf ist kein Nachweis der Sackgassenfreiheit.
-
-## 03 · Erste interne Spielversion
-[Freigegebenen Entwurf der Oberfläche](docs/design/SAP-Kantine-V3.png) als verbindliche Vorlage verwenden. Bestehenden V3-Kern mit neun internen Verben weiterverwenden.
-
-Beide vorhandenen Szenen einzeln umsetzen und einzeln visuell abnehmen lassen. Erst danach weitere Szenen. Einzelheiten stehen in den Notizen des Kapitels.
-
-**Harter Stopp** — Privater Entwicklungsstand für Christophs fünfminütigen Safari-Test gemäß REQUIREMENTS.md. Kein offener Basisfehler bei Layout, Figuren, Verben, Hotspots oder Inventar. Zusätzlich ist die Abnahme von 03A–03C vor 04 verpflichtend. Keine öffentliche Demo.
-
-## 03A · Gemeinsamer Renderer und Objektbibliothek
-Verbindliche Einzelheiten, Ablauf und Abnahme für 03A bis 03C im [Lasten- und Pflichtenheft](docs/LASTEN_PFLICHTENHEFT.md).
-
-Bestehende V3-Basis weiterverwenden. Datenvertrag aus ARCHITECTURE.md umsetzen. Beide vorhandenen Szenen aus getrennten Logik- und Geometriedateien mit demselben Renderer laden. Szenenspezifische Regeln und Darstellung aus dem Programmcode in Inhalte überführen.
-
-## 03B · Validator und Testspieler
-Vorhandenen Validator und Solver nach REQUIREMENTS.md erweitern. Fehler und Warnungen getrennt ausgeben. Lösungswege, Sackgassen, Zustandswechsel und Speicherstände nachvollziehbar belegen.
-
-## 03C · Geometrie-Editor
-Vorhandenen Helfer auf Geometrie beschränken. Import, Platzierung und Export ohne Änderungen an der Logik nachweisen. Keine weiteren Autorenwerkzeuge.
-
-**Abnahme vor 04.** Unabhängige dritte Szene nach REQUIREMENTS.md nur aus Dokumentation, Schema und freigegebenen Medien erstellen lassen. Alle drei Szenen in der gemeinsamen Vorschau prüfen. Erfordert die dritte Szene Programmänderungen, ist der Nachweis gescheitert. Erst nach dokumentierter Abnahme einschließlich echtem iPhone und Christophs Freigabe darf 04 starten. Das vollständige unabhängige Kapitel in 06 bleibt eigener Nachweis.
-
-## 04 · Vokabeltrainer und dauerhafte Speicherung
-**Geteilt, LOS für Teil 1 am 22.12.2026.** Jeder Teil braucht ein eigenes LOS.
-
-- **Teil 1 · Vokabeln:** „Kurz üben“ mit fünf Wörtern, Wortfragen im Spielfluss und XP. Lernstand vorerst nur im Browser. Kommt mit Christophs Zustimmung vor dem wiederholten Nachweis aus 03. Gebaut am 22.12.2026, Abnahme auf dem iPhone offen. Dazu Unit-Auswahl und Stand je Wort, LOS am 22.12.2026, 16:16 Uhr.
-- **Teil 2 · Profile und Datenbank, fertig:** Passwort, Namen, Lernstand und Spielstand je Kind auf dem Server. LOS und Umsetzung am 23.12.2026. Keine Übernahme alter Daten. Einzelheiten: [PLAN_PROFILE_DATENBANK.md](docs/PLAN_PROFILE_DATENBANK.md).
-- **Teil 3 · Wörter selbst legen, fertig:** Neue Wörter weiter mit drei Antworten. Beim Wiederholen legt der Spieler das Wort aus Buchstaben. LOS und Umsetzung am 23.12.2026.
-- **Teil 4 · Aussprache:** Jedes englische Wort lässt sich anhören. Christoph hat am 23.12.2026 entschieden: erst in der nächsten Version, nicht zusammen mit dem nächsten Kapitel.
-
-Die Aussprache kommt zum Schluss, so entschieden am 23.12.2026.
-
-Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zugang, serverseitige Aktionen, Durable Objects und D1 auf isolierten Testdaten integrieren. Datenabgleich nach ARCHITECTURE.md. Profilauswahl, Doppeltipp, Netzverlust und Fortsetzung im Einzelspielerbetrieb prüfen.
-
-**Freigabe** — Pro Kind getrennte Ergebnisse. Pflichtrunde endet nach fünf Antworten, Fehler bringen keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
-
-## 05 · Vollständiges ZAP-Kapitel und Elternbereich
-Alle Szenen, Figuren, Hinweise, Gegenstände, Karte, Finale und Lernanlässe des Kapitels integrieren. Umfang in den Notizen des Kapitels. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierter Reset sind fertig (24.12.2026). Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
-
-**Freigabe** — Alle zwölf Referenzrätsel lösbar, Lernbestand abgeglichen, keine bekannten Funktions- oder Darstellungsfehler. Alle relevanten CI-Prüfungen grün.
-
-## 06 · Unabhängiger Inhaltstest und Gesamtabnahme
-Eine externe Person erstellt ausschließlich aus dokumentiertem Format und Medien ein eigenes Kapitel. Kein Engine-Einblick, keine Mitentwicklung. Nur Inhaltsdateien hinzufügen. Unklarheiten der Dokumentation und erforderliche Kernänderungen als Abnahmefehler erfassen. Nach Korrektur den unabhängigen Nachweis wiederholen.
-
-Selbstreview des gesamten V3-Diffs gegen alle Anforderungen. Tests für Schema, Solver, Lernen, Speichern und Browser vollständig ausführen. Echte Geräte erneut prüfen. Christoph spielt das Referenzkapitel und bewertet Verständlichkeit, Tempo, Humor und Rätsellogik.
-
-**Freigabe** — Alle Kriterien in Issue #1 belegt, keine offenen Funktionsfehler. Vor öffentlicher Demo separate ausdrückliche Freigabe durch Christoph einholen.
-
-## Späterer Umfang
-Multiplayer ist auf die Zeit nach dem ersten Release verschoben. Weitere Kapitel in Walldorf, St. Leon-Rot und Ecuador, zusätzliche Statistiken, erweiterte Autorenwerkzeuge, iOS-Verpackung über Capacitor und möglicher Offline-Modus sind eigene Folgeentscheidungen. Die erste Version bleibt online. Keine Termin- oder Kostenzusage ohne Daten zur tatsächlichen Umsetzung.
+Das sind eigene Entscheidungen. Keine Termin- oder Kostenzusage.

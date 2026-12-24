@@ -82,17 +82,9 @@ Der Adapter ist im freigegebenen Bild gut 38 cm groß.
 - [ZAP-Koffer](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/public/levels/zap-koffer/level.mjs) führt von der SAP-Kantine über den Ladeparkplatz zum ZAP. Vertauschte Koffer, Adapter, Heckklappe und London-Anruf bilden die Handlung. Carlos, Mama Alex und Schwester Chani sind die zentralen Figuren. Opa gehört zum weiteren Figurenbestand. Texte und Hinweise vor Übernahme mit den Bildern abgleichen.
 - 18 referenzierte WebP-Dateien unter public/levels/zap-koffer/ am Prüfstand als Binärdateien abgerufen. Räume kantine, parkplatz, zap. Finale abschluss. Weitere Bilder training, demo, zettel, lampe, adapter, tuete, frei, heck, fund, details, anruf, dunkel, hell, glocke. Dateinachweis ersetzt keine Freistellungs-, Rechte- oder Sichtprüfung. Familienfiguren nur in freigegebenen Ansichten übernehmen.
 
-## Aus dem Projektplan
+## Ursprünglich geplanter Umfang
 
-**Paket 03**
-
-1. Nur die SAP-Kantine überarbeiten. Vier Aktionen, kontextabhängiges Benutzen, Inventarkombinationen und goldene Fadenkreuze gemäß REQUIREMENTS.md. Figuren, Requisiten, Beleuchtung und Laufwege gemäß ARCHITECTURE.md. Den Abholzettel auf der Theke in die Rätselkette einpassen.
-2. Echten Screenshot aus der programmierten Oberfläche mit dem Entwurf vergleichen und Christoph zur visuellen Abnahme vorlegen. Bis zur Freigabe keine Arbeit an weiteren Szenen.
-3. Anschließend den Parkplatz nach derselben Methode abstimmen. Den bisherigen Automaten ersetzen. Zwei Räume mit Karte, Dialogen, vollständiger Bedienleiste und lokalem Polygonhelfer abnehmen. Codex prüft Änderungen gezielt, Claude übernimmt den vollständigen Durchlauf einschließlich WebKit bei 390 × 844, Inventar, Raumwechsel und Laptop mit Maus.
-
-**Paket 05**
-
-Kantine, EQB am Ladeparkplatz und ZAP mit vollständiger Koffergeschichte, Figuren, Hinweisen, Gegenständen, Karte, London-Finale und Lernanlässen integrieren. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
+Aus dem ersten Projektplan, bisher nicht gebaut: vollständige Koffergeschichte über Kantine, EQB am Ladeparkplatz und ZAP mit London-Finale. Was davon in neuen Kapiteln kommt, entscheidet jeweils das Drehbuch.
 
 ## Offene Punkte aus den Tests
 

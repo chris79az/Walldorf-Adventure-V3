@@ -1,36 +1,11 @@
-# Anforderungen und praktische Abnahme
+# Anforderungen
 
-Für 11–14-Jährige. Ziel sind 30–45 Minuten pro vollem Kapitel, freie Erkundung, Familienhumor und nachvollziehbare Rätsel. Sprache und Bilder müssen zusammenpassen. Die folgenden Tests sind Sollvorgaben, keine bestandenen Prüfungen.
+Für 11–14-Jährige. Ziel sind 30–45 Minuten pro vollem Kapitel, freie Erkundung, Familienhumor und nachvollziehbare Rätsel. Sprache und Bilder müssen zusammenpassen. Was davon nachgewiesen ist, steht in Issue #1.
 
-## Warum der bisherige Ablauf scheiterte
-Grundlage sind Christophs Spielberichte, [Fehlerliste](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/BUGS.md) und [Abnahmeliste](https://github.com/chris79az/walldorf-adventure/blob/b684803ff83108ba20eab53f53dc22f587377bac/docs/qa/ABNAHME.md) des ersten Repos. Ein lösbares Rätsel kann praktisch unbedienbar sein, wenn der Spieler sein Ziel nicht findet, sein Verb verliert oder die Wirkung nicht erkennt. Ein bestandener Durchlauf sagt zudem nichts über korrekte Lernpunkte aus. Das sind beobachtbare Probleme und abgeleitete Gegenmaßnahmen. Die internen Ursachen des alten Codes wurden bewusst nicht untersucht.
-
-| Fehlerbild | Verbindlicher Gegencheck |
-|---|---|
-| Tipp trifft das Nachbarobjekt, Personen nur an den Beinen, Ziele kaum erkennbar | Auf beiden Geräten Mitte und Rand jedes sichtbaren Ziels prüfen. Benachbarte Ziele lösen sich nicht gegenseitig aus. Körper und Kopf treffen die Figur. |
-| Unsichtbare Ziele oder störende Emojis | Kleines dezentes goldenes Fadenkreuz dauerhaft über jedem aktiven Szenenziel, auch nach Reload. Inaktive Ziele verlieren Icon und Klickfläche gleichzeitig. Keine Emoji- oder Text-Chips. |
-| Inventarklick erzwingt Benutzen, unlogische Verbwahl | Ansehen direkt und Öffnen über Benutzen im Inventar ausführen. Sinnvolle Alternativen für Übergaben im Kapitel definieren. Falsche Kombination erklärt sich aus der Szene. |
-| Gegenstand doppelt oder falsch an der Figur | Aufnahme genau einmal. Auch nach Raumwechsel und Reload nur ein Ort. Kein Inventarsymbol als Figurenbild. |
-| Weiße Ränder, falsche Ausstattung, falsches Bild zum Text | Sichtprüfung vor jedem Hintergrund, freigegebene Ansichten, Fußpunkte und Bildzustände einzeln vergleichen. |
-| Inventar verdeckt, drei Menüs identisch | Safari-Leiste ein- und ausblenden. Alle Plätze erreichbar. Wörterbuch zeigt Bedeutungen, Üben startet Fragen, Fortschritt zeigt Ergebnisse. |
-| Alle sechs Antworten falsch und dennoch hohe XP | 12 Rätsel mit sechs Fehlern abschließen. Exakt 0 Vokabel-XP, richtige Lösungen sichtbar. Abenteuerfortschritt getrennt ausweisen. |
-| Frage erzwingt Wiederholung oder hält Rätsel an | Handlung vor Frage speichern. Bei „Kurz üben“ alle fünf Antworten verlangen. Fehler kosten keine Wiederholung. |
-| Doppelte Optionen, 348 statt erwarteter 445 | Normalisierte Optionen eindeutig. Dateisummen pro Unit gegen Import, Spiel und Elternsicht prüfen. Abweichungen einzeln begründen. |
-| Profilwechsel, verlorener Stand, doppelte Aktionen | Eindeutige Namensauswahl, zwei Browser, gleichzeitige Aufnahme, Netzabbruch und Wiedereinstieg mit getrennten Statistiken prüfen. |
-
-## Referenzanalyse für Paket 00
-Die Quellen beschreiben Bedienmechaniken. Die rechte Spalte übersetzt sie in eigene V3-Prüfungen. Keine Übernahme von Grafiken, Dialogen oder Figuren. Keine gemessenen Original-Laufzeiten.
-
-| Quelle und Beobachtung | Regel und konkreter Test |
-|---|---|
-| [The Secret of Monkey Island](https://retrogamer.biz/wp-content/uploads/2016/02/Monkey-Island-The-Secret-of-Monkey-Island-Manual.pdf#page=5) verwendet Gehen als Standard und benennt Ziele in der Befehlszeile. | Freien Boden antippen lässt die Spielfigur zum erreichbaren Wegpunkt laufen. Beim Anvisieren am Laptop erscheint der Objektname. Nach einer abgeschlossenen Aktion ist wieder Gehen aktiv. |
-| [Monkey Island 2](https://www.mocagh.org/lucasfilm/mi2uk-alt-manual.pdf#page=5) zeigt das voreingestellte Verb im Befehl. | Vor der Aktion ist erkennbar, was passiert. Ansehen wählen, Gegenstand antippen. Der Text beschreibt ihn, ohne Benutzen vorzuwählen. |
-| [Zak McKracken](https://files.replacementdocs.com/Zak_McKracken_-_Manual_-_PC.pdf#page=8) verbindet Inventarobjekte mit der sichtbaren Satzbildung. | Benutzen → Gegenstand zeigt die noch fehlende Ergänzung. Abbrechen oder Verbwechsel löscht den unvollständigen Satz ohne Zustandsänderung. |
-| [Fate of Atlantis](https://www.gamesdatabase.org/Media/SYSTEM/Microsoft_DOS/manual/Formated/Indiana_Jones_and_the_Fate_of_Atlantis.pdf#page=7) lässt Gesprächsentscheidungen auf weitere Antwortmöglichkeiten wirken. | Eine Figur gibt einen nachvollziehbaren Hinweis. Nach Lösung ändert sich die passende Antwort. Gespräch verlassen und erneut beginnen darf keinen Hinweis unwiederbringlich sperren. |
-| [Day of the Tentacle](https://www.mocagh.org/lucasfilm/samnmax-maniac2-indyatlantis-manual.pdf#page=20) trennt Geben, Benutzen und Aufheben und bietet Dialogauswahl. | Geben erfordert Objekt und Empfänger. Eine unpassende Übergabe liefert eine kurze Reaktion der Figur. Richtige Übergabe zeigt erkennbar, wer das Objekt erhalten hat. |
-| [Thimbleweed Park – Touch-Leitfaden](https://www.appunwrapper.com/2017/09/20/thimbleweed-park-touch-controls-guide/) beschreibt direktes Tippen auf Verb, Objekt und Kombinationsziel. | Auf dem iPhone reicht ein Tipp je Auswahl. Keine Mausbewegung, kein Doppeltipp oder langes Drücken erforderlich. Ein Tipp auf das Icon wirkt wie ein Tipp auf sein Objekt. |
-
-### Bewegungen und Rückmeldungen
+## Bewegung und Rückmeldung
+- Freien Boden antippen lässt die Spielfigur dorthin laufen. Ein Tipp je Auswahl genügt, kein Doppeltipp, kein langes Drücken.
+- Vor einer Aktion ist erkennbar, was passiert. Bei „Benutzen“ zeigt die Aktionszeile, was noch fehlt. Abbrechen oder ein anderer Knopf löscht die halbe Eingabe ohne Folgen.
+- Ein verlassenes Gespräch lässt sich neu beginnen. Kein Hinweis geht dadurch verloren.
 - Auf Eingabe sofort sichtbare Auswahl oder Zielrückmeldung. Für Greifen und Reden läuft die Figur selbst zum passenden Standpunkt. Für das Lesen im Inventar bleibt sie stehen. Kein zusätzlicher Tipp zum Bestätigen.
 - Vor der eigentlichen Interaktion darf ein neues Gehziel den Lauf ändern. Bereits vollzogene Handlungen nicht erneut auslösen. Unerreichbare Ziele geben eine kurze Erklärung. Keine Wege durch Hindernisse oder Figuren.
 - Beim Raumwechsel landet die Spielfigur am passenden Eingang. Kein sichtbarer Sprung aus der Bildmitte. Die Sprechblase folgt dem Sprecher, bleibt vollständig lesbar und verdeckt weder das angesprochene Ziel noch die nächste Auswahl.
@@ -74,18 +49,14 @@ Jedes Verb braucht einen gültigen und einen ungültigen Testfall. Ungültige Ei
 - Andere ausdrücklich gewählte Verben bleiben beim Inventarklick erhalten. Unterstützt ein Gegenstand direkte und kombinierte Nutzung, muss beides zugänglich sein.
 
 ## Lernen, Familie und Eltern
-Einzelwörter und feste Ausdrücke aus dem Schulbuch wie „bus stop“. Keine Sätze, Spracheingabe, Sprachausgabe oder TTS. Schulwörter per Foto einzulesen ist erst nach V3 vorgesehen. Vorhandene Wörter bleiben erhalten. Gezielte Unit-Auswahl, Übersetzungen mit akzeptierten Varianten und Multiple Choice. Pro Anlass und Kind ein Versuch. Richtig gibt die definierten Punkte einmal, falsch null. Korrektur direkt anzeigen. Antwort und XP getrennt vom Rätselabschluss speichern.
-
-V3.0 ist im ersten Release ausschließlich im Einzelspielerbetrieb online. Jedes Gerät gibt einmal das gemeinsame Passwort ein (Christoph, 23.12.2026), danach tippen Kinder nur noch ihren Namen an. Bis zum ersten Release ist das Passwort auf seine Anweisung vom 24.12.2026 abgeschaltet, zum Release wieder einschalten. Kein eigener Code je Kind. Spiel- und Lernstand pro Name, auf jedem Gerät gleich. Fällt das Netz aus, läuft das Spiel weiter und sichert später. Multiplayer folgt später. Elternbereich per PIN mit Profilübersicht, Unit-Bestand, richtigen und falschen Antworten, XP und Wiederholungsbedarf. Spielstand zurücksetzen erhält den Lernstand. Umgesetzt am 24.12.2026, dazu Namen verwalten und der Schalter für das Passwort. Die Namenswahl allein weist keine Identität nach. Keine privaten Daten in der öffentlichen Auswahl.
-
-## Fünf Minuten auf Christophs echtem iPhone nach 03
-1. Minute 1 — Ohne Erklärung in der ersten Szene ein Ziel finden und die Spielfigur bewegen. Sind die Icons sichtbar und unaufdringlich?
-2. Minute 2 — Reden, Text lesen, abbrechen und erneut ansprechen. Reagiert die richtige Person verständlich?
-3. Minute 3 — Einen Gegenstand aufnehmen, ansehen, eine falsche Kombination probieren und korrigieren. Ist die aktuelle Absicht jederzeit klar?
-4. Minute 4 — Den Raum wechseln und zwei benachbarte Ziele antippen. Stimmen Laufweg, Trefffläche und Rückmeldung?
-5. Minute 5 — Safari-Leiste umschalten, Inventar öffnen und zurückgehen. Bleibt alles erreichbar? Würdest du freiwillig weiterspielen?
-
-Christoph bewertet Touch, Hotspots, Sprechblasen, Laufwege und Spielfluss einzeln. Störende Wartezeit, Rätselraten über die Bedienung oder ein fehlender Gerätebeleg sperren Paket 04. Befund mit Szene und Aktion in Issue #1 festhalten, korrigieren und betroffenen Schritt erneut abnehmen.
+- Einzelwörter und feste Ausdrücke aus dem Schulbuch wie „bus stop“. Keine Sätze, keine Spracheingabe. Aussprache zum Anhören kommt zum Schluss vor dem Release (Christoph, 23.12.2026), Schulwörter per Foto danach.
+- Je Anlass und Kind ein Versuch. Richtig gibt die Punkte einmal, falsch null. Die richtige Lösung steht sofort da. Lernstand und Abenteuer sind getrennt.
+- Das erste Release ist ein Einzelspieler-Spiel und läuft online. Multiplayer folgt später.
+- **Zugang:** Jedes Gerät gibt einmal das gemeinsame Passwort ein, danach tippen Kinder nur ihren Namen an. Kein eigener Code je Kind. Bis zum ersten Release ist das Passwort auf Christophs Anweisung vom 24.12.2026 abgeschaltet.
+- **Stand je Name:** XP, Wörter und Abenteuer sind auf jedem Gerät gleich. Alle Kinder haben dieselben Schulwörter. Alle beginnen bei null, aus dem ersten Spiel wird nichts übernommen, seine Daten bleiben unberührt (Christoph, 23.12.2026).
+- **Zwei Geräte:** Antworten zählen von beiden. Beim Abenteuer fragt das Spiel, welcher Stand gelten soll. Fällt das Netz aus, läuft das Spiel weiter und sichert später.
+- **Elternbereich** mit eigener PIN: Übersicht je Kind, Units, richtige und falsche Antworten, XP, Wiederholungsbedarf, Namen verwalten, Schalter für das Passwort. Abenteuer zurücksetzen erhält den Lernstand.
+- Die Namenswahl beweist nicht, wer spielt. Echte Namen, Wörter und Daten kommen nie ins öffentliche Repo, auch nicht in Tests.
 
 ### „Kurz üben“ ist Pflicht
 Bei einem solchen Anlass pausiert das Abenteuer nach dem bereits gespeicherten Spielzug. Fünf Wörter, je eine Antwort ohne Überspringen oder zweiten Versuch. Falsch gibt 0 XP und zeigt die richtige Lösung. Nach der fünften Antwort geht es auch bei fünf Fehlern weiter. Reload nach Wort 2 setzt bei Wort 3 fort. Einzelne Rätselantworten verlangen keine richtige Lösung.
@@ -137,9 +108,6 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Steht die Spielfigur vor einem Ziel, verdeckt sie auch dessen goldenes Zeichen. Was vor ihr liegt, behält seins.
 - Am Computer und quer gehalten passt alles ohne Rollen ins Fenster.
 
-### Altstände
-Entfällt. Christoph am 23.12.2026: Es gibt keinen Lernfortschritt, der umziehen müsste. Alle Spieler beginnen bei null. Das alte Spiel und seine Daten bleiben unberührt.
-
 ## Verbindliche Logikprüfung für jedes Rätsel
 
 Schon beim Entwurf aus Spielersicht durchgehen und während der Umsetzung prüfen. Vor der Abnahme für jedes Rätsel festhalten:
@@ -177,9 +145,26 @@ Widersprüche werden auf dem Papier ausgeschlossen, nicht im fertigen Kapitel. J
 
 Ein grüner Prüfbericht sagt nichts darüber, ob Geschichte und Bild stimmen.
 
-## Abnahme der Entwicklungsumgebung vor Paket 04
-- **Rot – gesperrt.** Schema- oder Referenzfehler, fehlende Medien, falsches Bildformat oder Seitenverhältnis, unzulässige Ablageflächen, unerreichbare Standpunkte, widersprüchliche Zustände, fehlende Reaktionen, Sackgassen oder fehlerhaftes Wiederherstellen. Größen nur gegen eine definierte Perspektivskala und Toleranz prüfen.
-- **Gelb – Sichtprüfung offen.** Mögliche Überdeckungen, unklare Größenverhältnisse und uneindeutige Hotspots prüfen. Menschen beurteilen Zeichenstil, Licht, natürliche Bewegung, Verständlichkeit, Humor, Lernqualität und Spielgefühl. Ein Bildvergleich allein genügt nicht.
-- **Grün – technisch bestanden.** Alle erforderlichen Prüfungen vollständig und ohne Fehler. Offene Warnungen vor Abnahme klären. Die technische Prüfung ersetzt keine Freigabe durch Christoph.
+## Abnahme
 
-**Pflichtnachweis.** Die zwei vorhandenen Szenen und eine unabhängig erstellte dritte Szene laufen mit identischem Kern und Client. Die dritte Szene muss Raumwechsel mit Rückkehr, zwei unterschiedliche erfolgreiche Lösungswege, Aufnahme und Kombination, sichtbaren Bildwechsel, verzweigte Dialoge, sinnvolle Fehlerantworten, Speichern und Wiederherstellen sowie einen Vokabel-Auslöser zeigen. Vor 04 genügt der Nachweis des ausgelösten Lernereignisses. Beide Lösungen mit ihren Aktionsfolgen belegen. Eine reine Dialogänderung muss die Geometriedatei unverändert lassen. Für die dritte Szene dürfen ausschließlich Kapiteldateien und Medien hinzukommen.
+**Technik.** Der Prüfer meldet Rot, Gelb oder Grün, Einzelheiten in [KAPITEL_FORMAT.md](docs/KAPITEL_FORMAT.md). Rot sperrt, Gelb muss ein Mensch ansehen. Grün ersetzt keine Freigabe durch Christoph.
+
+**Immer mitprüfen,** weil genau das im ersten Spiel schiefging:
+
+- Mitte und Rand jedes Ziels treffen, Nachbarn lösen sich nicht gegenseitig aus. Kopf und Körper gehören zur Figur.
+- Ein Gegenstand existiert genau einmal, auch nach Ortswechsel und Neuladen.
+- Inaktive Ziele verlieren Zeichen und Trefferfläche gleichzeitig.
+- Safari-Leiste ein- und ausblenden, alles bleibt erreichbar.
+- Ein Kapitel mit lauter falschen Antworten endet mit genau 0 XP und lässt sich trotzdem abschließen.
+- Antworten zur Auswahl sind eindeutig, die Zahl der Wörter je Unit stimmt in Liste, Spiel und Elternbereich überein.
+- Zwei Geräte, Netzabbruch und Namenswechsel vermischen keine Stände.
+
+**Fünf Minuten auf dem echten iPhone,** ohne Erklärung:
+
+1. Ein Ziel finden und die Spielfigur bewegen. Sind die Zeichen sichtbar und unaufdringlich?
+2. Reden, lesen, abbrechen, erneut ansprechen. Antwortet die richtige Person verständlich?
+3. Etwas nehmen, ansehen, falsch kombinieren und korrigieren. Ist immer klar, was gerade passiert?
+4. Den Ort wechseln und zwei benachbarte Ziele antippen. Stimmen Laufweg, Treffer und Antwort?
+5. Safari-Leiste umschalten, Inventar öffnen, zurückgehen. Würdest du freiwillig weiterspielen?
+
+Christoph bewertet Antippen, Texte, Laufwege und Spielfluss einzeln. Eine Browser-Simulation ersetzt das nicht. Befunde kommen mit Ort und Aktion in Issue #1.

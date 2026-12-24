@@ -20,3 +20,12 @@ Der Online-Bau erreicht nur V3 und das erste Repo. Ein Bild aus dem Material-Rep
 - Echte Personen, private Daten, fremde Logos und Marken melden. Christoph entscheidet, ob das Bild öffentlich sein darf.
 - Ungeklärte Bilder nicht einchecken. Sie liegen unter `assets/privat` und kommen erst beim Bauen dazu. `bilder.json` im Kapitel nennt je Bild den Pfad im ersten Repo, `content/import.mjs` kopiert sie unverändert.
 - GUI-Grafiken, Schrift und Figuren stammen aus dem ersten Repo und werden ebenfalls nur beim Bauen übernommen.
+
+## Bildaufbau
+
+1. Zuerst das vollständige Szenenbild mit allen Gegenständen abstimmen. Erst danach Bewegliches freistellen und den Hintergrund dort ergänzen. Unbewegliches bleibt im Hintergrund.
+2. Klappen und Türen brauchen deckungsgleiche Zustandsbilder mit gleicher Kamera und genug Platz zum Öffnen.
+3. Je Szene Horizont, Lichtquelle, Schattenrichtung und Maßstab festlegen. Jeder Gegenstand liegt auf einer passenden Fläche. Keine schwebenden Dinge, weißen Ränder oder vereinfachten Ersatzgrafiken.
+4. Figuren bleiben an Gesicht, Haaren und Proportionen erkennbar, auch mit anderer Kleidung und beim Laufen.
+5. Beim Nehmen verschwinden Gegenstand, Schatten und Ziel gemeinsam. Beim Öffnen wechseln Bild und Trefferfläche zusammen.
+6. Die zusammengesetzte Ansicht mit der Vorlage vergleichen.

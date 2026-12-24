@@ -1,6 +1,8 @@
+> **Archiv.** Plan vom 22.12.2026, gebaut am 23.12.2026. Heute gelten [ARCHITECTURE.md](../../ARCHITECTURE.md) und [REQUIREMENTS.md](../../REQUIREMENTS.md).
+
 # Plan · Profile und Datenbank (Paket 04, Teil 2)
 
-**Gebaut am 23.12.2026, beide Schritte.** Wie es funktioniert, steht in [ARCHITECTURE.md](../ARCHITECTURE.md) unter „Spieler und Abgleich“ und „Zugang“.
+**Gebaut am 23.12.2026, beide Schritte.** Wie es funktioniert, steht in [ARCHITECTURE.md](../../ARCHITECTURE.md) unter „Spieler und Abgleich“ und „Zugang“.
 
 ## Was die Kinder merken
 
@@ -30,7 +32,7 @@ XP und Lernkasten werden aus `answers` berechnet und nicht getrennt gezählt. Ei
 | 1 | Datenbank und Schnittstelle, Prüfung aller Eingaben auf dem Server | nur erfundene Kinder | mittel |
 | 2 | Namensauswahl im Spiel, Abgleich mit dem Browser, Verhalten ohne Netz | nur erfundene Kinder | mittel |
 
-Die Elternansicht mit PIN aus Paket 05 ist seit dem 24.12.2026 ebenfalls gebaut, siehe „Elternbereich“ in [ARCHITECTURE.md](../ARCHITECTURE.md).
+Die Elternansicht mit PIN aus Paket 05 ist seit dem 24.12.2026 ebenfalls gebaut, siehe „Elternbereich“ in [ARCHITECTURE.md](../../ARCHITECTURE.md).
 
 ## Regeln
 

@@ -1,3 +1,5 @@
+> **Archiv.** Vertrag für die Pakete 03A bis 03C vom 21.12.2026. Erledigt, gilt nicht mehr. Heute gelten [ARCHITECTURE.md](../../ARCHITECTURE.md) und [KAPITEL_FORMAT.md](../KAPITEL_FORMAT.md).
+
 # Lasten- und Pflichtenheft · V3-Entwicklungsumgebung
 
 **Projekt:** Walldorf Adventure V3 · Pakete 03A, 03B, 03C und Testszene
@@ -223,7 +225,7 @@ Reine Ausgänge brauchen keinen Text für `ansehen`. Der Bericht listet auf, wo 
 
 **Grenzwerte**, festgelegt in 03B an den zwei fertigen Räumen: Gegenstände 3 bis 80 cm, Figuren 80 bis 210 cm, derselbe Gegenstand in zwei Szenen höchstens ein Viertel verschieden, höchstens 40 % der Tipps auf ein Ziel treffen auf dem kleinsten Handy ein anderes, ein Zustandsbild reagiert auf mindestens 60 % seiner Fläche, Gegenstände sind höchstens zu 30 % verdeckt.
 
-Ein Hintergrund mit falschem Seitenverhältnis ist nach REQUIREMENTS.md Rot, ein Zustandsbild Gelb. Alle Einzelheiten für Autoren stehen in [KAPITEL_FORMAT.md](KAPITEL_FORMAT.md).
+Ein Hintergrund mit falschem Seitenverhältnis ist nach REQUIREMENTS.md Rot, ein Zustandsbild Gelb. Alle Einzelheiten für Autoren stehen in [KAPITEL_FORMAT.md](../KAPITEL_FORMAT.md).
 
 Grün heißt nur technisch in Ordnung. Ob ein Rätsel verständlich ist und Spaß macht, entscheidet ein Mensch.
 
@@ -244,7 +246,7 @@ Ein **eigenes Kapitel mit zwei kleinen Räumen**. Claude und Codex kennen den Co
 
 **Der Autor bekommt nur:**
 
-- ein freigegebenes Drehbuch, siehe „Vom Drehbuch zum Bau“ in [REQUIREMENTS.md](../REQUIREMENTS.md)
+- ein freigegebenes Drehbuch, siehe „Vom Drehbuch zum Bau“ in [REQUIREMENTS.md](../../REQUIREMENTS.md)
 - `chapter.schema.json`, automatisch erzeugt
 - `docs/KAPITEL_FORMAT.md`, die Schnittstellen-Doku
 - freigegebene Bilder und Figuren

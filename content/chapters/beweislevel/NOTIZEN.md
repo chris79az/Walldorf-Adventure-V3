@@ -1,6 +1,6 @@
 # Notizen zum Beweislevel „Licht im Kofferraum“
 
-Erster Versuch des Nachweises nach Pflichtenheft B7, **nicht bestanden**: Ausgänge reagierten nicht auf Antippen, dafür musste die Engine geändert werden. Gehört nicht zum fertigen Spiel. Aufruf mit `?kapitel=beweislevel`.
+Erster Versuch des Nachweises nach [Pflichtenheft B7](../../../docs/archiv/LASTEN_PFLICHTENHEFT.md), **nicht bestanden**: Ausgänge reagierten nicht auf Antippen, dafür musste die Engine geändert werden. Gehört nicht zum fertigen Spiel. Aufruf mit `?kapitel=beweislevel`.
 
 **Autor:** eigener KI-Helfer, 21.12.2026. Er bekam nur Anleitung, Schema, Bilder und Auftrag.
 
