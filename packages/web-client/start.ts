@@ -26,7 +26,7 @@ async function start():Promise<void>{
  const list=await players()
  if(list==='netz')return ask('Keine Verbindung','Das Spiel braucht zum Start Internet.',[['Noch einmal versuchen',()=>location.reload()]])
  if(list==='ohne')return begin()
- if(!list.length)return ask('Noch keine Spieler','Es ist noch kein Name angelegt.',[['Noch einmal versuchen',()=>location.reload()]])
+ if(!list.length)return ask('Noch keine Spieler','Es ist noch kein Name angelegt.',[['Für Eltern',()=>location.assign('/eltern')],['Noch einmal versuchen',()=>location.reload()]])
  ask('Wer spielt?','Tippe auf deinen Namen.',list.map(p=>[p.name,()=>{
   // Speichert der Browser nichts, geht es ohne Namen weiter. Das Spiel sagt dann, dass der Stand verloren geht.
   if(choose(p))location.reload();else void begin()

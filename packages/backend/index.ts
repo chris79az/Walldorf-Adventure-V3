@@ -1,5 +1,6 @@
 import type {Env} from './db.ts'
-import {handle,page} from './gate.ts'
+import {handle} from './gate.ts'
+import {page} from './html.ts'
 // Cloudflare erlaubt hier nur den Server selbst, keine weiteren Exporte.
 export default {fetch:(r:Request,env:Env)=>handle(r,env).catch((e:unknown)=>{
  console.error(e)

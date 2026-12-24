@@ -11,6 +11,8 @@ export function choose(p?:Player){
  try{if(p)localStorage.setItem(whoKey,JSON.stringify(p));else localStorage.removeItem(whoKey);sessionStorage.clear()}catch{return false}
  return true
 }
+// Eltern können den Namen ändern. Der Stand hängt an der Kennung und bleibt.
+export function rename(name:string){if(who&&who.name!==name){who.name=name;localStorage.setItem(whoKey,JSON.stringify(who))}}
 function read(key:string){try{return localStorage.getItem(key)}catch{return null}}
 export const storeKey=(id:string)=>own('walldorf.v3.'+id)
 export const learnKey=own('walldorf.v3-lernen') // gilt für alle Kapitel

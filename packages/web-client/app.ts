@@ -544,6 +544,7 @@ function settings(){
   settings()
  })
  add('Kapitel neu starten',anew)
+ if(who)add('Für Eltern',()=>location.assign('/eltern'))
 }
 function anew(){
  const ask=panel('Kapitel neu starten?','Dein Stand in diesem Kapitel wird gelöscht. Andere Kapitel, XP und gelernte Wörter bleiben.','Abbrechen')

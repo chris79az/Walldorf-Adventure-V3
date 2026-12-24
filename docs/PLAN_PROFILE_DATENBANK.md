@@ -17,7 +17,8 @@ Eine eigene Datenbank für V3 (Cloudflare D1). Das alte Spiel und seine Daten bl
 | `players` | Kennung, angezeigter Name, angelegt am |
 | `words` | Englisch, Deutsch, weitere Bedeutungen, Unit, Quelle, für alle Kinder gleich, entfernt am |
 | `answers` | jede Antwort: Kind, Wort, richtig, Art, Kapitel, Zeitpunkt, eindeutige Nummer |
-| `meta` | Prüfwert des Passworts, Fassung der Tabellen und der Wortliste |
+| `resets` | je Kind: wie oft Abenteuer und Gelerntes zurückgesetzt wurden |
+| `meta` | Prüfwert von Passwort und PIN, Schalter für das Passwort, Fassung der Tabellen und der Wortliste |
 | `saves` | je Kind und Kapitel: Abenteuerstand und Fassung |
 
 XP und Lernkasten werden aus `answers` berechnet und nicht getrennt gezählt. Eine eigene Tabelle `progress` gibt es deshalb nicht. So können sie nie auseinanderlaufen. Die eindeutige Nummer verhindert, dass eine Antwort nach einem Netzfehler doppelt zählt.
@@ -29,7 +30,7 @@ XP und Lernkasten werden aus `answers` berechnet und nicht getrennt gezählt. Ei
 | 1 | Datenbank und Schnittstelle, Prüfung aller Eingaben auf dem Server | nur erfundene Kinder | mittel |
 | 2 | Namensauswahl im Spiel, Abgleich mit dem Browser, Verhalten ohne Netz | nur erfundene Kinder | mittel |
 
-Die Elternansicht mit PIN bleibt in Paket 05.
+Die Elternansicht mit PIN aus Paket 05 ist seit dem 24.12.2026 ebenfalls gebaut, siehe „Elternbereich“ in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## Regeln
 

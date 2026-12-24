@@ -60,7 +60,7 @@ Zuerst Lernregeln und getrennte XP testen. Danach Namensauswahl, Profile, PIN-Zu
 **Freigabe** — Pro Kind getrennte Ergebnisse. Pflichtrunde endet nach fünf Antworten, Fehler bringen keine Lernpunkte. Kein verlorener oder doppelt verbuchter Zug nach Reload.
 
 ## 05 · Vollständiges ZAP-Kapitel und Elternbereich
-Alle Szenen, Figuren, Hinweise, Gegenstände, Karte, Finale und Lernanlässe des Kapitels integrieren. Umfang in den Notizen des Kapitels. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierten Reset fertigstellen. Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
+Alle Szenen, Figuren, Hinweise, Gegenstände, Karte, Finale und Lernanlässe des Kapitels integrieren. Umfang in den Notizen des Kapitels. Bildrechte, Bildzustände, Freistellung und Texte prüfen. Elternansicht, Unit-Übung und kontrollierter Reset sind fertig (24.12.2026). Kompletten Weg automatisiert und praktisch durchlaufen, auch mit sechs absichtlich falschen Antworten.
 
 **Freigabe** — Alle zwölf Referenzrätsel lösbar, Lernbestand abgeglichen, keine bekannten Funktions- oder Darstellungsfehler. Alle relevanten CI-Prüfungen grün.
 

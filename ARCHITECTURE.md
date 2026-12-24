@@ -146,7 +146,13 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Zugang.** Das Passwort liegt nur als gesalzener Prüfwert in der Datenbank. Festgelegt wird es über `/einrichten?code=…`. Der Code steht einmalig in `meta` unter `einrichten` und ist nach Gebrauch weg. Ein neues Passwort meldet alle Geräte ab. Nach 20 falschen Versuchen ist die Anmeldung zehn Minuten gesperrt, angemeldete Geräte spielen weiter.
 
-**Schalter.** Der Eintrag `ohne-passwort` = `ja` in `meta` öffnet das Spiel für alle mit dem Link, ohne neuen Bau und innerhalb einer Minute. Ohne den Eintrag gilt das gespeicherte Passwort wieder.
+**Schalter.** Der Eintrag `ohne-passwort` = `ja` in `meta` öffnet das Spiel für alle mit dem Link, ohne neuen Bau und innerhalb einer Minute. Ohne den Eintrag gilt das gespeicherte Passwort wieder. Eltern schalten das im Elternbereich.
+
+**Elternbereich.** `/eltern`, erreichbar über Einstellungen → „Für Eltern“ (`parents.ts`). Der Server schreibt die Seiten selbst, ohne Skripte.
+- Eigene PIN mit sechs Ziffern. Festlegen kann sie nur, wer das Passwort des Spiels kennt. Nach fünf falschen Versuchen zehn Minuten Pause, nach 15 Minuten ohne Eingabe wieder zu.
+- Vergessene PIN: Eintrag `pin` in `meta` löschen, danach lässt sie sich neu festlegen.
+- Zahlen kommen wie im Spiel aus `replay`, `standing` und `units`. Titel und Wörter der Kapitel gehen beim Bauen als `kapitel.json` mit.
+- Zurücksetzen zählt in `resets` hoch. Kennt ein Gerät eine ältere Zahl, verwirft es seinen eigenen Rest, statt ihn wieder hochzuladen.
 
 **Lokal mit Datenbank.** `npm run server` startet das ganze Spiel auf dem eigenen Rechner mit SQLite aus Node. `tests/geraete.spec.ts` spielt damit auf zwei Geräten, ohne Netz und mit getrennten Ständen.
 

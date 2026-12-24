@@ -1,5 +1,7 @@
 import {beforeEach,expect,test} from 'vitest'
-import {handle,PAUSE,TRIES} from '../packages/backend/gate.ts'
+import {handle} from '../packages/backend/gate.ts'
+import {PAUSE,TRIES} from '../packages/backend/html.ts'
+import {IDLE,PIN_TRIES} from '../packages/backend/parents.ts'
 import {put,ready,type Env} from '../packages/backend/db.ts'
 import type {Reply} from '../packages/backend/api.ts'
 import {database} from '../tools/server.mts'
@@ -49,6 +51,7 @@ test('ohne Passwort kommt nur die Anmeldung, mit Passwort geht es zum gewünscht
  expect(ok.status).toBe(303);expect(ok.headers.get('location')).toBe('/?kapitel=test-hof')
  const cookie=ok.headers.get('set-cookie')!;expect(cookie).toMatch(/HttpOnly.*SameSite=Lax.*Secure/);expect(cookie).not.toContain('test-geheim')
  const game=await get('/',cookie.split(';')[0]!);expect(await game.text()).toBe('Spiel');expect(game.headers.get('x-robots-tag')).toBe('noindex')
+ for(const path of ['/schulwoerter.json','/kapitel.json','/schulwoerter%2Ejson'])expect((await get(path,cookie.split(';')[0]!)).status,path).toBe(404)
  for(const path of ['/api/spieler','/api/stand','/schulwoerter.json'])expect((await get(path)).status,path).toBe(401)
 })
 test('fremde Ziele und Schadcode werden nie übernommen',async()=>{
@@ -115,4 +118,81 @@ test('kaputte oder fremde Eingaben ändern nichts',async()=>{
  expect((await call({player:"p1' OR '1'='1"})).status).toBe(404)
  await call({answers:[{...said("1');DROP TABLE answers;--"),word:"'"}]});expect((await call({device:'b'})).body.answers![0]!.word).toBe("'")
  expect((await get('/api/anderes',cookie)).status).toBe(404)
+})
+
+// Elternbereich
+const PIN='481502'
+async function adult(){
+ const all=await family(),jar=new Map([['zugang',all.cookie.split('=')[1]!]])
+ const send=async(form?:Record<string,string>,query='',now=NOW)=>{
+  const r=await handle(new Request(HOME+'/eltern'+query,{headers:{cookie:[...jar].map(([k,v])=>k+'='+v).join('; ')},...(form?{method:'POST',body:new URLSearchParams(form)}:{})}),env,now)
+  for(const c of r.headers.getSetCookie()){const [k,v]=c.split(';')[0]!.split('=') as [string,string];if(v)jar.set(k,v);else jar.delete(k)}
+  return {status:r.status,to:r.headers.get('location'),text:await r.text(),cookies:r.headers.getSetCookie()}
+ }
+ return {...all,jar,send}
+}
+test('die PIN legt nur fest, wer das Passwort des Spiels kennt',async()=>{
+ const {send,jar}=await adult()
+ expect((await send()).text).toContain('Leg eine PIN')
+ const pin=(passwort:string,pin:string,nochmal=pin)=>send({tun:'pin-neu',passwort,pin,nochmal})
+ expect((await pin('falsch',PIN)).status).toBe(403)
+ for(const bad of ['1234','abcdef','111111','123456'])expect((await pin('test-geheim',bad)).status,bad).toBe(400)
+ expect((await pin('test-geheim',PIN,'481503')).status).toBe(400);expect((await send({tun:'neu',name:'X'})).text).toContain('Leg eine PIN')
+ const ok=await pin('test-geheim',PIN);expect(ok.to).toBe('/eltern?ok=pin');expect(ok.cookies[0]).toMatch(/^eltern=.*Path=\/eltern; Max-Age=900; HttpOnly; SameSite=Strict; Secure$/)
+ expect((await send()).text).toContain('Test Eins')
+ // Ein zweites Mal lässt sie sich so nicht setzen, auch nicht mit dem Passwort.
+ jar.delete('eltern');expect((await pin('test-geheim','777123')).status).toBe(401);expect((await send({tun:'pin',pin:'777123'})).status).toBe(403)
+})
+test('ohne gültige PIN sieht und ändert niemand etwas, Raten wird gebremst, nach einer Pause ist zu',async()=>{
+ const {send,jar}=await adult();await send({tun:'pin-neu',passwort:'test-geheim',pin:PIN,nochmal:PIN});const good=jar.get('eltern')!
+ for(const bad of [undefined,'x',good.slice(0,-1)+(good.endsWith('0')?'1':'0'),(NOW+IDLE*9)+good.slice(good.indexOf('.')),(NOW+1)+good.slice(good.indexOf('.'))]){
+  if(bad)jar.set('eltern',bad);else jar.delete('eltern')
+  for(const form of <(Record<string,string>|undefined)[]>[undefined,{tun:'aus',sicher:'ja'},{tun:'weg',kind:'p1',sicher:'ja'},{tun:'passwort',passwort:'boese-1',nochmal:'boese-1'}]){const r=await send(form);expect(r.status).toBe(401);expect(r.text).not.toContain('Test Eins')}
+ }
+ expect((await env.DB.prepare('SELECT COUNT(*) c FROM players').first())!.c).toBe(2)
+ jar.set('eltern',good);expect((await send(undefined,'',NOW+IDLE-1)).status).toBe(200) // jede Eingabe verlängert
+ expect((await send(undefined,'',NOW+2*IDLE-2)).status).toBe(200);expect((await send(undefined,'',NOW+3*IDLE)).status).toBe(401)
+ for(let i=0;i<PIN_TRIES;i++)expect((await send({tun:'pin',pin:'00000'+i})).status).toBe(403)
+ expect((await send({tun:'pin',pin:PIN})).status).toBe(429);expect((await send({tun:'pin',pin:PIN},'',NOW+PAUSE)).status).toBe(303)
+ const out=await send({tun:'raus'},'',NOW+PAUSE);expect(out.to).toBe('/');expect((await send()).status).toBe(401)
+})
+test('die Übersicht zeigt je Kind, was sitzt und was noch mal dran ist',async()=>{
+ const {send,call}=await adult();await send({tun:'pin-neu',passwort:'test-geheim',pin:PIN,nochmal:PIN})
+ await call({unit:'Unit 2',answers:[{...said('1',false),word:'bus stop'},{...said('2'),kind:'word'},said('3')],saves:[{chapter:'test-hof',base:0,data:JSON.stringify({state:JSON.stringify({finished:true})})}]})
+ const all=(await send()).text;expect(all).toContain('Test Eins</b> · 40 XP');expect(all).toContain('Zuletzt geübt heute: 3 Antworten, 2 richtig');expect(all).toContain('1 Wort richtig, 1 noch falsch');expect(all).toContain('Noch keine Wörter geübt')
+ const one=(await send(undefined,'?kind=p1')).text
+ for(const t of ['heute: 3 Antworten, 2 richtig','bus stop</b> · Haltestelle','1-mal falsch, 0-mal richtig','Gewählt: Unit 2','Unit 1: 1 von 1 richtig','Unit 2: 0 von 1 richtig','test-hof: geschafft'])expect(one).toContain(t)
+ expect((await send(undefined,'?kind=unbekannt')).text).toContain('Test Zwei')
+})
+test('Namen anlegen, ändern und entfernen, Schadcode bleibt Text',async()=>{
+ const {send,call,cookie}=await adult();await send({tun:'pin-neu',passwort:'test-geheim',pin:PIN,nochmal:PIN})
+ for(const name of ['','x'.repeat(21),'test eins'])expect((await send({tun:'neu',name})).status).toBe(400)
+ expect((await send({tun:'neu',name:'<b>"Drei'})).to).toBe('/eltern?ok=neu');expect((await send()).text).toContain('&#60;b&#62;&#34;Drei');expect((await send()).text).not.toContain('<b>"Drei')
+ expect((await send({tun:'name',kind:'p1',name:'Test Neu'})).status).toBe(303);expect((await call({})).body.name).toBe('Test Neu')
+ await call({answers:[said('1')]})
+ // Löschen erst nach der zweiten Bestätigung
+ expect((await send({tun:'weg',kind:'p1'})).text).toContain('Ja, entfernen');expect((await call({})).status).toBe(200)
+ await send({tun:'weg',kind:'p1',sicher:'ja'});expect((await call({})).status).toBe(404);expect((await env.DB.prepare('SELECT COUNT(*) c FROM answers').first())!.c).toBe(0)
+ expect(((await (await get('/api/spieler',cookie)).json()) as {players:unknown[]}).players).toHaveLength(2)
+})
+test('Zurücksetzen gilt auf jedem Gerät, Reste von vorher kommen nicht zurück',async()=>{
+ const {send,call}=await adult();await send({tun:'pin-neu',passwort:'test-geheim',pin:PIN,nochmal:PIN})
+ const first=(await call({answers:[said('1')],saves:[{chapter:'test-hof',base:0,data:'A1'}]})).body;expect(first).toMatchObject({game:0,learn:0})
+ expect((await send({tun:'spiel',kind:'p1'})).text).toContain('Wörter und XP bleiben');await send({tun:'spiel',kind:'p1',sicher:'ja'})
+ const old=await call({game:0,learn:0,since:1,known:{'test-hof':1},answers:[said('2')],saves:[{chapter:'test-hof',base:1,data:'A2'}]})
+ expect(old.body).toMatchObject({game:1,learn:0,taken:{},saves:[]});expect(old.body.answers).toBeUndefined()
+ await send({tun:'lernen',kind:'p1',sicher:'ja'})
+ const late=await call({game:1,learn:0,since:2,answers:[said('3')],saves:[{chapter:'test-hof',base:0,data:'A3'}]})
+ expect(late.body).toMatchObject({learn:1,answers:[],taken:{'test-hof':1}});expect((await call({device:'neu'})).body.saves).toHaveLength(1)
+ expect((await call({player:'p2'})).body).toMatchObject({game:0,learn:0})
+})
+test('Eltern schalten den Passwortschutz aus und wieder ein und ändern Passwort und PIN',async()=>{
+ const {send,jar}=await adult();await send({tun:'pin-neu',passwort:'test-geheim',pin:PIN,nochmal:PIN})
+ expect((await send({tun:'aus'})).text).toContain('jeder mit dem Link');expect((await get('/')).status).toBe(401)
+ await send({tun:'aus',sicher:'ja'});expect((await get('/')).status).toBe(200);expect((await send()).text).toContain('Passwortschutz: aus')
+ jar.delete('zugang');await send({tun:'an'});expect(jar.has('zugang')).toBe(true);expect((await get('/')).status).toBe(401);expect((await send()).text).toContain('Passwortschutz: an')
+ const before=jar.get('zugang')!;await send({tun:'passwort',passwort:'test-neu-2',nochmal:'test-neu-2'})
+ expect((await get('/','zugang='+before)).status).toBe(401);expect((await get('/','zugang='+jar.get('zugang'))).status).toBe(200);expect((await post('/zugang',{passwort:'test-neu-2'})).status).toBe(303)
+ const session=jar.get('eltern')!;await send({tun:'pin-aendern',pin:'902817',nochmal:'902817'});expect((await send()).status).toBe(200)
+ jar.set('eltern',session);expect((await send()).status).toBe(401);expect((await send({tun:'pin',pin:'902817'})).status).toBe(303)
 })

@@ -83,3 +83,26 @@ test('Namen aussuchen: passt auf jedes Handy, lässt sich nicht wegdrücken und 
  await page.waitForTimeout(16000);await expect(page.locator('#boot')).not.toContainText('Zeitüberschreitung')
  await page.getByRole('button',{name:'Test 7',exact:true}).tap();await p.ready();expect(p.errors).toEqual([])
 })
+test('Elternbereich: PIN festlegen, nachsehen, umbenennen, zurücksetzen, und das Kind merkt es auf seinem Gerät',async({browser})=>{
+ const kid=await join(browser,8),s=await kid.play(path.slice(0,half),begin)
+ await kid.tap('#tabs button','Vokabeln');await kid.tap('#tray .start');await kid.exercise();await synced(kid);const xp=(await kid.learned())!.xp
+ const a=await join(browser,9),{page}=a,press=(name:string)=>page.getByRole('button',{name,exact:true}).tap()
+ // Alles passt auch auf ein kleines Handy, nichts läuft seitlich hinaus.
+ const fits=async()=>{for(const width of [320,390]){await page.setViewportSize({width,height:664});await expect(async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)).toPass({timeout:10000})}}
+ await a.tap('footer button','Einstellungen');await a.tap('dialog button','Für Eltern');await page.waitForURL('**/eltern');await fits()
+ await page.getByLabel('Passwort des Spiels').fill('test-geheim');await page.getByLabel('Neue PIN').fill('481502');await page.getByLabel('PIN noch einmal').fill('481502');await press('Speichern')
+ await expect(page.getByRole('alert')).toHaveText('Die neue PIN gilt.');await fits();await page.getByRole('link',{name:/^Test 8/}).tap()
+ await expect(page.locator('body')).toContainText(xp+' XP');await expect(page.locator('body')).toContainText('heute');await expect(page.locator('body')).toContainText(c.logic.title+': angefangen');await fits()
+ await page.getByText('Name ändern').tap();await page.getByLabel('Name').fill('Test Acht');await press('Speichern');await expect(page.locator('h1')).toHaveText('Test Acht')
+ await page.getByText('Zurücksetzen oder entfernen').tap();await press('Abenteuer von vorn beginnen');await expect(page.locator('h1')).toHaveText('Abenteuer von vorn?');await fits();await page.getByRole('link',{name:'Abbrechen'}).tap();await expect(page.locator('h1')).toHaveText('Test Acht')
+ expect(await room(kid)).toEqual(look(s))
+ await page.getByText('Zurücksetzen oder entfernen').tap();await press('Abenteuer von vorn beginnen');await press('Ja, von vorn');await expect(page.locator('body')).toContainText('Noch nicht angefangen')
+ // Das Kind hat das Spiel noch offen. Beim Zurückkommen beginnt das Abenteuer neu, XP und Wörter sind noch da.
+ await wake(kid);await expect(kid.page.locator('#solo')).toHaveText('Test Acht',{timeout:15000});await kid.ready();expect(await kid.state()).toBeUndefined();expect((await kid.learned())!.xp).toBe(xp)
+ await page.getByText('Zurücksetzen oder entfernen').tap();await press('Wörter und XP löschen');await press('Ja, löschen');await expect(page.locator('body')).toContainText('0 XP')
+ await wake(kid);await expect(kid.page.locator('#xp')).toHaveText('0',{timeout:15000});expect((await kid.learned())!.words).toEqual({})
+ // Danach spielt es ganz normal weiter.
+ kid.height=await kid.stage();const next=await kid.play(path.slice(0,1),begin);await synced(kid);expect(await room(kid)).toEqual(look(next))
+ await page.getByRole('link',{name:'Zurück zur Übersicht'}).tap();await press('Fertig, zum Spiel');await a.ready();await page.goto('/eltern');await expect(page.getByLabel('PIN')).toBeVisible()
+ expect([...kid.errors,...a.errors]).toEqual([])
+})

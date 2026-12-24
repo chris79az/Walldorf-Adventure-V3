@@ -12,6 +12,9 @@ const versions=[[
  'CREATE TABLE IF NOT EXISTS answers(n INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT NOT NULL UNIQUE,player TEXT NOT NULL,word TEXT NOT NULL,kind TEXT NOT NULL,ok INTEGER NOT NULL,chapter TEXT NOT NULL,at INTEGER NOT NULL,day TEXT NOT NULL)',
  'CREATE INDEX IF NOT EXISTS answers_player ON answers(player,n)',
  'CREATE TABLE IF NOT EXISTS saves(player TEXT NOT NULL,chapter TEXT NOT NULL,version INTEGER NOT NULL,device TEXT NOT NULL,data TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(player,chapter))'
+],[
+ // Wie oft Eltern das Abenteuer oder das Gelernte zurückgesetzt haben. Daran merkt ein Gerät, dass sein eigener Stand nicht mehr gilt.
+ 'CREATE TABLE IF NOT EXISTS resets(player TEXT PRIMARY KEY,game INTEGER NOT NULL DEFAULT 0,learn INTEGER NOT NULL DEFAULT 0)'
 ]]
 const prepared=new WeakMap<object,Promise<void>>()
 export function ready(env:Env):Promise<void>{
