@@ -146,6 +146,8 @@ Branch `claude/03a-engine`. Der frühere Client für zwei fest programmierte Rä
 
 **Zugang.** Das Passwort liegt nur als gesalzener Prüfwert in der Datenbank. Festgelegt wird es über `/einrichten?code=…`. Der Code steht einmalig in `meta` unter `einrichten` und ist nach Gebrauch weg. Ein neues Passwort meldet alle Geräte ab. Nach 20 falschen Versuchen ist die Anmeldung zehn Minuten gesperrt, angemeldete Geräte spielen weiter.
 
+**Schalter.** Der Eintrag `ohne-passwort` = `ja` in `meta` öffnet das Spiel für alle mit dem Link, ohne neuen Bau und innerhalb einer Minute. Ohne den Eintrag gilt das gespeicherte Passwort wieder.
+
 **Lokal mit Datenbank.** `npm run server` startet das ganze Spiel auf dem eigenen Rechner mit SQLite aus Node. `tests/geraete.spec.ts` spielt damit auf zwei Geräten, ohne Netz und mit getrennten Ständen.
 
 **Wort legen.** Beim Anlegen einer Übung bekommt eine Frage das freiwillige Feld `letters` mit den gemischten Buchstaben, wenn das Wort zuletzt richtig war. Fehlt es, stehen drei Antworten da. So bleiben ältere Lernstände gültig, und Neuladen zeigt dieselbe Aufgabe. Die Oberfläche hält nur, was gerade gelegt ist.

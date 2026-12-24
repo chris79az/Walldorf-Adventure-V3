@@ -65,6 +65,15 @@ test('Raten wird gebremst, angemeldete Geräte spielen weiter, ein neues Passwor
  expect((await post('/zugang',{passwort:'test-geheim'},NOW+PAUSE)).status).toBe(303)
  const fresh=await setup('test-neu-1');expect((await get('/',cookie)).status).toBe(401);expect((await get('/',fresh)).status).toBe(200)
 })
+test('das Passwort lässt sich abschalten und gilt danach unverändert wieder',async()=>{
+ const cookie=await setup(),MINUTE=60001
+ await put(env.DB,'ohne-passwort','ja').run()
+ const open=await get('/','',NOW+MINUTE);expect(await open.text()).toBe('Spiel');expect(open.headers.get('x-robots-tag')).toBe('noindex');expect(open.headers.get('set-cookie')).toBeNull()
+ expect((await get('/api/spieler','',NOW+MINUTE)).status).toBe(200);expect((await post('/zugang',{passwort:'x'},NOW+MINUTE)).headers.get('location')).toBe('/')
+ await env.DB.prepare("DELETE FROM meta WHERE key='ohne-passwort'").run()
+ expect((await get('/','',NOW+3*MINUTE)).status).toBe(401);expect((await get('/api/spieler','',NOW+3*MINUTE)).status).toBe(401)
+ expect((await get('/',cookie,NOW+3*MINUTE)).status).toBe(200);expect((await post('/zugang',{passwort:'test-geheim'},NOW+3*MINUTE)).status).toBe(303)
+})
 test('Antworten zählen je Spieler und nur einmal, auch nach einem Netzfehler',async()=>{
  const {call,cookie}=await family()
  expect(await (await get('/api/spieler',cookie)).json()).toEqual({players:[{id:'p1',name:'Test Eins'},{id:'p2',name:'Test Zwei'}]})

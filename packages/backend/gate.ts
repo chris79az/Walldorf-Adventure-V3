@@ -19,11 +19,13 @@ async function stretch(password:string,salt:string){
  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:10000},key,256))
 }
 // Der Schlüssel im Cookie ist zufällig und hat nichts mit dem Passwort zu tun. Eine Minute lang gemerkt, damit nicht jedes Bild die Datenbank fragt.
-const keys=new WeakMap<object,{key:string|undefined;until:number}>()
+const keys=new WeakMap<object,{key:string|undefined;free:boolean;until:number}>()
 async function access(db:DB,now:number){
  const known=keys.get(db)
- if(known?.key&&known.until>now)return known.key
- const key=await meta(db,'sitzung');keys.set(db,{key,until:now+60000});return key
+ if(known&&(known.key||known.free)&&known.until>now)return known
+ // Steht „ohne-passwort“ in der Datenbank, ist das Spiel offen. Das Passwort bleibt gespeichert und gilt wieder, sobald der Eintrag weg ist.
+ const next={key:await meta(db,'sitzung'),free:await meta(db,'ohne-passwort')==='ja',until:now+60000}
+ keys.set(db,next);return next
 }
 const enter=(key:string,to:string,secure:boolean)=>new Response(null,{status:303,headers:{location:to,'set-cookie':cookie(key,secure)}})
 const cookie=(key:string,secure:boolean)=>`zugang=${key}; Path=/; Max-Age=34560000; HttpOnly; SameSite=Lax${secure?'; Secure':''}`
@@ -43,7 +45,8 @@ export async function handle(r:Request,env:Env,now=Date.now()):Promise<Response>
   await DB.batch([put(DB,'passwort',salt+':'+await stretch(password,salt)),put(DB,'sitzung',key),DB.prepare("DELETE FROM meta WHERE key IN('einrichten','versuche')")])
   keys.delete(DB);return enter(key,'/',secure)
  }
- const key=await access(DB,now)
+ const {key,free}=await access(DB,now)
+ if(free)return url.pathname==='/zugang'?new Response(null,{status:303,headers:{location:'/'}}):serve(r,env,now)
  if(!key)return page(503,'Walldorf Adventure','','Das Spiel ist noch nicht eingerichtet.')
  if(url.pathname==='/zugang'&&r.method==='POST'){
   const form=await r.formData(),to=inside(String(form.get('danach')??'/')),[from,n]=(await meta(DB,'versuche')??'0:0').split(':').map(Number) as [number,number]
@@ -57,10 +60,14 @@ export async function handle(r:Request,env:Env,now=Date.now()):Promise<Response>
  }
  if(!(r.headers.get('cookie')??'').split(/;\s*/).includes('zugang='+key))
   return url.pathname.startsWith('/api/')?new Response('{"error":"zugang"}',{status:401,headers:{'content-type':'application/json'}}):login(inside(url.pathname+url.search))
- if(url.pathname.startsWith('/api/'))return api(r,env,now)
- const asset=await env.ASSETS.fetch(r),response=new Response(asset.body,asset)
- response.headers.set('x-robots-tag','noindex')
+ const response=await serve(r,env,now)
  // Wer regelmäßig spielt, muss das Passwort nie wieder eingeben.
  if(response.headers.get('content-type')?.includes('text/html'))response.headers.append('set-cookie',cookie(key,secure))
+ return response
+}
+async function serve(r:Request,env:Env,now:number){
+ if(new URL(r.url).pathname.startsWith('/api/'))return api(r,env,now)
+ const asset=await env.ASSETS.fetch(r),response=new Response(asset.body,asset)
+ response.headers.set('x-robots-tag','noindex')
  return response
 }
