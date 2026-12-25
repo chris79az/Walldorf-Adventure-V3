@@ -110,7 +110,7 @@ Befehle stehen in der [README](README.md). Gebraucht wird ein Checkout des priva
 - Gebaut wird bei Cloudflare (Workers Builds) mit einem Auslöser von Hand. Er wird mit einem festen Commit des ersten Repos gestartet (der Zweigname `deploy/abenteuer-manuell` existiert dort nicht), klont `claude/03a-engine` dazu, importiert die Bilder, führt `npm run check` aus und stellt nur bei Erfolg online.
 - Der Bau erreicht nur dieses Repo und das erste. Bilder aus dem Material-Repo müssen deshalb hier liegen, siehe [BILDER.md](docs/BILDER.md).
 - Konfiguration in `tools/preview/wrangler.jsonc`. Die Links aller früheren Walldorf-Worker (auch `walldorf-claude-03a`) sind seit dem 25.12.2026 abgeschaltet. Die Worker selbst sind nicht gelöscht. Wieder einschalten: Worker, Einstellungen, `workers.dev`. Ein neuer Bau eines alten Workers kann seinen Link wieder einschalten.
-- Testkopie für weitere Tester: Worker `walldorf-abenteuer-tester` mit eigener, getrennter D1-Datenbank. Eigener Auslöser von Hand, Konfiguration `tools/preview/wrangler.tester.jsonc`. Der Auslöser prüft einen festen Commit, der vor jedem Bau neu eingetragen wird. Eine zweite Kopie `walldorf-abenteuer-tester2` läuft genauso, Konfiguration `tools/preview/wrangler.tester2.jsonc`.
+- Testkopie für weitere Tester: Worker `walldorf-abenteuer-tester` mit eigener, getrennter D1-Datenbank. Eigener Auslöser von Hand, Konfiguration `tools/preview/wrangler.tester.jsonc`. Der Auslöser prüft einen festen Commit, der vor jedem Bau neu eingetragen wird. Die Kopien `walldorf-abenteuer-tester2` und `walldorf-abenteuer-tester3` laufen genauso, Konfiguration `tools/preview/wrangler.tester2.jsonc` und `tools/preview/wrangler.tester3.jsonc`.
 
 ## Für später: Multiplayer
 
