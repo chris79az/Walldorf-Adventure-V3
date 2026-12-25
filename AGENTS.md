@@ -8,7 +8,7 @@ Vor der Programmierung jedes Kapitels den gesamten Spielablauf gemäß REQUIREME
 **Ohne Ausnahme:** Das gilt auch für Testkapitel, Beispiele und Kapitel von KI-Helfern. Ohne freigegebenes Drehbuch entsteht keine Kapiteldatei. Ablauf unter „Vom Drehbuch zum Bau“ in REQUIREMENTS.md.
 
 ## Auftrag und Grenzen
-Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Den Code in V3 ändert Claude. Codex bereitet Bilder, Texte und Geschichten vor.
+Christoph entscheidet über Umfang, Spielgefühl und Veröffentlichung. Den Code in V3 ändert Claude. Drehbücher und Bilder macht seit dem 25.12.2026 ein neuer ChatGPT-Zugang, bisher Codex. Wo Codex sonst als Quelle für Bilder genannt ist, gilt das für ihn.
 
 Nur das erste Repository walldorf-adventure dient als schreibgeschützte Quelle, für Bilder zusätzlich das private Material-Repo gemäß [BILDER.md](docs/BILDER.md). Walldorf-Adventure-V2 und vorhandene Demos bleiben unangetastet. Keine Übernahme der alten Engine. Keine privaten Daten, Zugangsdaten, PINs, Datenbankexporte oder ungeklärten Assets im öffentlichen Repository.
 
