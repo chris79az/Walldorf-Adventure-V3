@@ -103,7 +103,8 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Eine Nebenfrage im Gespräch beendet es nicht. Die Figur bietet danach die übrigen Fragen wieder an, bis die Hauptfrage beantwortet ist.
 - Die Kapitelwahl zeigt, welche Kapitel geschafft sind.
 - Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Folgt darauf „Kurz üben“, öffnet sich der Abschluss direkt nach dem fünften Wort. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
-- Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
+- Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel. Nach einem Kapitelwechsel führt „Zurück“ im Browser ins Kapitel davor.
+- Der Kapitelname ist oben auf jedem Bildschirm ganz zu lesen.
 - Ist eine Aktion gewählt, zählt auch ein Tipp knapp neben ein Ziel. Weiter daneben fragt die Figur nach, zum Beispiel „Was soll ich nehmen?“. Stumm hinlaufen gibt es nicht.
 - „Von vorn spielen“ und „Kapitel neu starten“ fragen immer nach.
 - Ein neuer Ort erscheint erst, wenn seine Bilder da sind. Bis dahin bleibt der alte stehen, und es steht da, dass geladen wird.

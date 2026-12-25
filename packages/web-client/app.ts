@@ -147,7 +147,11 @@ function finale(){
  add('Von vorn spielen',anew)
  controls()
 }
-const go=(id:string)=>{location.search='?kapitel='+id}
+// Die Startadresse nennt kein Kapitel und zeigt immer das letzte. Vor dem Wechsel bekommt sie ihres, damit „Zurück“ im Browser wieder hierher führt.
+const go=(id:string)=>{
+ if(!new URLSearchParams(location.search).has('kapitel'))history.replaceState(null,'','?kapitel='+logic.id)
+ location.search='?kapitel='+id
+}
 const following=()=>series.some(c=>c.id===logic.id)?series[series.findIndex(c=>c.id===logic.id)+1]:undefined
 // Jedes Kapitel hat seinen eigenen Spielstand, XP und Wörter gelten für alle.
 function chapters(){

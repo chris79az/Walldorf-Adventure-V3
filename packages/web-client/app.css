@@ -113,8 +113,8 @@ dialog p{margin:.4em 0}
 /* Erst zeigen, wenn die Bilder der Szene da sind */
 html:not([data-ready]) main{visibility:hidden;position:absolute}
 /* Langer Kapitelname: Bild daneben statt darüber, zwei Zeilen */
-#chapter.long{flex-direction:row;gap:.6cqw;padding:0 .6cqw}
-#chapter.long i{width:3.4cqw;height:3.4cqw}
+#chapter.long{flex-direction:row;gap:.3cqw;padding:0 .4cqw}
+#chapter.long i{width:3cqw;height:3cqw}
 #chapter i{margin-top:-1px}
 .long #title{overflow:hidden;font-size:2.35cqw;line-height:1.05;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;text-align:left}
 /* Computer und quer gehaltenes Handy: Das Bild bekommt den Platz, Leisten bleiben schmal, alles passt ohne Rollen. */

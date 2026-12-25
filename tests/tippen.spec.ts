@@ -31,6 +31,20 @@ test('Kapitelwahl: jedes Kapitel behält seinen Stand, vom Abschluss geht es wei
   expect(p.errors).toEqual([])
  }
 })
+test('Zurück im Browser führt ins Kapitel davor, auch von der Startadresse aus',async({page})=>{
+ const [a,b]=series,p=new Player(page,a!)
+ await page.goto('/');await p.ready();await expect(page.locator('#title')).toHaveText(a!.logic.title)
+ await p.tap('#chapter');await p.tap('dialog button',b!.logic.title);await expect(page.locator('#title')).toHaveText(b!.logic.title);await p.ready()
+ await page.goBack();await expect(page.locator('#title')).toHaveText(a!.logic.title);await p.ready()
+ await page.goForward();await expect(page.locator('#title')).toHaveText(b!.logic.title)
+ expect(p.errors).toEqual([])
+})
+test('jeder Kapitelname ist oben ganz zu lesen',async({page})=>{
+ test.skip(!styled,'braucht die echte Schrift')
+ for(const c of chapters)for(const [width,height] of [[320,568],[375,553],[390,844],[430,932],[844,390],[1366,768]] as const){
+  await page.setViewportSize({width,height});const p=new Player(page,c);await p.open();await p.sane(c.logic.id+' '+width+'x'+height)
+ }
+})
 // Beim ersten Versuch bricht das Bild ab, beim zweiten kommt es spät.
 test('langsame Leitung: der alte Ort bleibt stehen, bis der neue vollständig da ist',async({page})=>{
  const c=series.find(c=>c.logic.scenes.length>1)!,p=new Player(page,c),e=explore(c.chapter,50000)

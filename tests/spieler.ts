@@ -105,7 +105,7 @@ export class Player{
   const bad=await this.page.evaluate(()=>{
    const out:string[]=[],cut=(sel:string)=>{for(const e of document.querySelectorAll<HTMLElement>(sel))
     if(getComputedStyle(e).visibility!=='hidden'&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2))out.push(sel+' abgeschnitten: '+e.textContent!.trim().slice(0,60))}
-   cut('#line');cut('#tray button');cut('#chapter');cut('dialog')
+   cut('#line');cut('#tray button');cut('#chapter');cut('#title');cut('dialog')
    const tray=document.querySelector('#tray')!
    if(tray.scrollHeight>tray.clientHeight+2)out.push('Ablage läuft über: '+tray.textContent)
    const line=document.querySelector('#line')!.getBoundingClientRect(),head=document.querySelector('header')!.getBoundingClientRect()
