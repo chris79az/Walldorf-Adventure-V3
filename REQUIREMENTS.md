@@ -100,6 +100,8 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Die vier Aktionen sind immer sofort bereit.
 - Die Figur läuft zügig. Auch der längste Weg dauert höchstens etwa eine Sekunde, weil die Antwort erst danach kommt.
 - Mitten im Gespräch bleibt der Text stehen, bis geantwortet ist. Sonst lässt er sich schließen.
+- Eine Nebenfrage im Gespräch beendet es nicht. Die Figur bietet danach die übrigen Fragen wieder an, bis die Hauptfrage beantwortet ist.
+- Jeder weitere Druck auf „Hinweise“ im selben Zustand nennt den nächsten passenden Hinweis. Gibt es keinen weiteren, beginnt die Reihe wieder von vorn.
 - Die Kapitelwahl zeigt, welche Kapitel geschafft sind.
 - Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Folgt darauf „Kurz üben“, öffnet sich der Abschluss direkt nach dem fünften Wort. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
 - Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
