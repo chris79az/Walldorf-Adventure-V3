@@ -10,7 +10,7 @@ Vorhandene Bilder verwenden. Claude zeichnet und gestaltet keine Bilder. Erlaubt
 
 1. Bilder, die schon in V3 liegen.
 2. Das erste Repo `walldorf-adventure`, nur lesen.
-3. Das private Repo `Walldorf-Adventure-V3-Material`, nur lesen. Christoph hat es am 23.12.2026 genannt. Die Art Bible darin gehört zu einer anderen Geschichte und dient nur für Stil und Maßstab.
+3. Das private Repo `Walldorf-Adventure-V3-Material`, nur lesen. Christoph hat es am 23.12.2026 genannt. Die Art Bible darin gehört zu einer anderen Geschichte und dient nur für Stil und Maßstab. Seit dem 25.12.2026 liegen dort auch Texte zu zwei Geschichten, siehe die README dort. Sie sind Vorlagen und nicht zum Bau freigegeben.
 
 Der Online-Bau erreicht nur V3 und das erste Repo. Ein Bild aus dem Material-Repo muss deshalb ins öffentliche V3-Repo und braucht dafür je Bild Christophs Zustimmung.
 
