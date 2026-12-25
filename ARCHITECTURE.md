@@ -110,6 +110,7 @@ Befehle stehen in der [README](README.md). Gebraucht wird ein Checkout des priva
 - Gebaut wird bei Cloudflare (Workers Builds) mit einem Auslöser von Hand. Er checkt den Zweig `deploy/abenteuer-manuell` des ersten Repos aus, klont `claude/03a-engine` dazu, importiert die Bilder, führt `npm run check` aus und stellt nur bei Erfolg online.
 - Der Bau erreicht nur dieses Repo und das erste. Bilder aus dem Material-Repo müssen deshalb hier liegen, siehe [BILDER.md](docs/BILDER.md).
 - Konfiguration in `tools/preview/wrangler.jsonc`. Alle anderen Worker bleiben unberührt, auch `walldorf-claude-03a` als früherer Stand.
+- Testkopie für einen weiteren Tester: Worker `walldorf-abenteuer-tester` mit eigener D1-Datenbank `walldorf-abenteuer-tester` (EU). Konfiguration in `tools/preview/wrangler.tester.jsonc`. Sie wird von Hand mit `npm run ui:build` und `npx wrangler deploy -c tools/preview/wrangler.tester.jsonc` hochgeladen, nicht über Workers Builds. Die Datenbank bleibt getrennt vom Spiel für Kinder.
 
 ## Für später: Multiplayer
 

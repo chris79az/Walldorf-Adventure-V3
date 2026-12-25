@@ -1,0 +1,9 @@
+{
+ "name": "walldorf-abenteuer-tester",
+ "main": "../../packages/backend/index.ts",
+ "compatibility_date": "2026-12-01",
+ "workers_dev": true,
+ "preview_urls": false,
+ "d1_databases": [{"binding": "DB", "database_name": "walldorf-abenteuer-tester", "database_id": "5acf7d3a-03b6-4b01-b386-e87763f32de4"}],
+ "assets": {"directory": "../../packages/web-client/dist", "binding": "ASSETS", "run_worker_first": true}
+}
