@@ -20,7 +20,9 @@ test('Kapitelwahl: jedes Kapitel behält seinen Stand, vom Abschluss geht es wei
   if(next){
    await p.tap('dialog button','Weiter: '+next.logic.title);await expect(page.locator('#title')).toHaveText(next.logic.title);await p.ready()
    await expect(page.locator('#progress')).toHaveText('0/'+next.logic.progress.total)
-   await p.tap('#chapter');await p.tap('dialog button',c.logic.title);await expect(page.locator('#title')).toHaveText(c.logic.title);await p.ready()
+   // Geschafftes ist in der Auswahl zu erkennen, Angefangenes nicht.
+   await p.tap('#chapter');await expect(page.locator('dialog button',{hasText:c.logic.title})).toHaveText(c.logic.title+' · geschafft');await expect(page.locator('dialog button',{hasText:next.logic.title})).toHaveText(next.logic.title+' · hier bist du')
+   await p.sane('Kapitelwahl');await p.tap('dialog button',c.logic.title+' · geschafft');await expect(page.locator('#title')).toHaveText(c.logic.title);await p.ready()
    expect((await p.state())!.finished).toBe(true)
    // Die Adresse ohne Angabe öffnet, was zuletzt gespielt wurde.
    await p.closeWindow();await p.tap('#chapter');await p.tap('dialog button',next.logic.title);await expect(page.locator('#title')).toHaveText(next.logic.title);await p.ready()
@@ -326,6 +328,8 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
   if(talk){
    await p.open(talk);await p.object(things(talk)[0]!.id);await expect(line).toContainText('Antwort')
    await page.locator('#line').tap();await expect(line).toHaveText(c.logic.dialogues.find(d=>d.id===talk.dialogue)!.text)
+   // Der Text bleibt stehen, solange die Antwort fehlt, auch beim Tipp auf den Text oder auf „Sprechblase“.
+   for(const knob of ['#line','#talk','#talk']){await page.locator(knob).tap();await expect(page.locator('#line')).toBeVisible();await expect(page.locator('#talk')).toHaveAttribute('aria-pressed','true')}
    // Gleich nach dem Gespräch sind die vier Knöpfe bereit.
    const at=await page.evaluate(()=>[...document.querySelectorAll('.menu button')].filter(b=>['Gespräch beenden','Nehmen'].includes(b.textContent!)).map(b=>{const r=b.getBoundingClientRect();return [b.textContent,r.x+r.width/2,r.y+r.height/2]})) as [string,number,number][]
    for(const name of ['Gespräch beenden','Nehmen']){const [,x,y]=at.find(a=>a[0]===name)!;await p.tapAt(x,y)}

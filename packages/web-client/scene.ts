@@ -9,8 +9,10 @@ export function node(tag:string,attrs:Record<string,string|number>={},...childre
  return n
 }
 const clear=(n:Node)=>{while(n.firstChild)n.removeChild(n.firstChild)}
-const SPEED=135 // cm je Sekunde
-const STRIDE=15.2 // cm je Bogenmaß der Schrittbewegung
+// Zügig, denn die Antwort kommt erst nach dem Weg. Auch der längste Weg dauert höchstens LONGEST.
+const SPEED=230 // cm je Sekunde
+const LONGEST=.9 // Sekunden
+const STEPS=11 // Schrittbewegung je Sekunde, im Bogenmaß
 export type Images=(path:string)=>string
 export type Visible={
  placement:Placement; name:string; hotspot:Point[]; marker:Point
@@ -163,17 +165,21 @@ export function createScene(svg:SVGSVGElement,geo:SceneGeometry,name:string,back
    const mine=++ticket,path=route([x,y],nearest(to,ground)??to)
    if(!path)return Promise.resolve(null)
    if(jump){[x,y]=path.at(-1)!;draw();return Promise.resolve(true)}
+   let length=0
+   path.reduce((a,b)=>{length+=Math.hypot(b[0]-a[0],b[1]-a[1])/scaleAt(geo,(a[1]+b[1])/2);return b},[x,y] as Point)
+   const speed=Math.max(SPEED,length/LONGEST)
    return new Promise(done=>{
     let last=0,phase=0,i=0
     function tick(now:number){
      if(mine!==ticket)return done(false)
-     let budget=last?Math.min(50,now-last)/1000*SPEED:0
-     last=now
+     const time=last?Math.min(50,now-last)/1000:0
+     let budget=time*speed
+     last=now;phase+=time*STEPS
      while(i<path!.length){
       const [tx,ty]=path![i]!,d=Math.hypot(tx-x,ty-y),px=budget*scaleAt(geo,y)
       if(Math.abs(tx-x)>1)left=tx<x
-      if(d>px){if(d){x+=(tx-x)*px/d;y+=(ty-y)*px/d};phase+=budget/STRIDE;break}
-      x=tx;y=ty;budget-=d/scaleAt(geo,y);phase+=d/scaleAt(geo,y)/STRIDE;i++
+      if(d>px){if(d){x+=(tx-x)*px/d;y+=(ty-y)*px/d};break}
+      x=tx;y=ty;budget-=d/scaleAt(geo,y);i++
      }
      if(i>=path!.length){draw();return done(true)}
      draw(Math.sin(phase));requestAnimationFrame(tick)

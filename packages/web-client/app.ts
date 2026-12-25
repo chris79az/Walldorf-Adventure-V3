@@ -116,8 +116,10 @@ function dismiss(){
  if(next)next()
  else if(exercise()?.kind==='practice')practice()
  else if(over())finale()
- else silence()
+ else quiet()
 }
+// Mitten im Gespräch bleibt der Text stehen, sonst wüsste man nicht mehr, worauf man antwortet.
+function quiet(){if(state.dialogue!==null)blink(el('#line'));else silence()}
 // Kurzes Aufleuchten, damit auch ein wiederholter Satz als Antwort erkennbar ist
 function blink(n:HTMLElement){n.classList.remove('new');void n.offsetWidth;n.classList.add('new')}
 function say(text:string,speaker=player.id,tip=false){
@@ -150,7 +152,11 @@ const following=()=>series.some(c=>c.id===logic.id)?series[series.findIndex(c=>c
 // Jedes Kapitel hat seinen eigenen Spielstand, XP und Wörter gelten für alle.
 function chapters(){
  const add=panel('Kapitel','Jedes Kapitel merkt sich seinen Stand. XP zählen für alle zusammen.')
- for(const c of series)add(c.title+(c.id===logic.id?' · hier bist du':''),()=>c.id===logic.id?modal.close():go(c.id))
+ for(const c of series)add(c.title+(done(c.id)?' · geschafft':'')+(c.id===logic.id?' · hier bist du':''),()=>c.id===logic.id?modal.close():go(c.id))
+}
+function done(id:string){
+ if(id===logic.id)return state.finished
+ try{return (JSON.parse(localStorage.getItem(storeKey(id))??'null') as {finished?:unknown}|null)?.finished===true}catch{return false}
 }
 const advice=()=>logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.'
 // Der Knopf zeigt den Hinweis als eigene Blase, die bei jedem Druck neu erscheint.
@@ -578,7 +584,7 @@ el('#solo').onclick=who?me:team;if(who)el('#solo').lastChild!.textContent=who.na
 el('#chapter').onclick=chapters;el('#settings').onclick=settings
 el('#line').onclick=dismiss
 el('#show').onclick=reveal
-el('#talk').onclick=()=>{const l=el('#line');l.style.visibility=l.style.visibility==='hidden'&&l.textContent?.trim()?'visible':'hidden';mark()}
+el('#talk').onclick=()=>{const l=el('#line');if(l.style.visibility!=='hidden')return quiet();if(l.textContent?.trim())l.style.visibility='visible';mark()}
 document.addEventListener('keydown',e=>{
  if(modal.open)return
  if(e.key==='Escape'){++job;scene.stop();choose('ansehen',false)}

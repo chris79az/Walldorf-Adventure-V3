@@ -98,6 +98,9 @@ Jeder Tipp bekommt eine sichtbare Antwort und geht nicht verloren.
 - Mitten im Gespräch oder bei einer Wortfrage sagt die Figur, dass erst die Antwort dran ist.
 - Ein neuer Knopf bricht nicht ab, was die Figur gerade tut. Nur ein neues Ziel ersetzt das alte.
 - Die vier Aktionen sind immer sofort bereit.
+- Die Figur läuft zügig. Auch der längste Weg dauert höchstens etwa eine Sekunde, weil die Antwort erst danach kommt.
+- Mitten im Gespräch bleibt der Text stehen, bis geantwortet ist. Sonst lässt er sich schließen.
+- Die Kapitelwahl zeigt, welche Kapitel geschafft sind.
 - Nach dem letzten Schritt zeigt „weiter“ sofort, dass noch etwas kommt. Folgt darauf „Kurz üben“, öffnet sich der Abschluss direkt nach dem fünften Wort. Nach „Umsehen“ führt ein sichtbarer Knopf direkt ins nächste Kapitel, beim letzten zurück zum Abschluss.
 - Die Adresse ohne Angabe öffnet das zuletzt gespielte Kapitel.
 - Ist eine Aktion gewählt, zählt auch ein Tipp knapp neben ein Ziel. Weiter daneben fragt die Figur nach, zum Beispiel „Was soll ich nehmen?“. Stumm hinlaufen gibt es nicht.
