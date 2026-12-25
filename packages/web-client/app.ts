@@ -158,16 +158,13 @@ function done(id:string){
  if(id===logic.id)return state.finished
  try{return (JSON.parse(localStorage.getItem(storeKey(id))??'null') as {finished?:unknown}|null)?.finished===true}catch{return false}
 }
-// Passende Hinweise der Reihe nach. Jeder weitere Druck im selben Zustand nennt den nächsten.
-const advice=(step=0)=>{const list=logic.hints.filter(h=>applies(h.when,state,logic));return list[step%list.length]?.text??'Ich schaue mich noch einmal um.'}
-let hintTurn=-1,hintStep=0
+const advice=()=>logic.hints.find(h=>applies(h.when,state,logic))?.text??'Ich schaue mich noch einmal um.'
 // Der Knopf zeigt den Hinweis als eigene Blase, die bei jedem Druck neu erscheint.
 // Während eines Gesprächs oder einer Wortfrage erinnert er an die offene Frage. Ein Hinweis passte nicht zu den Antworten darunter.
 function hint(){
  if(state.dialogue!==null)return remind(true)
  if(exercise()?.kind==='word'){busy();return blink(el('#tray'))}
- if(hintTurn===state.turn)hintStep++;else{hintTurn=state.turn;hintStep=0}
- waiting=state.finished?[finale]:[];say(advice(hintStep),player.id,true)
+ waiting=state.finished?[finale]:[];say(advice(),player.id,true)
 }
 // Mitten im Gespräch: sagen, dass jemand auf Antwort wartet. „weiter“ zeigt die Frage noch einmal.
 function remind(tip=false){

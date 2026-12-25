@@ -248,7 +248,7 @@ for(const c of chapters)test.describe(c.logic.id,()=>{
     const seen=await page.evaluate(()=>(window as unknown as {seen:string[]}).seen.filter(x=>x.startsWith('appear')))
     if(s.dialogue===null){
      expect(seen.filter(x=>x==='appear line')).toHaveLength(n)
-     await expect(page.locator('#line b')).toHaveText('HINWEIS');const list=c.logic.hints.filter(h=>applies(h.when,s,c.logic));await expect(page.locator('#line span')).toHaveText(list[(n-1)%list.length]!.text)
+     await expect(page.locator('#line b')).toHaveText('HINWEIS');await expect(page.locator('#line span')).toHaveText(c.logic.hints.find(h=>applies(h.when,s,c.logic))!.text)
     }else{
      expect(seen.filter(x=>x==='appear line')).toHaveLength(n)
      await expect(page.locator('#line b')).toHaveText('HINWEIS');await expect(page.locator('#line span')).toContainText('Antwort')
