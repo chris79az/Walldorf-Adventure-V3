@@ -1,3 +1,5 @@
+> **Umgezogen (26.12.2026):** Dieses Repo gilt nicht mehr. Alles liegt im privaten Repo `chris79az/walldorf-adventure`.
+
 # Walldorf Adventure V3
 
 Ein Point-and-Click-Adventure für den Browser, mit dem Kinder ab 11 Jahren Englisch-Vokabeln üben. Es läuft auf dem iPhone in Safari und am Computer.
